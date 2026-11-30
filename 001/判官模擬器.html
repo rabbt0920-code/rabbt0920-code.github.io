@@ -132,6 +132,7 @@ input[type=text]{width:100%;padding:10px;background:#0e0a0a;border:1px solid var
 .pt.img img{width:100%;height:100%;display:block}
 .coach{background:#1f1a10;border:1px solid #6a5420;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.75;color:#ead9a8}
 .coach b{color:var(--gold)}
+.slotrow{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1a1414;border:1px solid #3a2a28;border-radius:8px;padding:9px 12px;margin:6px 0}
 .coach{position:relative}.coach .cx{float:right;margin:-2px -4px 4px 8px;background:none;border:1px solid #6a5420;color:#c9a45c;border-radius:6px;font-size:12px;padding:2px 8px;cursor:pointer}
 .coach.min{cursor:pointer;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
 .coach.min .cx{border:none;margin:0;float:none;font-size:12px;color:#c9a45c}
@@ -260,7 +261,7 @@ table.arch td.gt{background:#b3261e!important;color:#fff}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fit,100);});fit();})();
 
 'use strict';
-const VERSION='v1.1.0';
+const VERSION='v1.4.0';
 const KEY='yama_night_v01';
 const $=s=>document.querySelector(s);
 
@@ -578,7 +579,7 @@ const INTRO=[
 ['崔','跟我來。我只講一次，聽清楚。']
 ];
 const DAYEND={
-3:[['牛','欸，新來的。你黑眼圈怎麼已經這麼重了？'],['牛','我跟你講，在這裡上班，最重要的不是判得多準，是要記得睡覺。'],['牛','壓力條滿了，你會再死一次喔。這次是真的連投胎都排不到的那種。'],['牛','累了就回宿舍睡，不然就來找我摸魚。聽故事、查資料，那些都是熬夜在做的。'],['旁','（壓力會每天慢慢累積。除了睡覺和找牛頭，其他夜間行動都會讓壓力上升。）']],
+2:[['牛','欸，新來的。你黑眼圈怎麼已經這麼重了？'],['牛','我跟你講，在這裡上班，最重要的不是判得多準，是要記得睡覺。'],['牛','壓力條滿了，你會再死一次喔。這次是真的連投胎都排不到的那種。'],['牛','累了就回宿舍睡，不然就來找我摸魚。聽故事、查資料，那些都是熬夜在做的。'],['旁','（壓力會每天慢慢累積。除了睡覺和找牛頭，其他夜間行動都會讓壓力上升。）']],
 1:[['牛','你就是新來的喔？我是牛頭。旁邊那個臉很長的，是馬面。'],['馬','可以不要評論我的臉嗎？我今天判了 41 件，你咧？'],['牛','不要理他啦。走，我帶你去茶水間，那是整個地府唯一還有人性的地方。'],['孟','唉唷，生面孔喔。我是孟婆。喝湯忘前塵，喝奶茶忘煩惱，第一杯我請你。'],['孟','以後下班沒事就過來坐坐。這邊的八卦啊，比生死簿還準。'],['旁','從明天晚上開始，下班後可以選一項「夜間行動」。']],
 7:()=>{const hold=S.flags.f9==='hold';const L=[['旁','快下班的時候，陸主任又來了。這一次，他沒有笑。']];
  if(hold){L.push(['陸','聽說你今天把一個亡魂判了「暫押待查」？'],['陸','新人可能還不知道啦，系統偶爾會有一點點小誤差。這種異常件，直接判投胎就好，系統會自己修正的。'],['陸','下次就不要再給大家添麻煩了，好嗎？'],['旁','他一走，崔判官就默默把周文彬的卷宗抽走了。'],['崔','這件事，你什麼都沒看到。'],['旁','回宿舍的路上，你經過候審大廳。周文彬還坐在角落，一看到你，就壓低聲音講了一句話。'],['周文彬','判官……我不是第一個。這個月，我們公司已經走了三個人了。']);}
@@ -692,7 +693,17 @@ let S=null,R=null,SC=null,VSEL=null,VBRIBE=false,TMP={};
 function fresh(name,gender){return{name,gender,day:1,stress:15,grudge:0,coin:50,karma:0,up:{mirror:1,soup:1,speed:0},bonusMirror:0,bonusSoup:0,bonusTime:0,used:[],pend:0,caught:0,flags:{},rel:{meng:0,niu:0,ma:0},clues:['start'],dex:{},seenCoach:[],sus:0,evid:[],ally:[],allyMode:{},qing:{trust:50,alert:0},chainShown:[],stats:{judged:0,correct:0,finds:0,bribes:0,kpi:[]},today:null};}
 function T(s){if(!S)return s;return s.replace(/\{N\}/g,S.name).replace(/\{S\}/g,S.gender==='f'?'姊':'哥').replace(/\{P\}/g,S.gender==='f'?'她':'他');}
 function snapR(){return R?{queue:R.queue,idx:R.idx,time:R.time,scores:R.scores,mirror:R.mirror,soup:R.soup}:null;}
-function save(r){try{localStorage.setItem(KEY,JSON.stringify({S,R:r||snapR(),phase:S.phase||'shift'}));}catch(e){}}
+const SLOTS=[[KEY,'自動存檔'],[KEY+'_m1','存檔 1'],[KEY+'_m2','存檔 2']];
+function save(r){try{localStorage.setItem(KEY,JSON.stringify({S,R:r||snapR(),phase:S.phase||'shift',t:Date.now()}));}catch(e){}}
+function loadSlot(i){try{const d=JSON.parse(localStorage.getItem(SLOTS[i][0]));return d&&d.S?d:null;}catch(e){return null;}}
+function anySave(){return SLOTS.some((x,i)=>loadSlot(i));}
+function fmtT(t){if(!t)return '';const d=new Date(t);const z=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`;}
+function slotInfo(sv){return sv?`${sv.S.name}・${saveLabel(sv)}<br><span class="muted">壓力 ${sv.S.stress}・冥幣 ${sv.S.coin}${sv.t?'・'+fmtT(sv.t):''}</span>`:'<span class="muted">（空）</span>';}
+function canManualSave(){return !!S&&$('#hud').style.display!=='none'&&!(S.day>=30)&&!SC;}
+function saveManual(i){if(!canManualSave())return;save(null);try{const d=JSON.parse(localStorage.getItem(KEY));d.t=Date.now();localStorage.setItem(SLOTS[i][0],JSON.stringify(d));}catch(e){toast('存檔失敗，可能是瀏覽器空間不足。');return;}sfx('stamp');openSettings();toast(SLOTS[i][1]+'：已存檔','good');}
+function openLoad(from){const rows=SLOTS.map(([k,n],i)=>{const sv=loadSlot(i);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${slotInfo(sv)}</div></div>${sv?`<button class="btn red sm" onclick="loadFrom(${i})">讀取</button>`:''}</div>`;}).join('');
+ modal(`<h2>讀取存檔</h2><p class="muted">自動存檔會在每一件案子、每一晚自動更新。手動存檔可以在遊戲中的「設定」裡存。<br>讀取手動存檔後，自動存檔也會從那裡接著存。</p>${rows}<div class="row"><button class="btn ghost" onclick="closeModal()${from==='end'?'':''}">關閉</button></div>`);}
+function loadFrom(i){const sv=loadSlot(i);if(!sv)return;closeModal();if(i>0){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}TR=null;R=null;continueGame();}
 function saveLabel(sv){if(sv.phase==='act')return `進入第${sv.S.day<=7?'二':sv.S.day<=14?'三':'四'}幕`;if(sv.phase==='night')return `第 ${sv.S.day} 夜・下班後`;const r=sv.R||{idx:0};return `第 ${sv.S.day} 夜・第 ${(r.idx||0)+1} 位亡魂`;}
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.S?d:null;}catch(e){return null;}}
 function clearSave(){try{localStorage.removeItem(KEY);}catch(e){}}
@@ -717,13 +728,13 @@ try{Object.assign(CFG,JSON.parse(localStorage.getItem(CFGKEY)||'{}'));}catch(e){
 const FONTS=[.9,1,1.15,1.3],FNAMES=['小','中','大','特大'],SPEEDS=[0,26,48],SNAMES=['瞬間','普通','慢'];
 function saveCfg(){try{localStorage.setItem(CFGKEY,JSON.stringify(CFG));}catch(e){}applyCfg();}
 function applyCfg(){document.documentElement.style.setProperty('--fs',FONTS[CFG.font]);AU.setVol();}
-function openSettings(){const back=$('#ov').classList.contains('on')?null:null;
+function openSettings(){const back=$('#ov').classList.contains('on')?null:null;const sl=canManualSave()?`<div class="muted">存檔</div>${SLOTS.slice(1).map(([k,n],j)=>{const sv=loadSlot(j+1);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${slotInfo(sv)}</div></div><button class="btn sm" onclick="saveManual(${j+1})">${sv?'覆蓋':'存檔'}</button></div>`;}).join('')}<p class="muted" style="font-size:12px;margin-top:4px">手動存檔會記錄「目前這一位亡魂」或「這一晚的夜間行動」的開頭。結局畫面不會刪掉手動存檔。</p>`:'';
  modal(`<h2>設定</h2><div class="muted">字體大小</div><div class="seg">${FNAMES.map((n,i)=>`<button class="${CFG.font===i?'on':''}" onclick="CFG.font=${i};saveCfg();openSettings()">${n}</button>`).join('')}</div>
  <div class="muted">劇情文字速度</div><div class="seg">${SNAMES.map((n,i)=>`<button class="${CFG.speed===i?'on':''}" onclick="CFG.speed=${i};saveCfg();openSettings()">${n}</button>`).join('')}</div>
  <div class="muted">背景音樂</div><div class="rng"><input type="range" min="0" max="100" value="${Math.round(CFG.bgm*100)}" oninput="CFG.bgm=this.value/100;saveCfg()"><span style="width:34px">${Math.round(CFG.bgm*100)}</span></div>
  <div class="muted">音效</div><div class="rng"><input type="range" min="0" max="100" value="${Math.round(CFG.sfx*100)}" oninput="CFG.sfx=this.value/100;saveCfg()" onchange="sfx('hit')"><span style="width:34px">${Math.round(CFG.sfx*100)}</span></div>
  <p class="muted" style="font-size:12px">音樂與音效皆為即時合成，第一次點擊畫面後才會開始播放。</p>
- <div class="row"><button class="btn" onclick="closeModal()">關閉</button></div>`);}
+ ${sl}<div class="row">${S&&canManualSave()?`<button class="btn ghost" onclick="closeModal();titleScreen()">回到標題</button>`:''}<button class="btn" onclick="closeModal()">關閉</button></div>`);}
 
 /* ========== 音樂與音效（WebAudio 合成） ========== */
 const AU={ctx:null,bgm:null,sfx:null,master:null,on:false,timer:null,
@@ -806,6 +817,7 @@ function titleScreen(){clearToast();hideHud();setFoot('');R=null;setBg('');clear
  const items=[];
  if(sv)items.push(['推開殿門',`繼續・${saveLabel(sv)}`,'continueGame()'],['新的試用期','','createScreen()']);
  else items.push(['推開殿門','開始第一夜','createScreen()']);
+ if(anySave())items.push(['讀取存檔','','openLoad()']);
  if(sv)items.push(['卷宗','','titleDossier()']);
  items.push(['功德簿',META.ach.length?`成就 ${META.ach.length}／${ACH.length}`:'','openMerit()'],['判決手冊','','openHandbook()'],['設定','','openSettings()']);
  const fires=[[18,52,0],[78,44,-2],[62,60,-4],[34,38,-1],[88,66,-3]].map(([x,y,d])=>`<div class="tfire" style="left:${x}%;top:${y}%;animation-delay:${d}s"></div>`).join('');
@@ -899,7 +911,7 @@ function evtHtml(){const e=S.today&&S.today.event;
  if(e==='watch')return `<div class="evt"><img class="px" src="img/c_lu.png" alt="" onerror="this.remove()"><div><b>陸主任正坐在你旁邊</b>　不照建議判 懷疑 +4・對質失敗 懷疑 +3<br><span class="muted">05:00 前判完：懷疑 −10</span></div></div>`;return '';}
 function sugHtml(c){if(S.day<8||S.today.event==='blackout')return '';const v=c.sug||c.ans;const conf=c.anom?'99.7%':(c.sug&&c.sug!==c.ans?'94.1%':'91.8%');
  return `<div class="sug"><div><span class="muted">智慧判決建議</span>　<b>${V[v][0]}</b>　<span class="muted">信心 ${conf}${c.anom?'・異常件已自動修正':''}</span></div><button class="btn sm" onclick="adoptSug()">採用建議（10 分）</button></div>`;}
-function adoptSug(){const c=cur();VSEL=c.sug||c.ans;VBRIBE=false;R.time-=30;R.adopt=1;doVerdict();}
+function adoptSug(){const c=cur();VSEL=c.sug||c.ans;VBRIBE=false;R.time-=36;R.adopt=1;doVerdict();}
 function coachHtml(h){const ttl=(h.match(/<b>(.*?)<\/b>/)||[])[1]||'教學';
  return CFG.coachMin?`<div class="coach min" onclick="toggleCoach()"><b>${ttl}</b><span class="cx">展開 ▾</span></div>`:`<div class="coach"><button class="cx" onclick="toggleCoach()">收起 ▴</button>${h}</div>`;}
 function toggleCoach(){CFG.coachMin=CFG.coachMin?0:1;saveCfg();renderShift();}
@@ -930,12 +942,12 @@ function renderVerdict(){const c=cur();const showBribe=c.bribe&&S.day>=5&&S.toda
 function pickV(k){VSEL=k;renderVerdict();}
 function scoreOf(c,v){if(c.dl&&c.dl[v])return 100;if(v===c.ans)return 100;if(c.part&&c.part[v]!=null)return Math.round(c.part[v]*100);if(v==='hold')return 30;return 0;}
 function doVerdict(){const c=cur(),st=R.cur,v=VSEL;if(!v||R.busy)return;R.busy=true;closeModal();const bribe=VBRIBE&&c.bribe&&S.day>=5;
- R.time+=40;const sc=scoreOf(c,v);const found=st.found.length,total=c.contra.length;
+ R.time+=48;const sc=scoreOf(c,v);const found=st.found.length,total=c.contra.length;
  const bonus=sc>0?Math.round(found/total*20):0;const fin=Math.min(100,(sc>=100?80:Math.round(sc*.8))+bonus);
  const tier=sc>=100?'ok':(sc>=50?'part':'bad');const d={coin:0,karma:0,stress:2,grudge:0};
  if(tier==='ok'){d.coin=20+found*5;d.karma=['heaven','back'].includes(c.ans)?5:3;}
  else if(tier==='part'){d.coin=10+found*3;d.karma=1;}
- else{if(v==='hold'){d.stress+=1;}else{d.grudge=['back','heaven','human','hold'].includes(c.ans)?20:12;d.karma=-3;d.stress+=5;}}
+ else{if(v==='hold'){d.stress+=1;}else{d.grudge=['back','heaven','human','hold'].includes(c.ans)?20:12;d.karma=-3;d.stress+=3;}}
  const dk=c.dl&&c.dl[v]?c.dl[v][0]:null;
  if(dk==='law'){d.coin+=15;if(S.day>=8)S.sus=clamp((S.sus||0)-3,0,100);}
  if(dk==='mercy'){d.karma+=6;if(S.day>=8){S.sus=clamp((S.sus||0)+3,0,100);d.sus=(d.sus||0)+3;}}
@@ -984,7 +996,18 @@ function endShift(){const over=Math.max(0,R.time-S.today.limit);const avg=R.scor
  <div class="stat"><span><b>今日 KPI</b></span><span><b>${kpi}</b></span></div><div class="stat"><span>夜班津貼</span><span>冥幣 +40</span></div>${ost?`<div class="stat"><span>加班疲勞</span><span>壓力 +${ost}</span></div>`:''}
  <p class="serif" style="margin-top:12px">${cm}</p>${dealMsg}<div class="row"><button class="btn red" onclick="afterSummary()">下班</button></div>`);}
 function afterSummary(){closeModal();if(checkEnd())return;R=null;S.phase='night';save(null);if(S.day===1){afterNight();return;}nightMenu();}
-function nightMenu(){clearToast();$('#main').classList.remove('candle');hud();setFoot('');setBg('bg_tea');if(S.day>=15)act3Init();
+function nightHook(){const f=S.flags;
+ if(!f.niuTea&&S.stress>50){f.niuTea=1;setBg('bg_tea');playScene([['牛','欸欸欸，你臉色也太難看了吧。'],['牛','來，坐。這杯我請，孟婆的半糖奶茶。'],['孟','他請？他上次請客已經是一百年前的事了喔。'],['牛','安靜啦。……新來的，我跟你講真的，壓力條滿了，你會再死一次。'],['牛','今天先喝完這杯，晚上能睡就睡。'],['旁','你喝完了那杯奶茶，肩膀好像鬆了一點。（壓力 −15）']],()=>{S.stress=clamp(S.stress-15,0,100);save(null);nightMenu();});return true;}
+ if(!f.stolen&&S.coin>2000){f.stolen=1;const loss=Math.round(S.coin*.6);const n=S.rel.niu||0,m=S.rel.ma||0;setBg('bg_dorm');
+  const L=[['旁','你回到宿舍，發現門鎖被撬開了。'],['旁','藏在床底下的冥幣，少了一大半。'],['白','（探頭）哇……最近宿舍一直遭小偷欸。聽說是「貪財鬼」，專挑錢多的新人下手。']];
+  let back=0;
+  if(n>=2&&m>=2){back=loss;L.push(['牛','你錢被偷了？……走，我知道那傢伙都躲在哪裡。'],['馬','我已經查過巡邏紀錄了。他往忘川那邊跑，跑不快的。'],['旁','半個時辰後，牛頭把一個瘦巴巴的小鬼拎了回來，馬面手上抱著你的錢袋。'],['馬','一毛都沒少。……這次算我還你的。'],['旁','冥幣全部追回來了。']);}
+  else if(n>=3||m>=3){back=Math.round(loss/2);L.push([n>=3?'牛':'馬',n>=3?'我去幫你追看看。……只追回一半，那傢伙跑太快了。':'我查了巡邏紀錄，只追回一半。另一半，他早就花掉了。'],['旁','追回了一半的冥幣。（如果牛頭和馬面都跟你夠熟，說不定能全部追回來）']);}
+  else L.push(['旁','你在宿舍坐了很久。在地府，好像也沒有人可以幫你。'],['旁','（跟牛頭、馬面的關係夠好的話，他們會幫你把錢追回來）']);
+  L.push(['旁',`這次被偷走 ${loss} 冥幣${back?`，追回 ${back}`:''}。`]);
+  S.coin-=loss;S.coin+=back;playScene(L,()=>{save(null);nightMenu();});return true;}
+ return false;}
+function nightMenu(){if(nightHook())return;clearToast();$('#main').classList.remove('candle');hud();setFoot('');setBg('bg_tea');if(S.day>=15)act3Init();
  const dreamCard=S.day>=16&&S.day<=21?`<div class="card" style="border-color:#8a68c4"><h3>託夢給小晴</h3><div class="muted" style="margin-bottom:10px">${qingState()}<br>第 22 夜 03:07 前還剩 ${22-S.day} 晚・託夢不佔用夜間行動</div>${S.today.dreamDone?'<div class="muted">今晚已經託夢了。</div>':'<button class="night-opt" onclick="startDream(\'menu\')"><b>進入小晴的夢</b><span>每晚一次・只能說三句話</span></button>'}</div>`:'';
  $('#main').innerHTML=dreamCard+`<div class="card"><h3>夜間行動（擇一）<button class="btn sm" style="float:right" onclick="openDossier('plot')">卷宗</button></h3><div class="muted" style="margin-bottom:12px">天快亮了，地府的「晚上」才剛開始。<br>除了睡覺和找牛頭摸魚，其他行動都要熬夜（壓力 +${S.day<=7?4:6}）。每天上班前，疲勞也會慢慢累積。</div>
  <button class="night-opt" onclick="nightDo('meng')"><b>孟婆茶水間・聊八卦</b><span>孟婆的故事 ${Math.min(S.rel.meng,3)}／3・可能獲得主線線索</span></button>
@@ -1028,8 +1051,13 @@ function buySec(){const p=price(100);if(S.coin<p||S.today.secBribe)return;S.coin
 function buySecret(id){const x=SECRETS.find(y=>y.id===id);const p=price(x.base);if(S.coin<p||(S.secrets||[]).includes(id))return;S.coin-=p;S.secrets=S.secrets||[];S.secrets.push(id);sfx('coin');
  if(S.secrets.length>=SECRETS.length)ach('vip');closeModal();setBg('bg_tea');playScene(x.L,()=>{x.fn();save(null);nightMenu();toast('祕密：'+x.title+'｜'+x.eff,'good',4200);});}
 function useCopy(){const st=R.cur,c=cur();if(!(S.copies>0)||S.today.copyUsed)return;S.today.copyUsed=1;S.copies--;R.time+=10;c.contra.forEach((p,i)=>{if(!st.found.includes(i))st.found.push(i);});st.tab='find';sfx('tool');fxHit();renderShift();toast('你攤開了正本抄本，所有矛盾一目了然。','good');}
+const SLEEPDREAM={
+ 3:{bg:'bg_office',end:'你醒來的時候，枕頭濕了一小塊。',L:[['旁','你夢到了生前的辦公室。凌晨兩點，空調的聲音很吵。'],['旁','主管把一疊報表丟到你桌上：「明天早上要。辛苦啦，年輕人就是要多磨練。」'],['我','好……我今天弄完。'],['旁','你想起來了。那天你本來答應小晴，要回家吃她煮的咖哩。'],['妹','（未讀訊息）{S}，咖哩煮好囉，我先放冰箱。'],['旁','你回了一句「抱歉，下次」。後來，就再也沒有下次了。'],['旁','夢裡的你一直在打字。你很想站起來，可是怎麼樣都站不起來。']]},
+ 6:{bg:'bg_qroom',end:'你醒來，第一次覺得地府的天花板沒有那麼冷。',L:[['旁','這一次，你夢到的是小晴的房間。不是託夢，你只是靜靜地站在角落。'],['旁','她坐在床邊，一邊吃泡麵，一邊滑著手機裡你們的聊天紀錄。'],['妹','……「抱歉，下次」。你每次都這樣講。'],['旁','她笑了一下，把泡麵的湯喝完。然後打開冰箱，拿出一盒自己做的咖哩，貼上一張便利貼。'],['旁','便利貼上寫著：「{S}的份。」'],['旁','她把那盒咖哩，放回冰箱最裡面。']]},
+ 9:{bg:'bg_archive',end:'你驚醒的時候，全身都是冷汗。那些紅色的字，好像還黏在眼皮上。',L:[['旁','你夢到自己在檔案室裡。書架一直往上長，看不到盡頭。'],['旁','每一本生死簿都在翻頁，每一頁上的名字，都被紅筆一個一個劃掉。'],['陸','找到了嗎？很好喔。'],['旁','你低頭一看，你手上的判官筆，正在劃掉一個名字。'],['旁','「陳小晴」。'],['我','不是我……不是我！'],['陸2','是你喔。每一件你蓋過章的案子，都是你。'],['旁','你想把筆丟掉，可是你的手，已經變成了一隻牛蹄。'],['旁','遠處傳來陸主任的聲音：「回收作業，開始。」']]}
+};
 function nightDo(k){let title,text;const i=S.day-1;
- if(k==='rest'){S.stress=clamp(S.stress-30,0,100);setBg('bg_dorm');nightResult('回宿舍睡覺','你一躺下就睡死了。沒想到地府的床還滿軟的。<br><span class="muted">壓力 -30</span>');return;}
+ if(k==='rest'){S.stress=clamp(S.stress-30,0,100);setBg('bg_dorm');S.sleeps=(S.sleeps||0)+1;const sd=SLEEPDREAM[S.sleeps];if(sd){setBg(sd.bg);playScene(sd.L,()=>{setBg('bg_dorm');nightResult('回宿舍睡覺',sd.end+'<br><span class="muted">壓力 -30</span>');});return;}nightResult('回宿舍睡覺','你一躺下就睡死了。沒想到地府的床還滿軟的。<br><span class="muted">壓力 -30</span>');return;}
  const eff={meng:'',niu:'壓力 -15',ma:'明晚工時 +30 分鐘・壓力 +5'}[k];
  if(k==='niu')S.stress=clamp(S.stress-15,0,100);
  if(k==='ma'){S.bonusTime=30;S.stress=clamp(S.stress+5,0,100);}
@@ -1058,11 +1086,11 @@ const ENDINGS={
 burnout:['二次過勞','你趴在審判桌上睡著了，這一次，再也沒有醒來。\n崔判官說，他在地府待了三百年，第一次看到有人死了還能再過勞一次。\n你的魂魄化成一縷青煙，連投胎的隊伍都排不進去。\n陸主任在你的人事檔案上，補了最後一行：「抗壓性不足」。'],
 grudge:['冤魂索命','被你判錯的亡魂們，聯名把你告上了第一殿。\n審得很快，判得更快。\n你被押往一座你親手把別人送進去過的地獄。\n押送你的白無常小小聲地說：「新人，我們本來很看好你的說。」'],
 bribe:['監守自盜','第二次收紅包被抓到，崔判官親手寫了你的判決書。\n判決：油鍋獄。\n他蓋章的時候，一眼都沒有看你，只說了一句：「我早就跟你講過，不要被我抓到。」']};
-function ending(k){closeModal();clearSave();hideHud();setFoot('');R=null;setBg('');if(!META.endings.includes(k)){META.endings.push(k);saveMeta();}
+function ending(k){closeModal();clearToast();$('#toast').innerHTML='';clearSave();hideHud();setFoot('');R=null;setBg('');if(!META.endings.includes(k)){META.endings.push(k);saveMeta();}
  if(GOOD_END.includes(k)||k==='hell')ach('act4');if(k==='night')ach('trueend');if(k==='cat')ach('catend');metaCheck();
  const [t,x]=ENDINGS[k];const good=GOOD_END.includes(k);
  $('#main').innerHTML=`<div class="end-wrap"><div class="muted">${good?'結局':'GAME OVER・結局'}</div><h1>〈${t}〉</h1><img class="px endcg" src="img/${END_IMG[k]||'title'}.png" alt="" onerror="this.remove()">${T(x).split('\n').map(p=>`<p>${p}</p>`).join('')}
- <div class="row" style="justify-content:center"><button class="btn" onclick="shareCard('${k}')">結局分享卡</button><button class="btn" onclick="openMerit('end')">功德簿</button><button class="btn red" onclick="titleScreen()">回到標題</button></div></div>`;$('#main').scrollTop=0;}
+ <div class="row" style="justify-content:center">${anySave()?`<button class="btn red" onclick="openLoad('end')">讀取存檔</button>`:''}<button class="btn" onclick="shareCard('${k}')">結局分享卡</button><button class="btn" onclick="openMerit('end')">功德簿</button><button class="btn red" onclick="titleScreen()">回到標題</button></div></div>`;$('#main').scrollTop=0;}
 function actEnd(){hideHud();setFoot('');setBg('title');const act=S.day<=7?1:S.day<=14?2:3;const k=act===1?S.stats.kpi.slice(0,7):act===2?S.stats.kpi.slice(7,14):S.stats.kpi.slice(14,22);const avg=Math.round(k.reduce((a,b)=>a+b,0)/Math.max(1,k.length));
  const g=avg>=90?'S':avg>=75?'A':avg>=60?'B':'C';const rate=S.stats.judged?Math.round(S.stats.correct/S.stats.judged*100):0;
  const cm=S.karma>=40?'崔判官把一本舊卷宗放到你桌上：「有空翻一下。不要讓別人知道。」':S.karma>=15?'崔判官對你點了點頭，什麼也沒說。':S.karma>=0?'崔判官：「你要學的，還多著呢。」':'崔判官看你的眼神，越來越像在看一個等著被判的亡魂。';
@@ -1086,7 +1114,7 @@ let DTAB='plot';
 function openDossier(t){if(t)DTAB=t;if(!S){openHandbook();return;}
  const tabs=[['plot','主線'],['chars','角色'],['dex','亡魂'],['rule','手冊']];
  let body='';
- if(DTAB==='plot'){const cl=(S.clues||[]).filter(k=>CLUES[k]);const ch=S.day>=15?chainHtml():'';
+ if(DTAB==='plot'){const cl=(S.clues||[]).filter(k=>CLUES[k]);const ch=(S.day>=15?chainHtml():'')+(S.day>=20?readyHtml():'');
   body=ch+'<div class="muted" style="margin-bottom:8px">目前查到的事</div>'+cl.map(k=>`<div class="clue"><small>${CLUES[k][0]}</small>${CLUES[k][1]}</div>`).join('');
   const qs=QUESTIONS.filter(q=>S.day>=q[0]);if(qs.length)body+='<div class="muted" style="margin:14px 0 8px">尚未解開的疑點</div>'+qs.map(q=>`<div class="clue q">${q[1]}</div>`).join('');
   if((S.evid||[]).length)body+='<div class="muted" style="margin:14px 0 8px">檔案室證據（第四幕審判用）</div>'+S.evid.map(e=>`<div class="clue" style="border-color:#2a9d8f">${e}</div>`).join('');
@@ -1812,15 +1840,15 @@ function allyFull(k){return hasAlly(k)&&S.allyMode[k]==='full';}
 const CHAIN=[
  ['萬壽健檢中心','陽壽被改',()=>S.clues.includes('clinic')&&['mengtest','qingnote','select'].some(k=>S.clues.includes(k)),'受害者都做過同一家的健檢，還需要更多人的證詞'],
  ['陽壽被改','江萬壽',()=>S.clues.includes('jiang')&&['g3','heir'].some(k=>S.clues.includes(k)),'被偷的陽壽，轉到了誰身上？'],
- ['江萬壽','陸主任',()=>['g4','taxi','syslog'].some(k=>S.clues.includes(k)),'江萬壽跟陸主任之間，有沒有契約或金錢往來？'],
- ['陸主任','系統',()=>['syslog','cuiorig'].some(k=>S.clues.includes(k))||(S.evid||[]).length>=6,'所有的修改，都是從誰的帳號改的？'],
+ ['江萬壽','陸主任',()=>['g4','taxi'].some(k=>S.clues.includes(k))&&((S.evid||[]).length>=3||(S.ally||[]).length>=1),()=>['g4','taxi'].some(k=>S.clues.includes(k))?'線索有了，但還需要佐證：檔案室比對紀錄 3 件以上，或找到一位盟友':'江萬壽跟陸主任之間，有沒有契約或金錢往來？'],
+ ['陸主任','系統',()=>S.clues.includes('cuiorig')||(S.clues.includes('syslog')&&((S.evid||[]).length>=6||hasAlly('cui')||hasAlly('meng'))),()=>S.clues.includes('syslog')?'知道是 LU_ADMIN 了，但需要證明：檔案室比對紀錄 6 件以上，或崔判官、孟婆其中一位結盟':'所有的修改，都是從誰的帳號改的？'],
  ['系統','第十殿',()=>S.clues.includes('pay'),'錢最後流到了哪裡？']
 ];
 function chainCount(){return CHAIN.filter(c=>c[2]()).length;}
 function checkChain(){S.chainShown=S.chainShown||[];CHAIN.forEach((c,i)=>{if(c[2]()&&!S.chainShown.includes(i)){S.chainShown.push(i);if(S.day>=15)setTimeout(()=>toast(`證據鏈接上第 ${i+1} 段：${c[0]} → ${c[1]}`,'good',4200),400);}});}
 function chainHtml(){const n=chainCount();
  return `<div class="muted" style="margin-bottom:6px">證據鏈 ${n}／5（第四幕最終審判時，每一段都是一張牌）</div><div class="chain">`+
-  CHAIN.map((c,i)=>{const on=c[2]();return `${i===0?`<div class="cn on">${c[0]}</div>`:''}<div class="cl ${on?'on':''}">${on?'已接上':'缺：'+c[3]}</div><div class="cn ${on?'on':''}">${c[1]}</div>`;}).join('')+'</div>';}
+  CHAIN.map((c,i)=>{const on=c[2]();return `${i===0?`<div class="cn on">${c[0]}</div>`:''}<div class="cl ${on?'on':''}">${on?'已接上':'缺：'+(typeof c[3]==='function'?c[3]():c[3])}</div><div class="cn ${on?'on':''}">${c[1]}</div>`;}).join('')+'</div>';}
 
 Object.assign(CLUES,{
  clinic:['第 15 夜','陽壽被偷走的人，死前都做過「萬壽健檢中心」的免費健檢。'],
@@ -1866,7 +1894,15 @@ function leakScene(){act3Init();const L=[['@bg','bg_lu'],['旁','上班前，陸
 function yanScene(){const n=chainCount();const L=[['@bg','bg_night'],['旁','閻羅王在殿上等你。這一次，他沒有喝酒。']];
  if(n>=(S.flags.yanSecret?2:3)){S.flags.appeal=1;addClue('appeal');L.push(['閻','你的卷宗，崔判官拿給我看了。'+n+' 段，全都接上了。'],['閻','三百年前我會輸，是因為我手上只有冤魂，沒有證據。'],['閻','這一次，我幫你背書。我們越殿上訴。'],['旁','閻羅王成為你的盟友。']);}
  else L.push(['閻','你查到的東西，還不夠。'],['閻','等證據鏈接上三段以上，再來找我。三百年前，我就是輸在這裡。'],['旁','（證據鏈目前 '+n+'／5）']);
- L.push(['@bg','bg_hall']);return L;}
+ L.push(['崔','還有一件事，你給我記好。'],['崔','陸主任遲早會發現有人在翻檔案室。真的到了那一天，他第一件事就是清掉你的比對紀錄。'],['崔',(hasAlly('cui')||hasAlly('meng'))?'你的紀錄，有人幫你收好了。放心。':'那些紀錄，要找個信得過的人幫你保管。我，或是孟婆都可以。'],['旁',(hasAlly('cui')||hasAlly('meng'))?'（你的檔案室比對紀錄不會被清掉。）':'（和崔判官或孟婆結盟，檔案室比對紀錄才不會在第四幕被清掉。）'],['@bg','bg_hall']);return L;}
+function trialReady(){const ev=(S.evid||[]).length,orig=!!(S.flags.origCard||hasAlly('cui')||S.clues.includes('cuiorig'));
+ return {ev,orig,p2:orig||ev>=5,chain:chainCount(),wit:heldSouls?heldSouls().length:0,jiang:!!S.flags.jiangHeld,appeal:!!S.flags.appeal};}
+function readyHtml(){const r=trialReady();const ok=(b)=>b?'<span style="color:#6fbf73">✔</span>':'<span style="color:#e0574c">✘</span>';
+ return `<div class="clue" style="border-color:var(--gold)"><small>公審準備度</small>
+ ${ok(r.chain>=4)} 證據鏈 ${r.chain}／5<br>
+ ${ok(r.p2)} 證明證據是真的：${r.orig?'有生死簿正本':`檔案室比對紀錄 ${r.ev}／5（或取得生死簿正本）`}<br>
+ ${ok(r.appeal)} 閻羅王背書${r.appeal?'':'（沒有背書，扳不倒第十殿）'}<br>
+ ${ok(r.wit>0)} 暫押亡魂證人 ${r.wit} 人　${ok(r.jiang)} 江萬壽的證詞</div>`;}
 function computeQingFate(){act3Init();if(S.flags.qingFate)return;const q=S.qing;let f;
  if(S.flags.deal)f='safe';else if(q.trust>=45&&q.alert>=24)f='safe';else if(q.trust>=45&&q.alert>=12&&hasAlly('bh'))f='rescued';
  else f=(q.alert>=12||hasAlly('bh'))?'deadAlive':'deadGone';S.flags.qingFate=f;}
@@ -2007,6 +2043,7 @@ Object.assign(DAYSTART,{
 24:()=>{const L=[['@bg','bg_lu'],['陸2','各位同仁，從今天開始，智慧判決建議正式升級成「預設判決」。'],['陸2','想改掉預設判決的人，請填三份申請書。……我很期待看到大家的申請書喔。'],['旁','從今晚開始，不採用系統建議的判決，每一件都要多花 20 分鐘。']];
  if(!(hasAlly('cui')||hasAlly('meng'))&&(S.evid||[]).length){const n=Math.min(3,S.evid.length);S.evid.splice(-n,n);L.push(['旁','下班前，你發現檔案室被人翻過了。你藏起來的比對紀錄，少了 '+n+' 份。'],['旁','（沒有崔判官或孟婆幫你保管，陸主任清掉了一部分的證據。）']);}
  else if((S.evid||[]).length)L.push(['旁','檔案室被人翻過了。不過你的比對紀錄，早就被'+(hasAlly('cui')?'崔判官收進了放正本的櫃子':'孟婆藏到了茶葉罐底下')+'。']);
+ {const r=trialReady();L.push(['@bg','bg_night'],['崔','公審那天，他們一定會說你的證據全是偽造的。這是他們唯一的招。'],['崔','要打回去，只有兩個辦法：生死簿正本，或是夠多的檔案室比對紀錄，至少五件。'],['旁',r.p2?'（你目前已經準備好了。'+(r.orig?'你有生死簿正本。':'檔案室比對紀錄 '+r.ev+' 件。')+'）':'（目前：檔案室比對紀錄 '+r.ev+'／5。第 24～29 夜還可以再潛入檔案室，或想辦法取得正本。卷宗裡可以看到「公審準備度」。）']);}
  L.push(['@bg','bg_hall']);return L;},
 25:()=>{const h=heldSouls();const L=[['旁','候審大廳的角落有一排長椅，上面坐著那些被你判了「暫押待查」的人。']];
  if(h.length)L.push(['旁','他們都還在。'+h.slice(0,5).map(id=>CMAP[id].name).join('、')+(h.length>5?'……一共 '+h.length+' 個人':'')+'。'],['周文彬','判官，我們聽說要公審了。'],['周文彬','需要證人的話，我們都在這裡。'],['旁','從今晚開始，夜間行動可以選「探視暫押亡魂」，請他們在公審上作證。']);
@@ -2020,6 +2057,7 @@ Object.assign(DAYSTART,{
 28:()=>{const L=[['@bg','bg_night'],['旁','深夜，崔判官把一張泛黃的照片放到你桌上。照片裡，是一個笑得很燦爛的年輕人。'],['崔孫','（照片）'],['崔','我孫子。三年前走的，才二十六歲。健檢完一個月，人就沒了。'],['崔','系統上線以後，他是第一個被改的人。'],['崔','我每天晚上抄紙本名單，其實不是在等別人看見。是怕我自己忘記。']];
  if(hasAlly('cui')||S.clues.includes('cuiorig')){S.flags.origCard=1;L.push(['崔','公審那天，生死簿的正本，我會親自送上去。'],['旁','取得證據：生死簿正本。']);}
  else L.push(['崔','正本就在我手上。可是你從來沒有開口跟我要過。'],['崔','……公審那天，我會在旁邊看著。']);
+ {const r=trialReady();if(!r.p2)L.push(['崔','……你手上的東西，還不足以證明證據是真的。剩下的時間不多了。'],['旁','（檔案室比對紀錄 '+r.ev+'／5，還沒有生死簿正本。最後一晚，還來得及潛入檔案室。）']);}
  L.push(['@bg','bg_hall']);return L;},
 29:[['旁','凌晨兩點，陽間傳來消息：江氏集團被搜索了，98 歲的江萬壽在偵訊室裡倒了下去。'],['白','他、他來了！就排在今晚最後一個！'],['旁','那個用 214 個人的命，多活了 37 年的人。今晚，要由你來判。']],
 30:()=>{const L=[['@bg','bg_court'],['旁','第 30 夜。試用期的最後一天。'],['旁','第十殿的公審庭裡，十殿閻王全都到齊了。']];
@@ -2041,14 +2079,14 @@ Object.assign(COACH,{J1:'<b>第四幕：預設判決</b>　從今晚開始，不
 /* ================= 公審劇本 ================= */
 const CARDNAME={L1:'萬壽健檢中心的挑選名單',L2:'被改的陽壽與受益人清單',L3:'延壽契約（乙方：陸○○）',L4:'LU_ADMIN 操作紀錄',L5:'轉輪基金帳冊',orig:'生死簿正本',arch:'檔案室比對紀錄',wit:'暫押亡魂的證詞',qrep:'陽間的調查報導',malog:'陸主任的修改日誌',recyc:'趙子明的考核表',jiang:'江萬壽的證詞',qingw:'小晴的證詞'};
 const TRIAL=[
- {ph:1,who:'陸2',t:'那些年輕人都是自然死亡的。健檢中心只是陽間的民間機構，跟地府一點關係都沒有。',strong:['L1'],weak:['wit','qrep','qingw']},
- {ph:1,who:'陸2',t:'陽壽會增會減，那是天命。從來就沒有誰「拿走」了別人的陽壽。',strong:['L2'],weak:['qrep','wit','jiang']},
- {ph:1,who:'陸2',t:'我本人跟江氏集團，從來沒有任何往來。',strong:['L3'],weak:['qrep','malog']},
- {ph:1,who:'陸2',t:'所有陽壽的修改，都是系統自動校正的，沒有任何人去動過。',strong:['L4','malog'],weak:['arch']},
- {ph:1,who:'陸2',t:'我從來沒有逼過任何一位判官，也沒有處分過任何人。',strong:['recyc'],weak:['malog','wit']},
- {ph:2,who:'陸3',t:'……很好。可是你手上這些東西，全部都是偽造的。你倒是證明給我看啊。',strong:['orig','arch5'],weak:['arch','malog','wit']},
- {ph:3,who:'轉2',t:'就算真的有人在買賣陽壽，那也是姓陸的自己的事。錢的事，跟第十殿無關。',strong:['L5'],weak:['malog','jiang']},
- {ph:3,who:'轉2',t:'你有辦法證明，我知情嗎？',strong:['jiang'],weak:['L5']}
+ {ph:1,who:'陸2',t:'陽間的事，就該留在陽間。那些年輕人怎麼死的，跟我們地府有什麼關係？',strong:['L1'],weak:['wit','qrep','qingw']},
+ {ph:1,who:'陸2',t:'生老病死，本來就是天命。你說有人「拿走」了陽壽，那請問，拿去哪了？',strong:['L2'],weak:['qrep','wit','jiang']},
+ {ph:1,who:'陸2',t:'我這個人做事清清白白。陽間的那些生意人，我一個都不認識。',strong:['L3'],weak:['qrep','malog']},
+ {ph:1,who:'陸2',t:'系統是自己在跑的。難道你要說，是誰親手按下去的嗎？',strong:['L4','malog'],weak:['arch']},
+ {ph:1,who:'陸2',t:'第五殿的同仁，我一向照顧有加。你去問問看，有誰說過我一句不是？',strong:['recyc'],weak:['malog','wit']},
+ {ph:2,who:'陸3',t:'……講得很好聽。可是這些紙，誰都寫得出來。你拿什麼證明它們是真的？',strong:['orig','arch5'],weak:[]},
+ {ph:3,who:'轉2',t:'底下的人做了什麼，是他們自己的事。第十殿，乾乾淨淨。',strong:['L5'],weak:['malog','jiang']},
+ {ph:3,who:'轉2',t:'說到底，你也只是在猜。有誰親口說過，我知道這件事？',strong:['jiang'],weak:['L5']}
 ];
 
 /* ================= 結局 ================= */
@@ -2109,11 +2147,11 @@ function trialRender(){const c=TR.claims[TR.i];const ph=c.ph;const pf=PIMG[c.who
 function trialPick(k){const c=TR.claims[TR.i];const strong=c.strong.includes(k)||(k==='arch'&&c.strong.includes('arch5')&&(S.evid||[]).length>=5);const weak=c.weak.includes(k);
  if(k&&!strong&&!weak){TR.cred-=20;sfx('miss');fxShake();toast('「這跟本案無關。」法庭信用 −20');if(TR.cred<=0)return ending('hell');return trialRender();}
  if(!k){TR.cred-=25;TR.fail++;sfx('miss');toast('你沒辦法反駁。法庭信用 −25');}
- else if(strong){TR.cred=Math.min(100,TR.cred+5);TR.ok++;sfx('stamp');fxHit();toast('漂亮的反駁！','good');}
+ else if(strong){TR.cred=Math.min(100,TR.cred+5);TR.ok++;if(c.ph===2)TR.p2=1;sfx('stamp');fxHit();toast('漂亮的反駁！','good');}
  else{TR.cred-=5;TR.ok++;sfx('hit');toast('勉強算是反駁了。法庭信用 −5');}
  if(TR.cred<=0)return ending('hell');
  const next=TR.claims[TR.i+1];TR.i++;
- if(!next||next.ph!==c.ph){if(c.ph===2){const won=TR.ok>=4;if(!won)return ending('hell');
+ if(!next||next.ph!==c.ph){if(c.ph===2){const won=TR.ok>=4&&TR.p2;if(!won)return playScene([['陸3','看吧。偽造的證據，就是偽造的。'],['旁','沒有正本，也沒有足夠的比對紀錄。你拿不出任何東西，證明這些證據是真的。'],['閻','……本殿，無法再為你背書。']],()=>ending('hell'));
    if(!S.flags.appeal)return playScene([['陸3','……不可能。'],['旁','陸主任被押下了被告席。可是轉輪王坐在第十殿最高的位子上，從頭到尾，一句話都沒說。']],()=>ending('iron2'));
    return playScene([['陸3','……我只是照上面的意思做事而已啊！'],['旁','陸主任被押下了被告席。閻羅王站了起來。'],['閻','第一殿、第五殿聯名，越殿上訴。被告：第十殿殿主。'],['轉2','……都三百年了，你還是一樣這麼固執。']],()=>trialRender());}
   if(c.ph===3){const full=TR.claims.filter(x=>x.ph===3).length&&TR.fail===0||TR.ok>=TR.claims.length-1;
