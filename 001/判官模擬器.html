@@ -61,6 +61,15 @@ input[type=text]{width:100%;padding:10px;background:#0e0a0a;border:1px solid var
 .paper.book:after{content:"生死簿";position:absolute;right:12px;top:10px;border:2px solid #a52a1e;color:#a52a1e;font-size:12px;padding:0 4px;transform:rotate(6deg);opacity:.75;font-weight:700;line-height:1.5}
 .paper.special{background:#dfe4ea}
 .paper.soup{background:#ead9cf}
+.paper.photo{background:#f3efe6;padding-bottom:12px}
+.paper.photo .evimg{display:block;width:100%;border:6px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transform:rotate(-1.2deg);margin:4px 0 10px;image-rendering:pixelated}
+.paper.chat{background:#e8ecef;line-height:1.6}
+.paper.chat .chathead{font-size:12px;color:#5a6a78;text-align:center;margin-bottom:8px;letter-spacing:1px}
+.paper.chat .bub{max-width:86%;margin:6px 0}
+.paper.chat .bub small{display:block;font-size:11px;color:#6a7480;margin:0 4px 2px}
+.paper.chat .bub div{background:#fff;border-radius:12px 12px 12px 3px;padding:7px 11px;display:inline-block;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.paper.chat .bub.me{margin-left:auto;text-align:right}
+.paper.chat .bub.me div{background:#c8e6b4;border-radius:12px 12px 3px 12px;text-align:left}
 .paper h4{font-size:13px;color:#8a2a1e;letter-spacing:2px;margin-bottom:6px;border-bottom:1px dashed #b9a985;padding-bottom:4px}
 .kw{border-bottom:2.5px dashed #b3261e;cursor:pointer;padding:1px 4px;margin:0 1px;border-radius:3px;transition:.12s;font-weight:600;background:rgba(179,38,30,.06)}
 .kw:hover{background:rgba(179,38,30,.12)}
@@ -261,7 +270,7 @@ table.arch td.gt{background:#b3261e!important;color:#fff}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fit,100);});fit();})();
 
 'use strict';
-const VERSION='v1.4.0';
+const VERSION='v1.6.0';
 const KEY='yama_night_v01';
 const $=s=>document.querySelector(s);
 
@@ -819,7 +828,7 @@ function titleScreen(){clearToast();hideHud();setFoot('');R=null;setBg('');clear
  else items.push(['推開殿門','開始第一夜','createScreen()']);
  if(anySave())items.push(['讀取存檔','','openLoad()']);
  if(sv)items.push(['卷宗','','titleDossier()']);
- items.push(['功德簿',META.ach.length?`成就 ${META.ach.length}／${ACH.length}`:'','openMerit()'],['判決手冊','','openHandbook()'],['設定','','openSettings()']);
+ items.push(['功德簿',META.ach.length?`成就 ${META.ach.length}／${ACH.length}`:'','openMerit()'],['設定','','openSettings()']);
  const fires=[[18,52,0],[78,44,-2],[62,60,-4],[34,38,-1],[88,66,-3]].map(([x,y,d])=>`<div class="tfire" style="left:${x}%;top:${y}%;animation-delay:${d}s"></div>`).join('');
  $('#main').innerHTML=`<div class="tscreen" onclick="if(!event.target.closest('.tm,.tmenu'))${items[0][2]}">
  <div class="tbg"></div><div class="tfog"></div><div class="tshade"></div>${fires}
@@ -884,7 +893,7 @@ function loadCase(){clearToast();R.cur={found:[],sel:[],tab:'book',mirror:false,
 /* ========== 判案畫面 ========== */
 function kwHtml(text,c){text=T(text);const st=R.cur;const got=new Set();st.found.forEach(i=>{got.add(c.contra[i][0]);got.add(c.contra[i][1]);});
  return text.replace(/\{(\w+)\|([^}]+)\}/g,(m,k,l)=>`<span class="kw${st.sel.includes(k)?' sel':''}${got.has(k)?' got':''}" data-k="${k}" onclick="pickKw('${k}')">${l}</span>`).replace(/\n/g,'<br>');}
-function docsOf(c){const st=R.cur;const L=c.docs.map(d=>({tab:d[0],title:d[1],text:d[2]}));
+function docsOf(c){const st=R.cur;const L=c.docs.map(d=>({tab:d[0],title:d[1],text:d[2],fmt:d[3]}));
  if(st.soup)L.push({tab:'say',title:'孟婆湯・真話',text:c.soup||SOUP_GENERIC[c.id.charCodeAt(1)%SOUP_GENERIC.length],cls:'soup'});
  if(st.mirror)L.push({tab:'ev',title:'業鏡回放',text:c.mirror||'畫面很普通，就是一段平常的日子……沒有什麼新的線索。',cls:'special'});return L;}
 function kwLabel(c,k){for(const d of docsOf(c)){const m=d.text.match(new RegExp('\\{'+k+'\\|([^}]+)\\}'));if(m)return m[1];}return k;}
@@ -895,7 +904,9 @@ function renderShift(){const c=cur(),st=R.cur;hud();
  if(st.tab==='find'){body=st.found.length?st.found.map(i=>`<div class="find">${c.contra[i][2]}</div>`).join(''):'<div class="muted" style="padding:10px 0">還沒發現任何矛盾。點兩個有紅色虛線的關鍵字，就可以「對質」。</div>';
   body+=S.up.insight?`<div class="muted" style="margin-top:8px">本案可對質之處：${c.contra.length} 處（洞察術）</div>`:`<div class="muted" style="margin-top:8px">還有沒有其他矛盾，要靠你自己判斷。<br>（研習班的「洞察術」可以看出每件案子有幾處矛盾）</div>`;}
  else{let evIdx=0;docs.filter(d=>d.tab===st.tab).forEach(d=>{let cls='paper'+(d.tab==='book'?' book':'')+(d.cls?' '+d.cls:'');
-  const p=`<div class="${cls}"><h4>${d.title}</h4>${kwHtml(d.text,c)}</div>`;
+  const f=d.fmt||{};if(f.img)cls+=' photo';if(f.chat)cls+=' chat';
+  const inner=f.chat?d.text.split('\n').map(l=>{const [n,...m]=l.split('｜');const me=n===f.me;return `<div class="bub${me?' me':''}"><small>${n}</small><div>${kwHtml(m.join('｜'),c)}</div></div>`;}).join(''):kwHtml(d.text,c);
+  const p=`<div class="${cls}"><h4>${d.title}</h4>${f.img?`<img class="evimg px" src="img/${f.img}.png" alt="" onerror="this.remove()">`:''}${f.chat&&f.app?`<div class="chathead">${f.app}</div>`:''}${inner}</div>`;
   if(d.tab==='ev'&&!d.cls&&st.haze&&evIdx===0){body+=`<div class="hazebox">${p}<div class="cover"><img class="px" src="img/s_grudge.png" alt="" style="width:64px;border-radius:6px;opacity:.85" onerror="this.remove()"><div>這份證物被冤氣遮住了</div><button class="btn sm" onclick="clearHaze()">驅散（20 分鐘）</button></div></div>`;}
   else body+=p;if(d.tab==='ev')evIdx++;});}
  const coach=COACH[c.id]&&!(S.seenCoach||[]).includes(c.id)?coachHtml(COACH[c.id]):'';
@@ -910,7 +921,7 @@ function evtHtml(){const e=S.today&&S.today.event;
  if(e==='blackout')return `<div class="evt"><span style="font-size:26px">🕯</span><div><b>停電中</b>　沒有智慧判決建議・切換分頁 +3 分鐘</div></div>`;
  if(e==='watch')return `<div class="evt"><img class="px" src="img/c_lu.png" alt="" onerror="this.remove()"><div><b>陸主任正坐在你旁邊</b>　不照建議判 懷疑 +4・對質失敗 懷疑 +3<br><span class="muted">05:00 前判完：懷疑 −10</span></div></div>`;return '';}
 function sugHtml(c){if(S.day<8||S.today.event==='blackout')return '';const v=c.sug||c.ans;const conf=c.anom?'99.7%':(c.sug&&c.sug!==c.ans?'94.1%':'91.8%');
- return `<div class="sug"><div><span class="muted">智慧判決建議</span>　<b>${V[v][0]}</b>　<span class="muted">信心 ${conf}${c.anom?'・異常件已自動修正':''}</span></div><button class="btn sm" onclick="adoptSug()">採用建議（10 分）</button></div>`;}
+ return `<div class="sug"><div><span class="muted">智慧判決建議</span>　<b>${V[v][0]}</b>　<span class="muted">信心 ${conf}${c.anom?'・異常件已自動修正':''}</span></div><button class="btn sm" onclick="adoptSug()">採用建議（12 分）</button></div>`;}
 function adoptSug(){const c=cur();VSEL=c.sug||c.ans;VBRIBE=false;R.time-=36;R.adopt=1;doVerdict();}
 function coachHtml(h){const ttl=(h.match(/<b>(.*?)<\/b>/)||[])[1]||'教學';
  return CFG.coachMin?`<div class="coach min" onclick="toggleCoach()"><b>${ttl}</b><span class="cx">展開 ▾</span></div>`:`<div class="coach"><button class="cx" onclick="toggleCoach()">收起 ▴</button>${h}</div>`;}
@@ -922,7 +933,7 @@ function confront(){const st=R.cur,c=cur();if(st.sel.length<2)return;const [x,y]
  if(i>=0&&st.found.includes(i)){toast('這裡已經對質過了喔。');st.sel=[];return renderShift();}
  R.time+=confrontCost();
  if(i>=0){st.found.push(i);toast('發現矛盾｜'+c.contra[i][2],'good',4200);}
- else{S.stress=clamp(S.stress+2,0,100);if(S.today.event==='watch'){S.sus=clamp((S.sus||0)+3,0,100);toast('陸主任在旁邊「嘖」了一聲。（壓力 +2・懷疑 +3）');}else toast('這兩句好像沒什麼關係……（壓力 +2）');}
+ else{R.time+=5;const w=confrontCost()+5;S.stress=clamp(S.stress+2,0,100);if(S.today.event==='watch'){S.sus=clamp((S.sus||0)+3,0,100);toast(`陸主任在旁邊「嘖」了一聲。白白耽誤了 ${w} 分鐘（壓力 +2・懷疑 +3）`);}else toast(`這兩句好像沒什麼關係……白白耽誤了 ${w} 分鐘（壓力 +2）`);}
  st.sel=[];renderShift();if(i>=0){sfx('hit');fxHit();}else{sfx('miss');const tr=$('.tray');tr&&tr.classList.add('miss');}checkEnd();}
 function confrontCost(){return (S.up.speed?10:15)+(S.stress>=70?5:0);}
 function clearHaze(){R.cur.haze=false;R.time+=20;sfx('ghost');renderShift();}
@@ -1404,7 +1415,7 @@ Object.assign(CLUES,{
 });
 QUESTIONS.push([8,'「智慧判決建議」為什麼老是要你把異常件判成投胎？'],[10,'江萬壽到底是誰？別人的陽壽，是怎麼「轉」到他身上的？'],[14,'你的陽壽是誰改的？小晴的「待調整」，又是什麼意思？']);
 Object.assign(COACH,{
- G1:'<b>新功能：智慧判決建議</b>　案件上方會出現系統的建議，按「採用建議」只要花 10 分鐘就能結案，還能降低陸主任的懷疑。不過，系統只看生死簿的表面……<br><b>新數值：懷疑</b>　異常案不照系統判，懷疑就會上升；滿了，你就會被「回收」。',
+ G1:'<b>新功能：智慧判決建議</b>　案件上方會出現系統的建議，按「採用建議」只要花 12 分鐘就能結案，還能降低陸主任的懷疑。不過，系統只看生死簿的表面……<br><b>新數值：懷疑</b>　異常案不照系統判，懷疑就會上升；滿了，你就會被「回收」。',
  G2:'<b>異常案的判法</b>　陽壽被改、肉身還在 → 退回陽間；肉身已經毀了 → 暫押待查。'
 });
 ENDINGS.recycle=['回收','陸主任親自來接你，笑容還是一樣燦爛。\n「別擔心喔，回收不是懲罰，是資源再利用。」\n你的判官袍被收走了，名字也從人事系統裡被刪掉。\n下輩子，你是牧場裡的一頭牛。偶爾，你會想起一間很吵的審判殿，卻怎麼樣都想不起來為什麼。'];
@@ -2181,6 +2192,55 @@ function shareCard(k){const [t]=ENDINGS[k];const cv=document.createElement('canv
   x.fillStyle='#c9a45c';x.font='30px "Noto Serif TC",serif';x.fillText(GAME_URL||'每一個亡魂，都在等你蓋下那一章。',540,1290);
   try{const url=cv.toDataURL('image/png');modal(`<h2>結局分享卡</h2><img src="${url}" style="width:100%;border-radius:6px"><div class="row"><a class="btn red" href="${url}" download="閻羅殿夜班_${t}.png">下載圖片</a><button class="btn ghost" onclick="closeModal()">關閉</button></div>`);}
   catch(e){toast('本機開檔無法產生圖片，請用網頁版（GitHub Pages）開啟。');}}}
+
+/* ===== 第三、四幕：加長文本與誤導用假關鍵字 ===== */
+const LATE_DOCS={
+H1:[['ev','證物・健身房同事證詞','「他上個月{x1|有三次重訓到一半說頭暈}，我叫他去看醫生，他說{x2|只是最近沒睡好}。他這個人，從來不承認自己累。」']],
+H2:[['ev','證物・同事證詞','「怡安離職前一個禮拜，{x1|一直在跟主管吵架}，大家都以為她是想要加薪。她那陣子瘦了好多，{x2|常常一個人在茶水間哭}。」']],
+H3:[['ev','證物・學生的聯絡簿','「家銘哥哥昨天跟我們說，{x1|他最近胸口有點悶}，可是運動會他一定會來。」——三年二班 陳小妤']],
+H4:[['ev','證物・家屬證詞','「我先生在家從來不談工作。他只說過一次：『{x1|我寫的東西，被拿去做壞事了}。』然後他就開始{x2|每天晚上喝酒}。」']],
+H5:[['ev','證物・第三殿同事證詞','「子明判案{x1|速度是全殿最慢的}，每一件都看三遍。陸主任說他{x2|浪費系統資源}。可是我們都知道，他從來沒判錯過。」']],
+H6:[['ev','證物・夜店監視器截圖','01:20，包廂。桌上擺著 {x1|六瓶香檳}。離開前，他對著鏡頭比了一個手勢，口型讀得出來：「{x2|反正我又不會死}。」',{img:'e_H6'}]],
+H7:[['ev','證物・同事證詞','「淑華姐每天都是最後一個走的。去年她{x1|申請調離財務部}，被駁回了三次。最後一次，她把辭呈撕掉，{x2|說她還要再忍一下}。」']],
+H8a:[['ev','證物・室友證詞','「她最近一直說夢到她{S}。今天早上她{x1|本來要出門，又折回來}，說她好像忘了什麼。然後就倒下去了。」']],
+H8c:[['ev','證物・室友證詞','「她最近一直說夢到她{S}。今天早上她說她{x1|還是要去健檢}，因為預約了，不去很不好意思。」']],
+H8b:[['ev','證物・母親證詞','「雨萱說那個時段{x1|是櫃檯阿姨特地打電話問她要不要的}，她還很開心，說{x2|撿到一個好時段}。」']],
+A1:[['ev','證物・女友證詞','「宗翰最近{x1|一直在加班}，健檢報告出來，他還開玩笑說{x2|『看吧，我比你健康』}。」']],
+A2:[['ev','證物・學員證詞','「佩琪老師那天上課前{x1|說她有點喘}，我們以為是天氣太熱。她平常{x2|連咖啡都不喝}的。」']],
+A3:[['ev','證物・跑友證詞','「建宏那天{x1|配速比平常快很多}，他說想破個人紀錄。他上個月才拿到健檢報告，{x2|整張都是正常}。」']],
+A4:[['ev','證物・指導教授證詞','「宛庭是我帶過最認真的學生。她{x1|最近常熬夜跑數據}，我叫她休息，她說口試完再說。」']],
+A5:[['ev','證物・學徒證詞','「師傅那天{x1|中午沒吃飯}，一直在顧湯頭。他倒下的時候，{x2|手上還拿著湯勺}。」']],
+A6:[['ev','證物・講台上的卡片（照片）','「楊老師，謝謝您{x1|每天留下來幫我們複習}，{x2|您說會考完要請我們吃雞排}喔！我們一定會加油的！」——九年三班 全體同學',{img:'e_A6'}]],
+N1:[['ev','證物・補習班學生證詞','「黃老師上課真的{x1|很會講}，很多人說聽他的課{x2|成績有進步}。只是後來才知道，他的履歷全是編的。」']],
+N2:[['ev','證物・員工證詞','「老闆娘說，{x1|奶粉是她親自挑的}。過期的那批，是她叫我們{x2|把標籤撕掉再用}。」']],
+N3:[['ev','證物・住戶證詞','「周伯伯平常{x1|很愛在警衛室打瞌睡}，我們還跟管委會反映過。那天晚上，他敲我們家門敲到手都流血了。」']],
+N4:[['ev','證物・前妻證詞','「他走的那天說，{x1|他會寄錢回來}。十年了。小孩每年生日，{x2|都還會留一塊蛋糕給他}。」']],
+N5:[['ev','證物・影片留言區','小杰｜凱哥這支{x1|笑死我了}哈哈哈哈\n路人甲｜被嚇的阿伯最後還{x2|跟他道謝}欸，好有梗\n阿伯的女兒｜我爸到現在還在住院，你們覺得好笑嗎？\n張凱｜謝謝大家支持！下一支更狠喔～',{chat:1,app:'影片留言・3 萬個讚',me:'張凱'}]],
+N6:[['ev','證物・漁會紀錄','吳海龍{x1|連續五年獲選模範漁民}，捐款修建漁港廟宇。{x2|同一艘船，五年來沒有通報過任何漁獲}。']],
+N7:[['ev','證物・金紙店常客證詞','「林老闆人很好，{x1|常常算我們便宜}。他說，祖先在下面過得好，{x2|子孫才會順}。」']],
+N8:[['ev','證物・母親證詞','「志豪從小就{x1|很會賺錢}，每年過年都包大紅包給我。我不知道……我真的不知道那些錢是怎麼來的。」']],
+N9:[['ev','證物・朋友證詞','「建華那天在喜宴上{x1|一直說他沒醉}，我們要幫他叫車，他說{x2|開回家只要五分鐘}。」']],
+N10:[['ev','證物・鄰居證詞','「阿明人其實{x1|很客氣}，看到我們都會打招呼。只是十五年了，{x2|我們從來沒看過他出門上班}。」']],
+N11:[['ev','證物・詐騙案卷宗','騙走張阿嬤兩百萬的電話，自稱是{x1|她孫子出車禍}。她{x2|連問都沒問就去匯款}了。她說：「孩子不能等。」']],
+J1:[['ev','證物・同事證詞','「美珠姐很怪，{x1|機器明明好好的}，她一直說壞了。主管罵她好幾次，她都{x2|低著頭說對不起}，可是隔天又說壞了。」']],
+J2:[['ev','證物・同事證詞','「怡君是我們部門{x1|業績最好的}。她辦公桌上貼了一張便利貼：『{x2|不要問，做就對了}。』」']],
+JW:[['ev','證物・管家證詞','「董事長最近半年{x1|身體突然變得很好}，每天早上還去游泳。他常說：『{x2|我還可以再活一百年}。』」']],
+K14:[['ev','證物・護理師證詞','「吳主任最近常常{x1|一個人在診間待到半夜}。有一次我看到他在報告上{x2|用修正液塗了又寫}，他叫我什麼都不要說。」']],
+K1:[['ev','證物・同事證詞','「林醫師開刀真的很厲害，{x1|成功率是全院第一}。只是他的門診，{x2|只有固定那幾個家屬排得到}。」']],
+K2:[['ev','證物・買家證詞','「我等了三個月都沒收到貨。客服每次都說{x1|『海關卡住了』}，還{x2|送我一張折價券}。」']],
+K3:[['ev','證物・妻子證詞','「他被記過那天回家，{x1|一句話都沒說}，只是把警徽擦得特別亮。退休那天，{x2|他把它收進了抽屜最裡面}。」']],
+K4:[['ev','證物・客人證詞','「她的診所裝潢{x1|超級漂亮}，網路上{x2|評價都是五顆星}。打完針第三天，我的臉開始發黑。」']],
+K5:[['ev','證物・下屬證詞','「處長{x1|每天都是第一個到公司的}。他常說，他年輕的時候被罵得更慘，{x2|所以我們應該感謝他}。」']],
+K6:[['ev','證物・里長證詞','「阿嬌阿嬤的回收物{x1|常常擋到騎樓}，我們開過好幾次罰單。她每次都說對不起，{x2|然後隔天又擺出來}。」']],
+K7:[['ev','證物・路口監視器截圖','凌晨 02:47，三台砂石車{x1|沒有開大燈}，依序駛向水源保護區的山路。車身噴著「{x2|建成營造}」。工人說，老闆對他們很照顧，薪水從來沒拖過。',{img:'e_K7'}]],
+K8:[['ev','證物・外送平台紀錄','許文彬當日完成{x1|38 筆訂單}，為全區第一名。最後一筆訂單的地址是：{x2|萬壽健檢中心}。']],
+K9:[['ev','證物・幼兒園老師證詞','「淑芬每天都是{x1|最後一個來接小孩的}，她說工作走不開。那天她沒有來，{x2|小宇一直在門口等}。」']],
+K10:[['ev','證物・助理證詞','「議員{x1|每天跑二十場活動}，從來沒有休息過。江董的人每次來，{x2|議員都會把我們支開}。」']],
+K11:[['ev','證物・直播聊天室紀錄','粉絲 A｜小鳳姐好勇敢，{x1|第一時間就到現場直播}！\n粉絲 B｜那個人是不是還在動？\n粉絲 C｜有人報警了嗎？？\n黃小鳳｜大家先不要慌～感謝斗內！這則{x2|幫我置頂}一下',{chat:1,app:'直播聊天室・觀看人數 8,412',me:'黃小鳳'}]],
+K12:[['ev','證物・老太太的女兒證詞','「我媽跌倒那兩天，{x1|對面一直有電視的聲音}。他後來跟警察說，{x2|他以為是隔壁在吵架}。」']],
+K13:[['ev','證物・社區 LINE 群組','王啟明｜{x1|半夜狗叫到底有沒有人要管}？\n3 樓林太太｜那些浪浪很乖啦，我每天都有餵\n管委會｜已通報動保處，請大家耐心等候\n王啟明｜好，{x2|沒人管我自己處理}。',{chat:1,app:'幸福社區住戶群（128）',me:'王啟明'}]]
+};
+CASES.forEach(c=>{if(LATE_DOCS[c.id]&&!c.lateDone){c.docs.push(...LATE_DOCS[c.id]);c.lateDone=1;}});
 
 CASES.forEach(c=>CMAP[c.id]=c);
 (function preload(){const L=['bg_court','bg_wheel','bg_office','bg_dawn',...Object.values(END_IMG),'title','bg_hall','bg_tea','bg_dorm','bg_archive','bg_night','bg_mansion','bg_lu','bg_clinic','bg_dream','bg_tenth','bg_qroom','p_m','p_f','s_grudge','s_ghost',...Object.values(PIMG),...CASES.map(c=>'s_'+c.id),...['mirror','soup','file','judge','coin','karma','clock','stress','grudge'].map(n=>'i_'+n)];L.forEach(n=>{const i=new Image();i.src='img/'+n+'.png';});})();
