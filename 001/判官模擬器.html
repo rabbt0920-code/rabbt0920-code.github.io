@@ -270,7 +270,7 @@ table.arch td.gt{background:#b3261e!important;color:#fff}
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(fit,100);});fit();})();
 
 'use strict';
-const VERSION='v1.6.0';
+const VERSION='v1.7.2';
 const KEY='yama_night_v01';
 const $=s=>document.querySelector(s);
 
@@ -702,18 +702,31 @@ let S=null,R=null,SC=null,VSEL=null,VBRIBE=false,TMP={};
 function fresh(name,gender){return{name,gender,day:1,stress:15,grudge:0,coin:50,karma:0,up:{mirror:1,soup:1,speed:0},bonusMirror:0,bonusSoup:0,bonusTime:0,used:[],pend:0,caught:0,flags:{},rel:{meng:0,niu:0,ma:0},clues:['start'],dex:{},seenCoach:[],sus:0,evid:[],ally:[],allyMode:{},qing:{trust:50,alert:0},chainShown:[],stats:{judged:0,correct:0,finds:0,bribes:0,kpi:[]},today:null};}
 function T(s){if(!S)return s;return s.replace(/\{N\}/g,S.name).replace(/\{S\}/g,S.gender==='f'?'姊':'哥').replace(/\{P\}/g,S.gender==='f'?'她':'他');}
 function snapR(){return R?{queue:R.queue,idx:R.idx,time:R.time,scores:R.scores,mirror:R.mirror,soup:R.soup}:null;}
-const SLOTS=[[KEY,'自動存檔'],[KEY+'_m1','存檔 1'],[KEY+'_m2','存檔 2']];
+const SLOTS=[[KEY,'自動存檔'],[KEY+'_m1','存檔 1'],[KEY+'_m2','存檔 2'],[KEY+'_trial','公審前（自動建立）']];
+const CHKEY=KEY+'_ch';
+const CLEAR_END=['night','firstday','lord','iron','iron2','partner','cat'];
+function isCleared(){return !!(META.cleared||(META.endings||[]).some(e=>CLEAR_END.includes(e)));}
+function chapSave(n){try{const d=JSON.parse(localStorage.getItem(CHKEY+n));return d&&d.S?d:null;}catch(e){return null;}}
 function save(r){try{localStorage.setItem(KEY,JSON.stringify({S,R:r||snapR(),phase:S.phase||'shift',t:Date.now()}));}catch(e){}}
 function loadSlot(i){try{const d=JSON.parse(localStorage.getItem(SLOTS[i][0]));return d&&d.S?d:null;}catch(e){return null;}}
-function anySave(){return SLOTS.some((x,i)=>loadSlot(i));}
+function anySave(){return SLOTS.some((x,i)=>loadSlot(i))||isCleared();}
 function fmtT(t){if(!t)return '';const d=new Date(t);const z=n=>String(n).padStart(2,'0');return `${d.getMonth()+1}/${d.getDate()} ${z(d.getHours())}:${z(d.getMinutes())}`;}
 function slotInfo(sv){return sv?`${sv.S.name}・${saveLabel(sv)}<br><span class="muted">壓力 ${sv.S.stress}・冥幣 ${sv.S.coin}${sv.t?'・'+fmtT(sv.t):''}</span>`:'<span class="muted">（空）</span>';}
 function canManualSave(){return !!S&&$('#hud').style.display!=='none'&&!(S.day>=30)&&!SC;}
 function saveManual(i){if(!canManualSave())return;save(null);try{const d=JSON.parse(localStorage.getItem(KEY));d.t=Date.now();localStorage.setItem(SLOTS[i][0],JSON.stringify(d));}catch(e){toast('存檔失敗，可能是瀏覽器空間不足。');return;}sfx('stamp');openSettings();toast(SLOTS[i][1]+'：已存檔','good');}
 function openLoad(from){const rows=SLOTS.map(([k,n],i)=>{const sv=loadSlot(i);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${slotInfo(sv)}</div></div>${sv?`<button class="btn red sm" onclick="loadFrom(${i})">讀取</button>`:''}</div>`;}).join('');
- modal(`<h2>讀取存檔</h2><p class="muted">自動存檔會在每一件案子、每一晚自動更新。手動存檔可以在遊戲中的「設定」裡存。<br>讀取手動存檔後，自動存檔也會從那裡接著存。</p>${rows}<div class="row"><button class="btn ghost" onclick="closeModal()${from==='end'?'':''}">關閉</button></div>`);}
+ const ACTS=[[1,'第一幕〈新人報到〉','第 1 夜'],[2,'第二幕〈異常〉','第 8 夜'],[3,'第三幕〈調查〉','第 15 夜'],[4,'第四幕〈審判〉','第 23 夜']];
+ const ch=isCleared()?`<div class="muted" style="margin:14px 0 4px">章節選擇（通關後開放）</div>`+ACTS.map(([n,t,d])=>{if(n===1)return `<div class="slotrow"><div><b>${t}</b><div class="muted" style="font-size:13px">${d}・重新建立判官</div></div><button class="btn sm" onclick="closeModal();createScreen()">開始</button></div>`;
+  const sv=chapSave(n);return `<div class="slotrow"><div><b>${t}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${sv?`${sv.S.name}・從${d}開始<br><span class="muted">沿用你上一次玩到這裡時的狀態</span>`:'<span class="muted">要在這個版本裡玩到這一幕一次，才能從這裡開始</span>'}</div></div>${sv?`<button class="btn sm" onclick="loadChap(${n})">開始</button>`:''}</div>`;}).join('')+'<p class="muted" style="font-size:12px">從章節開始會覆蓋自動存檔，手動存檔不受影響。</p>':'';
+ modal(`<h2>讀取存檔</h2><p class="muted">自動存檔會在每一件案子、每一晚自動更新。手動存檔可以在遊戲中的「設定」裡存。<br>讀取手動存檔後，自動存檔也會從那裡接著存。</p>${rows}${ch}<div class="row"><button class="btn ghost" onclick="closeModal()${from==='end'?'':''}">關閉</button></div>`);}
+function trialSavePrompt(){hideHud();setBg('bg_court');
+ modal(`<h2>公審前，請先存檔</h2><p>明天晚上就是第 30 夜的公審。一旦開庭，就要一口氣打完，中途不能存檔。</p><p class="muted">請選一格手動存檔。公審輸了，可以從這裡讀檔重來。</p>
+ ${SLOTS.slice(1,3).map(([k,n],j)=>{const sv=loadSlot(j+1);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${sv?'目前：'+slotInfo(sv):'<span class="muted">（空）</span>'}</div></div><button class="btn red sm" onclick="trialSave(${j+1})">${sv?'覆蓋並開庭':'存檔並開庭'}</button></div>`;}).join('')}`);}
+function trialSave(i){try{const d=JSON.parse(localStorage.getItem(KEY));d.t=Date.now();localStorage.setItem(SLOTS[i][0],JSON.stringify(d));}catch(e){toast('存檔失敗，可能是瀏覽器空間不足。');}
+ sfx('stamp');closeModal();startDay(30);toast(SLOTS[i][1]+'：已存檔。輸了可以從這裡重來。','good',4200);}
+function loadChap(n){const sv=chapSave(n);if(!sv)return;closeModal();try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}TR=null;R=null;continueGame();}
 function loadFrom(i){const sv=loadSlot(i);if(!sv)return;closeModal();if(i>0){try{localStorage.setItem(KEY,JSON.stringify(sv));}catch(e){}}TR=null;R=null;continueGame();}
-function saveLabel(sv){if(sv.phase==='act')return `進入第${sv.S.day<=7?'二':sv.S.day<=14?'三':'四'}幕`;if(sv.phase==='night')return `第 ${sv.S.day} 夜・下班後`;const r=sv.R||{idx:0};return `第 ${sv.S.day} 夜・第 ${(r.idx||0)+1} 位亡魂`;}
+function saveLabel(sv){if(sv.phase==='act'&&sv.S.day===29)return '第 30 夜・公審前';if(sv.phase==='act')return `進入第${sv.S.day<=7?'二':sv.S.day<=14?'三':'四'}幕`;if(sv.phase==='night')return `第 ${sv.S.day} 夜・下班後`;const r=sv.R||{idx:0};return `第 ${sv.S.day} 夜・第 ${(r.idx||0)+1} 位亡魂`;}
 function loadSave(){try{const d=JSON.parse(localStorage.getItem(KEY));return d&&d.S?d:null;}catch(e){return null;}}
 function clearSave(){try{localStorage.removeItem(KEY);}catch(e){}}
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
@@ -737,7 +750,7 @@ try{Object.assign(CFG,JSON.parse(localStorage.getItem(CFGKEY)||'{}'));}catch(e){
 const FONTS=[.9,1,1.15,1.3],FNAMES=['小','中','大','特大'],SPEEDS=[0,26,48],SNAMES=['瞬間','普通','慢'];
 function saveCfg(){try{localStorage.setItem(CFGKEY,JSON.stringify(CFG));}catch(e){}applyCfg();}
 function applyCfg(){document.documentElement.style.setProperty('--fs',FONTS[CFG.font]);AU.setVol();}
-function openSettings(){const back=$('#ov').classList.contains('on')?null:null;const sl=canManualSave()?`<div class="muted">存檔</div>${SLOTS.slice(1).map(([k,n],j)=>{const sv=loadSlot(j+1);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${slotInfo(sv)}</div></div><button class="btn sm" onclick="saveManual(${j+1})">${sv?'覆蓋':'存檔'}</button></div>`;}).join('')}<p class="muted" style="font-size:12px;margin-top:4px">手動存檔會記錄「目前這一位亡魂」或「這一晚的夜間行動」的開頭。結局畫面不會刪掉手動存檔。</p>`:'';
+function openSettings(){const back=$('#ov').classList.contains('on')?null:null;const sl=canManualSave()?`<div class="muted">存檔</div>${SLOTS.slice(1,3).map(([k,n],j)=>{const sv=loadSlot(j+1);return `<div class="slotrow"><div><b>${n}</b><div style="font-size:13px;line-height:1.6;margin-top:2px">${slotInfo(sv)}</div></div><button class="btn sm" onclick="saveManual(${j+1})">${sv?'覆蓋':'存檔'}</button></div>`;}).join('')}<p class="muted" style="font-size:12px;margin-top:4px">手動存檔會記錄「目前這一位亡魂」或「這一晚的夜間行動」的開頭。結局畫面不會刪掉手動存檔。</p>`:'';
  modal(`<h2>設定</h2><div class="muted">字體大小</div><div class="seg">${FNAMES.map((n,i)=>`<button class="${CFG.font===i?'on':''}" onclick="CFG.font=${i};saveCfg();openSettings()">${n}</button>`).join('')}</div>
  <div class="muted">劇情文字速度</div><div class="seg">${SNAMES.map((n,i)=>`<button class="${CFG.speed===i?'on':''}" onclick="CFG.speed=${i};saveCfg();openSettings()">${n}</button>`).join('')}</div>
  <div class="muted">背景音樂</div><div class="rng"><input type="range" min="0" max="100" value="${Math.round(CFG.bgm*100)}" oninput="CFG.bgm=this.value/100;saveCfg()"><span style="width:34px">${Math.round(CFG.bgm*100)}</span></div>
@@ -1009,6 +1022,7 @@ function endShift(){const over=Math.max(0,R.time-S.today.limit);const avg=R.scor
 function afterSummary(){closeModal();if(checkEnd())return;R=null;S.phase='night';save(null);if(S.day===1){afterNight();return;}nightMenu();}
 function nightHook(){const f=S.flags;
  if(!f.niuTea&&S.stress>50){f.niuTea=1;setBg('bg_tea');playScene([['牛','欸欸欸，你臉色也太難看了吧。'],['牛','來，坐。這杯我請，孟婆的半糖奶茶。'],['孟','他請？他上次請客已經是一百年前的事了喔。'],['牛','安靜啦。……新來的，我跟你講真的，壓力條滿了，你會再死一次。'],['牛','今天先喝完這杯，晚上能睡就睡。'],['旁','你喝完了那杯奶茶，肩膀好像鬆了一點。（壓力 −15）']],()=>{S.stress=clamp(S.stress-15,0,100);save(null);nightMenu();});return true;}
+ if(!f.mengSutra&&S.grudge>60){f.mengSutra=1;setBg('bg_tea');playScene([['旁','下班的時候，你覺得肩膀好重，好像有人一直靠在你背上。'],['冤魂','……判官大人……為什麼……'],['孟','（一把將你拉進茶水間）唉唷，你身上黏了一堆東西欸。'],['孟','被你判錯的那些人啊，怨氣都還沒散。冤氣太重，他們會回來找你的，到時候我也救不了你。'],['孟','這次我幫你唸一卷往生咒，不收錢。下次就要自己來買囉，一份 '+price(40)+' 冥幣。'],['孟','還有，判案的時候眼睛放亮一點。冤氣滿了，可不是睡一覺就會好的。'],['旁','孟婆唸完經，你肩膀上的重量輕了不少。（冤氣 −25）']],()=>{S.grudge=clamp(S.grudge-25,0,100);save(null);nightMenu();});return true;}
  if(!f.stolen&&S.coin>2000){f.stolen=1;const loss=Math.round(S.coin*.6);const n=S.rel.niu||0,m=S.rel.ma||0;setBg('bg_dorm');
   const L=[['旁','你回到宿舍，發現門鎖被撬開了。'],['旁','藏在床底下的冥幣，少了一大半。'],['白','（探頭）哇……最近宿舍一直遭小偷欸。聽說是「貪財鬼」，專挑錢多的新人下手。']];
   let back=0;
@@ -1089,7 +1103,7 @@ function studyMenu(){const U=[['mirror','業鏡上限 +1',price(120),`目前 ${S
  modal(`<h2>判官研習班</h2><p class="muted">上研習班會用掉今晚的夜間行動。目前冥幣：${S.coin}</p>${U.map(u=>`<button class="night-opt" ${((u[0]==='speed'||u[0]==='insight')&&S.up[u[0]])||S.coin<u[2]?'disabled style="opacity:.4"':''} onclick="study('${u[0]}',${u[2]})"><b>${u[1]}・${u[2]} 冥幣</b><span>${u[3]}</span></button>`).join('')}<div class="row"><button class="btn ghost" onclick="closeModal()">先不要</button></div>`);}
 function study(k,cost){if(S.coin<cost)return;S.coin-=cost;if(k==='speed'||k==='insight')S.up[k]=1;else S.up[k]++;closeModal();nightResult('判官研習班','你在研習班熬了一整晚，筆記寫滿了整整三本。<br><span class="muted">能力提升了</span>');}
 function nightResult(title,text){S.nightDone=true;if(!['回宿舍睡覺','牛頭'].includes(title)){const ov=S.day<=7?4:6;S.stress=clamp(S.stress+ov,0,100);text+=`<br><span class="muted">熬夜：壓力 +${ov}</span>${S.stress>=85?'<br><span style="color:#e0574c">你的身體在發出警告。再不好好睡一覺，可能會二次過勞。</span>':''}`;}save(null);hud();$('#main').innerHTML=`<div class="card"><h3>${title}</h3><p class="serif" style="line-height:2">${text}</p><div class="row"><button class="btn red" onclick="afterNight()">回宿舍</button></div></div>`;checkEnd();}
-function afterNight(){if(canDream()){dreamPrompt();return;}const go=()=>{if(S.day===7||S.day===14||S.day===22)actEnd();else startDay(S.day+1);};const sc=DAYEND[S.day];if(sc)playScene(sc,go);else go();}
+function afterNight(){if(canDream()){dreamPrompt();return;}const go=()=>{if(S.day===7||S.day===14||S.day===22)actEnd();else if(S.day===29){S.phase='act';save(null);try{const d=JSON.parse(localStorage.getItem(KEY));d.t=Date.now();localStorage.setItem(KEY+'_trial',JSON.stringify(d));}catch(e){}trialSavePrompt();}else startDay(S.day+1);};const sc=DAYEND[S.day];if(sc)playScene(sc,go);else go();}
 
 /* ========== 結局 / 幕末 ========== */
 function checkEnd(){if((S.sus||0)>=100){ending('recycle');return true;}if(S.stress>=100){ending('burnout');return true;}if(S.grudge>=100){ending('grudge');return true;}return false;}
@@ -1097,7 +1111,7 @@ const ENDINGS={
 burnout:['二次過勞','你趴在審判桌上睡著了，這一次，再也沒有醒來。\n崔判官說，他在地府待了三百年，第一次看到有人死了還能再過勞一次。\n你的魂魄化成一縷青煙，連投胎的隊伍都排不進去。\n陸主任在你的人事檔案上，補了最後一行：「抗壓性不足」。'],
 grudge:['冤魂索命','被你判錯的亡魂們，聯名把你告上了第一殿。\n審得很快，判得更快。\n你被押往一座你親手把別人送進去過的地獄。\n押送你的白無常小小聲地說：「新人，我們本來很看好你的說。」'],
 bribe:['監守自盜','第二次收紅包被抓到，崔判官親手寫了你的判決書。\n判決：油鍋獄。\n他蓋章的時候，一眼都沒有看你，只說了一句：「我早就跟你講過，不要被我抓到。」']};
-function ending(k){closeModal();clearToast();$('#toast').innerHTML='';clearSave();hideHud();setFoot('');R=null;setBg('');if(!META.endings.includes(k)){META.endings.push(k);saveMeta();}
+function ending(k){if(CLEAR_END.includes(k)||(S&&S.day>=30)){META.cleared=1;saveMeta();}closeModal();clearToast();$('#toast').innerHTML='';clearSave();hideHud();setFoot('');R=null;setBg('');if(!META.endings.includes(k)){META.endings.push(k);saveMeta();}
  if(GOOD_END.includes(k)||k==='hell')ach('act4');if(k==='night')ach('trueend');if(k==='cat')ach('catend');metaCheck();
  const [t,x]=ENDINGS[k];const good=GOOD_END.includes(k);
  $('#main').innerHTML=`<div class="end-wrap"><div class="muted">${good?'結局':'GAME OVER・結局'}</div><h1>〈${t}〉</h1><img class="px endcg" src="img/${END_IMG[k]||'title'}.png" alt="" onerror="this.remove()">${T(x).split('\n').map(p=>`<p>${p}</p>`).join('')}
@@ -1109,7 +1123,7 @@ function actEnd(){hideHud();setFoot('');setBg('title');const act=S.day<=7?1:S.da
  const extra3=`<div class="stat"><span>小晴</span><span>${QF[S.flags.qingFate]||'—'}</span></div><div class="stat"><span>盟友</span><span>${(S.ally||[]).map(k=>ALLY[k].name).concat(S.flags.appeal?['閻羅王']:[]).join('、')||'無'}</span></div><div class="stat"><span>證據鏈</span><span>${chainCount()}／5</span></div><div class="stat"><span>陸主任的交易</span><span>${S.flags.deal?'接受':S.flags.dealBroken?'接受後毀約':'拒絕'}</span></div><div class="stat"><span>陸主任的懷疑</span><span>${S.sus||0}</span></div>`;
  const extra=act===3?extra3:act===1?`<div class="stat"><span>周文彬的判決</span><span>${S.flags.f9?V[S.flags.f9][0]:'—'}</span></div>`
   :`<div class="stat"><span>陸主任的懷疑</span><span>${S.sus||0}</span></div><div class="stat"><span>檔案室證據</span><span>${(S.evid||[]).length} 件</span></div><div class="stat"><span>馬面</span><span>${S.flags.maGive?'你救了他':'你沒有插手'}</span></div><div class="stat"><span>陳小宇</span><span>${S.flags.kid?V[S.flags.kid][0]:'—'}</span></div>`;
- S.phase='act';save(null);
+ S.phase='act';save(null);try{localStorage.setItem(CHKEY+(act+1),localStorage.getItem(KEY));}catch(e){}
  {const A=META.acts[act]=META.acts[act]||{clear:0,best:''};A.clear++;if(!A.best||'SABC'.indexOf(g)<'SABC'.indexOf(A.best))A.best=g;saveMeta();
   if(act===1){ach('first');if(S.stats.judged&&S.stats.correct===S.stats.judged)ach('perfect1');}
   if(act===3){ach('act3');if(chainCount()===5)ach('chain5');}
@@ -2158,7 +2172,7 @@ function trialRender(){const c=TR.claims[TR.i];const ph=c.ph;const pf=PIMG[c.who
 function trialPick(k){const c=TR.claims[TR.i];const strong=c.strong.includes(k)||(k==='arch'&&c.strong.includes('arch5')&&(S.evid||[]).length>=5);const weak=c.weak.includes(k);
  if(k&&!strong&&!weak){TR.cred-=20;sfx('miss');fxShake();toast('「這跟本案無關。」法庭信用 −20');if(TR.cred<=0)return ending('hell');return trialRender();}
  if(!k){TR.cred-=25;TR.fail++;sfx('miss');toast('你沒辦法反駁。法庭信用 −25');}
- else if(strong){TR.cred=Math.min(100,TR.cred+5);TR.ok++;if(c.ph===2)TR.p2=1;sfx('stamp');fxHit();toast('漂亮的反駁！','good');}
+ else if(strong){TR.cred=Math.min(100,TR.cred+5);TR.ok++;if(c.ph===2)TR.p2=1;TR.cards=TR.cards.filter(x=>x!==k);sfx('stamp');fxHit();toast('漂亮的反駁！','good');}
  else{TR.cred-=5;TR.ok++;sfx('hit');toast('勉強算是反駁了。法庭信用 −5');}
  if(TR.cred<=0)return ending('hell');
  const next=TR.claims[TR.i+1];TR.i++;
