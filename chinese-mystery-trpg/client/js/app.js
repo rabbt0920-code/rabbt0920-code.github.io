@@ -22,6 +22,11 @@
   let explorePosition = { x:1, y:4 };
   let explorationMap = { width:8, height:6, start:{x:1,y:4}, blocked_cells:[], objects:{} };
   let encounterData = { map:{width:8,height:6,blocked_cells:[]}, player_start:{x:1,y:4}, enemies:[], rules:{} };
+  let roomClient = null;
+  let roomSession = null;
+  let roomSnapshot = null;
+  let roomRole = null;
+  let roomChatEntries = [];
   function createEncounterState(active) {
     const template = encounterData.enemies[0] || {id:"shade",name:"異影",hp:4,maxHp:4,x:6,y:2,defense:12,attack_bonus:2,damage:"1d4"};
     return {
@@ -140,6 +145,12 @@
         addLog("本章已重新開始。", "success");
       }
       render(); renderScene();
+      if (state.mode === "multi" && roomClient && roomSession && roomRole === "gm") {
+        roomClient.send({ type:"room:scene", sceneId:state.story.sceneId,
+          clues:state.clues.map(clue=>({id:clue.id,text:clue.text})),
+          flags:state.story.flags, visited:state.story.visited, actedChoices:state.story.actedChoices });
+        renderRoomActive();
+      }
     } catch (error) {
       addLog(error.message, "failure");
     }
@@ -265,6 +276,9 @@
       });
       closeModal();
       start(creationMode, character);
+      if (creationMode === "multi" && roomClient && roomSession && roomRole === "player") {
+        roomClient.send({ type:"room:character", character:{ name:character.name, role:character.role } });
+      }
       addLog(`角色「${character.name}」建立完成：${character.role}。`, "success");
       creationDraft = null;
     } catch (error) {
@@ -281,13 +295,20 @@
     state.room = null;
     $("welcome").classList.add("hidden"); $("game").classList.remove("hidden");
     setActiveView("narrative");
+    document.querySelectorAll(".mode-tab").forEach(button=>{button.disabled=false;button.title="";});
+    $("roll-btn").disabled = false;
     if (mode === "multi") {
       render();
-      $("scene-title").textContent = "多人房間設定";
-      $("scene-text").textContent = "每個房間可容納 2–6 位玩家，主持人另計。這個階段先完成角色與規則核心；真正房間建立、邀請碼與跨裝置同步會在 Phase 3 接上伺服器。";
-      $("scene-extra").textContent = "目前是本機房間設定示意，尚未建立可供其他裝置加入的線上房間。";
-      $("choices").innerHTML = `<button class="choice" data-action="create-room">建立房間設定<span>選擇 2–6 位玩家</span></button><button class="choice" data-action="try-solo">先體驗單人劇本<span>使用同一套規則引擎</span></button>`;
-      addLog("進入多人模式設定。房間玩家上限為 2–6 人，GM 另計。");
+      if (roomSnapshot && roomSession) {
+        if (roomSnapshot.status === "active") renderRoomActive();
+        else renderRoomLobby();
+      } else {
+        $("scene-title").textContent = "多人房間";
+        $("scene-text").textContent = "建立房間或輸入朋友分享的房間代碼。每間房可容納 2–6 位玩家，主持人另計。";
+        $("scene-extra").textContent = "房間代碼制不需要註冊帳號；角色仍保存在玩家自己的瀏覽器。";
+        $("choices").innerHTML = `<button class="choice" data-action="room-access">建立／加入房間<span>房間代碼制・2–6 位玩家</span></button>`;
+      }
+      addLog("進入多人線上跑團。房間玩家上限為 2–6 人，GM 另計。");
     } else {
       state.story.sceneId = TRPGStory.getCampaign().starting_scene;
       state.story.visited = [state.story.sceneId];
@@ -364,6 +385,200 @@
   function showRules() {
     openModal("D20 規則與技能", `<div class="rule-list"><b>一般檢定</b><br>D20 + 屬性修正 + 技能熟練加值 ≥ DC 即成功。<br><b>屬性修正</b><br>⌊（屬性值 − 10）÷ 2⌋<br><b>技能熟練</b><br>未受訓 +0；熟練 +2；專精 +4；大師 +6。<br><b>難度</b><br>DC 5 簡單｜10 普通｜15 困難｜20 極難｜25 傳奇。<br><b>大成功／大失敗</b><br>自然骰 20 為大成功；自然骰 1 為大失敗。<br><b>優勢／劣勢</b><br>擲兩次 D20，分別取高／低值。<br><b>理智檢定</b><br>D20 + 靈感修正 + 異聞技能熟練加值，依事件 DC 判定；失敗後按劇情設定扣除 SAN。SAN 歸零時視為理智崩潰狀態，具體創傷規則仍可調整。</div>`);
   }
+  function roomAccessMarkup() {
+    const hasSaved = Boolean(sessionStorage.getItem("yiwenlu-room-session"));
+    return `<p>不需要註冊帳號。GM 建立房間後分享代碼，玩家輸入代碼即可加入。</p>
+      <div class="room-access-grid">
+        <section class="room-access-card"><h3>建立房間・主持人</h3>
+          <label>主持人暱稱<input id="room-gm-name" maxlength="20" placeholder="例如：夜行人" value="主持人"></label>
+          <label>玩家人數上限<select id="room-capacity">${[2,3,4,5,6].map(n=>`<option value="${n}" ${n===4?"selected":""}>${n} 位玩家</option>`).join("")}</select></label>
+          <button class="primary full" id="room-create-online">建立線上房間</button>
+        </section>
+        <section class="room-access-card"><h3>加入房間・玩家</h3>
+          <label>房間代碼<input id="room-join-code" maxlength="5" placeholder="輸入 5 位代碼" autocomplete="off"></label>
+          <label>玩家暱稱<input id="room-player-name" maxlength="20" placeholder="輸入你的暱稱"></label>
+          <button class="secondary full" id="room-join-online">加入房間</button>
+        </section>
+      </div>
+      ${hasSaved ? `<button class="inline-action" id="room-resume">重新連線至上次房間</button>` : ""}
+      <p class="form-note">每個房間可容納 2–6 位玩家，GM 不占玩家席位。房間目前採記憶體保存，伺服器重新啟動後房間會清除。</p>`;
+  }
+
+  function openRoomAccess() {
+    openModal("多人線上跑團｜房間代碼制", roomAccessMarkup());
+  }
+
+  async function ensureRoomConnection() {
+    if (roomClient && roomClient.connected) return;
+    roomClient = new TRPGRoomClient();
+    roomClient.onMessage(handleRoomMessage);
+    await roomClient.connect();
+  }
+
+  async function createOnlineRoom() {
+    try {
+      const name = $("room-gm-name").value.trim() || "主持人";
+      const capacity = Number($("room-capacity").value);
+      await ensureRoomConnection();
+      roomClient.send({ type:"room:create", name, capacity });
+    } catch (error) { openModal("無法建立房間", escapeHTML(error.message)); }
+  }
+
+  async function joinOnlineRoom() {
+    try {
+      const code = $("room-join-code").value.trim().toUpperCase();
+      const name = $("room-player-name").value.trim() || "玩家";
+      if (!/^[A-HJ-NP-Z2-9]{5}$/.test(code)) throw new Error("請輸入正確的 5 位英數房間代碼。");
+      await ensureRoomConnection();
+      roomClient.send({ type:"room:join", code, name });
+    } catch (error) { openModal("無法加入房間", escapeHTML(error.message)); }
+  }
+
+  async function resumeOnlineRoom() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("yiwenlu-room-session") || "null");
+      if (!saved || !saved.code || !saved.token) throw new Error("找不到可恢復的房間連線資料。");
+      await ensureRoomConnection();
+      roomClient.send({ type:"room:resume", code:saved.code, token:saved.token, name:saved.name || "玩家" });
+    } catch (error) { openModal("無法重新連線", escapeHTML(error.message)); }
+  }
+
+  function persistRoomSession(message) {
+    roomSession = { code:message.room.code, token:message.token, role:message.role || (message.type === "room:created" ? "gm" : "player"), memberId:message.memberId || null };
+    roomRole = roomSession.role;
+    const sessionName = roomRole === "gm" ? message.room.gm.name : (message.memberName || "玩家");
+    sessionStorage.setItem("yiwenlu-room-session", JSON.stringify({ ...roomSession, name: sessionName }));
+    roomSnapshot = message.room;
+    roomChatEntries = Array.isArray(message.room.chat) ? message.room.chat.slice() : [];
+  }
+
+  function handleRoomMessage(message) {
+    if (message.type === "error") {
+      openModal("房間操作失敗", `<p>${escapeHTML(message.message)}</p><button class="secondary modal-action" id="room-back">返回</button>`);
+      return;
+    }
+    if (message.type === "connection:closed") {
+      if (roomSession) addLog("與房間伺服器的連線中斷；可以使用原房間代碼重新連線。", "failure");
+      return;
+    }
+    if (["room:created", "room:joined", "room:resumed"].includes(message.type)) {
+      persistRoomSession(message);
+      closeModal();
+      if (roomRole === "gm") {
+        start("multi");
+        addLog(`已建立房間 ${roomSession.code}，等待玩家加入。`, "success");
+      } else if (message.type === "room:resumed" && state.started) {
+        state.room = roomSnapshot;
+        if (roomSnapshot.status === "active") renderRoomActive();
+        else renderRoomLobby();
+      } else {
+        openCharacterCreator("multi");
+      }
+      return;
+    }
+    if (message.type === "room:state") {
+      roomSnapshot = message.room;
+      if (message.reason === "scene-changed" || message.reason === "started") {
+        state.story.sceneId = roomSnapshot.campaign.sceneId;
+        state.story.flags = roomSnapshot.campaign.flags || state.story.flags;
+        state.story.visited = roomSnapshot.campaign.visited || [state.story.sceneId];
+        state.story.actedChoices = roomSnapshot.campaign.actedChoices || state.story.actedChoices;
+        state.clues = (roomSnapshot.campaign.clues || []).map(clue => ({ ...clue, visibility:"party" }));
+      }
+      if (roomSnapshot.status === "active" && state.started) renderRoomActive();
+      else if (state.started && state.mode === "multi") renderRoomLobby();
+      if (document.getElementById("room-chat-log")) renderRoomChat();
+      return;
+    }
+    if (message.type === "room:chat") {
+      roomChatEntries.push(message.entry);
+      roomChatEntries = roomChatEntries.slice(-50);
+      addLog(`【聊天室】${message.entry.sender}：${message.entry.text}`);
+      if (document.getElementById("room-chat-log")) renderRoomChat();
+      return;
+    }
+    if (message.type === "room:proposal") {
+      addLog(`【行動提議】${message.from}：${message.label}`, "success");
+      return;
+    }
+    if (message.type === "room:closed") {
+      roomSession = null; roomSnapshot = null; roomRole = null;
+      sessionStorage.removeItem("yiwenlu-room-session");
+      openModal("房間已關閉", escapeHTML(message.reason || "主持人已關閉房間。"));
+    }
+  }
+
+  function renderRoomRoster() {
+    if (!roomSnapshot) return "";
+    const gm = `<li><span>GM｜${escapeHTML(roomSnapshot.gm.name)}</span><b class="${roomSnapshot.gm.connected?"online":"offline"}">${roomSnapshot.gm.connected?"在線":"離線"}</b></li>`;
+    const players = roomSnapshot.players.map((player, index) => `<li><span>${index+1}. ${escapeHTML(player.name)}${player.character?` · ${escapeHTML(player.character.name)}（${escapeHTML(player.character.role)}）`:" · 尚未建立角色"}</span><b class="${player.connected?"online":"offline"}">${player.connected?(player.ready?"已準備":"在線"):"離線"}</b></li>`).join("");
+    return `<ul class="room-roster">${gm}${players || "<li class='form-note'>等待玩家使用房間代碼加入。</li>"}</ul>`;
+  }
+
+  function renderRoomLobby() {
+    if (!roomSnapshot || !roomSession) return;
+    const online = roomSnapshot.players.filter(player => player.connected).length;
+    $("scene-title").textContent = "線上房間大廳";
+    $("scene-text").textContent = roomRole === "gm"
+      ? "房間已建立。請將代碼分享給玩家；至少 2 位玩家連線後即可開始《雨夜義莊》。"
+      : "你已加入房間。建立角色並標記準備，等待主持人開始劇本。";
+    $("scene-extra").innerHTML = `<div class="room-summary"><span>房間代碼</span><b class="room-code">${roomSnapshot.code}</b><span>玩家 ${online} / ${roomSnapshot.capacity}（GM 另計）</span></div>${renderRoomRoster()}`;
+    const controls = [];
+    if (roomRole === "gm") {
+      controls.push(`<button class="choice" data-room-action="start" ${online < 2?"disabled":""}>開始《雨夜義莊》<span>${online < 2?`至少還需要 ${2-online} 位玩家`:`${online} 位玩家已連線`}</span></button>`);
+      controls.push(`<button class="choice" data-room-action="close">關閉房間<span>結束本次線上團務</span></button>`);
+    } else {
+      const self = roomSnapshot.players.find(player => roomSession.memberId ? player.id === roomSession.memberId : (player.character && player.character.name === state.character.name));
+      const ready = Boolean(self && self.ready);
+      controls.push(`<button class="choice" data-room-action="ready" data-ready="${!ready}">${ready?"取消準備":"準備完成"}<span>通知主持人你的狀態</span></button>`);
+    }
+    controls.push(`<button class="choice" data-room-action="chat">開啟團隊聊天室<span>與房間成員交流</span></button>`);
+    $("choices").innerHTML = controls.join("");
+    $("mode-label").textContent = `線上房間 ${roomSnapshot.code}・${roomRole === "gm" ? "主持人" : "玩家"}`;
+  }
+
+  function renderRoomActive() {
+    if (!roomSnapshot || !roomSession) return;
+    state.mode = "multi";
+    state.story.sceneId = roomSnapshot.campaign.sceneId || "gate";
+    state.clues = (roomSnapshot.campaign.clues || []).map(clue => ({ ...clue, visibility:"party" }));
+    render(); renderScene();
+    $("scene-extra").textContent = `線上房間 ${roomSnapshot.code}｜主持人：${roomSnapshot.gm.name}｜玩家 ${roomSnapshot.players.length}/${roomSnapshot.capacity}`;
+    const chatButton = document.createElement("button");
+    chatButton.className = "choice"; chatButton.dataset.roomAction = "chat";
+    chatButton.textContent = "開啟團隊聊天室";
+    $("choices").append(chatButton);
+    $("mode-label").textContent = `線上房間 ${roomSnapshot.code}・${roomRole === "gm" ? "主持人" : "玩家"}`;
+    document.querySelectorAll('.mode-tab[data-view="explore"], .mode-tab[data-view="battle"]').forEach(button=>{
+      button.disabled = true;
+      button.title = "多人地圖與戰鬥同步將於後續版本接入";
+    });
+    $("roll-btn").disabled = roomRole !== "gm";
+    $("roll-result").textContent = roomRole === "gm" ? "主持人本機擲骰預覽；伺服器權威擲骰尚待實作。" : "多人擲骰同步尚待實作，請先向主持人提出行動。";
+  }
+
+  function openRoomChat() {
+    const entries = roomChatEntries.slice(-30).map(entry => `<p class="room-chat-entry"><b>${escapeHTML(entry.sender)}：</b>${escapeHTML(entry.text)}</p>`).join("");
+    openModal("團隊聊天室", `<div id="room-chat-log" class="room-chat-log">${entries || "<p class='form-note'>目前還沒有訊息。</p>"}</div><label>訊息<input id="room-chat-input" maxlength="500" placeholder="輸入訊息"></label><button class="primary full" id="room-chat-send">送出訊息</button>`);
+  }
+
+  function renderRoomChat() {
+    const log = $("room-chat-log");
+    if (!log) return;
+    log.innerHTML = roomChatEntries.slice(-30).map(entry => `<p class="room-chat-entry"><b>${escapeHTML(entry.sender)}：</b>${escapeHTML(entry.text)}</p>`).join("") || "<p class='form-note'>目前還沒有訊息。</p>";
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function handleRoomAction(action, button) {
+    if (!roomClient || !roomSession) return;
+    try {
+      if (action === "start") roomClient.send({ type:"room:start" });
+      else if (action === "ready") roomClient.send({ type:"room:ready", ready:button.dataset.ready === "true" });
+      else if (action === "chat") openRoomChat();
+      else if (action === "close") roomClient.send({ type:"room:close" });
+    } catch (error) { addLog(error.message, "failure"); }
+  }
+
   function createRoomPreview() {
     openModal("建立多人房間設定", `<p>每個房間可容納 <b>2–6 位玩家</b>，主持人不占玩家名額。</p><label class="field-block">玩家人數上限<select id="room-capacity">${[2,3,4,5,6].map(n=>`<option value="${n}" ${n===4?"selected":""}>${n} 位玩家</option>`).join("")}</select></label><button class="primary modal-action" id="create-room-confirm">建立本機測試設定</button>`);
   }
@@ -487,11 +702,23 @@
   }
   function bindEvents() {
     $("start-solo").addEventListener("click",()=>openCharacterCreator("solo"));
-    $("start-multi").addEventListener("click",()=>openCharacterCreator("multi"));
+    $("start-multi").addEventListener("click",openRoomAccess);
     document.querySelectorAll(".mode-tab").forEach(button=>button.addEventListener("click",()=>setActiveView(button.dataset.view)));
     $("choices").addEventListener("click",event=>{
-      const button=event.target.closest("[data-action]"); if(!button)return;
-      if(button.dataset.action==="create-room"){createRoomPreview();return;}
+      const button=event.target.closest("[data-action], [data-room-action]"); if(!button)return;
+      if(button.dataset.roomAction){handleRoomAction(button.dataset.roomAction,button);return;}
+      if(button.dataset.action==="room-access"){openRoomAccess();return;}
+      if(button.dataset.action==="room-chat"){openRoomChat();return;}
+      if(roomSession && roomRole === "player" && roomSnapshot && roomSnapshot.status === "active") {
+        const scene = TRPGStory.getScene(state.story.sceneId);
+        const choice = scene.choices.find(entry => entry.id === button.dataset.action);
+        if (choice) {
+          roomClient.send({type:"room:proposal",choiceId:choice.id,label:choice.label});
+          addLog(`已向主持人提出行動：${choice.label}`, "success");
+          return;
+        }
+      }
+      if(button.dataset.action==="create-room"){openRoomAccess();return;}
       if(button.dataset.action==="try-solo"){start("solo",state.character);return;}
       handleChoice(button.dataset.action);
     });
@@ -515,6 +742,14 @@
     $("battle-start").addEventListener("click",startBattle);
     $("battle-attack").addEventListener("click",battleAttack);
     $("battle-defend").addEventListener("click",battleDefend);
+    $("modal-content").addEventListener("keydown",event=>{
+      if(event.target.id === "room-chat-input" && event.key === "Enter"){
+        event.preventDefault();
+        const input=$("room-chat-input");
+        if(input && input.value.trim() && roomClient && roomSession){roomClient.send({type:"room:chat",text:input.value.trim()});input.value="";}
+      }
+      if(event.target.id === "room-join-code")event.target.value=event.target.value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g,"");
+    });
     $("modal-content").addEventListener("input",event=>{
       if(!creationDraft)return;
       if(event.target.id==="creator-name")creationDraft.name=event.target.value;
@@ -558,10 +793,21 @@
         renderCharacterCreator();
       }
       if(event.target.id==="creator-confirm")confirmCharacterCreation();
-      if(event.target.id==="creator-cancel"){creationDraft=null;closeModal();}
+      if(event.target.id==="creator-cancel"){
+        creationDraft=null;closeModal();
+        if(roomSession && roomRole === "player"){start("multi");renderRoomLobby();}
+      }
       const action=event.target.closest("[data-item-action]");
       if(action)handleInventoryAction(action.dataset.itemAction,action.dataset.itemId);
       if(event.target.id==="create-room-confirm")createRoom();
+      if(event.target.id==="room-create-online")createOnlineRoom();
+      if(event.target.id==="room-join-online")joinOnlineRoom();
+      if(event.target.id==="room-resume")resumeOnlineRoom();
+      if(event.target.id==="room-chat-send"){
+        const input=$("room-chat-input");
+        if(input && input.value.trim() && roomClient && roomSession){roomClient.send({type:"room:chat",text:input.value.trim()});input.value="";}
+      }
+      if(event.target.id==="room-back")openRoomAccess();
     });
   }
   async function initialize() {
