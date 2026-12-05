@@ -1,0 +1,642 @@
+{
+  "id": "rainy-night-yizhuang",
+  "title": "雨夜義莊",
+  "version": 2,
+  "genre": [
+    "中式懸疑",
+    "志怪",
+    "調查"
+  ],
+  "play_modes": [
+    "solo",
+    "multiplayer"
+  ],
+  "views": [
+    "narrative",
+    "exploration",
+    "tactical"
+  ],
+  "status": "prototype",
+  "starting_scene": "gate",
+  "player_capacity": {
+    "min": 2,
+    "max": 6,
+    "gm_counts_as_player": false
+  },
+  "attributes": [
+    "STR",
+    "DEX",
+    "CON",
+    "INT",
+    "INS",
+    "CHA"
+  ],
+  "mental_resource": "SAN",
+  "scenes": {
+    "gate": {
+      "id": "gate",
+      "chapter": "第一回・雨夜",
+      "location": "青石村・義莊門前",
+      "time": "亥時三刻・大雨",
+      "title": "義莊門前",
+      "text": "雨水沿著屋簷滴落。義莊的木門虛掩，門環上纏著一縷濕透的紅線。你注意到門內似乎有微弱的燭光，但整座村子都說，這裡已經三日無人看守。",
+      "choices": [
+        {
+          "id": "inspect_rope",
+          "label": "查看門環與紅線",
+          "hint": "靈感檢定・DC 10",
+          "check": {
+            "stat": "ins",
+            "skill": "perception",
+            "dc": 10,
+            "label": "檢查門環"
+          },
+          "onSuccess": {
+            "next": "rope_secret",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "red-rope-knots",
+                  "text": "紅線打了三個死結，線尾沾有暗褐色泥土"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "cold_touch",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "sanity",
+                "amount": -1,
+                "text": "指尖傳來刺骨寒意，理智 -1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "enter_direct",
+          "label": "推門進入義莊",
+          "hint": "異常氣息・理智檢定 DC 12",
+          "check": {
+            "stat": "ins",
+            "skill": "occult",
+            "dc": 12,
+            "label": "抵抗門內異常氣息"
+          },
+          "onSuccess": {
+            "next": "hall",
+            "effects": [
+              {
+                "type": "log",
+                "text": "你穩住心神，推門進入義莊。"
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "hall",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "sanity",
+                "amount": -1,
+                "text": "門內低語令你心神不寧，理智 -1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "go_around",
+          "label": "繞到義莊後方",
+          "hint": "敏捷檢定・DC 12",
+          "check": {
+            "stat": "dex",
+            "skill": "stealth",
+            "dc": 12,
+            "label": "繞行後院"
+          },
+          "onSuccess": {
+            "next": "courtyard",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "wet-footprints",
+                  "text": "後窗下有一串由內向外的濕腳印"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "courtyard",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "hp",
+                "amount": -1,
+                "text": "青苔石階令你失足，生命 -1"
+              }
+            ]
+          }
+        },
+        {
+          "id": "listen_at_door",
+          "label": "停下來聽門內動靜",
+          "hint": "靈感檢定・DC 13",
+          "check": {
+            "stat": "ins",
+            "skill": "perception",
+            "dc": 13,
+            "label": "聆聽門內聲音"
+          },
+          "onSuccess": {
+            "next": "rhythm",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "seven-breath-knock",
+                  "text": "敲門聲來自義莊內部，每隔七息響起三次"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "whisper",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "sanity",
+                "amount": -1,
+                "text": "門後有人低聲呼喚你的名字，理智 -1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rope_secret": {
+      "id": "rope_secret",
+      "chapter": "第一回・雨夜",
+      "location": "義莊門前",
+      "time": "亥時三刻",
+      "title": "門環上的秘密",
+      "text": "你發現紅線並非裝飾，而是某種封門結。線尾的泥土帶著淡淡腥氣，像是從潮濕的墓穴裡挖出來的。",
+      "choices": [
+        {
+          "id": "untie_rope",
+          "label": "解開紅線，推門入內",
+          "hint": "進入停靈堂",
+          "next": "hall",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "rope_untied",
+              "value": true,
+              "text": "你解開門上的紅線。"
+            }
+          ]
+        },
+        {
+          "id": "inspect_gap",
+          "label": "先觀察門縫",
+          "hint": "靈感檢定・DC 10",
+          "check": {
+            "stat": "ins",
+            "skill": "perception",
+            "dc": 10,
+            "label": "觀察門縫"
+          },
+          "onSuccess": {
+            "next": "door_gap",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "door-scratches",
+                  "text": "門縫內側留有新鮮刮痕"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "door_gap",
+            "effects": []
+          }
+        }
+      ]
+    },
+    "cold_touch": {
+      "id": "cold_touch",
+      "chapter": "第一回・雨夜",
+      "location": "義莊門前",
+      "time": "亥時三刻",
+      "title": "不祥的觸感",
+      "text": "你碰到紅線的一瞬間，指尖傳來刺骨寒意。門內的燭火突然熄滅，黑暗裡似乎有什麼東西退了回去。",
+      "choices": [
+        {
+          "id": "cold_enter",
+          "label": "仍然推門入內",
+          "hint": "進入停靈堂",
+          "next": "hall"
+        },
+        {
+          "id": "cold_listen",
+          "label": "退後仔細聆聽",
+          "hint": "靈感檢定・DC 13",
+          "check": {
+            "stat": "ins",
+            "skill": "perception",
+            "dc": 13,
+            "label": "觀察門縫"
+          },
+          "onSuccess": {
+            "next": "door_gap",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "door-scratches",
+                  "text": "門縫內側留有新鮮刮痕"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "door_gap",
+            "effects": []
+          }
+        }
+      ]
+    },
+    "door_gap": {
+      "id": "door_gap",
+      "chapter": "第一回・雨夜",
+      "location": "義莊門前",
+      "time": "亥時三刻",
+      "title": "門縫之內",
+      "text": "門縫裡沒有光，卻有一股潮濕的土腥味。你聽見木頭深處傳來極輕的摩擦聲。",
+      "choices": [
+        {
+          "id": "gap_enter",
+          "label": "推門入內",
+          "hint": "進入停靈堂",
+          "next": "hall"
+        }
+      ]
+    },
+    "courtyard": {
+      "id": "courtyard",
+      "chapter": "第一回・雨夜",
+      "location": "義莊後院",
+      "time": "亥時三刻",
+      "title": "後院腳印",
+      "text": "你沿著牆根走到後院。泥地上有一串濕腳印，從窗下延伸到井邊，腳印只有去路，沒有回程。",
+      "choices": [
+        {
+          "id": "inspect_well",
+          "label": "查看井邊",
+          "hint": "發現井沿刻痕",
+          "next": "dry_well",
+          "effects": [
+            {
+              "type": "clue",
+              "clue": {
+                "id": "well-lin",
+                "text": "井沿刻著一個被刮去一半的姓氏：林"
+              }
+            }
+          ]
+        },
+        {
+          "id": "climb_window",
+          "label": "從後窗進入",
+          "hint": "敏捷檢定・DC 12",
+          "check": {
+            "stat": "dex",
+            "skill": "acrobatics",
+            "dc": 12,
+            "label": "翻窗而入"
+          },
+          "onSuccess": {
+            "next": "hall",
+            "effects": []
+          },
+          "onFailure": {
+            "next": "window_fall",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "hp",
+                "amount": -1,
+                "text": "你翻窗失手，生命 -1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "dry_well": {
+      "id": "dry_well",
+      "chapter": "第一回・雨夜",
+      "location": "義莊後院・枯井",
+      "time": "亥時三刻",
+      "title": "枯井",
+      "text": "井水早已乾涸，井沿刻著一個模糊的「林」字。井底似乎有反光，井壁上還留著新鮮的抓痕。",
+      "choices": [
+        {
+          "id": "well_back",
+          "label": "回到義莊內部",
+          "hint": "從側門進入",
+          "next": "hall"
+        }
+      ]
+    },
+    "window_fall": {
+      "id": "window_fall",
+      "chapter": "第一回・雨夜",
+      "location": "義莊後窗",
+      "time": "亥時三刻",
+      "title": "窗下的悶響",
+      "text": "你踩空摔落，發出一聲悶響。屋內傳來木頭摩擦聲，似乎有什麼東西正在靠近。",
+      "choices": [
+        {
+          "id": "window_enter_anyway",
+          "label": "忍痛進入義莊",
+          "hint": "進入停靈堂",
+          "next": "hall"
+        }
+      ]
+    },
+    "rhythm": {
+      "id": "rhythm",
+      "chapter": "第一回・雨夜",
+      "location": "義莊門前",
+      "time": "亥時三刻",
+      "title": "七息之間",
+      "text": "你屏住呼吸。叩、叩、叩。聲音不是從門外傳來，而是從義莊深處傳出。每隔七息，便重複三下。這不像求救，更像某種儀式正在等待回應。",
+      "choices": [
+        {
+          "id": "follow_rhythm",
+          "label": "循聲進入義莊",
+          "hint": "進入停靈堂",
+          "next": "hall"
+        }
+      ]
+    },
+    "whisper": {
+      "id": "whisper",
+      "chapter": "第一回・雨夜",
+      "location": "義莊門前",
+      "time": "亥時三刻",
+      "title": "門後的低語",
+      "text": "你聽見有人貼著門板，用幾乎與雨聲相同的音量呼喚你的名字。你確定自己從未向村民提過姓名。",
+      "choices": [
+        {
+          "id": "whisper_enter",
+          "label": "推門進去",
+          "hint": "進入停靈堂",
+          "next": "hall"
+        },
+        {
+          "id": "whisper_leave",
+          "label": "暫時退到屋簷下",
+          "hint": "離開門前",
+          "next": "gate_rest"
+        }
+      ]
+    },
+    "gate_rest": {
+      "id": "gate_rest",
+      "chapter": "第一回・雨夜",
+      "location": "義莊屋簷下",
+      "time": "子時將近",
+      "title": "雨簷之下",
+      "text": "你暫時退到屋簷下。雨水沖淡了門前的腳印，但義莊裡那三下敲門聲仍然沒有停止。",
+      "choices": [
+        {
+          "id": "return_gate",
+          "label": "重新進入義莊",
+          "hint": "繼續調查",
+          "next": "hall"
+        }
+      ]
+    },
+    "hall": {
+      "id": "hall",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "停靈堂",
+      "text": "門軸發出長長的呻吟。停靈堂裡整齊擺著六口棺木，最裡側那口棺材沒有棺蓋。地上有一盞快要燃盡的油燈，燈芯旁壓著半張符紙。你感覺到堂內的溫度比屋外低得多。",
+      "choices": [
+        {
+          "id": "inspect_coffin",
+          "label": "查看沒有棺蓋的棺木",
+          "hint": "靈感檢定・DC 14",
+          "check": {
+            "stat": "ins",
+            "skill": "perception",
+            "dc": 14,
+            "label": "檢查空棺"
+          },
+          "onSuccess": {
+            "next": "coffin_clue",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "lin-coin",
+                  "text": "棺底有一枚刻著「林」字的銅錢，銅錢仍帶著體溫"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "coffin_scratches",
+            "effects": [
+              {
+                "type": "resource",
+                "resource": "sanity",
+                "amount": -2,
+                "text": "棺木深處傳來指甲刮擦聲，理智 -2"
+              }
+            ]
+          },
+          "repeatable": true
+        },
+        {
+          "id": "read_talisman",
+          "label": "拾起半張符紙",
+          "hint": "智力檢定・DC 12",
+          "check": {
+            "stat": "int",
+            "skill": "folklore",
+            "dc": 12,
+            "label": "辨認符紙"
+          },
+          "onSuccess": {
+            "next": "talisman_read",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "return-talisman",
+                  "text": "符紙殘字是「歸位」，朱砂混有少量香灰"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "talisman_read",
+            "effects": []
+          },
+          "repeatable": true
+        },
+        {
+          "id": "inspect_lamp",
+          "label": "檢查油燈與灰燼",
+          "hint": "智力檢定・DC 10",
+          "check": {
+            "stat": "int",
+            "skill": "investigation",
+            "dc": 10,
+            "label": "檢查油燈"
+          },
+          "onSuccess": {
+            "next": "lamp_clue",
+            "effects": [
+              {
+                "type": "clue",
+                "clue": {
+                  "id": "lamp-birthdate",
+                  "text": "燈油混有黑色香灰，燈座刻著倒寫的生辰"
+                }
+              }
+            ]
+          },
+          "onFailure": {
+            "next": "lamp_clue",
+            "effects": []
+          },
+          "repeatable": true
+        }
+      ]
+    },
+    "coffin_clue": {
+      "id": "coffin_clue",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "空棺之謎",
+      "text": "你在棺底找到一枚銅錢，背面刻著「林」字。銅錢仍帶著體溫，像是剛被人握過。",
+      "choices": [
+        {
+          "id": "coffin_to_talisman",
+          "label": "研究半張符紙",
+          "hint": "智力檢定・DC 12",
+          "next": "talisman_read",
+          "repeatable": true
+        },
+        {
+          "id": "coffin_end",
+          "label": "結束本次調查",
+          "hint": "保存目前進度",
+          "next": "chapter_end"
+        }
+      ]
+    },
+    "coffin_scratches": {
+      "id": "coffin_scratches",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "棺底抓痕",
+      "text": "你猛然退開，卻看見棺底有一行新鮮的抓痕。木屑還黏在潮濕的指甲印之間。",
+      "choices": [
+        {
+          "id": "scratches_talisman",
+          "label": "研究半張符紙",
+          "hint": "繼續調查",
+          "next": "hall"
+        },
+        {
+          "id": "scratches_end",
+          "label": "結束本次調查",
+          "hint": "保存目前進度",
+          "next": "chapter_end"
+        }
+      ]
+    },
+    "talisman_read": {
+      "id": "talisman_read",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "殘符上的字",
+      "text": "符紙只剩半張，朱砂筆畫被水浸開。你勉強辨認出幾個字：「……歸位……勿開第三棺。」",
+      "choices": [
+        {
+          "id": "talisman_to_coffin",
+          "label": "回頭查看棺木",
+          "hint": "靈感檢定・DC 14",
+          "next": "hall"
+        },
+        {
+          "id": "talisman_end",
+          "label": "結束本次調查",
+          "hint": "保存目前進度",
+          "next": "chapter_end"
+        }
+      ]
+    },
+    "lamp_clue": {
+      "id": "lamp_clue",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "燈下灰燼",
+      "text": "油燈底部有一圈黑灰，燈座刻著倒寫的生辰八字。這盞燈似乎不是用來照明，而是用來標記某個時辰。",
+      "choices": [
+        {
+          "id": "lamp_to_talisman",
+          "label": "研究符紙",
+          "hint": "繼續調查",
+          "next": "talisman_read"
+        },
+        {
+          "id": "lamp_end",
+          "label": "結束本次調查",
+          "hint": "保存目前進度",
+          "next": "chapter_end"
+        }
+      ]
+    },
+    "chapter_end": {
+      "id": "chapter_end",
+      "chapter": "第一回・雨夜",
+      "location": "義莊・停靈堂",
+      "time": "子時",
+      "title": "第一回・調查暫告段落",
+      "text": "你已經掌握部分線索，但義莊深處仍有未解之謎。這一回暫時告一段落。後續章節將揭開「林」姓銅錢、第三口棺木與失蹤守夜人之間的關聯。",
+      "choices": [
+        {
+          "id": "restart_chapter",
+          "label": "重新開始本章",
+          "hint": "重置本次調查",
+          "next": "gate",
+          "effects": [
+            {
+              "type": "flag",
+              "key": "chapter_restarted",
+              "value": true,
+              "text": "本章已重新開始。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "notes": "劇情節點由 JSON 驅動。每個 choice 可設定 next 或 check/onSuccess/onFailure；effects 支援 clue、resource、flag、item。正式多人版由伺服器驗證並套用效果。"
+}

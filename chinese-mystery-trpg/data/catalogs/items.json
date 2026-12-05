@@ -1,0 +1,74 @@
+{
+  "wooden_sword": {
+    "id": "wooden_sword",
+    "name": "桃木短劍",
+    "type": "equipment",
+    "slot": "weapon",
+    "description": "以桃木削製的短劍，常見於行腳術士。",
+    "attackBonus": 1,
+    "damage": "1d6"
+  },
+  "iron_saber": {
+    "id": "iron_saber",
+    "name": "制式腰刀",
+    "type": "equipment",
+    "slot": "weapon",
+    "description": "巡夜捕快常用的制式腰刀。",
+    "attackBonus": 2,
+    "damage": "1d8"
+  },
+  "padded_coat": {
+    "id": "padded_coat",
+    "name": "厚布護衣",
+    "type": "equipment",
+    "slot": "armor",
+    "description": "多層厚布縫製，能提供基本防護。",
+    "defenseBonus": 1
+  },
+  "leather_vest": {
+    "id": "leather_vest",
+    "name": "熟皮背心",
+    "type": "equipment",
+    "slot": "armor",
+    "description": "輕便的熟皮護具。",
+    "defenseBonus": 2
+  },
+  "old_compass": {
+    "id": "old_compass",
+    "name": "舊式羅盤",
+    "type": "tool",
+    "description": "指針偶爾會在無風處輕顫。"
+  },
+  "oil_lamp": {
+    "id": "oil_lamp",
+    "name": "防風油燈",
+    "type": "tool",
+    "description": "可照亮狹窄空間。"
+  },
+  "healing_powder": {
+    "id": "healing_powder",
+    "name": "止血散",
+    "type": "consumable",
+    "description": "外敷傷口，可恢復 3 點生命。",
+    "effect": {
+      "resource": "hp",
+      "amount": 3
+    }
+  },
+  "calming_incense": {
+    "id": "calming_incense",
+    "name": "安神香",
+    "type": "consumable",
+    "description": "短暫穩定心神，可恢復 2 點理智。",
+    "effect": {
+      "resource": "sanity",
+      "amount": 2
+    }
+  },
+  "old_talisman": {
+    "id": "old_talisman",
+    "name": "泛黃符紙",
+    "type": "tool",
+    "description": "從義莊現場拾得的殘缺符紙，字跡已被雨水浸開。"
+  }
+}

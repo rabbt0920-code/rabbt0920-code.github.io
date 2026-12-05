@@ -1,0 +1,15 @@
+{
+  "id": "yizhuang-exploration",
+  "name": "義莊內外探索圖",
+  "tile_size": 1,
+  "width": 8,
+  "height": 6,
+  "start": {"x": 1, "y": 4},
+  "movement": {"type": "grid", "distance_per_action": 1, "diagonal": false},
+  "blocked_cells": ["2,1", "2,2", "2,3", "4,0", "4,1", "4,2", "6,3"],
+  "objects": {
+    "3,2": {"id":"drag-marks","icon":"✦","name":"棺木拖痕","clue":{"id":"map-drag-marks","text":"探索地圖：棺木旁有一道新鮮拖痕，似乎通往內室"}},
+    "6,1": {"id":"oil-lamp","icon":"燈","name":"牆邊油燈","clue":{"id":"map-lamp-birthdate","text":"探索地圖：油燈底座刻有倒寫的生辰"}},
+    "6,4": {"id":"dry-well","icon":"井","name":"枯井","clue":{"id":"map-well-scratches","text":"探索地圖：枯井內壁有新的抓痕"}}
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "attributes": {
+    "base": 8,
+    "min": 8,
+    "max": 15,
+    "budget": 27,
+    "costs": {
+      "8": 0,
+      "9": 1,
+      "10": 2,
+      "11": 3,
+      "12": 4,
+      "13": 5,
+      "14": 7,
+      "15": 9
+    }
+  },
+  "skills": {
+    "budget": 4,
+    "maxRank": 2,
+    "rankNames": {
+      "0": "未受訓",
+      "1": "熟練",
+      "2": "專精",
+      "3": "大師"
+    }
+  },
+  "resources": {
+    "hpBase": 10,
+    "hpPerConModifier": 2,
+    "sanityBase": 10,
+    "sanityPerInsModifier": 1,
+    "minimum": 6
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "wanderer": {
+    "name": "遊方術士",
+    "description": "熟悉民俗、符籙與地方傳聞。",
+    "skills": {
+      "folklore": 1,
+      "occult": 1,
+      "investigation": 1
+    },
+    "equipment": [
+      "wooden_sword",
+      "padded_coat",
+      "old_compass",
+      "oil_lamp"
+    ],
+    "suggestedStats": {
+      "str": 8,
+      "dex": 10,
+      "con": 12,
+      "int": 13,
+      "ins": 15,
+      "cha": 14
+    },
+    "suggestion": "建議優先靈感與智力，適合識破異象、理解符籙與追查異聞。"
+  },
+  "constable": {
+    "name": "巡夜捕快",
+    "description": "擅長追查、盤問與近身制敵。",
+    "skills": {
+      "investigation": 1,
+      "perception": 1,
+      "melee": 1,
+      "athletics": 1
+    },
+    "equipment": [
+      "iron_saber",
+      "leather_vest",
+      "healing_powder"
+    ],
+    "suggestedStats": {
+      "str": 15,
+      "dex": 14,
+      "con": 13,
+      "int": 12,
+      "ins": 10,
+      "cha": 8
+    },
+    "suggestion": "建議優先力量、敏捷與體質，適合正面交鋒、追捕與保護同伴。"
+  },
+  "physician": {
+    "name": "行腳郎中",
+    "description": "精通醫術，能辨識藥物與傷勢。",
+    "skills": {
+      "medicine": 2,
+      "insight": 1,
+      "investigation": 1
+    },
+    "equipment": [
+      "wooden_sword",
+      "padded_coat",
+      "healing_powder",
+      "calming_incense"
+    ],
+    "suggestedStats": {
+      "str": 8,
+      "dex": 10,
+      "con": 12,
+      "int": 15,
+      "ins": 14,
+      "cha": 13
+    },
+    "suggestion": "建議優先智力與靈感，適合醫療、辨識傷勢與觀察人心。"
+  },
+  "scholar": {
+    "name": "落魄書生",
+    "description": "熟悉典籍、古文字與地方掌故。",
+    "skills": {
+      "folklore": 2,
+      "investigation": 1,
+      "insight": 1
+    },
+    "equipment": [
+      "wooden_sword",
+      "padded_coat",
+      "old_compass",
+      "calming_incense"
+    ],
+    "suggestedStats": {
+      "str": 8,
+      "dex": 10,
+      "con": 12,
+      "int": 15,
+      "ins": 13,
+      "cha": 14
+    },
+    "suggestion": "建議優先智力、魅力與靈感，適合考據、解讀典籍與交涉。"
+  }
+}

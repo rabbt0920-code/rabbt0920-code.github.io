@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>異聞錄｜中式懸疑 TRPG</title>
+  <link rel="stylesheet" href="client/css/main.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <div class="brand"><span class="seal">異</span><div><b>異聞錄</b><small>CHINESE MYSTERY TRPG</small></div></div>
+    <div class="top-actions"><span class="status-dot"></span><span id="mode-label">單人調查</span><button class="ghost" id="save-btn" disabled>儲存進度</button><button class="ghost" id="load-btn" disabled>讀取進度</button></div>
+  </header>
+
+  <main>
+    <section id="welcome" class="welcome panel">
+      <div class="welcome-copy">
+        <p class="eyebrow">志怪・懸疑・推理</p>
+        <h1>雨夜義莊</h1>
+        <p class="lead">夜雨敲瓦，燈火將盡。村民說，義莊裡每逢子時便有人叩門——可那裡明明只存放著無主的棺木。</p>
+        <div class="welcome-actions">
+          <button class="primary" id="start-solo" disabled>開始單人調查</button>
+          <button class="secondary" id="start-multi" disabled>多人連線（2–6 人）</button>
+        </div>
+        <p class="hint">混合式 TRPG：敘事探索、場景地圖與戰棋戰鬥；多人連線將支援 2–6 位玩家（主持人另計）。</p>
+      </div>
+      <div class="welcome-art" aria-label="雨夜義莊場景">
+        <div class="moon"></div><div class="roof roof-a"></div><div class="roof roof-b"></div>
+        <div class="hall"><div class="door"></div><div class="window w1"></div><div class="window w2"></div></div>
+        <div class="lantern l1"></div><div class="lantern l2"></div><div class="rain"></div>
+        <div class="art-caption">荒村・義莊・子夜</div>
+      </div>
+    </section>
+
+    <section id="game" class="game-layout hidden">
+      <aside class="sidebar">
+        <div class="panel character-panel">
+          <div class="section-head"><span>調查者</span><button class="text-btn" id="edit-char">編輯</button></div>
+          <div class="avatar">旅</div>
+          <h2 id="char-name">沈硯</h2><p class="muted" id="char-role">遊方術士・Lv.1</p>
+          <div class="vital"><div class="vital-label"><span>生命</span><b id="hp-text">12 / 12</b></div><div class="bar"><i id="hp-bar"></i></div></div>
+          <div class="vital"><div class="vital-label"><span>理智</span><b id="san-text">10 / 10</b></div><div class="bar sanity"><i id="san-bar"></i></div></div>
+          <div class="stats-grid" id="stats-grid"></div>
+        </div>
+        <div class="panel resource-panel">
+          <div class="section-head"><span>本次團務</span><span class="tiny">CAMPAIGN</span></div>
+          <p class="campaign-status">《雨夜義莊》</p>
+          <p class="muted tiny">調查、探索與遭遇戰共用同一角色資料。</p>
+        </div>
+        <div class="panel clue-panel">
+          <div class="section-head"><span>線索簿</span><span class="tiny" id="clue-count">0 條</span></div>
+          <ul id="clue-list"><li class="empty">尚未發現線索</li></ul>
+        </div>
+      </aside>
+
+      <section class="center-column">
+        <nav class="mode-tabs" aria-label="遊戲視圖">
+          <button class="mode-tab active" data-view="narrative">敘事劇情</button>
+          <button class="mode-tab" data-view="explore">場景探索</button>
+          <button class="mode-tab" data-view="battle">戰棋戰鬥</button>
+        </nav>
+        <div id="view-narrative">
+        <div class="scene panel">
+          <div class="scene-image">
+            <div class="scene-moon"></div><div class="scene-building"></div><div class="scene-lantern"></div>
+            <span class="scene-tag">第一回・雨夜</span>
+          </div>
+          <div class="scene-body">
+            <div class="scene-meta" id="scene-meta"><span>青石村 · 義莊</span><span>亥時三刻 · 大雨</span></div>
+            <h1 id="scene-title">義莊門前</h1>
+            <p id="scene-text">雨水沿著屋簷滴落。義莊的木門虛掩，門環上纏著一縷濕透的紅線。你注意到門內似乎有微弱的燭光，但整座村子都說，這裡已經三日無人看守。</p>
+            <div id="scene-extra" class="scene-extra"></div>
+            <div id="choices" class="choices">
+              <button class="choice" data-action="door">查看門環與紅線 <span>靈感檢定・DC 10</span></button>
+              <button class="choice" data-action="enter">推門進入義莊 <span>勇氣與理智考驗</span></button>
+              <button class="choice" data-action="around">繞到義莊後方 <span>敏捷檢定・DC 12</span></button>
+              <button class="choice" data-action="listen">停下來聽門內動靜 <span>靈感檢定・DC 13</span></button>
+            </div>
+          </div>
+        </div>
+        </div>
+        <section id="view-explore" class="panel board-panel hidden">
+          <div class="section-head"><span>義莊場景地圖</span><span class="tiny">探索模式・相鄰移動</span></div>
+          <p class="board-intro">點選角色相鄰的格子移動。調查標記可以取得場景線索；本地原型使用固定測試地圖。</p>
+          <div id="explore-board" class="tile-board explore-board" aria-label="探索地圖"></div>
+          <div class="board-legend"><span>● 你的位置</span><span>▧ 障礙</span><span>✦ 可調查物件</span></div>
+          <div id="explore-message" class="board-message">你站在義莊前院，雨水漫過青石地磚。</div>
+        </section>
+        <section id="view-battle" class="panel board-panel hidden">
+          <div class="section-head"><span>停靈堂遭遇戰</span><span class="tiny">戰棋模式・回合制</span></div>
+          <p class="board-intro">戰鬥使用格線地圖、角色位置與回合行動。這是規則原型，正式版會加入移動距離、先攻、技能與狀態效果。</p>
+          <div class="battle-status"><span id="battle-state">尚未進入戰鬥</span><span id="enemy-hp">異影 HP：3 / 3</span></div>
+          <div id="battle-board" class="tile-board battle-board" aria-label="戰鬥地圖"></div>
+          <div class="battle-actions"><button class="primary" id="battle-start">開始遭遇戰</button><button class="secondary" id="battle-attack" disabled>普通攻擊</button><button class="secondary" id="battle-defend" disabled>防禦架勢</button></div>
+          <div id="battle-message" class="board-message">停靈堂深處有一道模糊人影，尚未察覺你的存在。</div>
+        </section>
+        <div class="panel log-panel">
+          <div class="section-head"><span>行動紀錄</span><button class="text-btn" id="clear-log">清除顯示</button></div>
+          <div id="log" class="log"><p class="log-muted">你的調查紀錄將顯示於此。</p></div>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <div class="panel dice-panel">
+          <div class="section-head"><span>命運骰</span><span class="tiny">D20 SYSTEM</span></div>
+          <div class="die-wrap"><div class="die" id="die"><span id="die-result">20</span></div></div>
+          <div class="roll-controls">
+            <label>判定屬性<select id="roll-stat"><option value="ins">靈感 INS</option><option value="int">智力 INT</option><option value="dex">敏捷 DEX</option><option value="str">力量 STR</option><option value="con">體質 CON</option><option value="cha">魅力 CHA</option></select></label>
+            <label>使用技能<select id="roll-skill"><option value="">不使用技能</option></select></label>
+            <label>骰運<select id="roll-mode"><option value="normal">一般</option><option value="advantage">優勢（取高）</option><option value="disadvantage">劣勢（取低）</option></select></label>
+            <label>難度 DC<input id="roll-dc" type="number" min="1" max="40" value="10"></label>
+            <button class="primary full" id="roll-btn">擲出 D20</button>
+          </div>
+          <div id="roll-result" class="roll-result">等待命運落定……</div>
+        </div>
+        <div class="panel actions-panel">
+          <div class="section-head"><span>快捷工具</span></div>
+          <button class="tool-btn" id="show-sheet">查看完整角色卡 <span>›</span></button>
+          <button class="tool-btn" id="show-inventory">行囊與物品 <span>›</span></button>
+          <button class="tool-btn" id="show-rules">D20 規則摘要 <span>›</span></button>
+          <button class="tool-btn" id="restart">重新開始劇本 <span>↻</span></button>
+        </div>
+        <div class="panel note-panel"><b>混合式跑團</b><p>敘事用於對話與調查；探索視圖用於場景移動；遭遇戰切換為戰棋桌面。三種視圖共用角色、擲骰與線索狀態。</p></div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <div class="modal-head"><h2 id="modal-title">角色資料</h2><button class="icon-btn" id="modal-close">✕</button></div>
+    <div id="modal-content"></div>
+  </dialog>
+  <script src="client/js/core/dice.js"></script>
+  <script src="client/js/core/rules.js"></script>
+  <script src="client/js/core/character.js"></script>
+  <script src="client/js/core/character-creation.js"></script>
+  <script src="client/js/core/campaign.js"></script>
+  <script src="client/js/core/story-engine.js"></script>
+  <script src="client/js/app.js"></script>
+</body>
+</html>

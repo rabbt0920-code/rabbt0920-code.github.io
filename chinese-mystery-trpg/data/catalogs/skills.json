@@ -1,0 +1,15 @@
+{
+  "athletics":{"name":"體能","attribute":"str","description":"攀爬、推拉、跳躍與耐力活動。"},
+  "acrobatics":{"name":"身法","attribute":"dex","description":"平衡、翻越、閃身與精細動作。"},
+  "stealth":{"name":"潛行","attribute":"dex","description":"隱蔽行蹤、避開視線與無聲移動。"},
+  "investigation":{"name":"調查","attribute":"int","description":"搜尋現場、整理證據與分析細節。"},
+  "folklore":{"name":"民俗學識","attribute":"int","description":"辨識地方傳說、祭儀、符號與禁忌。"},
+  "medicine":{"name":"醫術","attribute":"int","description":"診斷傷勢、辨識藥物與處理創傷。"},
+  "perception":{"name":"觀察","attribute":"ins","description":"察覺環境中的聲音、痕跡與異常。"},
+  "insight":{"name":"洞察","attribute":"ins","description":"判讀情緒、謊言與不尋常反應。"},
+  "occult":{"name":"異聞","attribute":"ins","description":"理解超自然現象並抵抗精神侵擾。"},
+  "persuasion":{"name":"說服","attribute":"cha","description":"以理據、談判或同理心影響他人。"},
+  "deception":{"name":"欺瞞","attribute":"cha","description":"隱瞞真相、偽裝意圖與編造說詞。"},
+  "survival":{"name":"求生","attribute":"ins","description":"追蹤、辨識環境危險與野外求生。"},
+  "melee":{"name":"近戰","attribute":"str","description":"使用刀劍、棍棒或徒手進行近身攻擊。"}
+}

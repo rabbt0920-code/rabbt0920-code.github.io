@@ -1,0 +1,30 @@
+{
+  "id": "yizhuang-shade",
+  "name": "停靈堂異影",
+  "map": {
+    "width": 8,
+    "height": 6,
+    "blocked_cells": ["3,1", "3,2", "4,2", "5,4"]
+  },
+  "player_start": {"x": 1, "y": 4},
+  "enemies": [
+    {
+      "id": "shade",
+      "name": "停靈堂異影",
+      "hp": 4,
+      "maxHp": 4,
+      "x": 6,
+      "y": 2,
+      "defense": 12,
+      "attack_bonus": 2,
+      "damage": "1d4",
+      "movement": 1,
+      "description": "在棺木之間忽隱忽現的人形黑影。"
+    }
+  ],
+  "rules": {
+    "player_move_per_turn": 1,
+    "enemy_reacts_after_player_action": true,
+    "critical_damage_bonus": 2
+  }
+}
