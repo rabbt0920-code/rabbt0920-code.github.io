@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="人生模擬器">
 <title>人生模擬器遊戲館</title>
-<meta name="description" content="人生模擬器一次玩：股海、修仙、魔法學院、武俠江湖、K-POP 偶像、台灣公務員、電競戰隊、盜墓探險、武俠門派、惡女小說、冤獄推理、冒險者、綠茶心機、地府判官，持續更新中。">
+<meta name="description" content="人生模擬器一次玩：股海、修仙、魔法學院、武俠江湖、K-POP 偶像、台灣公務員、電競戰隊、盜墓探險、武俠門派、惡女小說、冤獄推理、冒險者、綠茶心機、地府判官、萬花谷，持續更新中。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -324,7 +324,14 @@ const GAMES = [
     title:'判官模擬器', url:BASE+'判官模擬器.html',
     emoji:'⚖️', glyph:'判', tags:['奇幻','黑色幽默','職場'],
     desc:'陰間第五殿的夜班判官。一個個亡魂排隊等你發落，黑色幽默的地府職場生存記。',
-    cta:'開庭判案', theme:['#3a1608','#12121f','#ffa04d'], isNew:true
+    cta:'開庭判案', theme:['#3a1608','#12121f','#ffa04d']
+  },
+  {
+    title:'萬花奇聞錄', url:'wanhua-intro.html',
+    extra:[BASE+'萬花奇聞錄.html'],   // 遊戲本體網址（卡片先連到介紹頁，介紹頁再按「入谷」進遊戲）
+    emoji:'🌸', glyph:'谷', tags:['古風','武俠','養成'],
+    desc:'一入萬花谷，便是江湖人。執劍習武，撫琴弈棋，三載光陰皆在一念之間。',
+    cta:'入谷', theme:['#10312c','#2a1a2e','#f0b9b0'], isNew:true
   },
   // ↓ 新遊戲複製上面任一筆貼在這裡即可
 ];
@@ -460,7 +467,8 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       // 把遊戲清單交給 service worker 下載，讓遊戲也能離線玩
       reg.active && reg.active.postMessage({
         type: 'CACHE_GAMES',
-        urls: GAMES.map(g => new URL(g.url, location.href).href)
+        urls: GAMES.flatMap(g => [g.url, ...(g.extra || [])])
+                   .map(u => new URL(u, location.href).href)
                    .filter(u => u.startsWith(location.origin))
       });
     } catch (err) { /* 不支援時照常使用網頁版 */ }
