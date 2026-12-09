@@ -699,6 +699,10 @@ body.cgmode .endcg{display:none}
 .combat.c2 .cst .st-charge{background:rgba(192,57,43,.35);color:#ffb19c;animation:chargePulse .8s ease-in-out infinite}
 .combat.c2 .cst .st-stun{background:rgba(201,164,92,.25);color:#f0d28c}
 .combat.c2 .cst .st-dot{background:rgba(80,150,90,.3);color:#b8f0a4}
+.combat.c2 .cst .st-weak{background:rgba(70,110,170,.32);color:#b6d4ff}
+.combat.c2 .cst .st-ink{background:rgba(30,30,40,.55);color:#d8c9a0;letter-spacing:1px}
+.combat.c2 .cst .st-ink.full{color:#ffd77a;box-shadow:0 0 8px rgba(255,200,90,.6)}
+.combat.c2 .cst .st-regen{background:rgba(70,160,100,.3);color:#a8f0bf}
 .combat.c2 .cst .st-dodge{background:rgba(107,143,201,.3);color:#cfe4ff}
 .combat.c2 .cst .st-shield{background:rgba(150,120,200,.3);color:#e2d4ff}
 .combat.c2 .callies{display:flex;align-items:center;gap:6px;margin-top:6px}
@@ -777,7 +781,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.17.2</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.18.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1483,7 +1487,7 @@ const RUN_END = {end:true};
 const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
-  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','可以使用行囊裡的道具；體力歸零就是落敗。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；體力歸零就是落敗。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -2781,9 +2785,9 @@ const SK = {
   tiaoxi:{nm:'調息',slot:'heal',qi:0,d:'回氣血與內力'},
   chunni:{nm:'春泥護花',slot:'heal',qi:12,d:'兩次減傷護盾＋小回復'},
   changzhen:{nm:'長針',slot:'heal',qi:14,d:'大量回復氣血'},
-  kuaixue:{nm:'快雪時晴',slot:'xin',qi:20,d:'重創・傷害×2.1'},
-  yushi:{nm:'玉石俱焚',slot:'xin',qi:15,d:'損自身氣血，傷害×3'},
-  tizhen:{nm:'提針',slot:'xin',qi:16,d:'回復並清除持續傷害'},
+  kuaixue:{nm:'快雪時晴',slot:'xin',qi:20,d:'重創×2.1・耗盡墨意加成'},
+  yushi:{nm:'玉石俱焚',slot:'xin',qi:15,d:'損自身氣血，傷害×3・耗盡墨意'},
+  tizhen:{nm:'提針',slot:'xin',qi:16,d:'回復・內力+8・生息5回合'},
 };
 function defaultSlots(){ return {atk:'bifeng',ctl:'jiemai',move:'lingkong',heal:'tiaoxi',xin:null}; }
 
@@ -3046,7 +3050,8 @@ function combat0(foe, carry){
     me.max=me.hp; me.qmax=me.qi;
     if(carry){ if(carry.hp!=null) me.hp=Math.min(me.max,carry.hp); carry.max=me.max; }
     const f={...foe, max:foe.hp, dot:0};
-    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false;
+    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0;
+    const HJ=S.xinfa==='huajian', LJ=S.xinfa==='lijing';
     const stage=$('#stage'); const box=$('#box'), big=$('#scenebig');
     const gen=GEN; box.style.display='none'; big.style.opacity=0; stage.classList.add('fighting'); resetPair();
     $('#mapLayer').classList.add('hidden'); $('#stage').classList.remove('mapmode');
@@ -3065,8 +3070,8 @@ function combat0(foe, carry){
     const q=(sel)=>cv.querySelector(sel);
     const showSk=(nm)=>{ const e=q('.cskname'); e.textContent=nm; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
     const lunge=()=>{ const e=q('.cf-me'); e.classList.remove('lunge'); void e.offsetWidth; e.classList.add('lunge'); };
-    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(S.xinfa==='huajian'?1.3:1);
-    const healAmt=()=>(8+S.st.med*1.5+(S.school==='xinglin'?6:0))*(S.xinfa==='lijing'?1.5:1)*(master('med')?1.3:1);
+    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(HJ?1.15*(1+ink*0.06):1);
+    const healAmt=()=>(8+S.st.med*1.5+(S.school==='xinglin'?6:0))*(LJ?1.3:HJ?0.85:1)*(master('med')?1.3:1);
     let firstHit=master('go');
     const ATK_SK=['bifeng','yangming','shangyang','lancui','kuaixue','yushi'];
     const sl=Object.assign(defaultSlots(), S.slots||{});
@@ -3087,11 +3092,11 @@ function combat0(foe, carry){
       q('.cround').innerHTML=`第 ${Math.min(10,turn+1)} 回合<small>限十回合</small>`;
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
-      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:''].join('');
+      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:''].join('');
       q('.cbar-me .cnums').textContent=`氣血 ${Math.ceil(Math.max(0,me.hp))}/${me.max}　內力 ${me.qi}/${me.qmax}`;
       q('.hpm div').style.width=Math.max(0,me.hp/me.max*100)+'%';
       q('.qib div').style.width=Math.max(0,me.qi/me.qmax*100)+'%';
-      q('.cbar-me .cst').innerHTML=[(dodge||sure)?'<i class="st-dodge">閃避架勢</i>':'',me.shield?`<i class="st-shield">護盾 ${me.shield}</i>`:'',counter?'<i class="st-dodge">伺機反擊</i>':''].join('');
+      q('.cbar-me .cst').innerHTML=[(dodge||sure)?'<i class="st-dodge">閃避架勢</i>':'',me.shield?`<i class="st-shield">護盾 ${me.shield}</i>`:'',counter?'<i class="st-dodge">伺機反擊</i>':'',HJ?`<i class="st-ink${ink>=5?' full':''}">墨意 ${'◆'.repeat(ink)}${'◇'.repeat(5-ink)}</i>`:'',regen?`<i class="st-regen">生息 ${regen}</i>`:''].join('');
       q('.clog').innerHTML=logs.slice(-4).map((t,i,a)=>`<div class="cl${i===a.length-1?' new':''}">${t}</div>`).join('');
       const fs=cv.querySelectorAll('.fighter'); if(fs[0]){ fs[0].classList.toggle('charging',!!f.charge); fs[0].classList.toggle('stunned',!!stun); }
       if(pendSk){ const k=SKFX[pendSk]||'ink'; fxSk(['heal','ghost'].includes(k)?'me':'f',k); pendSk=null; }
@@ -3108,6 +3113,7 @@ function combat0(foe, carry){
       if(gen!==GEN) return;
       if(f.dot){ const d=Math.round(atk()*0.35); f.hp-=d; f.dot--; logs.push(`商陽指勁力發作，${f.nm}受了 ${d} 點傷。`); }
       if(f.hp<=0){ f.hp=0; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
+      if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(stun){ stun--; logs.push(`${f.nm}穴道受制，動彈不得。`); }
       else {
         const heavy=!!f.charge;
@@ -3118,10 +3124,11 @@ function combat0(foe, carry){
             logs.push(heavy?`${f.nm}重擊落空——你早已避開！`:`你輕身一閃，避開了${f.nm}的攻擊。`); fxq.push(['me','閃 避','miss']);
             if(counter){ const d=Math.round(atk()*0.8); f.hp-=d; logs.push(`太陰指！你借勢反擊，造成 ${d} 點傷害。`); }
           } else {
-            const d=hitMe(Math.round(f.atk*(heavy?1.9:(0.8+Math.random()*0.4))));
-            logs.push(heavy?`${f.nm}全力一擊！你受了 ${d} 點傷。`:`${f.nm}出手，你受了 ${d} 點傷。`);
+            const d=hitMe(Math.round(f.atk*(heavy?1.9:(0.8+Math.random()*0.4))*(weak?0.7:1)));
+            logs.push(heavy?`${f.nm}全力一擊！你受了 ${d} 點傷。`:`${f.nm}出手，你受了 ${d} 點傷${weak?'（截脈削弱）':''}。`);
+            if(heavy && HJ && ink){ const l=Math.min(ink,2); ink-=l; logs.push(`<span style="color:#e08a6a">重擊震散筆意，墨意 -${l}。</span>`); }
           }
-          counter=false;
+          counter=false; if(weak) weak--;
         }
       }
       turn++;
@@ -3181,21 +3188,23 @@ function combat0(foe, carry){
         case 'lancui': { const d=Math.round(atk()*(0.9+(1-f.hp/f.max)*1.2)*roll()); f.hp-=d; logs.push(`蘭摧玉折！造成 ${d} 點傷害。`); break; }
         case 'jiemai': case 'furong': case 'jueyin': {
           const mul=id==='jueyin'?0.5:0.6; const d=Math.round(atk()*mul); f.hp-=d;
+          const wasCharge=f.charge;
           if(id==='jueyin' && f.charge){ f.charge=false; logs.push(`厥陰指！打斷了${f.nm}的蓄勢（${d}傷）。`); }
-          const p=0.3+S.st.dx*0.05+(S.xinfa==='lijing'?0.1:0)+(id==='furong'?0.1:id==='jueyin'?-0.1:0);
-          if(chance(p)){ stun=id==='furong'?2:1; f.charge=false; logs.push(`${sk.nm}！你點中要穴（${d}傷），${f.nm}動彈不得。`); }
+          const p=0.3+S.st.dx*0.05+(LJ?0.1+(wasCharge?0.2:0):0)+(id==='furong'?0.1:id==='jueyin'?-0.1:0);
+          if((LJ && id==='jueyin' && wasCharge) || chance(p)){ stun=id==='furong'?2:1; f.charge=false; logs.push(`${sk.nm}！你點中要穴（${d}傷），${f.nm}動彈不得。`); if(LJ){ weak=3; logs.push(`<span style="color:#8fd19e">離經截脈：${f.nm}經脈受阻，三回合內出手減弱。</span>`); } }
           else if(!(id==='jueyin')) logs.push(`你點向要穴，被對方避過，只造成 ${d} 點傷害。`);
           break; }
         case 'lingkong': dodge=clamp(0.4+S.st.sh*0.03+S.st.qg*0.04,0,0.9); logs.push(`你提氣凌空，準備閃避（${Math.round(dodge*100)}%）。`); break;
         case 'xinglou': sure=true; logs.push('星樓月影！你的身形化作一道虛影。'); break;
         case 'taiyin': dodge=clamp(0.35+S.st.sh*0.03+S.st.qg*0.04,0,0.85); counter=true; logs.push(`太陰指起手，伺機反擊（閃避 ${Math.round(dodge*100)}%）。`); break;
-        case 'tiaoxi': { const h=Math.round(healAmt()); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+10); logs.push(`你運起養心訣調息，回復 ${h} 點氣血。`); break; }
-        case 'chunni': { const h=Math.round(healAmt()*0.5); me.hp=Math.min(me.max,me.hp+h); me.shield=2; logs.push(`春泥護花！回復 ${h} 點氣血，周身護起一層真氣。`); break; }
-        case 'changzhen': { const h=Math.round(healAmt()*2); me.hp=Math.min(me.max,me.hp+h); logs.push(`長針！回復 ${h} 點氣血。`); break; }
-        case 'kuaixue': { const d=Math.round(atk()*2.1); f.hp-=d; logs.push(`快雪時晴！筆走龍蛇，造成 ${d} 點傷害。`); break; }
-        case 'yushi': { const c=Math.round(me.max*0.15); me.hp-=c; const d=Math.round(atk()*3); f.hp-=d; logs.push(`玉石俱焚！你損耗 ${c} 點氣血，造成 ${d} 點傷害。`); if(me.hp<=0) me.hp=1; break; }
-        case 'tizhen': { const h=Math.round(healAmt()*1.2); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+8); logs.push(`提針！回復 ${h} 點氣血，經脈為之一清。`); break; }
+        case 'tiaoxi': { const h=Math.round(healAmt()); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+10); logs.push(`你運起養心訣調息，回復 ${h} 點氣血。`); if(LJ) regen=Math.max(regen,3); break; }
+        case 'chunni': { const h=Math.round(healAmt()*0.5); me.hp=Math.min(me.max,me.hp+h); me.shield=2; logs.push(`春泥護花！回復 ${h} 點氣血，周身護起一層真氣。`); if(LJ) regen=Math.max(regen,3); break; }
+        case 'changzhen': { const h=Math.round(healAmt()*2); me.hp=Math.min(me.max,me.hp+h); logs.push(`長針！回復 ${h} 點氣血。`); if(LJ) regen=Math.max(regen,3); break; }
+        case 'kuaixue': { const n=ink; const d=Math.round(atk()*(2.1+n*0.25)); f.hp-=d; ink=0; logs.push(`快雪時晴！${n?`${n} 層墨意傾瀉而出，`:''}筆走龍蛇，造成 ${d} 點傷害。`); break; }
+        case 'yushi': { const n=ink; const c=Math.round(me.max*0.15); me.hp-=c; const d=Math.round(atk()*(3+n*0.3)); f.hp-=d; ink=0; logs.push(`玉石俱焚！你損耗 ${c} 點氣血，造成 ${d} 點傷害。`); if(me.hp<=0) me.hp=1; break; }
+        case 'tizhen': { const h=Math.round(healAmt()*1.2); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+8); regen=5; logs.push(`提針！回復 ${h} 點氣血，生息綿延五回合。`); break; }
       }
+      if(HJ && ATK_SK.includes(id) && id!=='kuaixue' && id!=='yushi'){ const was=ink; ink=Math.min(5,ink+1); if(ink===5 && was<5) logs.push('<span style="color:#c9a45c">墨意已滿！快雪時晴可一筆傾盡。</span>'); }
       if(ATK_SK.includes(id)){
         if(firstHit){ const fh0=f._lastHp; if(fh0!=null && f.hp<fh0){ const bonus=Math.round((fh0-f.hp)*.5); f.hp-=bonus; logs.push(`棋・先手：多造成 ${bonus} 點傷害。`); } firstHit=false; }
         if(master('cal') && !stun && f.hp>0 && chance(.2)){ stun=1; f.charge=false; logs.push(`書・筆法：筆鋒帶穴，${f.nm}一時動彈不得。`); }
@@ -3301,7 +3310,7 @@ const MAIN2 = {
   1: async()=>{
     await say([['n','天寶十三載，正月。'],['n','長安傳來消息：安祿山入京朝見，聖人賜宴華清宮，恩寵無以復加。'],['me',V({world:'入京朝見……可他手裡的兵，一個也沒交回去。',def:'（恩寵無以復加……聽起來，不像好事。）'})],['df','你們入谷一年了。萬花武學，到了該分路的時候。'],['df','花間遊，以筆為鋒，能傷人；離經易道，以針為引，能救人。']]);
     const rec = S.school==='xinglin'?'（孫思邈希望你選離經易道）':'';
-    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・解鎖「快雪時晴」'}),opt('「弟子選離經易道。」',{note:'療傷・調息與截脈強化'})]);
+    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・出招累積墨意，快雪時晴一筆爆發'}),opt('「弟子選離經易道。」',{note:'療傷・調息附帶生息回血，點穴可截脈削弱敵人'})]);
     if(c===0){ S.xinfa='huajian'; await say([['me',V({kind:'能傷人的筆，也能護人。',shrewd:'眼看亂世就要來了，總得有把真正派得上用場的刀。',def:'弟子想學一身能護住身邊人的本事。'})],['df','筆可殺人，也可寫字。記住你為什麼拿筆。']]); gain({dx:2,ng:1}); }
     else { S.xinfa='lijing'; await say([['me',V({doctor:'弟子自幼學醫，想把這條路好好走下去。',kind:'我想學的，是能救人的武功。',def:'能救人的本事，總比殺人的本事好。'})],['df','醫者救人，也要先救得了自己。']]); gain({med:2,ng:1}); }
     log(`修習心法：${XINFA[S.xinfa]}。`);
