@@ -792,7 +792,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.24.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.24.1</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1156,7 +1156,7 @@ function applyBg(){
 /* =========================================================
    人物立繪（img/*.webp；找不到圖時自動退回向量剪影）
    ========================================================= */
-const IMG_SET = new Set(['cg_love_shen','cg_love_wen','cg_love_wei','cg_love_bai','cg_love_jiang','cb_shuangren','cb_wuboss','cb_langya','cb_langya_soldier','cb_langya_vanguard','cb_ronin','cb_wu_assassin','df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
+const IMG_SET = new Set(['cb_jiang','cb_wei','cg_love_shen','cg_love_wen','cg_love_wei','cg_love_bai','cg_love_jiang','cb_shuangren','cb_wuboss','cb_langya','cb_langya_soldier','cb_langya_vanguard','cb_ronin','cb_wu_assassin','df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
   'shen_smile','shen_worry','shen_blush','shen_resolute','wen_smile','wen_startled','wen_sad','wen_cold','wei_cold','wei_smile','wei_angry','wei_tired',
   'bai_laugh','bai_pout','bai_cry','bai_secret','jiang_smile','jiang_yawn','jiang_grief','jiang_cold','shuangren_angry','wuboss_angry','langya_angry']);
 /* 表情：台詞可寫 ['shen:smile', '…']；未指定時依台詞內容自動判斷 */
@@ -3092,6 +3092,7 @@ function bagView(){
 /* ---------- 戰鬥（簡單回合制・五欄招式＋物品） ---------- */
 /* 敵人戰鬥用全身圖（朝左、面向主角）；沒有就退回一般立繪 */
 function cbKey(f){
+  if(f.id==='jiang'||f.id==='wei') return IMG_SET.has('cb_'+f.id)?'cb_'+f.id:null;   // 同門切磋
   if(f.id!=='npc') return null;
   const n=f.nm||'';
   const k=/霜刃/.test(n)?'cb_shuangren':/武長風/.test(n)?'cb_wuboss':/赫連拔/.test(n)?'cb_langya':/先鋒/.test(n)?'cb_langya_vanguard':/狼牙|斥候/.test(n)?'cb_langya_soldier':/東瀛/.test(n)?'cb_ronin':/武氏/.test(n)?'cb_wu_assassin':null;
