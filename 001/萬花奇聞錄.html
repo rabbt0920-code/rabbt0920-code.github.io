@@ -792,7 +792,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.22.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.24.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1139,7 +1139,7 @@ const EV_BG = {
   '2-1':'zhaixing','2-2':'zhaixing','2-3':'xianji','2-4':'yaofang','2-5':'dizi','2-6':'yaofang','2-7':'qingzhou:n','2-8':'yaofang:n','2-9':'gukou','2-10':'lianwu','2-11':'zhaixing:n','2-12':'zhaixing:n',
   '3-1':'zhaixing','3-2':'lianwu','3-3':'dizi','3-4':'sanxing','3-5':'lianwu','3-6':'zhaixing','3-7':'huashi','3-8':'gukou','3-9':'lianwu:n','3-10':'zhaixing','3-11':'gukou:n','3-12':'gukou:w',
 };
-const AWAY_BG = new Set(['xishi','pingkang','yanta','taiyi','tianchi','yaogu','niaobugui','yanbing','chengtou','liangcang','inn_ca','inn_cb','inn_tb','inn_py']);
+const AWAY_BG = new Set(['xishi','pingkang','yanta','taiyi','tianchi','yaogu','niaobugui','yanbing','chengtou','chengwai','liangcang','inn_ca','inn_cb','inn_tb','inn_py']);
 const INN_BG = {changan:'inn_ca',changbai:'inn_cb',taibai:'inn_tb',pingyuan:'inn_py'};
 const actBg = k => setBg(isAway()?INN_BG[curLoc()]:k);
 const VISIT_BG = {shen:'cangjing',wen:'huashi',wei:'lianwu',bai:'yaofang',jiang:'luoxing'};
@@ -1156,7 +1156,7 @@ function applyBg(){
 /* =========================================================
    人物立繪（img/*.webp；找不到圖時自動退回向量剪影）
    ========================================================= */
-const IMG_SET = new Set(['df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
+const IMG_SET = new Set(['cg_love_shen','cg_love_wen','cg_love_wei','cg_love_bai','cg_love_jiang','cb_shuangren','cb_wuboss','cb_langya','cb_langya_soldier','cb_langya_vanguard','cb_ronin','cb_wu_assassin','df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
   'shen_smile','shen_worry','shen_blush','shen_resolute','wen_smile','wen_startled','wen_sad','wen_cold','wei_cold','wei_smile','wei_angry','wei_tired',
   'bai_laugh','bai_pout','bai_cry','bai_secret','jiang_smile','jiang_yawn','jiang_grief','jiang_cold','shuangren_angry','wuboss_angry','langya_angry']);
 /* 表情：台詞可寫 ['shen:smile', '…']；未指定時依台詞內容自動判斷 */
@@ -1488,7 +1488,7 @@ function mateHere(id){
   if(awayPeriod() && (inChangan() ? !['shen','wen'].includes(id) : ['shen','wen'].includes(id))) return false;
   if(S.year===3){
     if(isAway()) return id===TRIPS[S.trip].with;
-    if(S.flags.shenGone && S.month>=9 && id==='shen') return false;
+    if(S.flags.shenGone && S.month>=8 && id==='shen') return false;   // 八月月初出發後就不在谷中
     if(S.flags.baiStay && S.month>=5 && id==='bai') return false;
     if(S.month===7 && !S.trips.includes('taibai') && id==='wen') return false;
   }
@@ -1535,7 +1535,7 @@ function legacyPts(m){
 const CG_SET=new Set(['guard','army','pingyuan','lingxue','yaozong','wugou','luoxing','master','office','north','expel']);
 function viewCG(id){
   const w=document.createElement('div'); w.className='cgview';
-  w.innerHTML=`<img src="img/cg_${id}.webp" alt="" onerror="this.style.visibility='hidden'"><div class="cgcap">${ENDINGS[id]?ENDINGS[id].nm:''}<small>點擊關閉</small></div>`;
+  w.innerHTML=`<img src="img/cg_${id}.webp" alt="" onerror="this.style.visibility='hidden'"><div class="cgcap">${ENDINGS[id]?ENDINGS[id].nm:id.startsWith('love_')?`與${CH[id.slice(5)].nm}・相許`:''}<small>點擊關閉</small></div>`;
   w.onclick=()=>w.remove(); document.body.appendChild(w);
 }
 async function endRun(kind, id, extra=''){
@@ -1628,6 +1628,7 @@ async function monthStart(){
 async function monthEnd(){
   // 體力
   if(S.hp<10){
+    setBg('dizi');
     if(S.flags.sickWarn){
       await say([['n','你又一次倒下了。這一次，眼前的黑暗來得特別快。']]);
       const r=await destiny({title:'撐住',desc:'再倒下去，可能就醒不過來了。',dc:55,key:true,mods:[stMod('gen',4),stMod('xin',2)]});
@@ -1639,6 +1640,7 @@ async function monthEnd(){
       gain({hp:35,mood:-10,contrib:-3});
     }
   } else if(S.hp<25){
+    setBg('dizi');
     await say([['n','連日操勞，你終於撐不住，發起高熱，在床上躺了好幾天。']]);
     gain({hp:30,mood:-10,contrib:-3});
     const v=pick(presentMates().filter(id=>(S.aff[id]||0)>=20));
@@ -1646,6 +1648,7 @@ async function monthEnd(){
   } else if(S.hp>=60) S.flags.sickWarn=0;
   // 心境
   if(S.mood<20){
+    setBg('dizi:n');
     if(S.flags.mojoWarn){
       await say([['n','心魔又來了。這一次，它在你耳邊說話。'],['n','你看見經脈裡的真氣，像一群受驚的鳥，四處亂撞。']]);
       const r=await destiny({title:'穩住心脈',desc:'走火入魔，只在一念之間。',dc:60,key:true,mods:[stMod('xin',4),stMod('ng',3)]});
@@ -1682,6 +1685,7 @@ async function seasonExam(){
   const a=SCHOOLS[S.school].art;
   if(S.year===3 && S.month===12) return;
   const away = isAway();
+  setBg('sanxing');
   await line('n', away?`${nm}之期到了。你人在${LOC_NM[curLoc()]}，只能以書信交卷，託人送回谷中。`:`${nm}之期到了。考場設在三星望月下，師長們一字排開。`);
   let r;
   if(S.month===3) r=await destiny({title:`${nm}・本門${L[a]}`,desc:'考校本門技藝。',dc,mods:[stMod(a,4),stMod('wu',2)]});
@@ -2038,7 +2042,7 @@ async function jealousyCheck(){
     const vx=recent.filter(v=>v.c===x).length;
     const vo=recent.filter(v=>v.c!==x && rom.includes(v.c)).length;
     if(vo>=3 && vx===0 && (S.jealous[x]||-9) < absM()-3){
-      S.jealous[x]=absM(); log(`${CH[x].nm}似乎吃醋了。`);
+      S.jealous[x]=absM(); log(`${CH[x].nm}似乎吃醋了。`); setBg(VISIT_BG[x]);
       await JEAL[x](); return;
     }
   }
@@ -2102,12 +2106,14 @@ const RANDOM = [
       jiang:[['jiang','你這屋裡比我那兒暖和，借我坐一會兒。'],['me','師兄已經躺下了。'],['jiang','嗯。借躺一下。']]}[id];
     await say(L2); gain({aff:{[id]:3}}); },
 ];
+// 每個突發事件對應的場景（順序同 RANDOM）
+const RANDOM_BG=['sanxing','cangjing','dizi','qingzhou','cangjing','dizi','qingzhou','sanxing','dizi:n','dizi','luoxing','dizi'];
 async function randomEvent(){
   // 重複的事件越來越難抽到
   S.evc=S.evc||{}; const w=RANDOM.map((_,i)=>Math.pow(DAILY_DECAY,S.evc['r'+i]||0));
   let r=Math.random()*w.reduce((a,b)=>a+b,0), i=0; for(;i<w.length-1;i++){ r-=w[i]; if(r<=0) break; }
   if(!chance(Math.max(.25,w[i]))) return;
-  S.evc['r'+i]=(S.evc['r'+i]||0)+1; await RANDOM[i]();
+  S.evc['r'+i]=(S.evc['r'+i]||0)+1; setBg(RANDOM_BG[i]||'sanxing'); await RANDOM[i]();
 }
 
 /* =========================================================
@@ -2330,6 +2336,7 @@ const MAIN = {
    臘月終章：萬花大宴＋考核＋守歲
    ========================================================= */
 async function finale(){
+  setBg('zhaixing:n');
   await say([
     ['n','臘月三十，萬花大宴。'],
     ['n','摘星樓下燈火通明，七聖難得齊聚，連遠在平原的書聖也託人送來一幅字。'],
@@ -2340,7 +2347,7 @@ async function finale(){
   if(c===0) await say([['me','敬萬花。'],['n','滿座舉杯。谷主看了你一眼，微微頷首。']]);
   else if(c===1) await say([['me','谷主方才那番話……是什麼意思？'],['jiang','意思嘛……就是該喝酒了。'],['n','江閒把一杯酒塞進你手裡。他的眼睛，卻一直看著北方。']]);
   else { await say([['n','滿座一靜。'],['df','……好。萬花有你這樣的弟子，是萬花的福氣。'],['df','坐下吧。今夜，先喝酒。']]); gain({contrib:5,nature:3},true); }
-  await line('df','不說這些。今夜，喝酒。');
+  if(c===0) await line('df','不說這些。今夜，喝酒。');
   // 守歲
   await festival('子時將至，你想與誰一起守歲？',{
     shen:[['shen','又一年了。……明年，也要一起守歲。'],['me','明年、後年，我們都一起過。'],['n','他說得很輕，像怕驚動什麼。']],
@@ -2772,6 +2779,8 @@ function showBook(){
   const E=Object.entries(ENDINGS), D=Object.entries(DEATHS);
   $('#overCard').innerHTML=`<h2>花 名 冊</h2><div class="t2">結局圖鑑 ${Object.keys(m.endings).length} / ${E.length}</div>
     <div class="book">${E.map(([k,e])=>m.endings[k]?`<div class="bk on${CG_SET.has(k)?' hascg':''}" ${CG_SET.has(k)?`onclick="viewCG('${k}')"`:''}>${CG_SET.has(k)?`<img class="bkcg" src="img/cg_${k}.webp" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>${e.final?'終章・':''}${e.tip||''}${m.runs?`<br><em>路線：</em>${e.hint}`:'<br><em>完成一輪後顯示詳細路線</em>'}</small></div>`).join('')}</div>
+    <h2 style="margin-top:22px">相 許</h2><div class="t2">互許終生 ${Object.keys(m.love||{}).length} / 5</div>
+    <div class="book">${['shen','wen','wei','bai','jiang'].map(k=>(m.love||{})[k]?`<div class="bk on hascg" onclick="viewCG('love_${k}')"><img class="bkcg" src="img/cg_love_${k}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${CH[k].nm}</b><small>${CH[k].t||''}</small></div>`:`<div class="bk"><b>？？？</b><small>與${CH[k].nm}互許終生</small></div>`).join('')}</div>
     <h2 style="margin-top:22px">風 雨 錄</h2><div class="t2">死法收集 ${Object.keys(m.deaths).length} / ${D.length}</div>
     <div class="book">${D.map(([k,e])=>m.deaths[k]?`<div class="bk on dead"><b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>提示：${e.hint}</small></div>`).join('')}</div>
     <p class="hint" style="text-align:center">已完成 ${m.runs} 輪・抵達終章 ${m.clear||0} 次・周目繼承點數 +${legacyPts(m)}</p>
@@ -3081,6 +3090,13 @@ function bagView(){
 }
 
 /* ---------- 戰鬥（簡單回合制・五欄招式＋物品） ---------- */
+/* 敵人戰鬥用全身圖（朝左、面向主角）；沒有就退回一般立繪 */
+function cbKey(f){
+  if(f.id!=='npc') return null;
+  const n=f.nm||'';
+  const k=/霜刃/.test(n)?'cb_shuangren':/武長風/.test(n)?'cb_wuboss':/赫連拔/.test(n)?'cb_langya':/先鋒/.test(n)?'cb_langya_vanguard':/狼牙|斥候/.test(n)?'cb_langya_soldier':/東瀛/.test(n)?'cb_ronin':/武氏/.test(n)?'cb_wu_assassin':null;
+  return k && IMG_SET.has(k) ? k : null;
+}
 function combat(foe, carry){ return showTip('combat').then(()=>combat0(foe,carry)); }
 function combat0(foe, carry){
   return new Promise(resolve=>{
@@ -3101,7 +3117,7 @@ function combat0(foe, carry){
     const meBack='me_'+(S.gender==='f'?'f':'m')+'_back';
     const allies=(carry&&carry.allies)||[];
     cv.innerHTML=`<div class="cvign"></div>
-      <div class="fighter cf-foe${FACE_R.has(portraitKey(f.id,f.nm).replace(/_(dark|serious|cold|angry)$/,''))?' flip':''}"><div class="cshadow"></div>${portrait(f.id,f.nm,f.mood)}</div>
+      <div class="fighter cf-foe${cbKey(f)?' cbimg':FACE_R.has(portraitKey(f.id,f.nm).replace(/_(dark|serious|cold|angry)$/,''))?' flip':''}"><div class="cshadow"></div>${cbKey(f)?`<span class="ptw"><img class="pt" src="img/${cbKey(f)}.webp" alt="" onerror="this.style.display='none'"></span>`:portrait(f.id,f.nm,f.mood)}</div>
       <div class="fighter cf-me"><span class="ptw"><img class="pt" src="img/${meBack}.webp" alt="" onerror="this.onerror=null;this.src='img/me_${S.gender==='f'?'f':'m'}.webp'"></span></div>
       <div class="cround"></div>
       <div class="cbar cbar-foe"><div class="cbn"><b>${f.nm}</b><span class="cnums"></span></div><div class="hpb hpf"><div></div></div><div class="cst"></div>
@@ -3369,7 +3385,8 @@ async function confessCheck(id){
   S.flags['conf_'+id]=1;
   if(r.ok){
     S.partner=id;
-    await say(CONFESS_YES[id]);
+    if(IMG_SET.has('cg_love_'+id)){ await cgScene('cg_love_'+id, CONFESS_YES[id]); const m=loadMeta(); m.love=m.love||{}; m.love[id]=1; saveMeta(m); }
+    else await say(CONFESS_YES[id]);
     gain({aff:{[id]:10},mood:20});
     log(`與${CH[id].nm}相許。`);
     const others=S.met.filter(x=>x!==id && CH[x] && canRom(x) && S.aff[x]>=60);
@@ -3613,6 +3630,7 @@ const MAIN2 = {
 
 /* ---------- 第二年終章 ---------- */
 async function finale2(){
+  setBg('zhaixing:n');
   await say([
     ['n','天寶十三載，臘月三十，萬花大宴。'],
     ['n','書聖今年沒有送字來，只捎來一句話：「平原城已固。」'],
@@ -3855,9 +3873,13 @@ const MAIN3 = {
   },
   10: async()=>{
     if(curLoc()==='pingyuan'){
+      setBg('chengtou');
       await say([['n','十月，一隊范陽來的斥候摸到平原城下。'],['yan','去吧。讓他們知道，平原還有人守著。'],['me','弟子領命。']]);
+      setBg('chengwai');
+      await say([['n','城門開了一道縫。你獨自出城，踩著被馬蹄翻爛的荒地，迎向那隊斥候。']]);
       const r=await combat({id:'npc',nm:'狼牙斥候',hp:100,atk:12});
       if(r==='win'){ await line('n','斥候狼狽退走。城頭的士兵為你喝采。'); gain({contrib:10,gen:1}); } else { await line('n','你負傷退回城內，書聖親自替你上藥。'); gain({hp:-20}); }
+      setBg('chengtou');
       await say([['yan','回去吧。萬花需要你。'],['n','書聖把一幅字交給你，是新寫的「守正」。墨跡未乾。'],['yan','替我告訴知白——這兩個字，我是寫給他的，也是寫給你的。'],['me','弟子一定帶到。']]);
       S.flags.yanScroll=1; gain({cal:2,xin:1}); return;
     }
@@ -4954,7 +4976,8 @@ const DAILY=[
   {id:'w_snake',on:/^work:herb/,w:2,cond:()=>!isAway(),run:async()=>{
     await line('n','草叢裡竄出一條青蛇，在你手背上咬了一口。');
     if(S.st.med>=10){ await say([['me','是青竹絲，毒性不算深。'],['n','你立刻割開傷口擠出毒血，嚼了幾片葉子敷上。']]); gain({hp:-4,med:1}); }
-    else { await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['bai','{sr}！你怎麼又弄成這樣啦？別動，我來幫你！']]); gain({hp:-14,mood:-4}); } }},
+    else if(here('bai')){ await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['bai','{sr}！你怎麼又弄成這樣啦？別動，我來幫你！']]); gain({hp:-14,mood:-4}); }
+    else { await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['sun','……又是你。手伸出來。'],['n','孫思邈一針下去，你痛得眼淚都出來了。']]); gain({hp:-14,mood:-4}); } }},
   {id:'w_scroll',on:/^work:copy/,w:3,cond:()=>true,run:async()=>{
     const a=pick(['qin','go','pai','med']);
     await line('n',`抄書時，你在一疊舊稿裡翻到半卷${{qin:'琴譜',go:'棋譜',pai:'畫論',med:'古方'}[a]}，忍不住多讀了幾遍。`);
