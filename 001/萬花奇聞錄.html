@@ -793,7 +793,9 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.26.2</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
+  <div class="ver"><span id="verNo">v1.0.0 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
 <!-- 捏人 -->
@@ -873,6 +875,135 @@ body.cgmode .endcg{display:none}
 <div id="toast"></div>
 <div id="over" class="hidden"><div class="card" id="overCard"></div></div>
 
+<!-- Firebase 雲端存檔（選用）：填入 FIREBASE_CONFIG 後啟用；未填時遊戲完全照舊，本機存檔不受影響 -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+/* ★★★ 在此填入你的 Firebase 網頁設定（Firebase 控制台 → 專案設定 → 你的應用程式 → 網頁應用程式）★★★
+   這些值是公開的網頁識別碼（不是密碼），本來就是要嵌在網頁裡的。真正的安全靠 Firestore 安全規則把關。 */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyArGzSkYlPlkk1nc4Ml1NUKdXv1LUxShN4",
+  authDomain: "wanhuastory.firebaseapp.com",
+  projectId: "wanhuastory",
+  storageBucket: "wanhuastory.firebasestorage.app",
+  messagingSenderId: "303475186498",
+  appId: "1:303475186498:web:a8092b6766dada073786db",
+  measurementId: "G-5SFFEHM6VZ"
+};
+const SAVE_KEY = 'wanhua_rumen_v03';
+const META_KEY = 'wanhua_rumen_meta';
+const FS_KEY = 'wanhua_ui_fs';
+const SLOT_KEYS = ['auto', 1, 2, 3, 4];
+
+let app = null, auth = null, db = null;
+const CONFIGURED = !!(FIREBASE_CONFIG.apiKey && !String(FIREBASE_CONFIG.apiKey).includes('請填入'));
+try {
+  if (CONFIGURED) { app = initializeApp(FIREBASE_CONFIG); auth = getAuth(app); db = getFirestore(app); }
+} catch (e) { console.warn('[雲端存檔] Firebase 初始化失敗', e); }
+
+function buildPack() {
+  const pack = { app: 'wanhua', ver: 1, at: Date.now(), slots: {}, meta: null, fs: null };
+  SLOT_KEYS.forEach(k => { try { const t = localStorage.getItem(k === 'auto' ? SAVE_KEY : SAVE_KEY + '_s' + k); if (t) pack.slots[k] = JSON.parse(t); } catch (e) {} });
+  try { pack.meta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (e) {}
+  try { pack.fs = JSON.parse(localStorage.getItem(FS_KEY) || 'null'); } catch (e) {}
+  try { if (typeof S !== 'undefined' && S && typeof busy !== 'undefined' && !busy) pack.slots.auto = JSON.parse(JSON.stringify(S)); } catch (e) {}
+  return pack;
+}
+function applyPack(p) {
+  if (!p || p.app !== 'wanhua' || typeof p.slots !== 'object') throw new Error('bad pack');
+  const ks = Object.keys(p.slots).filter(k => ['auto', '1', '2', '3', '4'].includes(String(k)) && p.slots[k] && typeof p.slots[k] === 'object' && p.slots[k].year >= 1 && p.slots[k].month >= 1);
+  if (!ks.length && !p.meta) throw new Error('empty pack');
+  ks.forEach(k => { const o = (typeof migrate === 'function') ? migrate(p.slots[k]) : p.slots[k]; localStorage.setItem(k === 'auto' ? SAVE_KEY : SAVE_KEY + '_s' + k, JSON.stringify(o)); });
+  if (p.meta && typeof p.meta === 'object') localStorage.setItem(META_KEY, JSON.stringify(p.meta));
+  if (p.fs != null) localStorage.setItem(FS_KEY, JSON.stringify(p.fs));
+  return ks.length;
+}
+function errMsg(e) {
+  const m = {
+    'auth/invalid-credential': '帳號或密碼不正確',
+    'auth/user-not-found': '沒有這個帳號，請先註冊',
+    'auth/wrong-password': '密碼不正確',
+    'auth/email-already-in-use': '這個信箱已經註冊過了，請直接登入',
+    'auth/weak-password': '密碼至少要 6 個字',
+    'auth/invalid-email': '信箱格式不正確',
+    'auth/network-request-failed': '網路連不上，請檢查連線後再試',
+    'auth/popup-closed-by-user': '登入視窗被關掉了',
+    'auth/unauthorized-domain': '這個網址還沒加入 Firebase 授權網域（控制台 → Authentication → Settings → Authorized domains，加入你的 GitHub Pages 網域）',
+    'auth/operation-not-allowed': '這個登入方式還沒在 Firebase 控制台開啟',
+    'permission-denied': '沒有寫入權限，請檢查 Firestore 安全規則',
+    'unavailable': '雲端服務暫時連不上，請稍後再試'
+  };
+  return (e && m[e.code]) || (e && e.message) || '發生未知錯誤';
+}
+
+const CloudSave = {
+  ready: CONFIGURED && !!db,
+  user: null,
+  lastSync: 0,
+  _timer: null,
+  queueUpload() {
+    if (!this.ready || !this.user || !db) return;
+    clearTimeout(this._timer);
+    this._timer = setTimeout(() => this.uploadNow(true), 5000);
+  },
+  async uploadNow(silent) {
+    if (!this.ready || !this.user) { if (!silent && window.toast) toast('請先登入雲端帳號'); return false; }
+    try {
+      const pack = buildPack();
+      if (!Object.keys(pack.slots).length && !pack.meta) { if (!silent && window.toast) toast('沒有可上傳的存檔'); return false; }
+      await setDoc(doc(db, 'saves', this.user.uid), Object.assign({}, pack, { updatedAt: serverTimestamp() }));
+      this.lastSync = Date.now();
+      if (!silent && window.toast) toast('已上傳雲端存檔');
+      if (window.refreshCloudUI) refreshCloudUI();
+      return true;
+    } catch (e) { console.warn('[雲端存檔] 上傳失敗', e); if (!silent && window.toast) toast('上傳失敗：' + errMsg(e)); return false; }
+  },
+  async downloadNow() {
+    if (!this.ready || !this.user) { if (window.toast) toast('請先登入雲端帳號'); return false; }
+    try {
+      const snap = await getDoc(doc(db, 'saves', this.user.uid));
+      if (!snap.exists()) { if (window.toast) toast('雲端還沒有存檔'); return false; }
+      const p = snap.data();
+      const n = applyPack(p);
+      this.lastSync = Date.now();
+      if (window.refreshTitle) refreshTitle();
+      if (window.refreshSheet) refreshSheet();
+      if (window.toast) toast('已下載雲端存檔（' + n + ' 個欄位）');
+      if (window.refreshCloudUI) refreshCloudUI();
+      return true;
+    } catch (e) { console.warn('[雲端存檔] 下載失敗', e); if (window.toast) toast('下載失敗：' + errMsg(e)); return false; }
+  },
+  async getCloudInfo() {
+    if (!this.ready || !this.user) return null;
+    try {
+      const snap = await getDoc(doc(db, 'saves', this.user.uid));
+      if (!snap.exists()) return null;
+      const d = snap.data();
+      return { at: d.at || (d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : 0), slots: d.slots ? Object.keys(d.slots).length : 0 };
+    } catch (e) { return null; }
+  },
+  async signUp(email, pw) {
+    try { await createUserWithEmailAndPassword(auth, email, pw); return { ok: true }; }
+    catch (e) { return { ok: false, msg: errMsg(e) }; }
+  },
+  async signIn(email, pw) {
+    try { await signInWithEmailAndPassword(auth, email, pw); return { ok: true }; }
+    catch (e) { return { ok: false, msg: errMsg(e) }; }
+  },
+  async signInGoogle() {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); return { ok: true }; }
+    catch (e) { return { ok: false, msg: errMsg(e) }; }
+  },
+  async signOut() { try { await signOut(auth); } catch (e) {} }
+};
+window.CloudSave = CloudSave;
+if (auth) onAuthStateChanged(auth, (u) => {
+  CloudSave.user = u ? { uid: u.uid, email: u.email || 'Google 帳號' } : null;
+  if (window.refreshCloudUI) refreshCloudUI();
+});
+</script>
 <script>
 
 'use strict';
@@ -2563,7 +2694,7 @@ function refreshSheet(){
   if(curTab==='mate') h=mateView();
   if(curTab==='bag') h=bagView();
   if(curTab==='log') h=`<div class="ltabs"><button class="${logView!=='fate'?'on':''}" onclick="logView='log';refreshSheet()">行事紀錄</button><button class="${logView==='fate'?'on':''}" onclick="logView='fate';refreshSheet()">命途</button></div>`+(logView==='fate'?fatePanel():`<div class="logbox big">${S.log.map(l=>{const [m,t]=l.split('｜');return `<div><em>${m}</em>${t}</div>`}).join('')||'尚無紀錄'}</div>`);
-  if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
+  if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="showCloudDialog()">雲端存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
   if(curTab==='backlog') h=`<div class="backlog">${BACKLOG.slice().reverse().map(([w,t])=>`<div>${w?`<b>${w}</b>`:''}<span class="${w?'':'n'}">${t}</span></div>`).join('')||'<p class="hint">尚無對話。</p>'}</div>`;
   if(curTab==='save'||curTab==='load') h=slotView(curTab);
   b.innerHTML=h; bindPanel(b); bindFs(b,()=>{ refreshSheet(); if(S&&!busy) render(); }); bindAud(b);
@@ -2576,14 +2707,14 @@ function slotView(mode){
   const row=(k,nm)=>{ const o=slotInfo(k); const d=o?`${o.name}・${YEARS[o.year]} ${MONTHS[o.month]}${o.half?'下':'上'}・${o.school?SCHOOLS[o.school].nm:'待拜師'}`:'（空）';
     const can = mode==='save' ? k!=='auto' : !!o;
     return `<div class="slot"><div>${nm}<small>${d}${o&&o._at?'・'+new Date(o._at).toLocaleString('zh-TW',{hour12:false}):''}</small></div><button class="back" data-slot="${k}" ${can?'':'disabled'}>${mode==='save'?'存入':'讀取'}</button></div>`; };
-  return `<div class="slots">${row('auto','自動存檔')}${row(1,'存檔一')}${row(2,'存檔二')}${row(3,'存檔三')}</div>
+  return `<div class="slots">${row('auto','自動存檔')}${row(1,'存檔一')}${row(2,'存檔二')}${row(3,'存檔三')}${row(4,'存檔四')}</div>
     <div class="slot" style="margin-top:10px"><div>備份<small>匯出成檔案，換瀏覽器或清除資料前請先備份</small></div><span style="display:flex;gap:8px"><button class="back" onclick="exportSave()">匯出</button><button class="back" onclick="importSave()">匯入</button></span></div>
     <p class="hint">${busy&&mode==='save'?'目前在劇情中：會存下這段劇情開始前的狀態，讀檔後從那裡重新來過。':'自動存檔在每次行動後更新。'}</p>`;
 }
 /* ---------- 存檔匯出／匯入（備份用） ---------- */
 function exportSave(){
   const pack={app:'wanhua',ver:1,at:Date.now(),slots:{},meta:null,fs:null};
-  ['auto',1,2,3].forEach(k=>{ try{ const t=localStorage.getItem(SLOT_KEY(k)); if(t) pack.slots[k]=JSON.parse(t); }catch(e){} });
+  ['auto',1,2,3,4].forEach(k=>{ try{ const t=localStorage.getItem(SLOT_KEY(k)); if(t) pack.slots[k]=JSON.parse(t); }catch(e){} });
   if(S && !busy){ pack.slots.auto=JSON.parse(JSON.stringify(S)); }
   try{ pack.meta=JSON.parse(localStorage.getItem(META_KEY)||'null'); }catch(e){}
   if(!Object.keys(pack.slots).length && !pack.meta){ toast('沒有可匯出的存檔'); return; }
@@ -2600,7 +2731,7 @@ function importSave(){
     r.onload=()=>{ try{
       const p=JSON.parse(r.result);
       if(!p||p.app!=='wanhua'||typeof p.slots!=='object') throw 0;
-      const ks=Object.keys(p.slots).filter(k=>['auto','1','2','3'].includes(String(k)) && p.slots[k] && typeof p.slots[k]==='object' && p.slots[k].year>=1 && p.slots[k].month>=1);
+      const ks=Object.keys(p.slots).filter(k=>['auto','1','2','3','4'].includes(String(k)) && p.slots[k] && typeof p.slots[k]==='object' && p.slots[k].year>=1 && p.slots[k].month>=1);
       if(!ks.length && !p.meta) throw 0;
       if(!window.confirm(`匯入將覆蓋現有的 ${ks.length} 個存檔欄位${p.meta?'與花名冊・風雨錄':''}，確定嗎？`)) return;
       ks.forEach(k=>{ const o=migrate(p.slots[k]); localStorage.setItem(SLOT_KEY(k==='auto'?'auto':k),JSON.stringify(o)); });
@@ -2614,6 +2745,7 @@ function slotAct(mode,k){
   if(mode==='save'){
     let o = busy && SNAP ? JSON.parse(SNAP) : JSON.parse(JSON.stringify(S));
     o._at=Date.now(); try{ localStorage.setItem(SLOT_KEY(k),JSON.stringify(o)); toast('已存檔'); }catch(e){ toast('存檔失敗'); }
+    if(window.CloudSave) CloudSave.queueUpload();
     refreshSheet(); return;
   }
   const o=slotInfo(k); if(!o) return;
@@ -2762,7 +2894,7 @@ function mateView(){
 /* =========================================================
    存讀檔
    ========================================================= */
-function save(){ try{ if(S){ S._at=Date.now(); localStorage.setItem(SAVE_KEY,JSON.stringify(S)); } }catch(e){} }
+function save(){ try{ if(S){ S._at=Date.now(); localStorage.setItem(SAVE_KEY,JSON.stringify(S)); } }catch(e){} if(window.CloudSave) CloudSave.queueUpload(); }
 function load(){ try{ const t=localStorage.getItem(SAVE_KEY); return t?migrate(JSON.parse(t)):null; }catch(e){ return null; } }
 function cleanName(n){ return String(n||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,6); }
 function migrate(s){
@@ -2795,11 +2927,61 @@ function confirmReset(){ return window.confirm('確定要捨棄目前進度，�
 function toTitle(){ $('#over').classList.add('hidden'); if(typeof endSceneClear==='function') endSceneClear(); showScreen('title'); refreshTitle(); }
 function refreshTitle(){
   $('#btnContinue').style.display=load()?'':'none';
-  $('#btnLoad').style.display=['auto',1,2,3].some(k=>slotInfo(k))?'':'none';
+  $('#btnLoad').style.display=['auto',1,2,3,4].some(k=>slotInfo(k))?'':'none';
+  refreshCloudUI();
+}
+/* ---------- 雲端存檔（Firebase，選用） ---------- */
+function refreshCloudUI(){
+  const el=$('#cloudStatus'); if(!el) return;
+  const C=window.CloudSave;
+  if(!C || !C.ready){ el.textContent='雲端存檔：未設定（填入 Firebase 設定後啟用）'; return; }
+  if(!C.user){ el.textContent='雲端存檔：未登入'; return; }
+  el.textContent='雲端存檔：已登入 '+(C.user.email||'')+(C.lastSync?'・上次同步 '+new Date(C.lastSync).toLocaleString('zh-TW',{hour12:false}):'');
+}
+async function showCloudDialog(){
+  const C=window.CloudSave;
+  const card=$('#overCard'), over=$('#over');
+  if(!C || !C.ready){
+    card.innerHTML=`<h2>雲端存檔</h2><div class="t2">尚未設定 Firebase</div>
+    <p class="hint" style="text-align:left">要啟用雲端存檔，請先在 Firebase 控制台建立專案、開啟登入方式與 Firestore，再把網頁設定填到遊戲檔開頭的 FIREBASE_CONFIG。設定完成後，重新整理頁面即可。</p>
+    <div class="stack" style="margin-top:14px"><button class="btn" onclick="$('#over').classList.add('hidden')">返回</button></div>`;
+    over.classList.remove('hidden'); return;
+  }
+  if(!C.user){
+    card.innerHTML=`<h2>雲端存檔</h2><div class="t2">登入帳號，存檔就會同步到雲端，換裝置也能繼續</div>
+    <div style="text-align:left;display:grid;gap:8px;margin-top:10px">
+    <input id="clEmail" type="email" placeholder="信箱" autocomplete="email" style="width:100%;padding:8px">
+    <input id="clPw" type="password" placeholder="密碼（至少 6 個字）" autocomplete="current-password" style="width:100%;padding:8px">
+    <div id="clMsg" class="hint"></div></div>
+    <div class="stack" style="margin-top:14px">
+    <button class="btn gold" id="clGoogle">Google 登入</button>
+    <button class="btn" id="clLogin">登入</button>
+    <button class="btn" id="clReg">註冊新帳號</button>
+    <button class="btn" onclick="$('#over').classList.add('hidden')">返回</button></div>`;
+    over.classList.remove('hidden');
+    const msg=t=>{ const m=$('#clMsg'); if(m) m.textContent=t||''; };
+    $('#clGoogle').onclick=async()=>{ msg('登入中…'); const r=await C.signInGoogle(); if(r.ok){ msg(''); showCloudDialog(); } else msg(r.msg); };
+    $('#clLogin').onclick=async()=>{ const e=$('#clEmail').value.trim(), p=$('#clPw').value; if(!e||!p){ msg('請輸入信箱與密碼'); return; } msg('登入中…'); const r=await C.signIn(e,p); if(r.ok){ msg(''); showCloudDialog(); } else msg(r.msg); };
+    $('#clReg').onclick=async()=>{ const e=$('#clEmail').value.trim(), p=$('#clPw').value; if(!e||!p){ msg('請輸入信箱與密碼'); return; } msg('註冊中…'); const r=await C.signUp(e,p); if(r.ok){ msg(''); showCloudDialog(); } else msg(r.msg); };
+    return;
+  }
+  const info=await C.getCloudInfo();
+  const cloudAt=info&&info.at?new Date(info.at).toLocaleString('zh-TW',{hour12:false}):'雲端還沒有存檔';
+  card.innerHTML=`<h2>雲端存檔</h2><div class="t2">已登入：${C.user.email||''}</div>
+    <p class="hint" style="text-align:left">雲端存檔：${cloudAt}${info?'（'+info.slots+' 個欄位）':''}<br>本機存檔會在每次行動後自動上傳（登入時）。下載會覆蓋本機的對應欄位。</p>
+    <div class="stack" style="margin-top:14px">
+    <button class="btn gold" id="clUp">立即上傳</button>
+    <button class="btn" id="clDown">下載雲端存檔</button>
+    <button class="btn" id="clOut">登出</button>
+    <button class="btn" onclick="$('#over').classList.add('hidden')">返回</button></div>`;
+  over.classList.remove('hidden');
+  $('#clUp').onclick=async()=>{ await C.uploadNow(false); showCloudDialog(); };
+  $('#clDown').onclick=async()=>{ if(!confirm('下載會覆蓋本機的雲端對應欄位，確定嗎？')) return; await C.downloadNow(); showCloudDialog(); };
+  $('#clOut').onclick=async()=>{ await C.signOut(); refreshTitle(); showCloudDialog(); };
 }
 /* 標題畫面的讀檔視窗 */
 function showLoadDialog(){
-  const rows=[['auto','自動存檔'],[1,'存檔一'],[2,'存檔二'],[3,'存檔三']].map(([k,nm])=>{ const o=slotInfo(k);
+  const rows=[['auto','自動存檔'],[1,'存檔一'],[2,'存檔二'],[3,'存檔三'],[4,'存檔四']].map(([k,nm])=>{ const o=slotInfo(k);
     const d=o?`${o.name}・${YEARS[o.year]} ${MONTHS[o.month]}${o.half?'下':'上'}・${o.school?SCHOOLS[o.school].nm:'待拜師'}${o._at?'・'+new Date(o._at).toLocaleString('zh-TW',{hour12:false}):''}`:'（空）';
     return `<div class="slot"><div>${nm}<small>${d}</small></div><button class="back" data-lslot="${k}" ${o?'':'disabled'}>讀取</button></div>`; }).join('');
   $('#overCard').innerHTML=`<h2>回 谷</h2><div class="t2">選擇要讀取的存檔</div><div class="slots" style="text-align:left">${rows}</div>
@@ -2908,6 +3090,7 @@ function showBook(){
 $('#btnNew').onclick=()=>{ if(load() && !confirmReset()) return; cPage=0; cCat='exp'; cTierSel={exp:1,wealth:1,skill:1}; newGameFlow(); };
 $('#btnBackTitle').onclick=()=>toTitle();
 $('#btnImport').onclick=()=>importSave();
+$('#btnCloud').onclick=()=>showCloudDialog();
 $('#btnStart').onclick=()=>{
   let sur=cleanName($('#cSur').value).replace(/\s/g,'').slice(0,2), given=cleanName($('#cGiven').value).replace(/\s/g,'').slice(0,3);
   if(!sur||!given){ const r=randName(cGender); sur=sur||r[0]; given=given||r[1]; }
