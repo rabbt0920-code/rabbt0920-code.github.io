@@ -385,11 +385,12 @@ body.cgmode .endcg{display:none}
 /* 立繪：左右兩位 */
 .ptslot,#scenebig.ptslot{position:absolute;bottom:0;top:auto;transform:none;z-index:1;transition:opacity .25s, filter .25s, transform .25s;opacity:0;pointer-events:none}
 #ptL{left:3%} #scenebig.ptslot{right:3%;left:auto}
-.ptslot .ptw{width:100%;height:100%;overflow:visible}
+.ptslot .ptw{width:100%;height:100%;overflow:visible;display:flex;justify-content:center;align-items:flex-end}
+.ptslot .ptw .pt{height:100%;width:auto;max-width:none;aspect-ratio:2/3;flex:none}   /* 圖片框＝圖片本身比例，縮放與位移才會以頭部為準 */
 .ptslot .pt{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))}
 /* 面對面：依立繪原始朝向決定是否鏡像 */
-.ptslot .pt{transform:scale(var(--s,1));transform-origin:50% 4%}
-.ptslot .pt.flip{transform:scale(calc(-1*var(--s,1)),var(--s,1))}
+.ptslot .pt{transform:translateY(var(--dy,0)) scale(var(--s,1));transform-origin:50% var(--o,4%)}
+.ptslot .pt.flip{transform:translateY(var(--dy,0)) scale(calc(-1*var(--s,1)),var(--s,1))}
 .ptslot.dim,#scenebig.ptslot.dim{filter:brightness(.48) saturate(.75);transform:scale(.95);transform-origin:50% 100%}
 .ptslot.dim .pt{animation:none}
 #ptL,#scenebig.ptslot{width:46vw;height:62vh}
@@ -792,7 +793,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.24.1</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.25.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1078,7 +1079,7 @@ function wheelSVG(need){
     ${arc(ang(6),ang(n),'#4a3a58')}${arc(ang(n),ang(96),'#6f9a5a')}${arc(ang(96),360,'#c9a45c')}${arc(0,ang(6),'#a8483b')}${ticks}
     <circle cx="110" cy="110" r="68" fill="#17121c" stroke="#3a3046"/></svg>`;
 }
-function destiny(o){ return showTip('dice').then(()=>destiny0(o)); }
+function destiny(o){ mcReveal(); return showTip('dice').then(()=>destiny0(o)); }
 function destiny0({title, desc='', dc=60, mods=[], key=false}){
   return new Promise(resolve=>{
     mods=mods.concat(moodMods()).concat(specMods(title)).filter(m=>m[1]!==0).map(m=>[m[0],Math.round(m[1])]);
@@ -1291,17 +1292,77 @@ function whoName(w){
   if(CH[w]) return CH[w].nm;
   return NPC[w]||'';
 }
-let PAIR={L:null,R:null};
+let PAIR={L:null,R:null}, STAGE_LOCK=false;
 const FACE_L=[];  // 目前所有立繪原圖都面向畫面右側；之後若有面向左側的新圖，把檔名加進來
 const BACKLOG=[];
-function resetPair(){ PAIR={L:null,R:null}; ['#ptL','#scenebig'].forEach(q=>{ const e=$(q); if(e){ e.style.opacity=0; e.classList.remove('dim','big'); } }); }
+function resetPair(){ PAIR={L:null,R:null}; STAGE_LOCK=false; ['#ptL','#scenebig'].forEach(q=>{ const e=$(q); if(e) e.getAnimations().forEach(x=>x.cancel()); }); ['#ptL','#scenebig'].forEach(q=>{ const e=$(q); if(e){ e.style.opacity=0; e.classList.remove('dim','big'); } }); }
 const NOPT=new Set(['wu']);  // 蒙面刺客：只出名牌、不出立繪
 function hasPt(w){ return !NOPT.has(w) && (w==='me' || CH[w] || NPC[w]); }
-/* 頭部高度（髮頂到下巴，占整張圖高度 %）：兩人同台時依此縮放，讓頭一樣大 */
-const HEADH={me_m:12,me_f:11.5,shen:14,wen:14.5,wei:17,bai:16,jiang:15,df:12.5,sun:9.5,lin:8.5,wang:10,yixing:9,yuqing:12.8,yan:9.5,chenyue:9,
-  shuangren:8,wuboss:9,langya:9.5,langya_soldier:9,ronin:9,merchant:10,merchant2:10,peddler:10,official:9.5};
-const HEAD_T=14;
-function headScale(k){ const b=k.replace(/_(dark|serious|smile|worry|blush|resolute|startled|sad|cold|angry|tired|laugh|pout|cry|secret|yawn|grief)$/,''); const h=HEADH[b]; return h?Math.max(.8,Math.min(1.6,HEAD_T/h)):1; }
+/* 半身立繪：每張圖的「頭頂（不含髮髻帽子）位置％」與「頭頂到下巴高度％」（占整張圖高度，實測）
+   所有角色縮放到同樣的頭部大小（HEAD_T），頭頂對齊同一條線（SKULL_T），畫面只露到腰部附近 */
+const HEADM={me_m:[5,9.5],me_f:[6,9],shen:[6,11],wen:[7,11.5],wei:[6,13],bai:[10,13],jiang:[6,13],df:[7,8.5],sun:[4,8],lin:[8,7],wang:[6,9],
+  yixing:[3.5,8.5],yan:[6,9],yuqing:[4,8],chenyue:[6,8],shuangren:[5,9],wuboss:[6,8],langya:[4,10],langya_soldier:[5,8.5],ronin:[5,8.5],
+  merchant:[5,8.5],merchant2:[6,8.6],peddler:[6,8.2],official:[5,8]};
+const HEAD_T=13.5, SKULL_T=7;
+const baseKey=k=>k.replace(/_(dark|serious|smile|worry|blush|resolute|startled|sad|cold|angry|tired|laugh|pout|cry|secret|yawn|grief)$/,'');
+function headScale(k){ const m=HEADM[baseKey(k)]; return m?Math.max(.8,Math.min(2,HEAD_T/m[1])):1; }
+function headFit(im){   // 設定縮放、縮放原點（頭頂）、垂直位移
+  const m=HEADM[baseKey(im.dataset.k||'')]; if(!m){ im.style.setProperty('--s',1); return; }
+  im.style.setProperty('--s', headScale(im.dataset.k)); im.style.setProperty('--o', m[0]+'%'); im.style.setProperty('--dy', (SKULL_T-m[0])+'%');
+}
+/* =========================================================
+   立繪演出（劇本裡寫 ['act', 動作, ...]）
+   ['act','enter','wen','L']        溫棠從左側滑入左邊位置（第 4 個參數可指定從哪邊進來：'from:R'）
+   ['act','stand','me','R']         主角直接站到右邊（淡入）
+   ['act','exit','wei']             韋遠從自己那一側退出畫面
+   ['act','rush','wei','me']        韋遠衝向主角：破風聲＋撞擊＋被撞者震動閃紅
+   ['act','shake','me'|'all']       震動（單人或整個畫面）
+   ['act','jump','bai']             嚇一跳／蹦一下
+   ['act','back','jiang']           後退半步
+   ['act','wait',0.5]               停頓（秒）
+   用了 act 之後，該場景的站位就固定，說話只切換明暗與表情；換場（resetPair）後恢復自動排位
+   ========================================================= */
+const SLOT=s=>s==='L'?$('#ptL'):$('#scenebig');
+const sideOf=w=>PAIR.L===w?'L':PAIR.R===w?'R':null;
+const animDur=ms=>SKIP?Math.round(ms*.25):ms;
+function slotPlace(side, who, mood){
+  const el=SLOT(side); el.getAnimations().forEach(a=>a.cancel());
+  el.innerHTML=portrait(who,'',mood||''); el.dataset.w=who;
+  const im=el.querySelector('img.pt');
+  if(im){ const k=(im.getAttribute('src')||'').replace(/^.*\//,'').replace('.webp',''); im.dataset.k=k;
+    const face=FACE_L.some(p=>k===p||k.startsWith(p+'_'))?'L':'R'; im.classList.toggle('flip', face!==(side==='L'?'R':'L')); headFit(im); }
+  const other=side==='L'?'R':'L'; if(PAIR[other]===who){ SLOT(other).style.opacity=0; PAIR[other]=null; }
+  PAIR[side]=who; el.classList.remove('dim'); el.style.opacity=1; return el;
+}
+async function stageAct([op,a,b,c]){
+  STAGE_LOCK=true; const st=$('#stage');
+  const W=()=>window.innerWidth;
+  if(op==='wait'){ await new Promise(r=>setTimeout(r,animDur((a||.4)*1000))); return; }
+  if(op==='stand'||op==='enter'){
+    const side=b||'R', el=slotPlace(side,a,c&&!String(c).startsWith('from:')?c:'');
+    if(op==='stand'){ await el.animate([{opacity:0},{opacity:1}],{duration:animDur(260)}).finished; return; }
+    const from=(String(c||'').match(/from:(L|R)/)||[])[1]||side;
+    await el.animate([{transform:`translateX(${from==='L'?-.7*W():.7*W()}px)`},{transform:'translateX(0)'}],{duration:animDur(560),easing:'cubic-bezier(.2,.75,.25,1)'}).finished; return;
+  }
+  const side=sideOf(a); const el=side?SLOT(side):null;
+  if(op==='exit'){ if(!el) return; const to=b||side;
+    await el.animate([{transform:'translateX(0)',opacity:1},{transform:`translateX(${to==='L'?-.7*W():.7*W()}px)`,opacity:0}],{duration:animDur(480),easing:'ease-in'}).finished;
+    el.style.opacity=0; PAIR[side]=null; return; }
+  if(op==='rush'){ const tS=sideOf(b); if(!el||!tS) return; const tEl=SLOT(tS);
+    const r1=el.getBoundingClientRect(), r2=tEl.getBoundingClientRect(); const dx=((r2.left+r2.width/2)-(r1.left+r1.width/2))*.62;
+    el.classList.remove('dim'); el.style.zIndex=3; try{ sfx('whoosh'); }catch(e){}
+    const D=animDur(620);
+    const p=el.animate([{transform:'translateX(0)'},{transform:`translateX(${-dx*.08}px)`,offset:.18},{transform:`translateX(${dx}px)`,offset:.5,easing:'ease-out'},{transform:`translateX(${dx*.92}px)`,offset:.7},{transform:'translateX(0)'}],{duration:D,easing:'ease-in'}).finished;
+    setTimeout(()=>{ try{ sfxFile('punch'); }catch(e){}
+      tEl.animate([{transform:'translateX(0)',filter:'brightness(1.7) sepia(.45) saturate(2.2) hue-rotate(-25deg)'},{transform:`translateX(${dx>0?26:-26}px)`},{transform:`translateX(${dx>0?-12:12}px)`},{transform:'translateX(0)',filter:'none'}],{duration:animDur(380)});
+      st.animate([{transform:'translate(0,0)'},{transform:'translate(-8px,4px)'},{transform:'translate(6px,-3px)'},{transform:'translate(0,0)'}],{duration:animDur(260)});
+    }, D*.5);
+    await p; el.style.zIndex=''; return; }
+  if(op==='shake'){ const tgt=a==='all'?st:el; if(!tgt) return;
+    await tgt.animate([{transform:'translate(0,0)'},{transform:'translate(-10px,3px)'},{transform:'translate(9px,-3px)'},{transform:'translate(-6px,2px)'},{transform:'translate(0,0)'}],{duration:animDur(360)}).finished; return; }
+  if(op==='jump'){ if(!el) return; await el.animate([{transform:'translateY(0)'},{transform:'translateY(-7%)',offset:.35,easing:'ease-in'},{transform:'translateY(0)',offset:.7},{transform:'translateY(-2%)',offset:.85},{transform:'translateY(0)'}],{duration:animDur(420),easing:'ease-out'}).finished; return; }
+  if(op==='back'){ if(!el) return; const d=side==='L'?-60:60; await el.animate([{transform:'translateX(0)'},{transform:`translateX(${d}px)`}],{duration:animDur(300),easing:'ease-out',fill:'forwards'}).finished; return; }
+}
 let ME_LEFT=false;
    // 開場等場面：左邊固定主角，右邊是說話的 NPC
 function stagePair(who, mood){
@@ -1313,11 +1374,21 @@ function stagePair(who, mood){
     im.classList.toggle('flip', face!==want); im.dataset.k=k; };
   const put=(el,w,m)=>{ el.style.opacity=0; el.innerHTML=portrait(w,'',m); el.dataset.w=w; fix(el,el===L?'R':'L'); el.style.opacity=1; };
   if(typeof CG_MODE!=='undefined' && CG_MODE){ [L,R].forEach(e=>{ e.style.opacity=0; }); return; }
+  // 演出鎖定：用 ['act',...] 排好站位後，說話只切換明暗與表情，不重新排位置
+  if(STAGE_LOCK){
+    if(who==='n' || NOPT.has(who) || !hasPt(who)){ [L,R].forEach(e=>{ if(e.style.opacity==1) e.classList.add('dim'); }); return; }
+    let side = PAIR.L===who?'L':PAIR.R===who?'R':null;
+    if(!side){ side = !PAIR.R?'R':!PAIR.L?'L':'R'; put(side==='L'?L:R, who, mood); PAIR[side]=who; }
+    else if(mood){ put(side==='L'?L:R, who, mood); }
+    L.classList.toggle('dim', side!=='L' || !PAIR.L); R.classList.toggle('dim', side!=='R' || !PAIR.R);
+    [L,R].forEach(el=>{ const im=el.querySelector('img.pt'); if(im) headFit(im); });
+    return;
+  }
   if(ME_LEFT && who!=='n' && !NOPT.has(who) && hasPt(who)){
     if(PAIR.L!=='me' || (who==='me' && mood)){ put(L,'me',who==='me'?mood:''); PAIR.L='me'; }
     if(who!=='me' && (PAIR.R!==who || mood)){ put(R,who,mood); PAIR.R=who; }
     L.classList.toggle('dim', who!=='me'); R.classList.toggle('dim', who==='me' || !PAIR.R);
-    [L,R].forEach(el=>{ const im=el.querySelector('img.pt'); if(im) im.style.setProperty('--s', PAIR.R? headScale(im.dataset.k||''):1); });
+    [L,R].forEach(el=>{ const im=el.querySelector('img.pt'); if(im) headFit(im); });
     return;
   }
   if(who==='n' || NOPT.has(who)){ [L,R].forEach(e=>{ if(e.style.opacity==1) e.classList.add('dim'); }); return; }
@@ -1333,7 +1404,7 @@ function stagePair(who, mood){
   L.classList.toggle('dim', !activeL); R.classList.toggle('dim', activeL);
   const paired=!!(PAIR.L && PAIR.R);
   [L,R].forEach(el=>{ const im=el.querySelector('img.pt'); if(!im) return;
-    im.style.setProperty('--s', paired? headScale(im.dataset.k||''):1); });
+    headFit(im); });   // 一律依頭部比例縮放：所有角色頭一樣大、呈半身
 }
 function showLine(who, txt){
   let mood=''; if(typeof who==='string' && who.includes(':')){ [who,mood]=who.split(':'); }
@@ -1359,6 +1430,7 @@ function say(lines, choices){
     if($('#mapLayer')){ $('#mapLayer').classList.add('hidden'); $('#stage').classList.remove('mapmode'); }
     setPanel('');
     $('#choices').innerHTML='';
+    if(MC_REVEAL) setTimeout(mcReveal,30);
     const box=$('#box'); let i=0;
     const fin=()=>{
       box.onclick=null; clearTimeout(autoT);
@@ -1373,9 +1445,15 @@ function say(lines, choices){
       const t=i>0?String(lines[i-1][1]||''):'';
       autoT=setTimeout(()=>{ if(gen===GEN && box.onclick===next) next(); }, SKIP?70:Math.min(5200,1200+t.length*70));
     };
-    const next=()=>{
+    const next=async()=>{
       if(gen!==GEN) return;
-      while(i<lines.length && lines[i][0]==='sfx'){ try{ sfxCue(lines[i][1]); }catch(e){} i++; }
+      while(i<lines.length && (lines[i][0]==='sfx'||lines[i][0]==='act')){
+        const L0=lines[i++];
+        if(L0[0]==='sfx'){ try{ sfxCue(L0[1]); }catch(e){} continue; }
+        box.onclick=null; $('#bMore').style.display='none';
+        try{ await stageAct(L0.slice(1)); }catch(e){ console.error(e); }
+        if(gen!==GEN) return; box.onclick=next;
+      }
       if(i<lines.length){
         const [w,t]=lines[i++]; showLine(w,t);
         $('#bMore').style.display='block';
@@ -1505,7 +1583,7 @@ const RUN_END = {end:true};
 const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
-  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；體力歸零就是落敗。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；氣血歸零就是落敗。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -1539,6 +1617,7 @@ function viewCG(id){
   w.onclick=()=>w.remove(); document.body.appendChild(w);
 }
 async function endRun(kind, id, extra=''){
+  mcReveal();
   if(kind==='ending') await endScene(id);
   const m=loadMeta();
   const lockedBefore=ALL_TRAITS.filter(t=>t.lock && !t.lock(m)).map(t=>t.id);
@@ -1606,15 +1685,30 @@ async function doAction(fn){
         await monthEnd();
         const prev=S._ms; S.half=0; S.month++;
         if(S.month>12){ S.month=1; S.year++; }
-        if(!S.over){ await monthCard(prev); SNAP=JSON.stringify(S); }
+        if(!S.over){ prepMonthScene(); await monthCard(prev); SNAP=JSON.stringify(S); }
         await monthStart();
+        if(MC_REVEAL && !S.over){ busy=false; render(); }
       }
     }
   }catch(e){
-    if(e!==RUN_END){ console.error(e); busy=false; throw e; }
-    busy=false; return;
+    if(e!==RUN_END){ console.error(e); busy=false; mcReveal(); throw e; }
+    busy=false; mcReveal(); return;
   }
-  busy=false; save(); render();
+  busy=false; save(); render(); mcReveal();
+}
+/* 換月：過月卡遮住畫面時，先把場景換成新月份（有月初事件就換到事件場景，沒有就直接回到大地圖），卡片淡出時看到的已是新場景 */
+function prepMonthScene(){
+  resetPair(); $('#choices').innerHTML=''; $('#bMore').style.display='none';
+  try{ if(typeof endSceneClear==='function' && CG_MODE) endSceneClear(); }catch(e){}
+  const book = S.year===1?MAIN:S.year===2?MAIN2:MAIN3, k=`${S.year}-${S.month}`;
+  if(book[S.month]){
+    if(EV_BG[k]) setBg(EV_BG[k]); else applyBg();
+    if($('#mapLayer')){ $('#mapLayer').classList.add('hidden'); $('#stage').classList.remove('mapmode'); }
+    setPanel(''); renderHeader();
+    $('#bTxt').textContent=''; $('#bWho').classList.add('hide'); $('#box').classList.add('narr');
+  } else {
+    subMenu=null; selLoc=null; busy=false; render(); busy=true;
+  }
 }
 async function monthStart(){
   renderHeader(); S._ms=monthSnap(); resetPair();
@@ -2367,9 +2461,9 @@ function buildSummary(){
   const clues=['oddMark','wenHook','jiangStone','pingyuan','wetNight','aheng','fakeMerchant','taibai','mingLu','shenWar','weiFamily'].filter(k=>S.flags[k]).length;
   const mates=S.met.filter(id=>CH[id]).map(id=>`${CH[id].nm}：${stageOf(id)}（${S.aff[id]}）${canRom(id)?'♡':''}`).join('<br>');
   $('#overCard').innerHTML=`
-    <h2>${SUM_TXT[S.year][0]}</h2><div class="t2">${SUM_TXT[S.year][1]}</div>
+    <h2>${(SUM_TXT[S.year]||SUM_TXT[1])[0]}</h2><div class="t2">${(SUM_TXT[S.year]||SUM_TXT[1])[1]}</div>
     <p style="text-align:center;font-size:calc(22px * var(--fs));color:var(--paper)">「${TITLE[top]}」</p>
-    <p>師門：${SCHOOLS[S.school].nm}・${SCHOOLS[S.school].master}門下<br>七試成績：${S.trialScore||0}/7<br>貢獻：${S.contrib}　銀兩：${S.money}</p>
+    <p>師門：${S.school&&SCHOOLS[S.school]?`${SCHOOLS[S.school].nm}・${SCHOOLS[S.school].master}門下`:'尚未拜師'}<br>七試成績：${S.trialScore||0}/7<br>貢獻：${S.contrib}　銀兩：${S.money}</p>
     <p style="color:var(--gold)">同門</p><p style="font-size:calc(16px * var(--fs))">${mates}</p>
     <p style="color:var(--gold)">伏筆</p><p style="font-size:calc(16px * var(--fs))">已察覺 ${clues} / 11 條線索。${S.year===1?'有些祕密，要到明年才會浮出水面。':''}${S.partner?'<br>與'+CH[S.partner].nm+'相許。':''}</p>
     <p style="font-size:calc(16px * var(--fs))">性情：${moralName()}・${natureName()}　逆命點：${S.fate}</p>
@@ -2541,6 +2635,8 @@ function quickAct(k){
 }
 /* ---------- 換月過場 ---------- */
 function monthSnap(){ return {st:{...S.st}, aff:{...S.aff}, money:S.money, contrib:S.contrib, hp:S.hp, mood:S.mood}; }
+let MC_REVEAL=null;
+function mcReveal(){ if(MC_REVEAL) MC_REVEAL(); }
 function monthCard(prev){
   return new Promise(res=>{
     const el=$('#monthCard'); const diff=[];
@@ -2557,7 +2653,10 @@ function monthCard(prev){
       ${EXAMS[S.month]?`<div class="tip">本月底：${EXAMS[S.month]}</div>`:''}<div class="tip">點擊繼續</div></div></div>`;
     el.classList.remove('hidden','out'); sfx('gong');
     let done=false;
-    const go=()=>{ if(done) return; done=true; el.classList.add('out'); setTimeout(()=>{ el.classList.add('hidden'); res(); },430); };
+    const go=()=>{ if(done) return; done=true; el.onclick=null; el.style.cursor='default';
+      // 不馬上淡出：等新月份的第一個畫面（第一句台詞、擲骰、戰鬥或大地圖）準備好再揭開
+      MC_REVEAL=()=>{ MC_REVEAL=null; el.classList.add('out'); setTimeout(()=>{ el.classList.add('hidden'); el.style.cursor=''; },430); };
+      res(); };
     el.onclick=go; setTimeout(go, SKIP?600:(AUTO?2600:6000));
   });
 }
@@ -2660,6 +2759,16 @@ function cleanName(n){ return String(n||'').replace(/[<>&"'`\\]/g,'').replace(/\
 function migrate(s){
   if(!s||typeof s!=='object') return s;
   if(s.name) s.name=cleanName(s.name)||'無名'; else s.name='無名';
+  // 匯入／舊存檔的數值保護：年月與數值欄位一律夾在合法範圍
+  const num=(v,lo,hi,d)=>{ v=Number(v); return Number.isFinite(v)?Math.min(hi,Math.max(lo,Math.round(v))):d; };
+  s.year=num(s.year,1,3,1); s.month=num(s.month,1,12,1); s.half=num(s.half,0,1,0);
+  s.hp=num(s.hp,0,100,70); s.mood=num(s.mood,0,100,60); s.money=num(s.money,-9999,99999,0); s.contrib=num(s.contrib,-999,9999,0);
+  if(s.st && typeof s.st==='object') for(const k in s.st) s.st[k]=num(s.st[k],0,99,0);
+  if(s.aff && typeof s.aff==='object') for(const k in s.aff) s.aff[k]=num(s.aff[k],0,100,0);
+  if(s.trip && !(typeof TRIPS!=='undefined' && TRIPS[s.trip])) s.trip=null;
+  if(!Array.isArray(s.met)) s.met=[];
+  // v0.24.5：舊版告白失敗會把好感 80 羈絆重置（會重播）；改為冷卻旗標
+  if(s.flags && s.bonds) for(const id of ['shen','wen','wei','bai','jiang']) if(s.flags['conf_'+id]===0 && !s.bonds[id+'80']) s.bonds[id+'80']=1;
   if(!s.sur||!s.given){ const sp=splitName(s.name); s.sur=s.sur||sp[0]; s.given=s.given||sp[1]||s.name; }
   const d=newState({name:s.name,gender:s.gender||'m',origin:s.origin,same:s.same,traits:s.traits});
   Object.keys(d).forEach(k=>{ if(s[k]===undefined||s[k]===null) s[k]=d[k]; });
@@ -3098,7 +3207,7 @@ function cbKey(f){
   const k=/霜刃/.test(n)?'cb_shuangren':/武長風/.test(n)?'cb_wuboss':/赫連拔/.test(n)?'cb_langya':/先鋒/.test(n)?'cb_langya_vanguard':/狼牙|斥候/.test(n)?'cb_langya_soldier':/東瀛/.test(n)?'cb_ronin':/武氏/.test(n)?'cb_wu_assassin':null;
   return k && IMG_SET.has(k) ? k : null;
 }
-function combat(foe, carry){ return showTip('combat').then(()=>combat0(foe,carry)); }
+function combat(foe, carry){ mcReveal(); return showTip('combat').then(()=>combat0(foe,carry)); }
 function combat0(foe, carry){
   return new Promise(resolve=>{
     const me={hp:50+S.st.gen*4, qi:20+S.st.ng*4, shield:0};
@@ -3110,6 +3219,11 @@ function combat0(foe, carry){
     const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
     const rage=()=>K==='langya'?1+0.06*turn:1;
+    // 出手後立刻結算：敵人已倒下就直接獲勝，不再跑敵方回合（避免倒地後還跳出持續傷害訊息）
+    const settle=()=>{ f.hp=Math.max(0,f.hp);
+      if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); end('win'); return true; }
+      if(me.hp<=0){ me.hp=0; logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); end('lose'); return true; }
+      return false; };
     const HJ=S.xinfa==='huajian', LJ=S.xinfa==='lijing';
     const stage=$('#stage'); const box=$('#box'), big=$('#scenebig');
     const gen=GEN; box.style.display='none'; big.style.opacity=0; stage.classList.add('fighting'); resetPair();
@@ -3177,6 +3291,7 @@ function combat0(foe, carry){
       if(poison){ const d=Math.round(me.max*0.035*poison); me.hp-=d; logs.push(`<span style="color:#b6e07a">斷腸青發作，失去 ${d} 點氣血。</span>`);
         if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.025*poison); f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
       if(adds && adds.n>0 && adds.dmg){ const d=hitMe(adds.n*adds.dmg); logs.push(`${adds.nm}${adds.verb||'出手'}，你受了 ${d} 點傷。`); }
+      if(me.hp<=0){ me.hp=0; f.hp=Math.max(0,f.hp); logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }   // 持續傷害或敵方隊友已擊倒你，敵人不再出手
       if(BOSSK && !phase2 && f.hp<=f.max*0.5){ phase2=true; sfx('warn'); fxq.push(['f',{shuangren:'鎖 喉',wuboss:'養 毒',langya:'血 戰'}[K],'warn']);
         logs.push({shuangren:'<b style="color:#e08a6a">霜刃扯下面巾，吳鉤出鞘。之後被他擊中，傷口會流血不止。</b>',
           wuboss:'<b style="color:#e08a6a">武長風撕開衣襟，胸口泛著青黑——他在用毒養功。你身上的斷腸青，會變成他的藥。</b>',
@@ -3264,7 +3379,7 @@ function combat0(foe, carry){
       if(k.startsWith('i:')){
         itemMode=false; const e=S.bag.find(x=>x.u===k.slice(2)); const b=IT[e.id].battle;
         showSk(IT[e.id].nm); removeItem(e.u); if(b.dmg){ f.hp=Math.max(0,f.hp-b.dmg); logs.push(`${IT[e.id].nm}破空而出，${f.nm}受了 ${b.dmg} 點傷。`); } if(b.hp) me.hp=Math.min(me.max,me.hp+b.hp); if(b.qi) me.qi=Math.min(me.qmax,me.qi+b.qi);
-        if(!b.dmg) logs.push(`你用了${IT[e.id].nm}。`); draw(); setTimeout(foeTurn,450); return;
+        if(!b.dmg) logs.push(`你用了${IT[e.id].nm}。`); if(settle()) return; draw(); setTimeout(foeTurn,450); return;
       }
       const id=sl[k], sk=SK[id]; me.qi-=sk.qi; pendSk=id; f._lastHp=f.hp; showSk(sk.nm); if(ATK_SK.includes(id)||['jiemai','furong','jueyin'].includes(id)) lunge();
       const roll=()=>0.8+Math.random()*0.4;
@@ -3303,7 +3418,7 @@ function combat0(foe, carry){
         if(firstHit){ const fh0=f._lastHp; if(fh0!=null && f.hp<fh0){ const bonus=Math.round((fh0-f.hp)*.5); f.hp-=bonus; logs.push(`棋・先手：多造成 ${bonus} 點傷害。`); } firstHit=false; }
         if(master('cal') && !stun && f.hp>0 && chance(.2)){ stun=1; f.charge=false; logs.push(`書・筆法：筆鋒帶穴，${f.nm}一時動彈不得。`); }
       }
-      f.hp=Math.max(0,f.hp); draw(); setTimeout(foeTurn,450);
+      if(settle()) return; draw(); setTimeout(foeTurn,450);
     };
     logs.push(`——${f.nm}，請賜教。`); draw(); menu();
   });
@@ -3376,8 +3491,13 @@ const CONFESS_LINE = {
   jiang:{aloof:'師兄，我不求你替天下操心。往後，把我們的日子放在心上就好。',def:'師兄，這回該認真了吧？……我喜歡你。'},
 };
 /* 告白：第二年十月起，好感 80 羈絆看過、尚未與他人相許 */
+// 可以告白：第二年十月起、已看過好感 80 羈絆、好感仍 ≥ 80、不在告白失敗的冷卻期
+function confessReady(id){
+  return S.year>=2 && (S.year>2 || S.month>=10) && canRom(id) && !!S.bonds[id+'80'] && !S.partner && !S.flags['conf_'+id]
+    && S.aff[id]>=80 && absM()>=(S.flags['confCd_'+id]||0);
+}
 async function confessCheck(id){
-  if(!(S.year>=2 && (S.year>2 || S.month>=10) && canRom(id) && S.bonds[id+'80'] && !S.partner && !S.flags['conf_'+id])) return false;
+  if(!confessReady(id)) return false;
   const c=await say([['n',`你看著${CH[id].nm}，心裡有一句話，已經藏了很久。`]],[opt('說出口',{note:'天命骰・告白'}),opt('還不是時候')]);
   if(c===1){ await say([[id,'嗯？怎麼了，發什麼呆。'],['me','……沒什麼。']]); gain({aff:{[id]:2}}); return true; }
   await line('me', V(CONFESS_LINE[id]));
@@ -3390,12 +3510,12 @@ async function confessCheck(id){
     else await say(CONFESS_YES[id]);
     gain({aff:{[id]:10},mood:20});
     log(`與${CH[id].nm}相許。`);
-    const others=S.met.filter(x=>x!==id && CH[x] && canRom(x) && S.aff[x]>=60);
+    const others=S.met.filter(x=>x!==id && CH[x] && mateHere(x) && canRom(x) && S.aff[x]>=60);   // 已離谷的人不會知道
     if(others.length){ const o={}; others.forEach(x=>o[x]=-8); await line('n',`消息傳得很快。${others.map(x=>CH[x].nm).join('、')}知道後，好幾天沒有來找你。`); gain({aff:o}); }
   } else {
     await say([[id,'……對不起。我現在，還不能回答你。'],['me','……嗯。我知道了。'],['n','你們之間安靜了很久。']]);
     gain({aff:{[id]:-5},mood:-10});
-    S.flags['conf_'+id]=0; S.bonds[id+'80']=0;   // 好感再回到 80 時可再看一次羈絆並重新告白
+    S.flags['conf_'+id]=0; S.flags['confCd_'+id]=absM()+2;   // 冷卻兩個月；期滿且好感回到 80，拜訪時可再告白（不重播羈絆事件）
   }
   return true;
 }
@@ -3484,7 +3604,7 @@ const MAIN2 = {
             else if(c3===1){ await say([['me','我要怎麼信？'],['wen','……你不必現在就信我。看我接下來怎麼做就好。']]); gain({aff:{wen:-3},nature:3}); }
             else { await say([['wen','（她的臉色一下子變得慘白）'],['wen','……我知道。所以我一直在查。'],['wen','動手的人不是我。但我知道是誰。等查到證據，我會親口告訴他。'],['me','妳最好說到做到。']]); S.flags.wenWeiKnow=1; gain({aff:{wen:4},nature:3}); } }
           else { await line('n','你一路跑回客舍，心跳得像擂鼓。隔天，溫棠照常對你笑，好像什麼都沒發生。'); gain({mood:-5}); }
-        } else { await say([['n','你追過兩條街，就把人跟丟了。回頭時，溫棠就站在你身後。'],['wen','這麼晚還沒睡呀？'],['me','……睡不著，出來散步。'],['n','她笑得很溫柔。']]); gain({hp:-8,aff:{wen:-2}}); }
+        } else { await say([['act','stand','me','R'],['n','你追過兩條街，就把人跟丟了。'],['act','wait',0.4],['n','身後傳來一陣極輕的腳步聲。'],['act','enter','wen','L'],['wen','這麼晚還沒睡呀？'],['me','……睡不著，出來散步。'],['n','她笑得很溫柔。']]); gain({hp:-8,aff:{wen:-2}}); }
       } else { gain({nature:-5}); }
     } else {
       await say([['n','五月，有人從長安捎信給韋遠。他看完信，一句話也沒說，開始收拾行李。'],['wei','信上說，當年動手的人……還在長安。我得去一趟。']]);
@@ -3492,7 +3612,7 @@ const MAIN2 = {
       if(c===0){
         const r=await destiny({title:'攔住韋遠',desc:'他現在聽不進任何話。',dc:65,mods:[affMod('wei'),affMod('wei'),stMod('xin',3)]});
         if(r.ok){ await say([['me',S.aff.wei>=40?'你死了，我怎麼辦？':'你死了，誰替你家人記著這件事？'],['wei','……'],['n','韋遠放下了行李。']]); gain({aff:{wei:8},moral:3}); }
-        else { await say([['me','韋遠——'],['wei','讓開。別攔我。'],['n','他從你身邊走過，沒有回頭。']]); S.flags.weiGone=1; gain({aff:{wei:-3},mood:-8}); }
+        else { await say([['me','韋遠——'],['wei','讓開。別攔我。'],['act','rush','wei','me'],['n','他一肩撞開你，從你身邊走過。'],['act','exit','wei','L'],['n','他沒有回頭。']]); S.flags.weiGone=1; gain({aff:{wei:-3},mood:-8}); }
       } else if(c===1){ S.flags.weiGone=1; await say([['me','……去吧。活著回來。'],['wei','……謝了，沒攔我。']]); gain({nature:-5}); }
       else { await say([['wei','（他的手停住了）'],['wei','……信上沒署名。'],['me','若真知道你仇人在哪兒，為何不自己報官？他要的恐怕不是公道，是把你引過去。'],['wei','……'],['n','韋遠把信揉成一團，丟進了火盆。']]); gain({aff:{wei:6},wu:1}); }
     }
@@ -3592,7 +3712,7 @@ const MAIN2 = {
   },
   10: async()=>{
     if(!S.met.includes('wei')||!S.met.includes('wen')) return;
-    await say([['n','十月，韋遠在練武場攔住了你。'],['wei','我看見師姐練功。她有一招，跟殺我全家的人……一模一樣。'],['wei','你和她走得近。……你是不是知道些什麼？']]);
+    await say([['act','stand','me','L'],['n','十月，你在練武場收拾兵器。背後忽然一陣風聲——'],['act','enter','wei','R'],['act','rush','wei','me'],['n','韋遠一把揪住你的衣領，把你按在兵器架上。'],['wei','我看見師姐練功。她有一招，跟殺我全家的人……一模一樣。'],['wei','你和她走得近。……你是不是知道些什麼？']]);
     const knows=!!S.flags.wenLingxue;
     const opts= knows
       ? [opt('說出真相：「師姐是凌雪閣的人。」',{note:'機變'}),opt('替師姐隱瞞',{note:'仁心'}),opt('「我不知道。」'),opt('「她是凌雪閣的人，但動手的不是她。她在查是誰。」','flag:wenWeiKnow:問過溫棠吳鉤的事')]
@@ -4027,7 +4147,10 @@ async function wanhuaBattle(){
     if(i===2){ const vm=await villainTalk(boss.key); if(vm) w.mul*=vm; }
     if(i===2) await bossBrief(boss, {wenHelp,weiHelp,shenHelp,jiangHelp,artMec});
     if(i===goPick) await line('n','這裡是你押下重注的地方。機關與人手早已就位。');
-    const foe={...w.foe, hp:Math.round(w.foe.hp*w.mul*(i===goPick?0.85:1)*(1-def*0.06)), atk:Math.round(w.foe.atk*atkMul), noYield:true};
+    // 準備越充分敵人越弱，但血量有下限（首領保留 45%、前兩戰 40%），讓第二階段等機制一定打得到；超過下限的削減改成降低攻擊力（最多 -25%）
+    const rawMul=w.mul*(i===goPick?0.85:1)*(1-def*0.06), floor=i===2?0.45:0.40;
+    const hpMul=Math.max(floor,rawMul), extra=rawMul<floor?Math.min(0.25,(floor-rawMul)*0.6):0;
+    const foe={...w.foe, hp:Math.round(w.foe.hp*hpMul), atk:Math.round(w.foe.atk*atkMul*(1-extra)), noYield:true};
     const r=await combat(foe, carry);
     if(r!=='win'){
       const r2=await destiny({title:'死守',desc:scars?'傷口又裂開了。再倒下一次，就站不起來了。':'倒下的話，身後就是萬花。',dc:95+scars*12,key:true,mods:[stMod('gen',2),stMod('xin',2),['身邊的同伴',allies.length*12]]});
@@ -4349,6 +4472,7 @@ function actPreview(code){
 function bondReady(id){
   if(!presentMates().includes(id)) return false;
   if(typeof arcReady==='function' && arcReady(id)) return true;
+  if(typeof confessReady==='function' && confessReady(id)) return true;
   const th=(S.year>=2?[20,40,60,80]:[20,40,60]).find(t=>S.aff[id]>=t && !S.bonds[id+t] && BONDS[id] && BONDS[id][t] && bondGate(id,t));
   return !!th;
 }
@@ -5036,7 +5160,7 @@ async function dailyEvent(){
 }
 
 /* =========================================================
-   聲音：全部以 Web Audio 即時合成（無外部音檔、無授權問題）
+   聲音：背景音樂與部分音效使用 audio/ 資料夾的音檔（BGM 7 首、音效 10 種），其餘音效以 Web Audio 即時合成
    BGM：五聲音階古琴式撥弦＋風聲，依章節／夜晚／戰鬥切換
    ========================================================= */
 const AUD_KEY='wanhua_audio';
@@ -5159,7 +5283,7 @@ function audMood(m){
 }
 function audTick(){
   const c=AUD.ctx; if(!c||!AUD.mood||c.state!=='running'||!AUD.set.music) return;
-  const M=MOODS[AUD.mood], sc=MODES[M.mode], beat=60/M.bpm/2;
+  const M=MOODS[AUD.mood]||MOODS.y1, sc=MODES[M.mode], beat=60/M.bpm/2;
   while(AUD.next < c.currentTime+.45){
     const t=AUD.next, s=AUD.step++;
     // 低音：每小節一個空弦
@@ -5191,7 +5315,7 @@ function audAuto(force){
     const st=document.getElementById('stage');
     if(st && (st.classList.contains('fighting')||st.classList.contains('war'))) m='battle';
     else if(typeof curLoc==='function' && curLoc()==='changan') m='changan';
-    else if(st && st.classList.contains('night')) m='night'+Math.min(3,Math.max(1,S.year||1));
+    else if(st && st.classList.contains('night')) m='night';   // 夜晚：目前沒有獨立曲目，播當年日常曲（合成備援用 MOODS.night）
     else m='y'+Math.min(3,Math.max(1,S.year||1));
   }
   if(m!==AUD.mood || force) audMood(m);
@@ -5210,6 +5334,7 @@ function sfx(k){
     case 'fail': qinPluck(D,t,NOTE(57),.38,1.2,.35); qinPluck(D,t+.16,NOTE(52),.34,1.6,.3); break;
     case 'fumble': drum(D,t,.55,70); qinPluck(D,t+.05,NOTE(46),.4,1.8,.25); qinPluck(D,t+.05,NOTE(47),.3,1.6,.25); break;
     case 'hit': noiseHit(D,t,{f:1600,q:.7,vel:.32,dec:.09,sweep:500}); drum(D,t,.3,150); break;
+    case 'whoosh': noiseHit(D,t,{f:500,q:1.4,vel:.34,dec:.26,sweep:3600}); noiseHit(D,t+.05,{f:900,q:.9,vel:.2,dec:.22,sweep:2600}); break;   // 破風聲
     case 'hurt': drum(D,t,.45,85); noiseHit(D,t,{f:700,type:'lowpass',vel:.25,dec:.14}); break;
     case 'heal': [74,78,81].forEach((n,i)=>harmonic(D,t+i*.09,NOTE(n),.12,1.2)); break;
     case 'gong': bell(D,t,NOTE(45),.5,3.6); noiseHit(D,t,{f:600,type:'lowpass',vel:.15,dec:.1}); break;
