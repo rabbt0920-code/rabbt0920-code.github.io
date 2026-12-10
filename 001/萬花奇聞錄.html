@@ -793,7 +793,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.25.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.25.2</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1157,7 +1157,7 @@ function applyBg(){
 /* =========================================================
    人物立繪（img/*.webp；找不到圖時自動退回向量剪影）
    ========================================================= */
-const IMG_SET = new Set(['cb_jiang','cb_wei','cg_love_shen','cg_love_wen','cg_love_wei','cg_love_bai','cg_love_jiang','cb_shuangren','cb_wuboss','cb_langya','cb_langya_soldier','cb_langya_vanguard','cb_ronin','cb_wu_assassin','df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
+const IMG_SET = new Set(['clerk','wu','cb_jiang','cb_wei','cg_love_shen','cg_love_wen','cg_love_wei','cg_love_bai','cg_love_jiang','cb_shuangren','cb_wuboss','cb_langya','cb_langya_soldier','cb_langya_vanguard','cb_ronin','cb_wu_assassin','df','wang','me_m','me_f','shen','wen','wen_dark','wei','bai','jiang','jiang_serious','sun','lin','yixing','yan','chenyue','shuangren','wuboss','langya','langya_soldier','ronin','merchant','merchant2','peddler','official','yuqing',
   'shen_smile','shen_worry','shen_blush','shen_resolute','wen_smile','wen_startled','wen_sad','wen_cold','wei_cold','wei_smile','wei_angry','wei_tired',
   'bai_laugh','bai_pout','bai_cry','bai_secret','jiang_smile','jiang_yawn','jiang_grief','jiang_cold','shuangren_angry','wuboss_angry','langya_angry']);
 /* 表情：台詞可寫 ['shen:smile', '…']；未指定時依台詞內容自動判斷 */
@@ -1296,16 +1296,16 @@ let PAIR={L:null,R:null}, STAGE_LOCK=false;
 const FACE_L=[];  // 目前所有立繪原圖都面向畫面右側；之後若有面向左側的新圖，把檔名加進來
 const BACKLOG=[];
 function resetPair(){ PAIR={L:null,R:null}; STAGE_LOCK=false; ['#ptL','#scenebig'].forEach(q=>{ const e=$(q); if(e) e.getAnimations().forEach(x=>x.cancel()); }); ['#ptL','#scenebig'].forEach(q=>{ const e=$(q); if(e){ e.style.opacity=0; e.classList.remove('dim','big'); } }); }
-const NOPT=new Set(['wu']);  // 蒙面刺客：只出名牌、不出立繪
+const NOPT=new Set([]);  // 不出立繪、只出名牌的角色（目前沒有）
 function hasPt(w){ return !NOPT.has(w) && (w==='me' || CH[w] || NPC[w]); }
 /* 半身立繪：每張圖的「頭頂（不含髮髻帽子）位置％」與「頭頂到下巴高度％」（占整張圖高度，實測）
    所有角色縮放到同樣的頭部大小（HEAD_T），頭頂對齊同一條線（SKULL_T），畫面只露到腰部附近 */
 const HEADM={me_m:[5,9.5],me_f:[6,9],shen:[6,11],wen:[7,11.5],wei:[6,13],bai:[10,13],jiang:[6,13],df:[7,8.5],sun:[4,8],lin:[8,7],wang:[6,9],
   yixing:[3.5,8.5],yan:[6,9],yuqing:[4,8],chenyue:[6,8],shuangren:[5,9],wuboss:[6,8],langya:[4,10],langya_soldier:[5,8.5],ronin:[5,8.5],
-  merchant:[5,8.5],merchant2:[6,8.6],peddler:[6,8.2],official:[5,8]};
+  merchant:[5,8.5],merchant2:[6,8.6],peddler:[6,8.2],official:[5,8],clerk:[13,18.5],wu:[22,10.5]};
 const HEAD_T=13.5, SKULL_T=7;
 const baseKey=k=>k.replace(/_(dark|serious|smile|worry|blush|resolute|startled|sad|cold|angry|tired|laugh|pout|cry|secret|yawn|grief)$/,'');
-function headScale(k){ const m=HEADM[baseKey(k)]; return m?Math.max(.8,Math.min(2,HEAD_T/m[1])):1; }
+function headScale(k){ const m=HEADM[baseKey(k)]; return m?Math.max(.6,Math.min(2,HEAD_T/m[1])):1; }
 function headFit(im){   // 設定縮放、縮放原點（頭頂）、垂直位移
   const m=HEADM[baseKey(im.dataset.k||'')]; if(!m){ im.style.setProperty('--s',1); return; }
   im.style.setProperty('--s', headScale(im.dataset.k)); im.style.setProperty('--o', m[0]+'%'); im.style.setProperty('--dy', (SKULL_T-m[0])+'%');
@@ -1319,6 +1319,9 @@ function headFit(im){   // 設定縮放、縮放原點（頭頂）、垂直位�
    ['act','shake','me'|'all']       震動（單人或整個畫面）
    ['act','jump','bai']             嚇一跳／蹦一下
    ['act','back','jiang']           後退半步
+   ['act','kneel','wen']            跪下／垂首（往下沉）
+   ['act','rush','bai','me','soft'] 溫和版衝過去（擁抱）：無破風、無閃紅
+   ['act','shake','all','hit']      震動並帶撞擊聲（給沒有立繪的角色用，例如蒙面刺客）
    ['act','wait',0.5]               停頓（秒）
    用了 act 之後，該場景的站位就固定，說話只切換明暗與表情；換場（resetPair）後恢復自動排位
    ========================================================= */
@@ -1338,6 +1341,7 @@ async function stageAct([op,a,b,c]){
   STAGE_LOCK=true; const st=$('#stage');
   const W=()=>window.innerWidth;
   if(op==='wait'){ await new Promise(r=>setTimeout(r,animDur((a||.4)*1000))); return; }
+  if(op==='stand' && PAIR[b||'R']===a && SLOT(b||'R').style.opacity==1){ SLOT(b||'R').classList.remove('dim'); return; }
   if(op==='stand'||op==='enter'){
     const side=b||'R', el=slotPlace(side,a,c&&!String(c).startsWith('from:')?c:'');
     if(op==='stand'){ await el.animate([{opacity:0},{opacity:1}],{duration:animDur(260)}).finished; return; }
@@ -1350,17 +1354,20 @@ async function stageAct([op,a,b,c]){
     el.style.opacity=0; PAIR[side]=null; return; }
   if(op==='rush'){ const tS=sideOf(b); if(!el||!tS) return; const tEl=SLOT(tS);
     const r1=el.getBoundingClientRect(), r2=tEl.getBoundingClientRect(); const dx=((r2.left+r2.width/2)-(r1.left+r1.width/2))*.62;
-    el.classList.remove('dim'); el.style.zIndex=3; try{ sfx('whoosh'); }catch(e){}
-    const D=animDur(620);
+    el.classList.remove('dim'); el.style.zIndex=3; if(c!=='soft'){ try{ sfx('whoosh'); }catch(e){} }
+    const D=animDur(c==='soft'?760:620);
     const p=el.animate([{transform:'translateX(0)'},{transform:`translateX(${-dx*.08}px)`,offset:.18},{transform:`translateX(${dx}px)`,offset:.5,easing:'ease-out'},{transform:`translateX(${dx*.92}px)`,offset:.7},{transform:'translateX(0)'}],{duration:D,easing:'ease-in'}).finished;
-    setTimeout(()=>{ try{ sfxFile('punch'); }catch(e){}
+    const soft=c==='soft';
+    setTimeout(()=>{ if(soft){ tEl.animate([{transform:'translateX(0)'},{transform:`translateX(${dx>0?14:-14}px)`},{transform:'translateX(0)'}],{duration:animDur(320)}); return; }
+      try{ sfxFile('punch'); }catch(e){}
       tEl.animate([{transform:'translateX(0)',filter:'brightness(1.7) sepia(.45) saturate(2.2) hue-rotate(-25deg)'},{transform:`translateX(${dx>0?26:-26}px)`},{transform:`translateX(${dx>0?-12:12}px)`},{transform:'translateX(0)',filter:'none'}],{duration:animDur(380)});
       st.animate([{transform:'translate(0,0)'},{transform:'translate(-8px,4px)'},{transform:'translate(6px,-3px)'},{transform:'translate(0,0)'}],{duration:animDur(260)});
     }, D*.5);
     await p; el.style.zIndex=''; return; }
-  if(op==='shake'){ const tgt=a==='all'?st:el; if(!tgt) return;
+  if(op==='shake'){ const tgt=a==='all'?st:el; if(!tgt) return; if(b==='hit'){ try{ sfxFile('punch'); }catch(e){} }
     await tgt.animate([{transform:'translate(0,0)'},{transform:'translate(-10px,3px)'},{transform:'translate(9px,-3px)'},{transform:'translate(-6px,2px)'},{transform:'translate(0,0)'}],{duration:animDur(360)}).finished; return; }
   if(op==='jump'){ if(!el) return; await el.animate([{transform:'translateY(0)'},{transform:'translateY(-7%)',offset:.35,easing:'ease-in'},{transform:'translateY(0)',offset:.7},{transform:'translateY(-2%)',offset:.85},{transform:'translateY(0)'}],{duration:animDur(420),easing:'ease-out'}).finished; return; }
+  if(op==='kneel'){ if(!el) return; await el.animate([{transform:'translateY(0)'},{transform:'translateY(9%)'}],{duration:animDur(520),easing:'ease-out',fill:'forwards'}).finished; return; }
   if(op==='back'){ if(!el) return; const d=side==='L'?-60:60; await el.animate([{transform:'translateX(0)'},{transform:`translateX(${d}px)`}],{duration:animDur(300),easing:'ease-out',fill:'forwards'}).finished; return; }
 }
 let ME_LEFT=false;
@@ -1451,7 +1458,7 @@ function say(lines, choices){
         const L0=lines[i++];
         if(L0[0]==='sfx'){ try{ sfxCue(L0[1]); }catch(e){} continue; }
         box.onclick=null; $('#bMore').style.display='none';
-        try{ await stageAct(L0.slice(1)); }catch(e){ console.error(e); }
+        window.ANIMING=true; try{ await stageAct(L0.slice(1)); }catch(e){ console.error(e); } window.ANIMING=false;
         if(gen!==GEN) return; box.onclick=next;
       }
       if(i<lines.length){
@@ -2343,14 +2350,14 @@ const MAIN = {
     S.flags.painting=1;
   },
   5: async()=>{
-    await say([['n','五月，谷外的貨郎照例進谷，攤子上擺滿胭脂、紙筆和小玩意。'],['n','攤角放著一柄彎刀，刀身如鉤。'],['peddler','好眼光啊！這可是吳鉤，從長安帶來的——'],['n','話沒說完，韋遠已經衝了過去，一把掐住貨郎的衣領。'],['wei','這把刀哪來的？說清楚！']]);
+    await say([['act','stand','peddler','R'],['n','五月，谷外的貨郎照例進谷，攤子上擺滿胭脂、紙筆和小玩意。'],['n','攤角放著一柄彎刀，刀身如鉤。'],['peddler','好眼光啊！這可是吳鉤，從長安帶來的——'],['act','enter','wei','L'],['act','rush','wei','peddler'],['n','話沒說完，韋遠已經衝了過去，一把掐住貨郎的衣領。'],['wei','這把刀哪來的？說清楚！']]);
     const c=await say([['n','韋遠雙眼發紅，指節泛白。貨郎嚇得說不出話。']],[opt('「韋遠，放手！」上前按住他',{note:'天命骰・根骨/身法・輕功・好感'}),opt('「大師兄！快來！」'),opt('「這刀我買了。」',{note:'50 兩',req:()=>S.money>=50}),opt('點住他的曲池穴','dx10')]);
     if(c===0){
       gain({moral:5,nature:5},true);
       const k=S.st.gen>=S.st.sh?'gen':'sh';
       const r=await destiny({title:'制住韋遠',desc:'韋遠失控了，得有人把他拉開。',dc:65,mods:[stMod(k,3),stMod('qg',3),affMod('wei')]});
       if(r.ok){ await say([['n','你扣住他的手腕，硬生生把他拉開。'],['me','韋遠，看著我。先看著我。'],['wei','……放手。我沒事了。']]); gain({aff:{wei:7}}); }
-      else { await say([['n','韋遠反手一推，你撞上攤架，手臂劃出一道口子。'],['n','他看見你的血，才像醒過來似的鬆了手。'],['wei','……對不起。'],['me','……沒事，只是皮外傷。']]); gain({aff:{wei:6},hp:-20}); }
+      else { await say([['act','stand','me','R'],['act','rush','wei','me'],['n','韋遠反手一推，你撞上攤架，手臂劃出一道口子。'],['n','他看見你的血，才像醒過來似的鬆了手。'],['wei','……對不起。'],['me','……沒事，只是皮外傷。']]); gain({aff:{wei:6},hp:-20}); }
     }
     if(c===1){ gain({nature:-3},true); await say([['shen','韋遠！住手。'],['n','沈知白一句話，韋遠便鬆開了手，頭也不回地走了。']]); gain({aff:{shen:3,wei:-2}}); }
     if(c===2){ S.money-=50; S.flags.boughtHook=1; gain({moral:3},true); await say([['me','老闆，這刀多少錢？我買了。'],['n','你把錢塞給貨郎，用布把吳鉤包了起來。'],['wei','……謝。別再讓我看見這把刀。']]); gain({aff:{wei:5}}); }
@@ -3428,7 +3435,7 @@ function combat0(foe, carry){
    第二年〈夏風〉— 天寶十三載
    ========================================================= */
 const XINFA = {huajian:'花間遊', lijing:'離經易道'};
-NPC.wu = '武氏刺客'; NPC.official = '秘書省官員'; NPC.stranger = '黑衣人';
+NPC.wu = '武氏刺客'; NPC.official = '秘書省官員'; NPC.clerk = '長安老吏'; NPC.stranger = '黑衣人';
 
 const CHAT2 = {
   shen:[['長安的事，我總放心不下。','師兄放不下的，是長安，還是書聖？','……都是。'],['書聖的信越來越短了。','信變短了，是師兄太忙，還是不想讓人擔心？','是不敢多寫。'],['你又長進了。……我很高興。','那師兄請我吃鸞鳳酥。','……就一個。']],
@@ -3451,7 +3458,7 @@ BONDS.wen[80] = async()=>{ await say([['n','溫棠畫了一幅畫送你。畫裡
   else if(c===1) await say([['me','畫得真好。我會掛在床頭。'],['wen','……掛在床頭也太顯眼了吧。'],['n','她嘴上抱怨，嘴角卻一直沒放下來。']]);
   else await say([['wen','（她沉默了很久）'],['wen','……以前是。現在不是了。'],['wen','現在嘛，你是唯一一個……我不想拿去交差的人。']]);
   gain({pai:2,aff:{wen:[1,3,6][c]}}); };
-BONDS.wei[80] = async()=>{ await say([['n','韋遠第一次主動來找你。他手裡提著兩壺酒。'],['wei','今天是我爹娘的忌日。'],['wei','以前都是我一個人過。……今年，我想找個人陪。']]);
+BONDS.wei[80] = async()=>{ await say([['act','stand','me','L'],['n','韋遠第一次主動來找你。'],['act','enter','wei','R'],['n','他手裡提著兩壺酒。'],['wei','今天是我爹娘的忌日。'],['wei','以前都是我一個人過。……今年，我想找個人陪。']]);
   const c=await say([],[opt('接過酒：「我陪你。」'),opt('「你爹娘，是什麼樣的人？」'),opt('「我不喝酒，不過可以陪你坐到天亮。」','xin10')]);
   if(c===1) await say([['wei','我爹棋下得很好。我娘做的餅……很好吃。'],['wei','我妹妹……那年才六歲。'],['me','……'],['wei','你是頭一個問我的人。']]);
   else await say([['me',c===0?'我陪你。':'我不喝酒。可我陪你坐到天亮。'],['n','那一夜，他說了很多話。比他入谷一年半加起來還多。']]);
@@ -3572,7 +3579,7 @@ const MAIN2 = {
       if(c===0){
         const r=await destiny({title:'跟蹤',desc:'別被發現。',dc:65,mods:[stMod('sh',3),stMod('qg',3)].concat(S.flags.fakeMerchant?[['認得這張臉',10]]:[])});
         if(r.ok){ S.flags.wuPlot=2; await say([['n','你一路跟到宣陽坊。他進了一座掛著「武」字燈籠的府邸。'],['n','牆內傳來一句話：「萬花谷那個丫頭，年底之前，一定要拿到名錄。」'],['me','（萬花谷那個丫頭……白芷？）']]); gain({wu:1,nature:3}); }
-        else { await say([['n','轉過一個街角，那人不見了。'],['n','下一刻，一把短刀抵在你腰上。'],['merchant','{xd}，這事不是你該管的，少插手。'],['n','你挨了一拳，倒在巷子裡。'],['me','咳……下次，我會跟得更好。']]); gain({hp:-20,mood:-8}); S.flags.wuPlot=1; }
+        else { await say([['act','stand','me','L'],['n','轉過一個街角，那人不見了。'],['act','enter','merchant','R'],['n','下一刻，一把短刀抵在你腰上。'],['merchant','{xd}，這事不是你該管的，少插手。'],['act','rush','merchant','me'],['act','back','me'],['n','你挨了一拳，倒在巷子裡。'],['me','咳……下次，我會跟得更好。']]); gain({hp:-20,mood:-8}); S.flags.wuPlot=1; }
       }
       if(c===1){ S.flags.wuPlot=1; await say([['me','師兄，那個藥商也在長安。我聽見他跟太醫署的人提起「長白」和「名錄」。'],['shen','武氏……我會寫信回谷，請孫老前輩多加留意。']]); gain({aff:{shen:4},nature:3}); }
       if(c===2){ await line('me','（……不是我能管的事。）'); gain({nature:-5}); }
@@ -3632,7 +3639,7 @@ const MAIN2 = {
         await line('me','我來試。妳的手是拿來救人的，不是拿來試毒的。');
         const r=await destiny({title:'試藥',desc:'藥是苦的，毒也是。',dc:55,mods:[stMod('med',4),stMod('gen',2)]});
         if(r.fumble) await endRun('death','poison');
-        if(r.ok){ S.flags.antidote=1; await say([['n','藥湯下肚，五臟六腑像被火燒。半個時辰後，你吐出一口黑血，渾身輕鬆。'],['bai','成、成功了！{sr}你這個大笨蛋！'],['me','……笨是笨了點，好歹是成功了。'],['n','她撲過來抱住你，哭得一塌糊塗。']]); gain({aff:{bai:10},med:2,hp:-20}); }
+        if(r.ok){ S.flags.antidote=1; await say([['n','藥湯下肚，五臟六腑像被火燒。半個時辰後，你吐出一口黑血，渾身輕鬆。'],['act','stand','me','L'],['act','stand','bai','R'],['act','jump','bai'],['bai','成、成功了！{sr}你這個大笨蛋！'],['me','……笨是笨了點，好歹是成功了。'],['act','rush','bai','me','soft'],['n','她撲過來抱住你，哭得一塌糊塗。']]); gain({aff:{bai:10},med:2,hp:-20}); }
         else { await line('n','你昏迷了三天。醒來時，白芷趴在床邊睡著了，眼睛腫得像桃子。'); gain({hp:-40,aff:{bai:6}}); }
       }
       if(c===1){ await say([['me','先拿兔子試。'],['bai','對、對喔！我怎麼沒想到……']]); gain({aff:{bai:2}}); }
@@ -3666,7 +3673,7 @@ const MAIN2 = {
       const r=await combat({id:'npc',nm:'武氏刺客',hp:help?78:96,atk:11,noYield:true});
       if(r==='win'){ await say([['n','刺客見討不了好，丟下一句狠話，翻牆逃了。'],['me','（呼……）']]); gain({contrib:10,mood:5}); }
       else {
-        if(S.flags.wenLingxue && S.aff.wen>=40){ await say([['n','刀鋒落下的瞬間，一道黑影從屋頂撲下。'],['n','刺客喉間多了一道細細的紅線，無聲倒地。'],['n','黑影看了你一眼，消失在夜色裡。你認得那雙眼睛。'],['me','（……謝謝，師姐。）']]); gain({hp:-20,aff:{wen:5}}); }
+        if(S.flags.wenLingxue && S.aff.wen>=40){ await say([['act','stand','me','L'],['act','stand','wu','R'],['n','刀鋒落下的瞬間，一道黑影從屋頂撲下。'],['act','shake','wu','hit'],['n','刺客喉間多了一道細細的紅線，無聲倒地。'],['act','exit','wu','R'],['act','enter','wen','R'],['n','黑影看了你一眼，消失在夜色裡。你認得那雙眼睛。'],['act','exit','wen','R'],['me','（……謝謝，師姐。）']]); gain({hp:-20,aff:{wen:5}}); }
         else {
           const rr=await destiny({title:'突圍',desc:'不衝出去，就死在這裡。',dc:65,key:true,mods:[stMod('sh',3),stMod('qg',3),affMod('shen')]});
           if(!rr.ok) await endRun('death','changan');
@@ -3675,13 +3682,13 @@ const MAIN2 = {
       }
       await say([['n','隔天一早，你們離開了長安。回頭望時，城牆在晨霧裡，像一頭睡著的巨獸。'],['me','（它醒過來的那天……會是什麼樣子？）']]);
     } else {
-      await say([['n','八月，月黑風高。你被一陣細微的聲響驚醒。'],['n','杏林藥房的方向，有黑影在晃動。你衝過去時，一個蒙面人正把刀架在白芷脖子上。'],['wu','把名錄交出來，我可以饒妳一命。']]);
+      await say([['n','八月，月黑風高。你被一陣細微的聲響驚醒。'],['act','stand','wu','R'],['act','enter','me','L'],['n','杏林藥房的方向，有黑影在晃動。你衝過去時，一個蒙面人正把刀架在白芷脖子上。'],['wu','把名錄交出來，我可以饒妳一命。']]);
       const c=await say([],[opt('擋在白芷身前','moral20',{note:'天命骰・關鍵'}),opt('拔筆迎戰'),opt('大聲呼救'),opt('「名錄在我這裡。放了她，我給你。」','moral-20|wu12')]);
       if(c===0){
         await line('me','放開她！');
         const r=await destiny({title:'捨身相護',desc:'刀已經落下來了。',dc:70,key:true,mods:[stMod('gen',3),stMod('ng',3),affMod('bai')]});
         if(!r.ok) await endRun('death','shield');
-        await say([['n','刀鋒擦過你的肩膀，你一掌把刺客推開。'],['n','下一刻，一枚黑色棋子破空而來，正中刺客咽喉。'],['jiang','……動我師妹，問過我沒有。']]);
+        await say([['act','stand','me','L'],['act','stand','wu','R'],['act','rush','me','wu'],['n','刀鋒擦過你的肩膀，你一掌把刺客推開。'],['act','shake','wu','hit'],['n','下一刻，一枚黑色棋子破空而來，正中刺客咽喉。'],['act','exit','wu','R'],['act','enter','jiang','R'],['jiang','……動我師妹，問過我沒有。']]);
         gain({hp:-25,moral:5,aff:{bai:10,jiang:4}});
       }
       if(c===1){
@@ -3692,7 +3699,7 @@ const MAIN2 = {
         gain({aff:{jiang:3}});
       }
       if(c===2){ await say([['me','有刺客！小心——！'],['n','你一喊，整個杏林都亮了燈。'],['n','刺客轉身要逃，屋頂上傳來一聲輕笑。'],['jiang','來了就別走了。'],['n','江閒從屋簷上落下，三招之內，刺客就倒在了地上。你從沒見過他出手——快得看不清。']]); gain({nature:-3,aff:{bai:3}}); }
-      if(c===3){ await say([['n','刺客的刀猶豫了一瞬，往你這邊偏了半寸。'],['n','就這半寸，白芷一口咬在他手腕上。你撲上去奪刀，兩人滾倒在地。'],['n','一枚黑色棋子破空而來，刺客不動了。'],['jiang','……膽子不小啊，小鬼。']]); gain({hp:-15,aff:{bai:8,jiang:4},moral:-2}); }
+      if(c===3){ await say([['n','刺客的刀猶豫了一瞬，往你這邊偏了半寸。'],['act','stand','me','L'],['act','stand','wu','R'],['act','shake','wu'],['n','就這半寸，白芷一口咬在他手腕上。'],['act','rush','me','wu'],['n','你撲上去奪刀，兩人滾倒在地。'],['act','shake','wu','hit'],['n','一枚黑色棋子破空而來，刺客不動了。'],['act','exit','wu','R'],['act','enter','jiang','R'],['jiang','……膽子不小啊，小鬼。']]); gain({hp:-15,aff:{bai:8,jiang:4},moral:-2}); }
       S.flags.jiangReveal=1;
     }
   },
@@ -3702,7 +3709,7 @@ const MAIN2 = {
     if(S.flags.weiGone){ await say([['n','韋遠也回來了。他一身是傷，在你門口站了很久才敲門。'],['me','……進來吧，我替你上藥。'],['wei','我的仇人……是朝廷的人。我當時只看見一塊令牌。'],['wei','上面刻著吳鉤。']]); S.flags.weiClue=1; gain({aff:{wei:4}}); }
     if(S.aff.bai>=40 || S.flags.hidBai){
       S.flags.baiReveal=1;
-      await say([['n','夜裡，白芷來找你。她把一本薄薄的冊子放在桌上。'],['bai','這是藥宗的名錄。上面是當年散落各地的師叔師伯。'],['bai','我是北天藥宗的人。武家要的就是這個。'],['bai','我瞞著大家這麼久……{sr}，你會不會討厭我？']]);
+      await say([['act','stand','me','R'],['n','夜裡，有人輕輕敲門。'],['act','enter','bai','L'],['n','是白芷。她把一本薄薄的冊子放在桌上。'],['bai','這是藥宗的名錄。上面是當年散落各地的師叔師伯。'],['bai','我是北天藥宗的人。武家要的就是這個。'],['act','back','bai'],['bai','我瞞著大家這麼久……{sr}，你會不會討厭我？']]);
       const c=await say([],[opt('「我會保護妳。」',{note:'仁心'}),opt('「這件事，該讓孫爺爺知道。」'),opt('「妳是不是在利用萬花？」',{note:'機變'}),opt('「我早就知道了。從妳腿上的刀傷開始。」','flag:oddMark:看過白芷的怪藥方')]);
       if(c===0){ await say([['me','我沒有討厭妳。往後，我會護著妳。'],['bai','……嗚。']]); gain({moral:5,aff:{bai:8}}); S.flags.baiTrust=1; }
       if(c===1){ await say([['me','這件事，該讓孫爺爺知道。'],['bai','……嗯。你說得對。']]); gain({aff:{bai:2},nature:3}); }
@@ -3848,7 +3855,7 @@ const MAIN3 = {
     gain({mood:-3});
   },
   2: async()=>{
-    await say([['n','二月，江閒來找你。他沒有拿魚竿，手裡是一支判官筆。'],['jiang','來，陪我過幾招。……這回我可不讓你了。'],['me',V({escort:'我早就想跟師兄痛痛快快打一場了。',def:'師兄終於肯認真了？'})],['jiang','少廢話。看筆。']]);
+    await say([['act','stand','me','R'],['n','二月，有人在門外喊你的名字。'],['act','enter','jiang','L'],['n','是江閒。他沒有拿魚竿，手裡是一支判官筆。'],['jiang','來，陪我過幾招。……這回我可不讓你了。'],['me',V({escort:'我早就想跟師兄痛痛快快打一場了。',def:'師兄終於肯認真了？'})],['jiang','少廢話。看筆。'],['act','rush','jiang','me']]);
     const r=await combat({id:'jiang',nm:'江閒',hp:110,atk:11});
     if(r==='win'){ await say([['jiang','……不錯嘛，比我想的還要強。'],['me','師兄讓了吧。'],['jiang','我說了，不讓。'],['jiang','那我就放心了。這谷，有你一份。']]); gain({aff:{jiang:6},dx:1,contrib:8}); }
     else { await say([['jiang','別灰心。我好歹也當過同輩第一，輸給我不丟人。'],['me','……當年？'],['jiang','往後每個月，我教你一招新的。']]); gain({aff:{jiang:5},dx:2}); }
@@ -3901,7 +3908,7 @@ const MAIN3 = {
         if(c===3) await say([['me','老丈，您手抖得厲害，是心悸的症狀。這帖藥先拿去，不收您錢。'],['n','老吏愣了很久，眼淚忽然掉了下來。「……九年了。九年沒人跟我好好說過一句話。」']]);
         S.flags.weiKnowsKiller=1;
         await say([['n','老吏終於開口。'],['n','「那年動手的，是凌雪閣吳鉤台的人，代號『霜刃』。聽說……他現在專管江湖各派的暗樁。」'],['wei','暗樁……'],['n','韋遠的手在抖。你知道他在想誰。'],['me','（師姐……）']]); gain({wu:1}); }
-      else { await say([['me','韋遠，等等——'],['n','韋遠一拳砸在桌上，老吏嚇得昏了過去。什麼也沒問出來。'],['wei','……我太急了。']]); gain({moral:-3,aff:{wei:2}}); }
+      else { await say([['me','韋遠，等等——'],['act','stand','wei','L'],['act','stand','clerk','R'],['act','shake','all','hit'],['act','jump','clerk'],['n','韋遠一拳砸在桌上，老吏嚇得昏了過去。'],['act','exit','clerk','R'],['n','什麼也沒問出來。'],['wei','……我太急了。']]); gain({moral:-3,aff:{wei:2}}); }
     } else if(ok) { await line('n','韋遠一個人在練武場練到深夜。你遠遠看著，沒有過去。'); gain({aff:{wei:-2}}); }
     else { await line('n','五月，大師兄開始教低年弟子寫兵書上的字。「以防萬一。」他說。'); gain({cal:1}); }
   },
@@ -3911,12 +3918,12 @@ const MAIN3 = {
       await say([['n','六月，你們找到了霜刃。他在平康坊一座茶樓裡，和一個女子低聲說話。'],['n','那女子轉過頭——是溫棠。']]);
       const c=await say([['wei','……原來如此。'],['n','韋遠的筆已經握在手裡。']],[opt('拉住韋遠：「先別動手！」',{note:'天命骰・好感'}),opt('和韋遠一起衝上去'),opt('搶先一步，示警溫棠',{note:'機變'}),opt('「韋遠，看她的手！她在發抖，不是他們的人。」','flag:wenWeiKnow:問過溫棠吳鉤的事')]);
       if(c===0){ const r=await destiny({title:'拉住韋遠',desc:'他的眼睛，已經紅了。',dc:70,key:true,mods:[affMod('wei'),stMod('xin',3)]});
-        if(r.ok){ await say([['n','你死死拉住他，直到霜刃離開。'],['wei','你最好有理由。'],['me','有。等她來，你自己問。'],['n','當晚，溫棠來找你們。她說了一切：她是暗樁，霜刃是她的上司；韋家的事，她當年只有十五歲。']]); S.flags.triangle='talk'; gain({aff:{wei:3,wen:6}}); }
+        if(r.ok){ await say([['n','你死死拉住他，直到霜刃離開。'],['wei','你最好有理由。'],['me','有。等她來，你自己問。'],['act','stand','wei','L'],['act','enter','wen','R'],['n','當晚，溫棠來找你們。她說了一切：她是暗樁，霜刃是她的上司；韋家的事，她當年只有十五歲。']]); S.flags.triangle='talk'; gain({aff:{wei:3,wen:6}}); }
         else { await line('n','韋遠甩開你，一筆刺向霜刃。霜刃輕輕一擋，人已經不見了。溫棠看著韋遠，什麼也沒說。'); S.flags.triangle='break'; gain({aff:{wei:-2}}); } }
       if(c===1){ await line('me','一起上！'); const r=await combat({id:'npc',nm:'霜刃',hp:120,atk:13});
         await say([['n', r==='win'?'霜刃被你們逼退，臨走前冷冷看了溫棠一眼。':'霜刃三招就把你們打倒在地，揚長而去。'],['wei','溫棠……妳果然是凌雪閣的人。']]); S.flags.triangle='break'; gain({aff:{wei:4,wen:-6}}); }
       if(c===2){ await say([['n','你打翻茶碗。溫棠一驚，霜刃已經從後窗消失了。'],['wei','……你在幫她？'],['me','我……'],['n','韋遠看你的眼神，像在看一個陌生人。']]); S.flags.triangle='break'; gain({moral:-4,aff:{wei:-10,wen:8}}); }
-      if(c===3){ await say([['wei','（他的筆停在半空）'],['n','茶樓裡，溫棠端茶的手在抖。霜刃起身離開時，她甚至不敢抬頭。'],['wei','……'],['n','當晚，溫棠來找你們。她跪在韋遠面前，說出了那一夜的全部。'],['wen','那年我才十五歲。我沒有親自動手，可我也沒有救他們……對不起。']]); S.flags.triangle='talk'; gain({aff:{wei:4,wen:8}}); }
+      if(c===3){ await say([['wei','（他的筆停在半空）'],['n','茶樓裡，溫棠端茶的手在抖。霜刃起身離開時，她甚至不敢抬頭。'],['wei','……'],['act','stand','wei','L'],['act','enter','wen','R'],['n','當晚，溫棠來找你們。'],['act','kneel','wen'],['n','她跪在韋遠面前，說出了那一夜的全部。'],['wen','那年我才十五歲。我沒有親自動手，可我也沒有救他們……對不起。']]); S.flags.triangle='talk'; gain({aff:{wei:4,wen:8}}); }
       S.flags.sawShuangren=1;
       return;
     }
