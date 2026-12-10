@@ -793,7 +793,7 @@ body.cgmode .endcg{display:none}
     <button class="btn" id="btnSet">設定</button>
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <div class="ver"><span id="verNo">v0.26.0</span> 原型 · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v0.26.2</span> 原型 · 天寶十二載 · 劍網三同人</div>
 </section>
 
 <!-- 捏人 -->
@@ -1590,7 +1590,7 @@ const RUN_END = {end:true};
 const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
-  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；氣血歸零就是落敗。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -2949,9 +2949,9 @@ const SK = {
   tiaoxi:{nm:'調息',slot:'heal',qi:0,d:'回氣血與內力'},
   chunni:{nm:'春泥護花',slot:'heal',qi:12,d:'兩次減傷護盾＋小回復'},
   changzhen:{nm:'長針',slot:'heal',qi:14,d:'大量回復氣血'},
-  kuaixue:{nm:'快雪時晴',slot:'xin',qi:20,d:'重創×2.1・耗盡墨意加成'},
+  kuaixue:{nm:'快雪時晴',slot:'xin',qi:20,d:'重創×2.3・耗盡墨意加成'},
   yushi:{nm:'玉石俱焚',slot:'xin',qi:15,d:'損自身氣血，傷害×3・耗盡墨意'},
-  tizhen:{nm:'提針',slot:'xin',qi:16,d:'回復・內力+8・生息5回合'},
+  tizhen:{nm:'提針',slot:'xin',qi:16,d:'回復・內力+8・生息3回合'},
 };
 function defaultSlots(){ return {atk:'bifeng',ctl:'jiemai',move:'lingkong',heal:'tiaoxi',xin:null}; }
 
@@ -3220,16 +3220,16 @@ function combat0(foe, carry){
   return new Promise(resolve=>{
     const me={hp:50+S.st.gen*4, qi:20+S.st.ng*4, shield:0};
     me.max=me.hp; me.qmax=me.qi;
-    if(carry){ if(carry.hp!=null) me.hp=Math.min(me.max,carry.hp); carry.max=me.max; }
+    if(carry){ if(carry.hp!=null) me.hp=Math.min(me.max,carry.hp); carry.max=me.max; carry.winHow=null; }
     const f={...foe, max:foe.hp, dot:0};
-    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0;
+    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0, winHow=null;
     // 決戰機制：K＝招式組；adds＝隊友（n 名，dmg 每回合齊射傷害，guard 護主減傷）
     const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
-    const rage=()=>K==='langya'?1+0.06*turn:1;
+    const rage=()=>K==='langya'?1+0.04*turn:1;
     // 出手後立刻結算：敵人已倒下就直接獲勝，不再跑敵方回合（避免倒地後還跳出持續傷害訊息）
     const settle=()=>{ f.hp=Math.max(0,f.hp);
-      if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); end('win'); return true; }
+      if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); winHow='ko'; end('win'); return true; }
       if(me.hp<=0){ me.hp=0; logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); end('lose'); return true; }
       return false; };
     const HJ=S.xinfa==='huajian', LJ=S.xinfa==='lijing';
@@ -3251,7 +3251,7 @@ function combat0(foe, carry){
     const q=(sel)=>cv.querySelector(sel);
     const showSk=(nm)=>{ const e=q('.cskname'); e.textContent=nm; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
     const lunge=()=>{ const e=q('.cf-me'); e.classList.remove('lunge'); void e.offsetWidth; e.classList.add('lunge'); };
-    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(HJ?1.15*(1+ink*0.06):1);
+    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(HJ?1.15*(1+ink*0.08):1);
     const healAmt=()=>(8+S.st.med*1.5+(S.school==='xinglin'?6:0))*(LJ?1.3:HJ?0.85:1)*(master('med')?1.3:1);
     let firstHit=master('go');
     const ATK_SK=['bifeng','yangming','shangyang','lancui','kuaixue','yushi'];
@@ -3270,7 +3270,7 @@ function combat0(foe, carry){
       const dF=_ph?_ph[0]-f.hp:0, dM=_ph?_ph[1]-me.hp:0;
       if(_ph){ if(dF>0) sfx('hit'); if(dM>0) sfx('hurt'); else if(dM<-3) sfx('heal'); }
       _ph=[f.hp,me.hp];
-      q('.cround').innerHTML=`第 ${Math.min(10,turn+1)} 回合<small>限十回合</small>`;
+      q('.cround').innerHTML=`第 ${Math.min(10,turn+1)} 回合<small>限十回合・須破 55%</small>`;
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
       q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
@@ -3287,13 +3287,13 @@ function combat0(foe, carry){
       if(dM<-3) fxFloat('me','+'+Math.round(-dM),'healn');
       fxq.forEach(([w,t,c])=>fxFloat(w,t,c)); fxq=[];
     };
-    const end=(r)=>{ document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
+    const end=(r)=>{ document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
     const hitMe=(d)=>{ if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
     const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))); sure=false; dodge=0; return ok; };
     const foeTurn=()=>{
       if(gen!==GEN) return;
       if(f.dot){ const d=Math.round(atk()*0.35); f.hp-=d; f.dot--; logs.push(`商陽指勁力發作，${f.nm}受了 ${d} 點傷。`); }
-      if(f.hp<=0){ f.hp=0; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
+      if(f.hp<=0){ f.hp=0; winHow='ko'; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
       if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(bleed){ const d=Math.round(me.max*0.06); me.hp-=d; bleed--; logs.push(`<span style="color:#e08a6a">傷口血流不止，失去 ${d} 點氣血。</span>`); }
       if(poison){ const d=Math.round(me.max*0.035*poison); me.hp-=d; logs.push(`<span style="color:#b6e07a">斷腸青發作，失去 ${d} 點氣血。</span>`);
@@ -3345,9 +3345,9 @@ function combat0(foe, carry){
       if(master('qin')) me.qi=Math.min(me.qmax,me.qi+3);
       if(master('pai') && turn%3===2 && !f.charge && !stun) logs.push(`<span style="color:#9fc3e8">你看出${f.nm}重心下沉——下一招要蓄勢了。</span>`);
       f.hp=Math.max(0,f.hp);
-      if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); return end('win'); }
+      if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); winHow='ko'; return end('win'); }
       if(me.hp<=0){ me.hp=0; logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }
-      if(turn>=10){ const r=me.hp/me.max >= f.hp/f.max ? 'win':'lose'; logs.push(`時辰已到，判定${r==='win'?'你略勝一籌':'對方略勝一籌'}。`); draw(); return end(r); }
+      if(turn>=10){ const foeLeft=f.hp/f.max; const r=(me.hp/me.max>=foeLeft && foeLeft<=0.55)?'win':'lose'; logs.push(foeLeft>0.55?`<b style="color:#e08a6a">時辰已到——${f.nm}氣血尚足（逾半），縱使你氣血較多，亦不能算勝。</b>`:`時辰已到，判定${r==='win'?'你略勝一籌':'對方略勝一籌'}。`); if(r==='win') winHow='ratio'; draw(); return end(r); }
       draw(); menu();
     };
     const items=()=>S.bag.filter(e=>IT[e.id].battle);
@@ -3409,10 +3409,10 @@ function combat0(foe, carry){
         case 'taiyin': dodge=clamp(0.35+S.st.sh*0.03+S.st.qg*0.04,0,0.85); counter=true; logs.push(`太陰指起手，伺機反擊（閃避 ${Math.round(dodge*100)}%）。`); break;
         case 'tiaoxi': { const h=Math.round(healAmt()); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+10); logs.push(`你運起養心訣調息，回復 ${h} 點氣血。`); if(LJ) regen=Math.max(regen,3); break; }
         case 'chunni': { const h=Math.round(healAmt()*0.5); me.hp=Math.min(me.max,me.hp+h); me.shield=2; logs.push(`春泥護花！回復 ${h} 點氣血，周身護起一層真氣。`); if(LJ) regen=Math.max(regen,3); break; }
-        case 'changzhen': { const h=Math.round(healAmt()*2); me.hp=Math.min(me.max,me.hp+h); logs.push(`長針！回復 ${h} 點氣血。`); if(LJ) regen=Math.max(regen,3); break; }
-        case 'kuaixue': { const n=ink; const d=Math.round(atk()*(2.1+n*0.25)); f.hp-=d; ink=0; logs.push(`快雪時晴！${n?`${n} 層墨意傾瀉而出，`:''}筆走龍蛇，造成 ${d} 點傷害。`); break; }
+        case 'changzhen': { const h=Math.round(healAmt()*1.6); me.hp=Math.min(me.max,me.hp+h); logs.push(`長針！回復 ${h} 點氣血。`); if(LJ) regen=Math.max(regen,3); break; }
+        case 'kuaixue': { const n=ink; const d=Math.round(atk()*(2.3+n*0.25)); f.hp-=d; ink=0; logs.push(`快雪時晴！${n?`${n} 層墨意傾瀉而出，`:''}筆走龍蛇，造成 ${d} 點傷害。`); break; }
         case 'yushi': { const n=ink; const c=Math.round(me.max*0.15); me.hp-=c; const d=Math.round(atk()*(3+n*0.3)); f.hp-=d; ink=0; logs.push(`玉石俱焚！你損耗 ${c} 點氣血，造成 ${d} 點傷害。`); if(me.hp<=0) me.hp=1; break; }
-        case 'tizhen': { const h=Math.round(healAmt()*1.2); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+8); regen=5; logs.push(`提針！回復 ${h} 點氣血，生息綿延五回合。`); break; }
+        case 'tizhen': { const h=Math.round(healAmt()*1.2); me.hp=Math.min(me.max,me.hp+h); me.qi=Math.min(me.qmax,me.qi+8); regen=3; logs.push(`提針！回復 ${h} 點氣血，生息綿延三回合。`); break; }
       }
       if(hide && f.hp<f._lastHp && !CTL.includes(id)){ f.hp=f._lastHp; logs.push(`<span style="color:#e08a6a">筆鋒落空——${f.nm}不在那裡。</span>`); fxq.push(['f','落 空','miss']); }
       else if(hide && CTL.includes(id)){ hide=false; logs.push(`<b style="color:#c9a45c">你一指點向虛空——${f.nm}被逼現身了！</b>`); }
@@ -4133,7 +4133,7 @@ async function wanhuaBattle(){
     goPick=c; log(`棋・佈陣：加強${['谷口隧道','晴晝海','摘星樓'][c]}。`);
   }
   const carry={hp:null, allies:[jiangHelp&&'jiang',weiHelp&&'wei',wenHelp&&'wen',shenHelp&&'shen',baiHelp&&'bai'].filter(Boolean)};
-  let scars=0;
+  let scars=0, finalHow='ko';
   const waves=[
     {place:'谷口隧道',foe:{id:'npc',nm:'狼牙軍先鋒',hp:220,atk:21,adds:{nm:'狼牙兵',verb:'圍上來亂砍',dmg:3,n:Math.max(0,2-(S.flags.jiangGuard?2:0)-(artMec?1:0))}},mul:(jiangHelp?0.75:1)*(weiHelp?0.85:1)*(artMec?0.85:1),intro:'狼牙軍的先鋒衝進了隧道。火光裡，全是刀。'},
     {place:'晴晝海',foe:{id:'npc',nm:'東瀛浪人',hp:265,atk:23,kit:'ronin'},mul:(wenHelp?0.7:1)*(artFlo?0.85:1),intro:'東瀛浪人趁亂摸進了晴晝海，花海被踩成了泥。'},
@@ -4163,6 +4163,7 @@ async function wanhuaBattle(){
     const hpMul=Math.max(floor,rawMul), extra=rawMul<floor?Math.min(0.25,(floor-rawMul)*0.6):0;
     const foe={...w.foe, hp:Math.round(w.foe.hp*hpMul), atk:Math.round(w.foe.atk*atkMul*(1-extra)), noYield:true};
     const r=await combat(foe, carry);
+    if(i===2) finalHow = r==='win' ? (carry.winHow||'ko') : 'saved';
     if(r!=='win'){
       const r2=await destiny({title:'死守',desc:scars?'傷口又裂開了。再倒下一次，就站不起來了。':'倒下的話，身後就是萬花。',dc:95+scars*12,key:true,mods:[stMod('gen',2),stMod('xin',2),['身邊的同伴',allies.length*12]].concat(keepsakeMod())});
       if(!r2.ok) await endRun('death','war', battleNotes());
@@ -4179,6 +4180,53 @@ async function wanhuaBattle(){
   S.flags.battle = scars===0?'大勝':scars===1?'慘勝':'險勝';
   setBg('sanxing');
   if(boss.key==='shuangren' && S.met.includes('wei') && !S.flags.srTruth) S.flags.revenge=1;
+  // 決戰勝法演出：直接擊倒＝七聖與谷主讚賞；氣血判勝／死守救回＝留在谷中的七聖與谷主趕到助陣
+  S.flags.finalHow=finalHow;
+  const BOSS_LAST={langya:'……萬花的人，還真是打不完。',shuangren:'……你們，倒是算得精。',wuboss:'……萬花……竟然還有這一手。'};
+  if(finalHow==='ko'){
+    await say([
+      ['n','他倒下了。'],
+      ['n','判官筆還握在手裡，可手抖得厲害，筆尖上的紫光一點一點暗了下去。'],
+      ['act','wait',0.6],
+      ['n','腳步聲。從摘星樓的方向來，不止一個人。'],
+      ['act','enter','df','R'],
+      ['df','這一戰，是你自己打下來的。'],
+      ['df','三年前拜師禮上，你還握不穩筆。如今，萬花的谷口是你一個人守住的。'],
+      ['act','enter','sun','R'],
+      ['sun','老夫行醫一輩子，見過不少能打的人。能打，又能守住心裡那口氣的，不多。'],
+      ['act','enter','wang','R'],
+      ['wang','這一局，你下得比我想的好。'],
+      ['act','enter','yixing','R'],
+      ['yixing','善哉。'],
+      ['act','enter','lin','R'],
+      ['lin','這一幕，值得入畫。'],
+      ['me','……各位前輩過獎了。弟子只是……沒退。'],
+      ['df','沒退，就是萬花。'],
+      ['df','天快亮了。回谷吧，萬花還在等你。'],
+    ]);
+  } else {
+    await say([
+      ['n','時辰已到。他還站著，只是刀垂了下來，血順著刀鋒一滴一滴落在石階上。'],
+      ['n','你的筆也快握不住了。氣血還剩一點，可再打下去，倒下的會是你。'],
+      ['act','wait',0.6],
+      ['n','腳步聲。從摘星樓的方向來，不止一個人——'],
+      ['act','stand',boss.key,'R'],
+      ['act','enter','df','L'],
+      ['df','退下。剩下的，交給我們。'],
+      [boss.key+':angry',BOSS_LAST[boss.key]],
+      ['act','rush','df',boss.key],
+      ['act','shake','all','hit'],
+      ['n','谷主的筆鋒一閃，點在他握刀的手腕上；孫思邈的銀針封住他的退路；王積薪一子落下，封死他的去路；僧一行的機關在石階下接連彈起；林白軒的畫筆，點在他刀勢最弱的那一處。'],
+      ['act','enter','sun','L'],
+      ['sun','小傢伙，站好了。看清楚——萬花，從來不是一個人在守。'],
+      ['n','七聖齊至。最後一擊落下時，他手裡的刀，終於脫手飛了出去。'],
+      ['act','shake',boss.key,'hit'],
+      ['n','他倒下了。這一次，是真的倒下了。'],
+      ['me','……多謝各位前輩。'],
+      ['df','謝什麼。谷裡的人，本來就該互相撐著。'],
+      ['df','天快亮了。回谷吧，萬花還在等你。'],
+    ]);
+  }
   await cgScene('cg3_dawn',[['n',`萬花谷之戰，${S.flags.battle}。`],['n','天亮的時候，你坐在谷口的石階上，判官筆擱在腳邊，手還在抖。'],
     ['n','受傷的師兄弟互相攙扶著走過。有人哭，有人笑，更多的人只是坐著，看太陽從山後升起來。'],
     ['n','三星望月還立在那裡。石針上，掛著一縷被風吹散的煙。'],
@@ -4489,7 +4537,8 @@ async function weiOldHome(){
   const d=await say([['wei','小時候我想過，長大了要把這宅子修得比以前更大。'],['wei','我妹妹說，她要一間自己的屋子，窗子朝南，曬得到太陽。'],['me','那你呢？你想住什麼樣的地方？'],['wei','……沒想過。那時候覺得，家就在這裡，不用想。']],opts);
   if(d===0) await say([['wei','……萬花是萬花。'],['wei','不過，你說得也不算錯。']]);
   if(d===1) await say([['wei','……你要幫我蓋？'],['me','幫你搬磚。'],['wei','（他好像笑了一下）……好。等這件事了了。']]);
-  if(d===2) await say([['wei','（他轉過頭，不讓你看見他的臉）……誰要你留。'],['wei','……嗯。']]);
+  // 第三個選項只會在韋遠為伴侶時加入，明確限制索引，避免與前一組舊宅選項混淆。
+  if(S.partner==='wei' && d===2) await say([['wei','（他轉過頭，不讓你看見他的臉）……誰要你留。'],['wei','……嗯。']]);
   S.flags.weiHome=d+1;
   await say([['n','回去的路上，韋遠走在前面。走出巷口時，他沒有回頭。'],['me','不再看一眼？'],['wei','看過了。走吧。']]);
   log('陪韋遠回了一趟永興坊的舊宅。');
