@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.3 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.6 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.3 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.6 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -825,7 +825,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.1.3 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.1.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1789,7 +1789,7 @@ const RUN_END = {end:true};
    ========================================================= */
 /* ---------- 新手提示（每則只出現一次，記在花名冊裡） ---------- */
 const TIPS={
-  basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
+  basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。休息回復體力 35～55，看睡得好不好，心情太差時比較容易失眠。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
   combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；開場就有三層；每層墨意也能減少受到的傷害（墨意護體）；被重擊會震散兩層；療傷效果略弱（九成）。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；點穴附帶「花毒」，最多疊三層，醫術越高毒性越烈，滿三層再點穴會引爆；但療傷越用越弱（每次 -10%，最低三成）。','招式可在「屬性・武學」切換，同一欄學過的招式都能換上。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合（決戰十五回合）到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
@@ -2104,8 +2104,29 @@ function actWork(kind){
 function actRest(){
   return doAction(async()=>{
     actBg('dizi');
-    await line('n',pick(['你睡了個好覺，夢裡是家鄉的雨聲。','你在晴晝海邊躺了一下午，看雲。','你什麼也沒做，只是泡了壺茶。']));
-    gain({hp:40,mood:12});
+    const loc=isAway()?curLoc():'gu';
+    // 睡得好不好：睡不好 +35、普通 +45、特別好 +55（心境太差時比較容易失眠）
+    const r=Math.random(), pBad=0.20+(S.mood<30?0.15:0);
+    const q = r<pBad ? 'bad' : r<pBad+0.20 ? 'good' : 'ok';
+    const TX={
+      bad:{gu:['半夜屋頂漏雨，你把床挪了三次。','隔壁有人打呼，你翻來覆去到天亮。','你夢見了七試，醒來一身冷汗，再也睡不著。'],
+        changan:['坊間的更鼓一夜沒停，你睡得斷斷續續。','隔壁客人喝醉了，唱了半宿的曲子。'],
+        changbai:['半夜炭火熄了，你被凍醒了兩次。'],taibai:['山風拍了一整夜的窗，你幾乎沒闔眼。'],
+        pingyuan:['城頭的梆子聲一陣緊過一陣，你沒怎麼睡著。']},
+      ok:{gu:['你在晴晝海邊躺了一下午，看雲。','你睡了個好覺，夢裡是家鄉的雨聲。','你什麼也沒做，只是泡了壺茶。'],
+        changan:['你在客舍睡到日上三竿，窗外是長安的市聲。','你在客舍的小院裡曬太陽，聽隔壁的胡商討價還價。','你什麼也沒做，只是泡了壺茶。'],
+        changbai:['你裹著兩床棉被睡了一整天，屋外的雪一直沒停。','你在客棧的火塘邊烤了一下午的火，手腳總算暖了。'],
+        taibai:['你在客棧窗邊坐了一下午，看太白山頂的雲。','山裡的夜很靜，你一覺睡到天亮。'],
+        pingyuan:['你在城裡的客棧歇了一天，夜裡聽得見城頭換崗的梆子聲。','你難得睡了個整覺。醒來時，街上已經有人在搬糧。']},
+      good:{gu:['你一覺睡到天亮，連夢都沒做。醒來時，全身的骨頭都輕了。','窗外的風剛剛好，花香一陣一陣飄進來。你睡得特別沉。'],
+        changan:['長安難得安靜的一夜。你睡得又沉又香，醒來時精神百倍。'],changbai:['火塘燒得正旺，你睡得像回到小時候。'],
+        taibai:['山裡的空氣冷得清爽，你一覺醒來，耳聰目明。'],pingyuan:['連日奔波，這一覺睡得特別沉。醒來時天已大亮，渾身是勁。']},
+    };
+    const pool=TX[q][loc]||TX[q].gu;
+    await line('n',pick(pool));
+    const hp=q==='bad'?35:q==='good'?55:45, mood=q==='bad'?8:q==='good'?15:12;
+    if(q!=='ok') toast(q==='bad'?'睡不好……':'睡得特別好！');
+    gain({hp,mood});
   });
 }
 const PLACES_CA = {
@@ -5574,7 +5595,7 @@ function actPreview(code){
   const [t,k,v]=code.split(':'); const art=S.school&&SCHOOLS[S.school].art;
   const P=(c,g,f='')=>({c,g,f});
   if(t==='a'){
-    if(k==='rest') return P('','體力 +40、心境 +12');
+    if(k==='rest') return P('','體力 +35～55、心境 +8～15（看睡得好不好）');
     if(k==='study') return P('體力 −10',`選一門七藝 +2 (悟性加成 ${Math.round(Math.max(0,Math.min(1,S.st.wu/18))*100)}% 再+1)、25% 悟性+1`);
     if(k==='shop'||k==='lib') return P('','','不耗行動');
   }
