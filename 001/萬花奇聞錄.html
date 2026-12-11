@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.8 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.12 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.8 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.12 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -496,6 +496,9 @@ body.cgmode .endcg{display:none}
 .sheethd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:sticky;top:-20px;background:#211a2a;padding:6px 0;z-index:1}
 .sheethd b{color:var(--gold);font-size:calc(24px * var(--fs));letter-spacing:.4em}
 .stwrap{display:grid;grid-template-columns:1fr;gap:16px}
+.skrow{display:grid;grid-template-columns:3.2em 1fr;gap:8px;align-items:start;padding:6px 0;border-bottom:1px dashed rgba(201,164,92,.18)}.skrow>b{padding-top:6px;color:var(--gold)}
+.skcur{display:none}.skopts{display:flex;flex-wrap:wrap;gap:6px}.skopts button{padding:5px 10px;border:1px solid rgba(201,164,92,.35);background:rgba(30,24,38,.55);color:var(--paper,#eee);border-radius:6px;font:inherit;font-size:calc(15px * var(--fs));cursor:pointer;line-height:1.3;text-align:left}.skopts button small{display:block;font-size:.75em;opacity:.65}.skopts button.on{background:rgba(201,164,92,.25);border-color:rgba(201,164,92,.9);color:#f3e6c4}
+.spec1>div{padding:10px 0;border-bottom:1px dashed rgba(201,164,92,.18);opacity:.55}.spec1>div.on{opacity:1}.spec1 b{display:block;color:var(--gold);margin-bottom:4px}.spec1 span{font-size:calc(16px * var(--fs));line-height:1.7}
 .stwrap .me .ptw{height:360px;width:240px;margin:0 auto}
 .stwrap .me .pt{object-fit:contain;object-position:50% 100%}
 .cols2{display:grid;grid-template-columns:1fr;gap:12px}
@@ -789,6 +792,13 @@ body.cgmode .endcg{display:none}
 #stage:has(#choices:not(:empty)) #quick{visibility:hidden}
 #choices{overflow-y:auto;max-height:calc(100% - max(16%, calc(var(--hudh,80px) + 14px)) - var(--boxh,160px) - 34px)}
 @media (min-width:1024px) and (orientation:landscape){ #choices{max-height:calc(100% - max(18%, calc(var(--hudh,80px) + 14px)) - var(--boxh,180px) - 34px)} }
+@media (max-width:899px){
+  #sheetBody .stwrap{grid-template-columns:104px 1fr;gap:10px;align-items:start}
+  #sheetBody .stwrap .me .ptw{height:190px;width:104px}
+  .skopts button small{display:none}.skopts button{padding:6px 10px}
+  .skhint{display:none}.skrow{padding:4px 0}
+  .skcur{display:block!important;grid-column:2;margin-top:-2px;font-size:calc(13px * var(--fs));color:var(--muted)}
+}
 </style>
 </head>
 <body>
@@ -808,7 +818,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.0.8 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.0.12 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1785,9 +1795,10 @@ async function endRun(kind, id, extra=''){
   const lockedBefore=ALL_TRAITS.filter(t=>t.lock && !t.lock(m)).map(t=>t.id);
   let title, name, desc, isNew=false, book;
   if(kind==='death'){ book='風雨錄'; title='風 雨 錄'; name=DEATHS[id].nm; desc=DEATHS[id].d+extra; isNew=!m.deaths[id]; m.deaths[id]=1; }
-  else if(kind==='ending'){ book='花名冊'; title=ENDINGS[id].final?'終 章':'花 名 冊'; name=ENDINGS[id].nm; desc=fmt(ENDINGS[id].d)+extra; isNew=!m.endings[id]; m.endings[id]=1; if(ENDINGS[id].final) m.clear=(m.clear||0)+1; }
+  else if(kind==='ending'){ book='花名冊'; title=ENDINGS[id].final?'終 章':'花 名 冊'; name=ENDINGS[id].nm; desc=fmt(id==='pingyuan'&&S.flags.youWent?'你又去了平原。書聖的城牆很高，城頭的風很冷。你在城頭寫下一個「守」字，守了一整個冬天。萬花那頭，大師兄替你守著書墨閣。':ENDINGS[id].d)+extra; isNew=!m.endings[id]; m.endings[id]=1; if(ENDINGS[id].final) m.clear=(m.clear||0)+1; }
   else { book='章節'; title='夏 風 ・ 完'; name='第二章〈夏風〉通關'; desc='天寶十三載的冬天過去了。谷外的風，已經吹到了萬花谷口。\n第三章〈秋菊〉製作中。'; isNew=!m.clear; m.clear=(m.clear||0)+1; }
   m.runs++;
+  const firstBig = kind==='ending' && S.flags.battle==='大勝' && !m.bigWin; if(firstBig) m.bigWin=1;
   saveMeta(m);
   const unlocked=ALL_TRAITS.filter(t=>lockedBefore.includes(t.id) && t.lock(m));
   S.over=true; S.ended={kind,id};
@@ -1797,6 +1808,7 @@ async function endRun(kind, id, extra=''){
     ${kind==='ending'&&CG_SET.has(id)?`<img class="endcg" src="img/cg_${id}.webp" alt="" onerror="this.remove()" onclick="viewCG('${id}')">`:''}
     <h2>${title}</h2><div class="t2">${YEARS[S.year]} · ${MONTHS[S.month]}</div>
     <p style="text-align:center;font-size:calc(24px * var(--fs));color:var(--paper);letter-spacing:.2em">${kind==='clear'?'':'「'+name+'」'}</p>
+    ${kind==='ending'&&ENDINGS[id].final&&S.flags.battle?`<p style="text-align:center;color:var(--gold);letter-spacing:.15em">萬花谷之戰・${S.flags.battle}｜稱號「${BATTLE_TITLE[S.flags.battle]||''}」${firstBig?'（首次大勝）':''}</p>`:''}
     <p style="white-space:pre-wrap">${desc}</p>
     ${isNew?`<p style="color:var(--gold);text-align:center">${kind==='clear'?'首次通關':'新收錄於'+book}</p>`:''}
     <p style="font-size:calc(16px * var(--fs));color:var(--muted)">${S.name}・${S.school?SCHOOLS[S.school].nm+'門下':'未拜師'}${mainTitle()?'・'+mainTitle():''}・${moralName()}・${natureName()}${S.partner?'・與'+CH[S.partner].nm+'相許':''}</p>
@@ -2515,7 +2527,7 @@ const MAIN = {
     S.trialScore=score;
     await say([
       ['n',`七試結束。你過了 ${score} 關。`],
-      ['df', score>=5?'七過其五，不錯。萬花收你。':score>=3?'中規中矩。萬花不收庸才——但收肯學的人。':'……罷了。根骨尚可，留下吧。'],
+      ['df', score>=7?'七試全過……好。萬花收你。':score>=5?`七過其${'五六'[score-5]}，不錯。萬花收你。`:score>=3?'中規中矩。萬花不收庸才——但收肯學的人。':'……罷了。根骨尚可，留下吧。'],
       ['me', score>=5?'（心裡那塊石頭，總算落了地。）':score>=3?'我會學的。':'……謝谷主。'],
       ['n','走出考場時，那個下棋很狠的少年從你身旁經過。'],
       ['wei', score>=3?'……下次，我不會輸給你。':'……'],
@@ -2819,7 +2831,10 @@ function refreshSheet(){
   if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="showCloudDialog()">雲端存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
   if(curTab==='backlog') h=`<div class="backlog">${BACKLOG.slice().reverse().map(([w,t])=>`<div>${w?`<b>${w}</b>`:''}<span class="${w?'':'n'}">${t}</span></div>`).join('')||'<p class="hint">尚無對話。</p>'}</div>`;
   if(curTab==='save'||curTab==='load') h=slotView(curTab);
-  b.innerHTML=h; bindPanel(b); bindFs(b,()=>{ refreshSheet(); if(S&&!busy) render(); }); bindAud(b);
+  b.innerHTML=h; bindPanel(b);
+  b.querySelectorAll('[data-spectab]').forEach(x=>x.onclick=()=>{ SPEC_TAB=x.dataset.spectab; refreshSheet(); });
+  b.querySelectorAll('[data-stattab]').forEach(x=>x.onclick=()=>{ STAT_TAB=x.dataset.stattab; refreshSheet(); });
+  b.querySelectorAll('[data-sk]').forEach(x=>x.onclick=()=>{ const [sl,k]=x.dataset.sk.split('|'); setSk(sl,k); }); bindFs(b,()=>{ refreshSheet(); if(S&&!busy) render(); }); bindAud(b);
   b.querySelectorAll('[data-slot]').forEach(x=>x.onclick=()=>slotAct(curTab,x.dataset.slot));
 }
 /* ---------- 存讀檔欄位 ---------- */
@@ -2997,15 +3012,50 @@ function bindPanel(pa=$('#panelArea')){
     if(k==='know') actKnow(v);
   });
 }
+/* 屬性分頁：基本／武學招式／七藝／專長；學過的招式在這裡切換 */
+let STAT_TAB='基本', SPEC_TAB=null;
+const SK_NEED={kuaixue:'huajian',yushi:'huajian',tizhen:'lijing'};
+function ownedSk(slot){
+  const set=new Set();
+  const d=defaultSlots()[slot]; if(d) set.add(d);
+  if(slot==='xin' && S.xinfa==='huajian') set.add('kuaixue');   // 花間遊天生會快雪時晴
+  (S.learned||[]).forEach(id=>{ const it=IT[id]; if(it&&it.skill&&SK[it.skill]&&SK[it.skill].slot===slot) set.add(it.skill); });
+  if(S.slots&&S.slots[slot]) set.add(S.slots[slot]);
+  return [...set].filter(k=>SK[k] && (!SK_NEED[k] || SK_NEED[k]===S.xinfa));
+}
+function curSk(slot){ const v=S.slots[slot]; if(v) return v; return slot==='xin'&&S.xinfa==='huajian'?'kuaixue':null; }
+function setSk(slot,k){ if(!ownedSk(slot).includes(k)) return; S.slots[slot]=k; if(!busy) save(); toast(`${SLOT_NM[slot]}：改用「${SK[k].nm}」`); refreshSheet(); }
+function skillPanel(){
+  const rows=Object.keys(SLOT_NM).map(slot=>{
+    const own=ownedSk(slot), cur=curSk(slot);
+    if(!own.length) return `<div class="skrow"><b>${SLOT_NM[slot]}</b><span class="hint" style="margin:0">${slot==='xin'?(S.xinfa?'尚未習得心法招式':'第二年選定心法後開放'):'—'}</span></div>`;
+    return `<div class="skrow"><b>${SLOT_NM[slot]}</b><div class="skopts">${own.map(k=>`<button class="${k===cur?'on':''}" data-sk="${slot}|${k}" title="${SK[k].d}">${SK[k].nm}<small>${SK[k].qi?'內力 '+SK[k].qi:'不耗內力'}・${SK[k].d}</small></button>`).join('')}</div>${cur?`<div class="skcur">${SK[cur].qi?'內力 '+SK[cur].qi:'不耗內力'}・${SK[cur].d}</div>`:''}</div>`;
+  }).join('');
+  return `<div class="panel"><h3>招式<small class="skhint" style="color:var(--muted);margin-left:10px;letter-spacing:0">點選切換，戰鬥時用亮起的那一招</small></h3>${rows}</div>`;
+}
 function statView(){
   const og=ORIGINS.find(x=>x.id===S.origin);
   const g=(ks)=>ks.map(k=>`<div><span>${L[k]}</span>${S.st[k]}</div>`).join('');
-  return `<div class="stwrap"><div class="me">${portrait('me')}</div><div><div class="panel"><h3>${S.name}</h3><p class="hint" style="margin:0 0 10px">${S.gender==='f'?'女':'男'}・${og.nm}・${S.school?SCHOOLS[S.school].nm+'門下':'待拜師'}${S.xinfa?'・'+XINFA[S.xinfa]:''}${S.same?'・同性戀愛開啟':''}${S.partner?'・與'+CH[S.partner].nm+'相許':''}</p>
+  const tabs=['基本','性情','武學','七藝','專長'];
+  if(!tabs.includes(STAT_TAB)) STAT_TAB='基本';
+  const bar=`<div class="ptabs">${tabs.map(t=>`<button data-stattab="${t}" class="${t===STAT_TAB?'on':''}">${t==='專長'?'專長':t}</button>`).join('')}</div>`;
+  let body='';
+  if(STAT_TAB==='基本') body=`<div class="stwrap"><div class="me">${portrait('me')}</div><div><div class="panel"><h3>${S.name}</h3><p class="hint" style="margin:0 0 10px">${S.gender==='f'?'女':'男'}・${og.nm}・${S.school?SCHOOLS[S.school].nm+'門下':'待拜師'}${S.xinfa?'・'+XINFA[S.xinfa]:''}${S.same?'・同性戀愛開啟':''}${S.partner?'・與'+CH[S.partner].nm+'相許':''}</p>
     <div class="statgrid">${g(['gen','wu','sh','xin'])}</div>
-    <p class="hint">逆命點 ${S.fate}/${FATE_MAX}　連續考核不及格 ${S.failStreak}/3</p></div>
-    <div class="panel"><h3>性情</h3>${axisBar(S.moral,'機變','仁心')}<div class="axn">${moralName()}（${S.moral}）</div>${axisBar(S.nature,'避世','入世')}<div class="axn">${natureName()}（${S.nature}）</div></div>
-    <div class="panel"><h3>出生特質</h3><p style="font-size:calc(16px * var(--fs));line-height:1.8">${S.traits.map(t=>{const x=ALL_TRAITS.find(y=>y.id===t);return x?`${x.nm}<small style="color:var(--muted)">（${x.d}）</small>`:''}).join('<br>')||'無'}</p></div>
-    <div class="cols2"><div class="panel"><h3>武學</h3><div class="statgrid">${g(['ng','dx','qg'])}</div></div><div class="panel"><h3>七藝</h3><div class="statgrid">${g(ARTS)}</div></div></div>${specPanel()}</div></div>`;
+    <p class="hint">逆命點 ${S.fate}/${FATE_MAX}　連續考核不及格 ${S.failStreak}/3</p></div></div></div>
+`;
+  else if(STAT_TAB==='性情') body=`<div class="panel"><h3>性情</h3>${axisBar(S.moral,'機變','仁心')}<div class="axn">${moralName()}（${S.moral}）</div>${axisBar(S.nature,'避世','入世')}<div class="axn">${natureName()}（${S.nature}）</div></div>
+    <div class="panel"><h3>出生特質</h3><p style="font-size:calc(16px * var(--fs));line-height:1.8">${S.traits.map(t=>{const x=ALL_TRAITS.find(y=>y.id===t);return x?`${x.nm}<small style="color:var(--muted)">（${x.d}）</small>`:''}).join('<br>')||'無'}</p></div>`;
+  else if(STAT_TAB==='武學') body=`<div class="panel"><h3>武學${S.xinfa?`<small style="color:var(--gold);margin-left:10px">心法：${XINFA[S.xinfa]}</small>`:''}</h3><div class="statgrid" style="grid-template-columns:repeat(3,1fr)">${g(['ng','dx','qg'])}</div></div>${skillPanel()}`;
+  else if(STAT_TAB==='七藝') body=`<div class="panel"><h3>七藝${mainTitle()?`<small style="color:var(--gold);margin-left:10px">主修：${mainTitle()}</small>`:''}</h3><div class="statgrid">${g(ARTS)}</div><p class="hint" style="margin:8px 0 0">技藝到 10、20 會解鎖專長，詳見「技藝專長」。</p></div>`;
+  else { if(!ARTS.includes(SPEC_TAB)) SPEC_TAB=mainArt()||ARTS[0];
+    const k=SPEC_TAB, v=S.st[k], a=v>=ADEPT, m=v>=MASTER, t=mainTitle();
+    body=`<div class="panel"><h3>技藝專長${t?`<small style="color:var(--gold);margin-left:10px">主修：${t}</small>`:''}</h3>
+      <div class="ptabs">${ARTS.map(x=>`<button data-spectab="${x}" class="${x===k?'on':''}">${L[x]}<small>${S.st[x]}</small></button>`).join('')}</div>
+      <div class="spec1"><div class="${a?'on':''}"><b>入門（${L[k]} 10）${a?'・已解鎖':''}</b><span>${SPEC[k].d10}</span></div>
+      <div class="${m?'on':''}"><b>精通（${L[k]} 20）${m?'・已解鎖':''}</b><span>${SPEC[k].d20}</span></div></div>
+      <p class="hint" style="margin:10px 0 0">三階門檻：入門 10・精通 20・宗師 25（任一技藝達宗師，且內功＋點穴＋輕功≥25，可走向「一代宗師」）</p></div>`; }
+  return bar+body;
 }
 function mateView(){
   const ms=S.met.filter(id=>CH[id]); const pm=presentMates();
@@ -3497,7 +3547,7 @@ async function finishBook(e){
   if(it.skill){
     const sk=SK[it.skill], old=S.slots[sk.slot];
     S.slots[sk.slot]=it.skill;
-    await line('n',`你練成了「${sk.nm}」！${SLOT_NM[sk.slot]}欄${old?`的「${SK[old].nm}」`:''}化為「${sk.nm}」。`);
+    await line('n',`你練成了「${sk.nm}」！${SLOT_NM[sk.slot]}欄改用「${sk.nm}」${old&&old!==it.skill?`——原本的「${SK[old].nm}」隨時可以在「屬性・武學」換回來`:''}。`);
     log(`習得招式「${sk.nm}」。`); toast(`習得「${sk.nm}」`);
   } else { await line('n',`你讀完了《${it.nm}》，略有所得。`); gain(it.fx); }
 }
@@ -3555,8 +3605,7 @@ function actGift(id,u){
 /* ---------- 行囊畫面 ---------- */
 function bagView(){
   const sec=(title,list,btn)=>list.length?`<div class="panel"><h3>${title}</h3><div class="shop">${list.map(e=>{const it=IT[e.id];return `<div class="sitem"><div><b>${it.nm}</b>${it.type==='book'?` <em class="auth ${e.known?e.auth:''}">${authName(e)}</em>`:''}<small>${typeTag(it)}${it.tier?`・進度 ${e.prog}/${it.tier}`:''}・${it.src==='outside'&&!e.known?'讀完才知效果是否完整':it.d}</small></div>${btn(e)}</div>`;}).join('')}</div></div>`:'';
-  const slots=Object.keys(SLOT_NM).map(k=>`<div><span>${SLOT_NM[k]}</span>${S.slots[k]?SK[S.slots[k]].nm:'—'}</div>`).join('');
-  const html = `<div class="panel"><h3>招式</h3><div class="statgrid">${slots}</div><p class="hint">在藏經閣兌換或從商人購得秘笈，於「研讀」中閱讀。讀完招式秘笈會替換對應欄位。</p></div>`
+  const html = `<p class="hint" style="margin:0 0 10px">學會的招式在「屬性・武學」裡查看與切換。秘笈要在藏經閣「研讀」才能學會。</p>`
     + sec('秘笈・雜書', S.bag.filter(e=>['book','misc'].includes(IT[e.id].type)), e=>IT[e.id].src==='outside'&&!e.known&&!e.tried?`<button class="back" data-ident="${e.u}">鑑定</button>`:'')
     + sec('雜貨', bagOf('use'), e=>Object.keys(IT[e.id].fx||{}).length?`<button class="back" data-use="${e.u}">使用</button>`:'<small style="color:var(--muted)">戰鬥用</small>')
     + sec('禮物', bagOf('gift'), e=>'');
@@ -4548,16 +4597,21 @@ async function wanhuaBattle(){
       if(baiHelp) await say([['bai','{sr}，先別動！……好了，去吧，我就在這裡等你回來。'],['me','嗯。等我。']]); else await line('n','你靠在牆邊喘了口氣，包紮了傷口。');
     }
   }
-  S.flags.battle = scars===0?'大勝':scars===1?'慘勝':'險勝';
+  // 戰果：大勝＝三戰未倒且決戰親手擊倒；慘勝＝倒下兩次以上，或決戰倒下被七聖救回；其餘（倒下一次、比氣血判勝）＝險勝
+  S.flags.battle = (scars===0 && finalHow==='ko') ? '大勝' : (scars>=2 || finalHow==='saved') ? '慘勝' : '險勝';
+  // 慘勝的代價：並肩作戰的同伴（相許者優先）重傷；身邊沒人就是自己落下病根
+  if(S.flags.battle==='慘勝'){ const al=(carry.allies||[]).filter(x=>x!=='bai'); S.flags.hurt = al.includes(S.partner)?S.partner : (al[0]||'me');   /* 白芷在杏林待命，不上前線 */ }
   setBg('zhaixing:n');
-  if(boss.key==='shuangren' && S.met.includes('wei') && !S.flags.srTruth) S.flags.revenge=1;
+  if(boss.key==='shuangren' && (carry.allies||[]).includes('wei') && !S.flags.srTruth) S.flags.revenge=1;
   // 決戰勝法演出：直接擊倒＝七聖與谷主讚賞；氣血判勝／死守救回＝留在谷中的七聖與谷主趕到助陣
   S.flags.finalHow=finalHow;
   const BOSS_LAST={langya:'……萬花的人，還真是打不完。',shuangren:'……你們，倒是算得精。',wuboss:'……萬花……竟然還有這一手。'};
   if(finalHow==='ko'){
     await say([
       ['n','他倒下了。'],
-      ['n','判官筆還握在手裡，可手抖得厲害，筆尖上的紫光一點一點暗了下去。'],
+      ['n','判官筆還握在手裡，可手抖得厲害，筆尖上的紫光一點一點暗了下去。']]);
+    if(S.flags.battle==='大勝') await bossFate(boss.key, carry.allies);
+    await say([
       ['act','wait',0.6],
       ['n','腳步聲。從摘星樓的方向來，不止一個人。'],
       ['act','stand','me','L'],
@@ -4604,11 +4658,48 @@ async function wanhuaBattle(){
     ]);
   }
   setBg('sanxing');
-  await cgScene('cg3_dawn',[['n',`萬花谷之戰，${S.flags.battle}。`],['n','天亮的時候，你坐在谷口的石階上，判官筆擱在腳邊，手還在抖。'],
-    ['n','受傷的師兄弟互相攙扶著走過。有人哭，有人笑，更多的人只是坐著，看太陽從山後升起來。'],
-    ['n','三星望月還立在那裡。石針上，掛著一縷被風吹散的煙。'],
+  const DAWN={
+    '大勝':[['n','萬花谷之戰，大勝。'],['n','天亮的時候，谷口的歡呼聲一陣接著一陣。不知道是誰先把你扛了起來，你差點從人堆上摔下去。'],
+      ['n','有人把繃帶當彩帶拋，有人抱著師兄又哭又笑。杏林的大夫追在後面喊：「傷口！傷口還沒包好！」'],
+      ['n','三星望月還立在那裡，石針上連一道刀痕都沒有。'],['n','人群外，谷主負手站著，看著你們鬧，嘴角一直沒有放下來。']],
+    '險勝':[['n','萬花谷之戰，險勝。'],['n','天亮的時候，你坐在谷口的石階上，判官筆擱在腳邊，手還在抖。'],
+      ['n','受傷的師兄弟互相攙扶著走過。有人哭，有人笑，更多的人只是坐著，看太陽從山後升起來。'],
+      ['n','三星望月還立在那裡。石針上，掛著一縷被風吹散的煙。']],
+    '慘勝':[['n','萬花谷之戰，慘勝。'],['n','天亮的時候，晴晝海還在冒煙。'],
+      ['n','杏林的燈三天三夜沒有熄過。有人拿著名冊一個一個點名，點到一半，聲音就啞了。'],
+      ...(S.flags.hurt&&S.flags.hurt!=='me'&&CH[S.flags.hurt]?[['n',`${CH[S.flags.hurt].nm}被抬進了杏林。你守在門外，一直等到裡面的人說「活下來了」。`]]:[['n','你的傷口裂了三次。最後一次，是好幾個人一起按住你，硬是把你拖進了杏林。']]),
+      ['n','你坐在谷口的石階上，判官筆斷成了兩截。']],
+  };
+  // 大勝／慘勝有專屬天亮 CG（img/cg3_dawn_win.webp、cg3_dawn_grim.webp）；圖還沒放進來時沿用 cg3_dawn
+  const dawnImg={大勝:'cg3_dawn_win',慘勝:'cg3_dawn_grim'}[S.flags.battle];
+  await cgScene(dawnImg && await cgOk(dawnImg) ? dawnImg : 'cg3_dawn',[...(DAWN[S.flags.battle]||DAWN['險勝']),
     ...(S.flags.wenLoyal&&!wenHelp?[['n','後來大家才發現，摘星樓裡的推背圖不見了。只有你知道是誰拿走的——她留下了你的命。']]:[]),
-    ['df','……萬花，還在。']]);
+    ['df','……萬花，還在。'],...(S.flags.battle==='慘勝'?[['df','只是這一次，代價太重了。']]:[])]);
+}
+/* 大勝專屬：首領倒在你面前，七聖趕到之前，由你決定他的下場 */
+async function bossFate(key, allies=[]){
+  const A=key+':angry';
+  const weiOpt = key==='shuangren' && allies.includes('wei') && !S.flags.srTruth;
+  const LAST={shuangren:'……動手吧。凌雪閣的人，沒有求饒這回事。',wuboss:'……要殺就殺。武家的人，不求饒。',langya:'哈……輸給一個拿筆的。來吧，給個痛快。'};
+  await say([['act','stand',key,'R'],[A,LAST[key]],['n','他跪在石階上，刀落在一旁。七聖還沒趕到——這一刻，由你決定。']]);
+  const ops=[{t:'「……如你所願。」',note:'了結他',v:'kill'},{t:'「你的命不歸我管。押下去，交給谷主發落。」',note:'擒下他',v:'capture'},{t:'「走吧。萬花不殺放下刀的人。」',note:'放他走',v:'spare'}];
+  if(weiOpt) ops.unshift({t:'回頭看向韋遠。九年了，這一刀該由他來。',note:'交給韋遠',v:'wei'});
+  const v=ops[await say([],ops)].v;
+  S.flags.bossFate=v; S.flags.revenge = v==='wei'?1:0;
+  const R={
+    kill:{shuangren:[['n','筆尖點下去的時候，你的手沒有抖。'],[A,'……也好。不必再接下一道令了。']],
+          wuboss:[['n','筆尖點下去的時候，你的手沒有抖。'],[A,S.flags.wuDoubt?'……那根針……替我……去查清楚。':'……武家……會記住……這一筆。']],
+          langya:[['n','筆尖點下去的時候，你的手沒有抖。'],[A,S.flags.lyMotive?'……痛快。今年冬天……我娘……':'……痛快。']]},
+    capture:{shuangren:[['n','你收起筆，喊人拿來繩索。他沒有掙扎。'],[A,'……萬花留著我，會惹麻煩的。'],['me','萬花不怕麻煩。']],
+          wuboss:[['n','你收起筆，喊人拿來繩索。'],[A,'……萬花要拿我換什麼？'],['me','換藥宗一條生路。']],
+          langya:[['n','你收起筆，喊人拿來繩索。'],[A,'押我？……隨你。反正回去也是個死。']]},
+    spare:{shuangren:[['n','他看了你很久，撿起吳鉤，身影沒入夜色。'],[A,'……這一次，算我欠你的。']],
+          wuboss:[[A,'……你會後悔的。'],['n','他撿起刀，走下石階，一次也沒有回頭。']],
+          langya:[[A,'……萬花的人，都是怪人。'],['n','他吹了一聲口哨。剩下的狼牙兵，跟著他往北退去。']]},
+  };
+  if(v==='wei') await say([['act','stand','wei','L'],['wei','……九年了。'],[A,'韋堅的兒子。……動手吧。'],['n','你轉過身，沒有看。'],['n','風停的時候，韋遠手裡多了一把吳鉤。'],['act','exit',key,'R'],['act','exit','wei','L']]);
+  else await say([...R[v][key],['act','exit',key,'R']]);
+  log(`大勝・首領下場：${{kill:'了結',capture:'擒下',spare:'放走',wei:'交給韋遠'}[v]}。`);
 }
 async function bossBrief(boss, h){
   const a=boss.adds, L=[];
@@ -4657,22 +4748,50 @@ async function finalEnding(){
   const idx=await say([['me',V({world:'這天下會變成什麼模樣……我想親眼看看。',aloof:'我不求別的，只想守住身邊的人。',def:'……我的路。'})],['n','你選擇——']], keys.map(k=>({t:FINAL_COND[k].ok()?FINAL_COND[k].t:'？？？', note:FINAL_COND[k].ok()?ENDINGS[k].nm:'', need:FINAL_COND[k].ok()?'':FINAL_COND[k].how, req:FINAL_COND[k].ok})));
   const id=keys[idx];
   const ML={army:'萬花的醫術與筆墨，該拿去救真正需要的人。',guard:'我留下。萬花在，我就在。',pingyuan:'師兄，等我。平原的城頭，往後不該只有你一個人。',lingxue:'師姐去哪裡，我就去哪裡。',yaozong:'長白山再冷也不怕。我說過，有兩個人在，就不冷了。',wugou:'韋遠，該了結的，我們一起了結。',luoxing:'師兄，湖邊還留著我的位子嗎？',master:'這三年學來的本事，也該帶到江湖上走一走了。'};
+  if(S.flags.youWent) ML.pingyuan='平原那一筆，我還沒寫完。師兄，萬花交給你了。';
   await line('me', ML[id]||'……走吧。');
   await endRun('ending', id, '\n\n'+epilogue(id));
 }
+const BATTLE_TITLE={大勝:'萬花守谷人',險勝:'劫後餘生',慘勝:'浴火者'};
+const HURT_EP={
+  jiang:'江閒在谷口斷了左手兩根手指。他笑著說正好，往後下棋只用右手，輸了也有藉口。',
+  get wei(){ return '韋遠替你擋下最後一刀，在杏林躺了一整個冬天。醒來第一句話是：「……黑子呢？牠今天吃過魚乾沒有？」'+(funSeen('cat')?'':'——黑子是他在仙跡岩後頭偷偷餵了好幾年的黑貓。'); },
+  wen:'溫棠的右肩挨了一刀，從此畫不了大幅的畫。她改畫小品，說這樣也好，走到哪裡都帶得走。',
+  shen:'沈知白傷了左眼，從此看不清遠處。他說書墨閣的字都在心裡，不礙事。',
+  me:'那一戰之後，你落下了病根。每逢陰雨，舊傷就隱隱作痛，提醒你那一夜有多長。',
+};
+const BOSS_FATE_EP={
+  shuangren:{kill:'霜刃死在摘星樓下。凌雪閣沒有派人來收屍，只在第二年清明，石階上多了一壺酒。',
+    capture:'霜刃被關在萬花的石室裡。凌雪閣來要過三次人，谷主一次也沒給。他每天只做一件事：擦那把已經沒有刃的吳鉤。',
+    spare:'霜刃走後不知所蹤。有人說，在長安城外見過一個蒙面的人，替一戶逃難的人家守了一整夜後門。'},
+  wuboss:{kill:'武長風死在摘星樓下。武家又派過兩撥人來，都沒能走進隧道口。後來，就再也沒有人來了。',
+    capture:'谷主修書一封，拿武長風跟武家換一道撤令。三個月後，追殺藥宗的令撤了，武長風也被送回了家。',
+    spare:'武長風走的時候沒有回頭。之後武家的人，再也沒有踏進萬花一步。'},
+  langya:{kill:'赫連拔死在摘星樓下。他身上只有一封沒寄出去的家書，收信的人是他娘。',
+    capture:'赫連拔被押送到平原，交給了顏真卿。後來唐軍收復河北，替他們帶路的，是一個狼牙降將。聽說他每年冬天，都往范陽寄一袋米。',
+    spare:'赫連拔帶著殘兵往北走了。聽說那一隊人到了河北就散了，有的回了老家，種起了田。'},
+};
 function epilogue(id){
   const L2=[];
   L2.push(`萬花谷之戰・${S.flags.battle||'—'}。${S.flags.stance==='open'?'至德二年，萬花開谷濟世。':S.flags.stance==='close'?'萬花封谷，桃源自守。':''}`);
+  L2.push({大勝:'摘星樓毫髮無傷。那一年秋天，晴晝海的花開得比往年都好。',險勝:'谷口的隧道塌了一段，萬花弟子修了整整一個春天。',慘勝:'晴晝海燒了一半，三年後才重新開花。藏經閣少了一排書架，誰也說不清燒掉的是哪些書。'}[S.flags.battle]||'');
+  if(S.flags.battle==='慘勝' && S.flags.hurt) L2.push(HURT_EP[S.flags.hurt]||HURT_EP.me);
   const PM={pingyuan:'shen',lingxue:'wen',yaozong:'bai',wugou:'wei',luoxing:'jiang'};
   if(S.partner) L2.push(`你與${CH[S.partner].nm}，${PM[id]===S.partner?'一起走完了這條路。':'約好了，等天下太平，再見一面。'}`);
   const m=S.met;
-  if(m.includes('shen')) L2.push(S.flags.shenGone?'沈知白在平原城頭守了一個冬天。顏真卿起兵討賊時，他是第一個站出來的人。':'沈知白留在萬花，把書聖的「守正」掛在了書墨閣正中。');
+  if(m.includes('shen')) L2.push(id==='pingyuan'&&S.flags.youWent?'沈知白留在萬花，把書聖的「守正」掛在了書墨閣正中。每個月，平原都會收到他的一封信。':S.flags.shenGone?'沈知白在平原城頭守了一個冬天。顏真卿起兵討賊時，他是第一個站出來的人。':'沈知白留在萬花，把書聖的「守正」掛在了書墨閣正中。');
   if(m.includes('wen')) L2.push(S.flags.wenDefect?'溫棠脫離了凌雪閣。她說，這輩子只畫自己想畫的人。':S.flags.wenLoyal?'溫棠帶著推背圖回到了太白山。後來的史書上，沒有她的名字。':'溫棠還在萬花，偶爾深夜不在房裡。');
-  if(m.includes('wei')) L2.push(S.flags.revenge?'韋遠在摘星樓下了結了九年的仇。他把吳鉤沉進落星湖，第一次笑得像個二十歲的人。':S.flags.triangle==='break'?'韋遠一個人離開了萬花，去找他的仇人。從此音訊全無。':'韋遠留在萬花，棋下得越來越溫和了。');
-  if(m.includes('bai')) L2.push(S.flags.baiStay||S.flags.yaozongHelp?'白芷成了長白藥宗的大弟子。她每年都寄一包金線蓮到萬花谷。':'白芷留在杏林。她的藥方，終於可以光明正大地寫藥宗的記號了。');
+  const srByYou = S.flags.boss==='shuangren' && ['kill','capture','spare'].includes(S.flags.bossFate) && !S.flags.srTruth && S.flags.triangle!=='break';
+  const WEI_SR={kill:'霜刃死在你的筆下。韋遠在他墳前站了很久，最後只說了一句：「……這樣也好。」',
+    capture:'韋遠去石室看過霜刃一次。兩個人隔著鐵欄坐了一夜，誰也沒有開口。',
+    spare:'你放走霜刃那天，韋遠三個月沒跟你說話。第四個月，他在仙跡岩擺好棋盤，推過來一盒白子。'};
+  if(m.includes('wei')) L2.push(id==='wugou'?'韋遠還是那副冷臉，只是仙跡岩的棋盤邊，總多擺著一盒白子——給你的。':srByYou?WEI_SR[S.flags.bossFate]:S.flags.revenge?'韋遠在摘星樓下了結了九年的仇。他把吳鉤沉進落星湖，第一次笑得像個二十歲的人。':S.flags.triangle==='break'?'韋遠一個人離開了萬花，去找他的仇人。從此音訊全無。':'韋遠留在萬花，棋下得越來越溫和了。');
+  if(m.includes('bai')) L2.push(id==='yaozong'?'白芷成了長白藥宗的宗主。她只替藥宗添了一條規矩：從萬花來的人，不收診金。':S.flags.baiStay||S.flags.yaozongHelp?'白芷成了長白藥宗的大弟子。她每年都寄一包金線蓮到萬花谷。':'白芷留在杏林。她的藥方，終於可以光明正大地寫藥宗的記號了。');
   if(m.includes('jiang')) L2.push(S.flags.jiangGuard?'萬花谷之戰後，江閒在谷口那塊石頭上刻了一盤棋。白子捨了三顆，活出一條路。他說，這盤是兩個人下完的。':S.flags.jiangSerious?'江閒不再裝作廢人。他開始收徒，第一堂課教的是：「該認真的時候，要認真。」':'江閒還是每天在落星湖邊釣魚。只是，偶爾會有魚上鉤了。');
-  if(S.flags.wuDoubt) L2.push('戰後，武家撤回了追殺藥宗的令。有人說，武長風親自去了一趟長白山，在藥宗的門口站了一整天。');
-  if(S.flags.srTruth && m.includes('wei')) L2.push('霜刃後來不知所蹤。韋遠沒有再找他。他說，該恨的人早就死了，剩下的日子，他想替自己活。');
+  const BF=S.flags.bossFate, BK=S.flags.boss;
+  if(BF && BF!=='wei' && BOSS_FATE_EP[BK]) L2.push(BOSS_FATE_EP[BK][BF]);
+  if(S.flags.wuDoubt && !(BK==='wuboss' && BF)) L2.push('戰後，武家撤回了追殺藥宗的令。有人說，武長風親自去了一趟長白山，在藥宗的門口站了一整天。');
+  if(S.flags.srTruth && m.includes('wei') && !(BK==='shuangren' && BF)) L2.push('霜刃後來不知所蹤。韋遠沒有再找他。他說，該恨的人早就死了，剩下的日子，他想替自己活。');
   if(S.flags.lyDeal) L2.push('那一夜之後，萬花谷的糧倉少了一半。有一隊狼牙兵，沒有跟著大軍南下。');
   { const k=mainArt(); if(k) L2.push(`你被人稱作「${mainTitle()}」。${SPEC[k].ep}`); }
   return L2.join('\n');
