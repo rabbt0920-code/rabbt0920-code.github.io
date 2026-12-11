@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.4 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.8 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.4 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.8 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -808,7 +808,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.0.4 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.0.8 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1745,7 +1745,7 @@ const RUN_END = {end:true};
 const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
-  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；攻擊與點穴附帶「花毒」，醫術越高，毒性越烈。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；開場就有三層；每層墨意也能減少受到的傷害（墨意護體）；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；點穴附帶「花毒」，最多疊三層，醫術越高毒性越烈，滿三層再點穴會引爆；但療傷越用越弱（每次 -10%，最低三成）。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合（決戰十五回合）到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -3579,12 +3579,16 @@ function combat0(foe, carry){
     me.max=me.hp; me.qmax=me.qi;
     if(carry){ if(carry.hp!=null) me.hp=Math.min(me.max,carry.hp); carry.max=me.max; carry.winHow=null; }
     const f={...foe, max:foe.hp, dot:0};
-    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0, winHow=null, fp=0;
-    // 離經「醫毒不分家」：攻擊與點穴附帶花毒，每回合扣敵方最大氣血的 1%～5%（醫每 5 點 +1%）
+    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0, winHow=null, fp=0, fpN=0, heals=0;
+    // 離經「醫毒不分家」：點穴附帶花毒（可疊 3 層，每層每回合扣敵方最大氣血 1%～5%，醫每 5 點 +1%）；滿 3 層再點穴→炸毒 60 傷並清空
+    const FP_BURST=60;
     const fpPct=()=>clamp(Math.floor((S.st.med||0)/5),1,5)/100;
     // 決戰機制：K＝招式組；adds＝隊友（n 名，dmg 每回合齊射傷害，guard 護主減傷）
     const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
+    const TMAX=BOSSK?15:10, TNM=BOSSK?'十五':'十';
+    // 離經藥性遞減：每用一次治療招式，之後治療量 -10%，最低 30%
+    const hMul=()=>LJ?Math.max(0.3,1-0.1*heals):1;
     const rage=()=>K==='langya'?1+0.04*turn:1;
     // 出手後立刻結算：敵人已倒下就直接獲勝，不再跑敵方回合（避免倒地後還跳出持續傷害訊息）
     const settle=()=>{ f.hp=Math.max(0,f.hp);
@@ -3592,6 +3596,7 @@ function combat0(foe, carry){
       if(me.hp<=0){ me.hp=0; logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); end('lose'); return true; }
       return false; };
     const HJ=S.xinfa==='huajian', LJ=S.xinfa==='lijing';
+    if(HJ) ink=3;   // 花間：胸有成竹，開場即有三層墨意
     const stage=$('#stage'); const box=$('#box'), big=$('#scenebig');
     const gen=GEN; box.style.display='none'; big.style.opacity=0; stage.classList.add('fighting'); resetPair();
     $('#mapLayer').classList.add('hidden'); $('#stage').classList.remove('mapmode');
@@ -3610,8 +3615,8 @@ function combat0(foe, carry){
     const q=(sel)=>cv.querySelector(sel);
     const showSk=(nm)=>{ const e=q('.cskname'); e.textContent=nm; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
     const lunge=()=>{ const e=q('.cf-me'); e.classList.remove('lunge'); void e.offsetWidth; e.classList.add('lunge'); };
-    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(HJ?1.15*(1+ink*0.08):1);
-    const healAmt=()=>(8+S.st.med*1.5+(S.school==='xinglin'?6:0))*(LJ?1.3:HJ?0.85:1)*(master('med')?1.3:1);
+    const atk=()=>(6+S.st.dx*1.4+S.st.wu*0.3)*(HJ?1.15*(1+ink*0.10):1);
+    const healAmt=()=>(8+S.st.med*1.5+(S.school==='xinglin'?6:0))*(LJ?1.3:HJ?0.85:1)*(master('med')?1.3:1)*hMul();
     let firstHit=master('go');
     const ATK_SK=['bifeng','yangming','shangyang','lancui','kuaixue','yushi'];
     const sl=Object.assign(defaultSlots(), S.slots||{});
@@ -3629,14 +3634,14 @@ function combat0(foe, carry){
       const dF=_ph?_ph[0]-f.hp:0, dM=_ph?_ph[1]-me.hp:0;
       if(_ph){ if(dF>0) sfx('hit'); if(dM>0) sfx('hurt'); else if(dM<-3) sfx('heal'); }
       _ph=[f.hp,me.hp];
-      q('.cround').innerHTML=`第 ${Math.min(10,turn+1)} 回合<small>限十回合・須破 55%</small>`;
+      q('.cround').innerHTML=`第 ${Math.min(TMAX,turn+1)} 回合<small>限${TNM}回合・須破 55%</small>`;
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
-      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
+      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒${fpN}層 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
       q('.cbar-me .cnums').textContent=`氣血 ${Math.ceil(Math.max(0,me.hp))}/${me.max}　內力 ${me.qi}/${me.qmax}`;
       q('.hpm div').style.width=Math.max(0,me.hp/me.max*100)+'%';
       q('.qib div').style.width=Math.max(0,me.qi/me.qmax*100)+'%';
-      q('.cbar-me .cst').innerHTML=[(dodge||sure)?'<i class="st-dodge">閃避架勢</i>':'',me.shield?`<i class="st-shield">護盾 ${me.shield}</i>`:'',counter?'<i class="st-dodge">伺機反擊</i>':'',HJ?`<i class="st-ink${ink>=5?' full':''}">墨意 ${'◆'.repeat(ink)}${'◇'.repeat(5-ink)}</i>`:'',regen?`<i class="st-regen">生息 ${regen}</i>`:'',bleed?`<i class="st-bleed">流血 ${bleed}</i>`:'',poison?`<i class="st-poison">斷腸青 ${poison}</i>`:''].join('');
+      q('.cbar-me .cst').innerHTML=[HJ&&ink?`<i class="st-shield">墨意護體 -${ink*5}%</i>`:'',(dodge||sure)?'<i class="st-dodge">閃避架勢</i>':'',me.shield?`<i class="st-shield">護盾 ${me.shield}</i>`:'',counter?'<i class="st-dodge">伺機反擊</i>':'',HJ?`<i class="st-ink${ink>=5?' full':''}">墨意 ${'◆'.repeat(ink)}${'◇'.repeat(5-ink)}</i>`:'',regen?`<i class="st-regen">生息 ${regen}</i>`:'',LJ&&heals?`<i class="st-weak">藥性 ${Math.round(hMul()*100)}%</i>`:'',bleed?`<i class="st-bleed">流血 ${bleed}</i>`:'',poison?`<i class="st-poison">斷腸青 ${poison}</i>`:''].join('');
       q('.clog').innerHTML=logs.slice(-4).map((t,i,a)=>`<div class="cl${i===a.length-1?' new':''}">${t}</div>`).join('');
       const fs=cv.querySelectorAll('.fighter'); if(fs[0]){ fs[0].classList.toggle('charging',!!f.charge); fs[0].classList.toggle('stunned',!!stun); }
       if(pendSk){ const k=SKFX[pendSk]||'ink'; fxSk(['heal','ghost'].includes(k)?'me':'f',k); pendSk=null; }
@@ -3647,12 +3652,13 @@ function combat0(foe, carry){
       fxq.forEach(([w,t,c])=>fxFloat(w,t,c)); fxq=[];
     };
     const end=(r)=>{ document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
-    const hitMe=(d)=>{ if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
+    const inkGuard=(d)=>HJ&&ink?Math.round(d*(1-0.05*ink)):d;   // 花間「墨意護體」：每層墨意減傷 5%（開場即有三層墨意）
+    const hitMe=(d)=>{ d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
     const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))); sure=false; dodge=0; return ok; };
     const foeTurn=()=>{
       if(gen!==GEN) return;
       if(f.dot){ const d=Math.round(atk()*0.35); f.hp-=d; f.dot--; logs.push(`商陽指勁力發作，${f.nm}受了 ${d} 點傷。`); }
-      if(fp){ const d=Math.max(1,Math.round(f.max*fpPct())); f.hp-=d; fp--; logs.push(`<span style="color:#b98fd6">花毒發作，${f.nm}受了 ${d} 點傷。</span>`); }
+      if(fp){ const d=Math.max(1,Math.round(f.max*fpPct()*fpN)); f.hp-=d; fp--; logs.push(`<span style="color:#b98fd6">花毒${fpN>1?fpN+'層':''}發作，${f.nm}受了 ${d} 點傷。</span>`); if(!fp) fpN=0; }
       if(f.hp<=0){ f.hp=0; winHow='ko'; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
       if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(bleed){ const d=Math.round(me.max*0.06); me.hp-=d; bleed--; logs.push(`<span style="color:#e08a6a">傷口血流不止，失去 ${d} 點氣血。</span>`); }
@@ -3669,7 +3675,7 @@ function combat0(foe, carry){
         if(!hide){ hide=true; logs.push(`<b style="color:#e08a6a">${f.nm}的身影融進夜色——他隱匿了。點穴能逼他現身，否則下一招就是背刺！</b>`); fxq.push(['f','隱 匿','warn']); sfx('warn'); }
         else { hide=false;
           if(evade()){ logs.push(`背後一涼——你早有防備，背刺落空！`); fxq.push(['me','閃 避','miss']); if(counter){ const d=Math.round(atk()*0.8); f.hp-=d; logs.push(`太陰指！你借勢反擊，造成 ${d} 點傷害。`); } }
-          else { const d=Math.round(f.atk*1.8*(weak?0.7:1)); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
+          else { const d=inkGuard(Math.round(f.atk*1.8*(weak?0.7:1))); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
           counter=false; if(weak) weak--; }
       }
       else if(K==='wuboss' && !f.charge && turn%3===2){
@@ -3707,7 +3713,7 @@ function combat0(foe, carry){
       f.hp=Math.max(0,f.hp);
       if(f.hp<=0){ logs.push(`<b style="color:#c9a45c">${f.nm}倒地不起，你贏了。</b>`); draw(); winHow='ko'; return end('win'); }
       if(me.hp<=0){ me.hp=0; logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }
-      if(turn>=10){ const foeLeft=f.hp/f.max; const r=(me.hp/me.max>=foeLeft && foeLeft<=0.55)?'win':'lose'; logs.push(foeLeft>0.55?`<b style="color:#e08a6a">時辰已到——${f.nm}氣血尚足（逾半），縱使你氣血較多，亦不能算勝。</b>`:`時辰已到，判定${r==='win'?'你略勝一籌':'對方略勝一籌'}。`); if(r==='win') winHow='ratio'; draw(); return end(r); }
+      if(turn>=TMAX){ const foeLeft=f.hp/f.max; const r=(me.hp/me.max>=foeLeft && foeLeft<=0.55)?'win':'lose'; logs.push(foeLeft>0.55?`<b style="color:#e08a6a">時辰已到——${f.nm}氣血尚足（逾半），縱使你氣血較多，亦不能算勝。</b>`:`時辰已到，判定${r==='win'?'你略勝一籌':'對方略勝一籌'}。`); if(r==='win') winHow='ratio'; draw(); return end(r); }
       draw(); menu();
     };
     const items=()=>S.bag.filter(e=>IT[e.id].battle);
@@ -3780,7 +3786,10 @@ function combat0(foe, carry){
       else if(iai && CTL.includes(id)){ iai=false; logs.push(`<b style="color:#c9a45c">你點中他握刀的手腕——居合架勢破了！</b>`); }
       if(adds && adds.n>0 && adds.guard && f.hp<f._lastHp){ const back=Math.round((f._lastHp-f.hp)*0.3); f.hp+=back; logs.push(`${adds.nm}捨身護主，替${f.nm}擋下了 ${back} 點傷害。`); }
       if(adds && adds.n>0 && (CTL.includes(id) || id==='kuaixue' || (ATK_SK.includes(id) && chance(.3)))){ adds.n--; logs.push(`<span style="color:#c9a45c">你順勢制住了一名${adds.nm}（剩 ${adds.n}）。</span>`); }
-      if(LJ && (ATK_SK.includes(id)||['jiemai','furong','jueyin'].includes(id))){ if(!fp) logs.push(`<span style="color:#b98fd6">醫毒不分家——花毒順著指勁滲入${f.nm}經脈。</span>`); fp=2; }
+      if(LJ && CTL.includes(id)){
+        if(fpN>=3){ f.hp-=FP_BURST; fp=0; fpN=0; fxq.push(['f','毒 爆','big']); logs.push(`<b style="color:#c58fe6">花毒三層，一指引爆！${f.nm}經脈中的毒一齊炸開，受了 ${FP_BURST} 點傷。</b>`); }
+        else { fpN++; fp=2; logs.push(`<span style="color:#b98fd6">${fpN===1?`醫毒不分家——花毒順著指勁滲入${f.nm}經脈。`:`花毒加深，已有 ${fpN} 層${fpN===3?'。再點一次穴，就能引爆。':'。'}`}</span>`); } }
+      if(LJ && HEAL.includes(id)){ heals++; if(heals===1||heals===7) logs.push(`<span style="color:#9a8fb0">${heals===1?'藥石用多了會失效——之後的療傷效果將逐次遞減。':'藥性已到盡頭，療傷只剩三成之效。'}</span>`); }
       if(HEAL.includes(id) && (bleed||poison)){ bleed=0; poison=0; logs.push('<span style="color:#8fd19e">經脈一清，傷口與毒性都止住了。</span>'); }
       if(HJ && ATK_SK.includes(id) && id!=='kuaixue' && id!=='yushi'){ const was=ink; ink=Math.min(5,ink+1); if(ink===5 && was<5) logs.push('<span style="color:#c9a45c">墨意已滿！快雪時晴可一筆傾盡。</span>'); }
       if(ATK_SK.includes(id)){
@@ -3789,7 +3798,7 @@ function combat0(foe, carry){
       }
       if(settle()) return; draw(); setTimeout(foeTurn,450);
     };
-    logs.push(`——${f.nm}，請賜教。`); draw(); menu();
+    logs.push(`——${f.nm}，請賜教。`); if(HJ) logs.push('<span style="color:#c9a45c">胸有成竹，落筆之前，墨意已有三分。</span>'); draw(); menu();
   });
 }
 
@@ -3894,7 +3903,7 @@ const MAIN2 = {
   1: async()=>{
     await say([['n','天寶十三載，正月。'],['n','長安傳來消息：安祿山入京朝見，聖人賜宴華清宮，恩寵無以復加。'],['me',V({world:'入京朝見……可他手裡的兵，一個也沒交回去。',def:'（恩寵無以復加……聽起來，不像好事。）'})],['df','你們入谷一年了。萬花武學，到了該分路的時候。'],['df','花間遊，以筆為鋒，能傷人；離經易道，以針為引，能救人。']]);
     const rec = S.school==='xinglin'?'（孫思邈希望你選離經易道）':'';
-    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・出招累積墨意，快雪時晴一筆爆發'}),opt('「弟子選離經易道。」',{note:'療傷・調息附帶生息回血，點穴可截脈削弱敵人，出手帶花毒'})]);
+    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・出招累積墨意，墨意越多越耐打，快雪時晴一筆爆發'}),opt('「弟子選離經易道。」',{note:'療傷・調息附帶生息回血，點穴可截脈削弱敵人並疊花毒、引爆；療傷越用越弱'})]);
     if(c===0){ S.xinfa='huajian'; await say([['me',V({kind:'能傷人的筆，也能護人。',shrewd:'眼看亂世就要來了，總得有把真正派得上用場的刀。',def:'弟子想學一身能護住身邊人的本事。'})],['df','筆可殺人，也可寫字。記住你為什麼拿筆。']]); gain({dx:2,ng:1}); }
     else { S.xinfa='lijing'; await say([['me',V({doctor:'弟子自幼學醫，想把這條路好好走下去。',kind:'我想學的，是能救人的武功。',def:'能救人的本事，總比殺人的本事好。'})],['df','醫者救人，也要先救得了自己。']]); gain({med:2,ng:1}); }
     log(`修習心法：${XINFA[S.xinfa]}。`);
