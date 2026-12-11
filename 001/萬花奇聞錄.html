@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.6 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.7 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.6 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.7 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -825,7 +825,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.1.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.1.7 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1500,7 +1500,7 @@ const NOPT=new Set([]);  // 不出立繪、只出名牌的角色（目前沒有�
 function hasPt(w){ return !NOPT.has(w) && (w==='me' || CH[w] || NPC[w]); }
 /* 半身立繪：每張圖的「頭頂（不含髮髻帽子）位置％」與「頭頂到下巴高度％」（占整張圖高度，實測）
    所有角色縮放到同樣的頭部大小（HEAD_T），頭頂對齊同一條線（SKULL_T），畫面只露到腰部附近 */
-const HEADM={me_m:[5,9.5],me_f:[6,9],shen:[6,11],wen:[7,11.5],wei:[6,13],bai:[10,13],jiang:[6,13],df:[7,8.5],sun:[4,8],lin:[8,7],wang:[6,9],
+const HEADM={me_m:[5,9.5],me_f:[6,9],shen:[6,11],wen:[7,11.5],wei:[6,13],bai:[10,13],jiang:[6,13],df:[7,8.5],sun:[4,8],lin:[8,7.37],wang:[6,9],
   yixing:[3.5,8.5],yan:[6,9],yuqing:[4,8],chenyue:[6,8],shuangren:[5,9],wuboss:[6,8],langya:[4,10],langya_soldier:[5,8.5],ronin:[5,8.5],
   merchant:[5,8.5],merchant2:[6,8.6],peddler:[6,8.2],official:[5,8],clerk:[13,18.5],su:[4,19],wu:[22,10.5]};
 const HEAD_T=13.5, SKULL_T=7;
