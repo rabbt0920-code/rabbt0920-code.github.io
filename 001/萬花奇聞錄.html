@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.3 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.0.4 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.3 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.0.4 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -293,6 +293,7 @@ nav button{letter-spacing:.05em}
 #cgfull::after{content:'';position:absolute;inset:0;background:var(--cg) center/cover no-repeat}
 @media (max-aspect-ratio:5/4){#cgfull::after{background-size:contain;background-position:center 22%}}
 #cgfull.out{opacity:0;transition:opacity .65s ease}
+.ptabs{display:flex;gap:4px;margin:0 0 8px;flex-wrap:wrap}.ptabs button{flex:1;min-width:0;padding:5px 4px;border:1px solid rgba(201,164,92,.35);background:rgba(30,24,38,.55);color:var(--muted,#bbb);border-radius:6px;font:inherit;font-size:.86em;cursor:pointer}.ptabs button small{margin-left:3px;opacity:.7}.ptabs button.on{background:rgba(201,164,92,.22);color:#efe0b8;border-color:rgba(201,164,92,.8)}
 @media (max-aspect-ratio:5/4){#cgfull.hasp::before,#cgfull.hasp::after{background-image:var(--cgp)}#cgfull.hasp::after{background-size:cover;background-position:center}}
 .wbanner{position:absolute;left:0;right:0;top:38%;z-index:6;text-align:center;pointer-events:none;padding:22px 0;background:linear-gradient(90deg,transparent,rgba(12,6,14,.82) 18%,rgba(12,6,14,.82) 82%,transparent);animation:wban 2.3s ease forwards}
 .wbanner b{display:block;font-size:clamp(26px,4.4vw,46px);letter-spacing:.35em;color:#f0e2c2;text-shadow:0 0 14px rgba(190,60,60,.85),0 0 32px rgba(150,40,90,.6)}
@@ -807,7 +808,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.0.3 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.0.4 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1055,7 +1056,12 @@ const SCHOOLS = {
   shangyu:{nm:'商羽',master:'蘇雨鸞',mk:'su',art:'qin',desc:'琴聖蘇雨鸞門下。主修琴道，以音律養心。'},
   tiangong:{nm:'天工',master:'僧一行',mk:'yixing',art:'mec',desc:'工聖僧一行門下。主修機關，巧奪天工。'},
   fangzhu:{nm:'芳主',master:'宇晴',mk:'yuqing',art:'flo',desc:'花聖宇晴門下。主修花藝，與百花為伴。'},
+  // 谷主親傳：七聖搶人時擲出大成功或大失敗才會出現。七藝皆可當本門修習，本門技藝＝目前最高的一門
+  guzhu:{nm:'谷主親傳',master:'東方宇軒',mk:'df',get art(){ let b='cal'; for(const k of ARTS){ if(S && (S.st[k]||0)>(S.st[b]||0)) b=k; } return b; },desc:'谷主東方宇軒的關門弟子。七聖的修習之所都可以去，本門技藝以你最擅長的一門計。'},
 };
+const SEVEN=['xinglin','danqing','shumo','xingyi','shangyu','tiangong','fangzhu'];   // 七聖門下（不含谷主親傳）
+const SPOT_ART={yaofang:'med',huashi:'pai',cangjing:'cal',xianji:'go',luoxing:'qin',zhaixing:'mec',qingzhou:'flo'};
+const ART_SPOT_OF=Object.fromEntries(Object.entries(SPOT_ART).map(([sp,a])=>[a,sp]));
 /* 出生特質（參考太吾繪卷）：經歷／財富／技藝，cost 為負代表會退還點數 */
 const TRAITS = {
   exp:{nm:'經歷',list:[
@@ -1739,7 +1745,7 @@ const RUN_END = {end:true};
 const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
-  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；被重擊會震散兩層。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；攻擊與點穴附帶「花毒」，醫術越高，毒性越烈。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -1968,7 +1974,7 @@ async function applyGrade(nm, g){
     const nx=[3,6,9,12].find(m=>m>S.month)||3, ny=nx>S.month?S.year:S.year+1;
     const what={3:`本門「${L[SCHOOLS[S.school].art]}」`,6:'武學（內功、點穴、輕功）',9:'自選一門七藝',12:`本門「${L[SCHOOLS[S.school].art]}」與一年貢獻`}[nx];
     const nm2=mk==='shen'?'大師兄沈知白':SCHOOLS[S.school].master;
-    await say([['n',`考完當晚，${nm2}把你叫到跟前。`],[mk,({shen:'{jr}，連著兩次考核不過。書聖把你託給我，我不能看著你走。',sun:'孩子，兩次了。老夫行醫一輩子，最怕的是病人不肯吃藥。',lin:'兩次了。畫不好不要緊，不肯畫，就沒救了。',wang:'兩次了。棋輸了不要緊，連盤都不肯覆，就真的輸了。',su:'（簾後的琴聲停了很久）……兩次了。弦鬆了，是彈不出聲音的。',yixing:'善哉。兩次了。機關卡住一次是巧，卡住兩次，便是心裡有個地方沒擰緊。',yuqing:'兩次了。花說，它等你等得都快謝了。'})[mk]||'兩次了。'],
+    await say([['n',`考完當晚，${nm2}把你叫到跟前。`],[mk,({shen:'{jr}，連著兩次考核不過。書聖把你託給我，我不能看著你走。',sun:'孩子，兩次了。老夫行醫一輩子，最怕的是病人不肯吃藥。',lin:'兩次了。畫不好不要緊，不肯畫，就沒救了。',wang:'兩次了。棋輸了不要緊，連盤都不肯覆，就真的輸了。',su:'（簾後的琴聲停了很久）……兩次了。弦鬆了，是彈不出聲音的。',yixing:'善哉。兩次了。機關卡住一次是巧，卡住兩次，便是心裡有個地方沒擰緊。',yuqing:'兩次了。花說，它等你等得都快謝了。',df:'兩次了。我收你，不是要你替萬花爭面子——是要你別辜負自己。'})[mk]||'兩次了。'],
       [mk,'萬花谷規，三考不過，逐出師門。下一次，誰也保不住你。'],
       ['n',`（下一次考核：${ny===S.year?'':'明年'}${MONTHS[nx]}・${EXAMS[nx]}，考校${what}。再不及格，就會被逐出萬花。）`]]);
     const wc=await say([],[opt('「弟子下回一定不讓師父失望。」'),opt('「……弟子明白。」'),opt('「是弟子貪玩。明日起，每天多練一個時辰。」','xin10')]);
@@ -1983,7 +1989,8 @@ async function applyGrade(nm, g){
    ========================================================= */
 function actTrain(kind){
   return doAction(async()=>{
-    actBg(kind==='art'?(ART_SPOT[S.school]||'lianwu'):'lianwu');
+    let ARTK=null; if(kind.startsWith('art-')){ ARTK=kind.slice(4); kind='art'; }
+    actBg(kind==='art'?(ART_SPOT[S.school]||ART_SPOT_OF[ARTK||(SCHOOLS[S.school]&&SCHOOLS[S.school].art)]||'lianwu'):'lianwu');
     if(S.hp<15){ await line('n','你累得連筆都握不穩，還是先歇息吧。'); return false; }
     const bonus = chance(S.st.wu/20)?1:0;
     let txt, o={hp:-16};
@@ -1991,7 +1998,7 @@ function actTrain(kind){
     else if(kind==='ng'){ txt=pick(['你在落星湖畔打坐，運轉養心訣，內息如湖水緩緩流轉。','晨鐘未響你便起身吐納，丹田漸暖。']); o.ng=1+bonus; o.xin=chance(.25)?1:0; }
     else if(kind==='dx'){ txt=pick(['你對著木人練習點穴截脈，判官筆一點一收。','你背誦穴位圖到深夜，指尖都是墨。']); o.dx=1+bonus; o.gen=chance(.2)?1:0; }
     else if(kind==='qg'){ txt=pick(['你在三星望月的石針間來回縱躍，摔了好幾次。','你沿著瀑布石階一路飛奔上下。']); o.qg=1+bonus; o.sh=chance(.3)?1:0; }
-    if(kind==='art'){ const a=SCHOOLS[S.school]?SCHOOLS[S.school].art:'cal'; txt=`你專心修習本門技藝「${L[a]}」，${pick(['不覺日已西斜。','漸有心得。','師長經過時微微點頭。'])}`; o[a]=2+bonus; o.contrib=2; }
+    if(kind==='art'){ const a=ARTK||(SCHOOLS[S.school]?SCHOOLS[S.school].art:'cal'); txt=`你專心修習本門技藝「${L[a]}」，${pick(['不覺日已西斜。','漸有心得。','師長經過時微微點頭。'])}`; o[a]=2+bonus; o.contrib=2; }
     for(const k in o) if(o[k]===0) delete o[k];
     await line('n',txt); gain(o);
   });
@@ -2421,32 +2428,72 @@ async function runTrials(){
   }
   return score;
 }
-/* 七試全過：七聖搶人。天命骰定去處，每一門的機率依你該門技藝的數值而定 */
+/* 七試全過：七聖搶人。專用的天命骰：不能逆天改命重擲。
+   擲出 1–5（大失敗）或 96–100（大成功）→ 谷主親傳；其餘 6–95 依七藝數值分給七門 */
+function sevenRanges(){
+  const keys=SEVEN.slice().sort((a,b)=>ARTS.indexOf(SCHOOLS[a].art)-ARTS.indexOf(SCHOOLS[b].art));
+  const w=keys.map(k=>Math.max(1,S.st[SCHOOLS[k].art]||0)), tot=w.reduce((x,y)=>x+y,0);
+  const out=[{k:'guzhu',lo:1,hi:5}]; let lo=6, acc=0;
+  keys.forEach((k,i)=>{ acc+=w[i]; const hi=i===keys.length-1?95:Math.max(lo,5+Math.round(acc/tot*90)); out.push({k,lo,hi}); lo=hi+1; });
+  out.push({k:'guzhu',lo:96,hi:100});
+  return out.filter(r=>r.hi>=r.lo);
+}
+function sevenDice(ranges){
+  return new Promise(resolve=>{
+    const card=$('#diceCard'); card.className='dcard';
+    const row=r=>`<div><span>${r.k==='guzhu'?'谷主親傳':SCHOOLS[r.k].nm+'・'+SCHOOLS[r.k].master}</span><span>${r.lo}–${r.hi}</span></div>`;
+    card.innerHTML=`<div class="dt">天 命 骰</div><h4>七聖搶人</h4><div class="dd">七位師父誰也不讓誰。骰子落在哪一門，你就拜入哪一門。<br>各門範圍依你的七藝數值分配；擲出兩端，谷主親自收徒。<br><b>此骰不可逆天改命。</b></div>
+      <div class="dmods">${ranges.map(row).join('')}</div>
+      <div class="wheelw"><div class="dnum" id="dNum" style="position:static;margin:14px auto">？</div></div>
+      <div class="dres" id="dRes"></div>
+      <div class="stack"><button class="btn gold" id="dBtn">擲 骰</button></div>`;
+    $('#dice').classList.remove('hidden');
+    const btn=$('#dBtn'); let done=null;
+    btn.onclick=()=>{
+      if(done){ $('#dice').classList.add('hidden'); resolve(done); return; }
+      btn.disabled=true; const r=rnd(1,100), num=$('#dNum'); const dur=SKIP?380:1650, t0=performance.now(); let lt=0;
+      const tick=()=>{ const now=performance.now(), k=(now-t0)/dur; if(k<1){ num.textContent=rnd(1,100); if(now-lt>40+k*k*220){ lt=now; try{sfx('tick');}catch(e){} } requestAnimationFrame(tick); } };
+      tick();
+      setTimeout(()=>{ const hit=ranges.find(x=>r>=x.lo&&r<=x.hi); num.textContent=r;
+        const gz=hit.k==='guzhu'; try{ sfx(gz?'crit':'ok'); }catch(e){}
+        num.className='dnum '+(gz?'crit':'ok'); if(gz) card.classList.add('critfx');
+        $('#dRes').innerHTML=gz?`<span style="color:var(--gold)">${r>=96?'大 成 功':'大 失 敗'}・谷 主 親 傳</span>`:`${SCHOOLS[hit.k].nm}・${SCHOOLS[hit.k].master}門下`;
+        done={roll:r,k:hit.k}; btn.textContent='接 受'; btn.disabled=false; }, dur+30);
+    };
+  });
+}
 async function sevenSagesClaim(){
   await say([['n','七試全過。主考們交換了一個眼神——十年來，這是頭一回。'],
     ['sun','醫之試那一題，老夫出了三十年，頭一回有人答得這麼乾淨。這孩子，杏林要了。'],
     ['lin','……看得見畫裡骨頭的人，不多。丹青也要。'],
     ['shen','書聖臨走前交代過：字寫得正的，書墨要定了。……弟子只是代師父說句話。'],
     ['wang','棋室缺個能跟韋遠下到終局的人。'],
-    ['n','琴廬的竹簾後，有人撥了一聲弦。意思再明白不過。'],
+    ['su','（琴廬的竹簾後，有人撥了一聲弦）……琴廬，也想要。'],
     ['yixing','善哉。貧僧的渾天儀，正缺一雙巧手。'],
     ['yuqing','花說，它想要這個孩子。'],
     ['n','七位師父，誰也不讓誰。'],
     ['df','……吵什麼。萬花收徒，向來看緣分。'],
     ['df','讓天命定吧。']]);
-  const keys=ARTS.map(a=>Object.keys(SCHOOLS).find(k=>SCHOOLS[k].art===a));
-  const w=ARTS.map(a=>Math.max(1,S.st[a]||0)), tot=w.reduce((x,y)=>x+y,0);
-  let acc=0; const rng=w.map(v=>{ const lo=acc+1; acc+=v; return [lo, Math.round(acc/tot*100)]; });
-  rng.forEach((r,i)=>{ r[0]=i?rng[i-1][1]+1:1; }); rng[rng.length-1][1]=100;
-  const desc=keys.map((k,i)=>`${SCHOOLS[k].nm} ${rng[i][0]}–${rng[i][1]}`).join('　')+'\n（各門範圍依你的七藝數值分配，數值越高，機率越大）';
-  const r=await destiny({title:'七聖搶人',desc,dc:1});
-  const i=Math.max(0,rng.findIndex(x=>r.roll>=x[0]&&r.roll<=x[1]));
-  const k=keys[i], sc=SCHOOLS[k];
+  mcReveal(); await showTip('dice');
+  const r=await sevenDice(sevenRanges());
+  const k=r.k;
   S.flags.sevenSages=1;
+  if(k==='guzhu'){
+    S.flags.guzhuWhy=r.roll>=96?'crit':'fumble';
+    await say([['n',`骰子停在 ${r.roll}。`],
+      ...(r.roll>=96?[['n','七聖還沒來得及開口，谷主先站了起來。'],['df','這孩子，我收了。']]
+        :[['n','七位師父看著那個點數，又吵了起來，一個比一個大聲。'],['df','（谷主一掌拍在石桌上）——都別爭了。我收。']]),
+      ['n','七聖面面相覷。谷主已經十年沒有收過徒弟了。'],
+      ['df','萬花七藝，七聖各有所長。往後你想學哪一門，就去哪一門的地方修習——他們會教的。'],
+      ['sun','（苦笑）……谷主都開口了，老夫還能說什麼。']]);
+    log(`七試全過，七聖搶人。天命骰擲出 ${r.roll}，谷主親自收為關門弟子。`);
+    return k;
+  }
+  const sc=SCHOOLS[k];
   await say([['n',`骰子停在 ${r.roll}。——${sc.nm}。`],
-    ...(sc.mk==='su'?[['n','竹簾後的琴聲，輕快地轉了一個調。']]:[[sc.mk,k==='shumo'?'……書聖會高興的。':'好。這孩子，歸我了。']]),
+    [sc.mk,k==='shumo'?'……書聖會高興的。':k==='shangyu'?'（竹簾後的琴聲，輕快地轉了一個調）……這孩子，歸琴廬了。':'好。這孩子，歸我了。'],
     ['df','天命如此。其餘六位，往後在谷裡遇見了，也別藏私。']]);
-  log(`七試全過，七聖搶人。天命骰定下：${sc.nm}門下。`);
+  log(`七試全過，七聖搶人。天命骰擲出 ${r.roll}：${sc.nm}門下。`);
   return k;
 }
 const MAIN = {
@@ -2491,7 +2538,7 @@ const MAIN = {
   },
   2: async()=>{
     // 拜師禮：七聖皆收徒，但只有七試中「青眼有加」（該試通過）的那一門能拜入；七試全過則七聖搶人，以天命骰定去處
-    const byArt=a=>Object.keys(SCHOOLS).find(k=>SCHOOLS[k].art===a);
+    const byArt=a=>SEVEN.find(k=>SCHOOLS[k].art===a);
     const passed=ARTS.filter(a=>S.trials[a]);
     await say([['n','二月，拜師禮。'],['n','七聖齊聚摘星樓下。萬花的規矩只有一條：七試之中，哪一門的主考對你青眼有加，你才拜得進哪一門。']]);
     let k;
@@ -2529,6 +2576,9 @@ const MAIN = {
     if(k==='fangzhu'){ await say([['yuqing','你來啦。花跟我說過，今天會有人來。'],['yuqing','芳主一門，不學怎麼讓花開得好看，學的是怎麼聽花說話。']]);
       const d=await say([],[opt('「弟子……也聽得見嗎？」'),opt('「花都說些什麼？」'),opt('「那弟子先從澆水學起。」')]);
       await line('yuqing',['聽得見的，只是要等。……這盞茶，我收下了。花也收下了。','它們說，萬花谷的春天，今年特別長。……這盞茶，我收下了。','嗯！澆水是最難的喔。……這盞茶，我收下了。'][d]); }
+    if(k==='guzhu'){ await say([['df','拜師茶不必了。萬花沒有這個規矩，我也沒有。'],['df','我只問你一句：七藝之中，你最想學會的是哪一門？']]);
+      const d=await say([],[opt('「每一門都想。」'),opt('「弟子還不知道。」'),opt('「弟子想學的，是谷主怎麼看這個天下。」','xin6')]);
+      await line('df',['貪心。……不過，萬花本來就是給貪心的人建的。','那就慢慢找。找到了，再告訴我。','（他看了你很久）……這句話，十年前也有人問過。去吧。'][d]); }
     gain({[sc.art]:S.trials[sc.art]?3:1,contrib:10});
     log(`拜入${sc.nm}，師從${sc.master}。`);
     await say([[S.met.includes('wen')?'wen':'wenx','我帶你去住處。房間小了點，不過窗外看得到晴晝海。'],['me','看得到海就好。'],[S.met.includes('wen')?'wen':'wenx','是花海喔。別期待有魚。'],['n',S.met.includes('wen')?'溫棠替你鋪好被褥，又塞了一包桂花糖在枕邊。':'師姐替你鋪好被褥，又塞了一包桂花糖在枕邊。她說，有空可以去丹青畫室找她。']]);
@@ -2928,6 +2978,8 @@ function bindPanel(pa=$('#panelArea')){
   pa.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{ selLoc=b.dataset.spot||null; subMenu=null; render(); });
   pa.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(+b.dataset.buy));
   pa.querySelectorAll('[data-lib]').forEach(b=>b.onclick=()=>exchange(b.dataset.lib));
+  pa.querySelectorAll('[data-libtab]').forEach(b=>b.onclick=()=>{ LIB_TAB=b.dataset.libtab; render(); });
+  pa.querySelectorAll('[data-shoptab]').forEach(b=>b.onclick=()=>{ SHOP_TAB=b.dataset.shoptab; render(); });
   pa.querySelectorAll('[data-ident]').forEach(b=>b.onclick=()=>identify(b.dataset.ident));
   pa.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useItem(b.dataset.use));
   pa.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>actRead(b.dataset.r));
@@ -3339,11 +3391,15 @@ async function openShop(){
   if(!S.shop || S.shop.m!==absM() || S.shop.loc!==shopLoc()) rollShop();
   subMenu=shopView; render();
 }
+function shopCat(it){ return it.type==='gift'?'禮品':(it.type==='book'||it.type==='misc')?'秘笈':'雜物'; }
 function shopView(){
   const P=SHOP_POOL[S.shop.loc];
+  const tabs=['禮品','秘笈','雜物'];
+  if(!SHOP_TAB || !S.shop.items.some(x=>shopCat(IT[x.id])===SHOP_TAB)) SHOP_TAB=tabs.find(t=>S.shop.items.some(x=>shopCat(IT[x.id])===t))||'禮品';
   return `<div class="subhead"><b>${P.nm}</b><button class="back" data-a="back">返回</button></div>
     <p class="hint" style="margin:0 0 10px">逛商店不耗行動。外派秘笈真假不明，買下後可在行囊中鑑定。　銀兩 ${S.money}</p>
-    <div class="shop">${S.shop.items.map((x,i)=>{const it=IT[x.id];return `<div class="sitem ${x.sold?'sold':''}"><div><b>${it.nm}</b><small>${typeTag(it)}・${it.d}</small></div>
+    <div class="ptabs">${tabs.map(t=>`<button data-shoptab="${t}" class="${t===SHOP_TAB?'on':''}">${t}<small>${S.shop.items.filter(x=>shopCat(IT[x.id])===t).length}</small></button>`).join('')}</div>
+    <div class="shop">${S.shop.items.map((x,i)=>[x,i]).filter(([x])=>shopCat(IT[x.id])===SHOP_TAB).map(([x,i])=>{const it=IT[x.id];return `<div class="sitem ${x.sold?'sold':''}"><div><b>${it.nm}</b><small>${typeTag(it)}・${it.d}</small></div>
       <button class="back" data-buy="${i}" ${x.sold||S.money<x.price?'disabled':''}>${x.sold?'已售':x.price+' 兩'}</button></div>`;}).join('')}</div>`;
 }
 function typeTag(it){ return it.type==='gift'?'禮物':it.type==='use'?'雜貨':it.type==='misc'?`雜書・${TIER_NM[it.tier]}`:`秘笈・${TIER_NM[it.tier]}${it.src==='outside'?'・外派':''}`; }
@@ -3354,17 +3410,41 @@ function buy(i){
   save(); render();
 }
 
-/* ---------- 藏經閣（貢獻兌換） ---------- */
+/* ---------- 藏經閣（貢獻兌換）：分頁，不捲動；介紹只說大概，不寫係數 ---------- */
+const BOOK_INFO={
+  b_yangxin:'萬花入門的內功心法。照著吐納，內息會漸漸綿長。',
+  b_baihua:'點穴的入門功夫。熟讀之後，指下的準頭會好上一些。',
+  b_lanyun:'萬花輕功的基礎步法。讀通了，身子會輕上幾分。',
+  b_taisu:'孫思邈手錄的針法。醫術與點穴都會跟著長進。',
+  b_yangming:'指風凌厲的一擊，力道比判官筆重上不少。',
+  b_shangyang:'出手不重，勁力卻會留在對手經脈裡，接連幾回合發作。',
+  b_lancui:'對手傷得越重，這一招就越狠，最適合收尾。',
+  b_furong:'並蒂雙指，比截脈更容易點中，也能讓對手僵住更久。',
+  b_jueyin:'專破對手的蓄勢。打斷時機比力道要緊，傷害較輕。',
+  b_xinglou:'化出一道虛影，對手的下一擊必定落空。',
+  b_taiyin:'閃身的同時伺機反擊，躲得開，就還得了手。',
+  b_chunni:'回復不多，但能在周身護起一層真氣，減輕之後的傷害。',
+  b_changzhen:'一針下去，回復的氣血遠多於尋常調息。',
+  b_yushi:'花間遊的絕招。以自身氣血為代價，連同墨意一口氣傾瀉，威力極大。',
+  b_tizhen:'離經易道的絕招。回復氣血與內力，之後幾回合持續生息。',
+};
+const LIB_TABS=['修為','攻擊','控制','身法','調息','心法'];
+let LIB_TAB='修為', SHOP_TAB=null;
+function bookCat(it){ const m=(it.d||'').match(/^(攻擊|控制|身法|調息|心法)欄/); return m?m[1]:'修為'; }
 function libraryView(){
   const list=Object.entries(IT).filter(([k,it])=>it.type==='book'&&it.src==='wanhua');
   const owned=id=>S.bag.some(e=>e.id===id) || (S.learned||[]).includes(id);
+  const tabs=LIB_TABS.filter(t=>list.some(([k,it])=>bookCat(it)===t));
+  if(!tabs.includes(LIB_TAB)) LIB_TAB=tabs[0];
+  const cur=list.filter(([k,it])=>bookCat(it)===LIB_TAB);
   return `<div class="subhead"><b>藏經閣</b><button class="back" data-a="back">返回</button></div>
-    <p class="hint" style="margin:0 0 10px">以門派貢獻兌換萬花秘笈，必為真本。玄奧秘笈第二年起開放。　貢獻 ${S.contrib}</p>
-    <div class="shop">${list.map(([k,it])=>{
-      const lock = (it.y2 && S.year<2) || (it.need && S.xinfa!==it.need);
+    <p class="hint" style="margin:0 0 8px">以門派貢獻兌換萬花秘笈，必為真本。　貢獻 ${S.contrib}</p>
+    <div class="ptabs">${tabs.map(t=>`<button data-libtab="${t}" class="${t===LIB_TAB?'on':''}">${t}</button>`).join('')}</div>
+    <div class="shop">${cur.map(([k,it])=>{
+      const lock = (it.y2 && S.year<2) ? '第二年開放' : (it.need && S.xinfa!==it.need) ? (it.need==='huajian'?'需花間遊':'需離經易道') : '';
       const has=owned(k);
-      return `<div class="sitem ${has?'sold':''}"><div><b>${it.nm}</b><small>${TIER_NM[it.tier]}（${it.tier}次讀完）・${it.d}</small></div>
-      <button class="back" data-lib="${k}" ${has||lock||S.contrib<it.cost?'disabled':''}>${has?'已有':lock?'未開放':it.cost+' 貢獻'}</button></div>`;}).join('')}</div>`;
+      return `<div class="sitem ${has?'sold':''}"><div><b>${it.nm}</b><small>${TIER_NM[it.tier]}・${BOOK_INFO[k]||it.d}</small></div>
+      <button class="back" data-lib="${k}" ${has||lock||S.contrib<it.cost?'disabled':''}>${has?'已有':lock||it.cost+' 貢獻'}</button></div>`;}).join('')}</div>`;
 }
 function exchange(k){
   const it=IT[k]; if(S.contrib<it.cost) return;
@@ -3499,7 +3579,9 @@ function combat0(foe, carry){
     me.max=me.hp; me.qmax=me.qi;
     if(carry){ if(carry.hp!=null) me.hp=Math.min(me.max,carry.hp); carry.max=me.max; carry.winHow=null; }
     const f={...foe, max:foe.hp, dot:0};
-    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0, winHow=null;
+    let turn=0, stun=0, dodge=0, sure=false, counter=false, logs=[], itemMode=false, ink=0, regen=0, weak=0, winHow=null, fp=0;
+    // 離經「醫毒不分家」：攻擊與點穴附帶花毒，每回合扣敵方最大氣血的 1%～5%（醫每 5 點 +1%）
+    const fpPct=()=>clamp(Math.floor((S.st.med||0)/5),1,5)/100;
     // 決戰機制：K＝招式組；adds＝隊友（n 名，dmg 每回合齊射傷害，guard 護主減傷）
     const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
@@ -3550,7 +3632,7 @@ function combat0(foe, carry){
       q('.cround').innerHTML=`第 ${Math.min(10,turn+1)} 回合<small>限十回合・須破 55%</small>`;
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
-      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
+      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
       q('.cbar-me .cnums').textContent=`氣血 ${Math.ceil(Math.max(0,me.hp))}/${me.max}　內力 ${me.qi}/${me.qmax}`;
       q('.hpm div').style.width=Math.max(0,me.hp/me.max*100)+'%';
       q('.qib div').style.width=Math.max(0,me.qi/me.qmax*100)+'%';
@@ -3570,11 +3652,12 @@ function combat0(foe, carry){
     const foeTurn=()=>{
       if(gen!==GEN) return;
       if(f.dot){ const d=Math.round(atk()*0.35); f.hp-=d; f.dot--; logs.push(`商陽指勁力發作，${f.nm}受了 ${d} 點傷。`); }
+      if(fp){ const d=Math.max(1,Math.round(f.max*fpPct())); f.hp-=d; fp--; logs.push(`<span style="color:#b98fd6">花毒發作，${f.nm}受了 ${d} 點傷。</span>`); }
       if(f.hp<=0){ f.hp=0; winHow='ko'; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
       if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(bleed){ const d=Math.round(me.max*0.06); me.hp-=d; bleed--; logs.push(`<span style="color:#e08a6a">傷口血流不止，失去 ${d} 點氣血。</span>`); }
       if(poison){ const d=Math.round(me.max*0.035*poison); me.hp-=d; logs.push(`<span style="color:#b6e07a">斷腸青發作，失去 ${d} 點氣血。</span>`);
-        if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.012*poison); /* v1.0.2：以毒養功回血 2.5%→1.2%（每層斷腸青） */ f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
+        if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.025*poison); f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
       if(adds && adds.n>0 && adds.dmg){ const d=hitMe(adds.n*adds.dmg); logs.push(`${adds.nm}${adds.verb||'出手'}，你受了 ${d} 點傷。`); }
       if(me.hp<=0){ me.hp=0; f.hp=Math.max(0,f.hp); logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }   // 持續傷害或敵方隊友已擊倒你，敵人不再出手
       if(BOSSK && !phase2 && f.hp<=f.max*0.5){ phase2=true; sfx('warn'); fxq.push(['f',{shuangren:'鎖 喉',wuboss:'養 毒',langya:'血 戰'}[K],'warn']);
@@ -3697,6 +3780,7 @@ function combat0(foe, carry){
       else if(iai && CTL.includes(id)){ iai=false; logs.push(`<b style="color:#c9a45c">你點中他握刀的手腕——居合架勢破了！</b>`); }
       if(adds && adds.n>0 && adds.guard && f.hp<f._lastHp){ const back=Math.round((f._lastHp-f.hp)*0.3); f.hp+=back; logs.push(`${adds.nm}捨身護主，替${f.nm}擋下了 ${back} 點傷害。`); }
       if(adds && adds.n>0 && (CTL.includes(id) || id==='kuaixue' || (ATK_SK.includes(id) && chance(.3)))){ adds.n--; logs.push(`<span style="color:#c9a45c">你順勢制住了一名${adds.nm}（剩 ${adds.n}）。</span>`); }
+      if(LJ && (ATK_SK.includes(id)||['jiemai','furong','jueyin'].includes(id))){ if(!fp) logs.push(`<span style="color:#b98fd6">醫毒不分家——花毒順著指勁滲入${f.nm}經脈。</span>`); fp=2; }
       if(HEAL.includes(id) && (bleed||poison)){ bleed=0; poison=0; logs.push('<span style="color:#8fd19e">經脈一清，傷口與毒性都止住了。</span>'); }
       if(HJ && ATK_SK.includes(id) && id!=='kuaixue' && id!=='yushi'){ const was=ink; ink=Math.min(5,ink+1); if(ink===5 && was<5) logs.push('<span style="color:#c9a45c">墨意已滿！快雪時晴可一筆傾盡。</span>'); }
       if(ATK_SK.includes(id)){
@@ -3810,7 +3894,7 @@ const MAIN2 = {
   1: async()=>{
     await say([['n','天寶十三載，正月。'],['n','長安傳來消息：安祿山入京朝見，聖人賜宴華清宮，恩寵無以復加。'],['me',V({world:'入京朝見……可他手裡的兵，一個也沒交回去。',def:'（恩寵無以復加……聽起來，不像好事。）'})],['df','你們入谷一年了。萬花武學，到了該分路的時候。'],['df','花間遊，以筆為鋒，能傷人；離經易道，以針為引，能救人。']]);
     const rec = S.school==='xinglin'?'（孫思邈希望你選離經易道）':'';
-    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・出招累積墨意，快雪時晴一筆爆發'}),opt('「弟子選離經易道。」',{note:'療傷・調息附帶生息回血，點穴可截脈削弱敵人'})]);
+    const c=await say([['n','你要修習哪一門心法？'+rec]],[opt('「弟子選花間遊。」',{note:'攻擊・出招累積墨意，快雪時晴一筆爆發'}),opt('「弟子選離經易道。」',{note:'療傷・調息附帶生息回血，點穴可截脈削弱敵人，出手帶花毒'})]);
     if(c===0){ S.xinfa='huajian'; await say([['me',V({kind:'能傷人的筆，也能護人。',shrewd:'眼看亂世就要來了，總得有把真正派得上用場的刀。',def:'弟子想學一身能護住身邊人的本事。'})],['df','筆可殺人，也可寫字。記住你為什麼拿筆。']]); gain({dx:2,ng:1}); }
     else { S.xinfa='lijing'; await say([['me',V({doctor:'弟子自幼學醫，想把這條路好好走下去。',kind:'我想學的，是能救人的武功。',def:'能救人的本事，總比殺人的本事好。'})],['df','醫者救人，也要先救得了自己。']]); gain({med:2,ng:1}); }
     log(`修習心法：${XINFA[S.xinfa]}。`);
@@ -4736,15 +4820,21 @@ const funSeen=id=>!!S.flags['fun_'+id];
 /* ---------- 01 暴雨夜・藏經閣（第一年七月底） ---------- */
 async function rainNight(){
   const H={}; ['shen','wen','wei','bai','jiang'].forEach(id=>H[id]=met(id)&&mateHere(id));
-  const n=Object.values(H).filter(Boolean).length;
-  if(n<3) return;
+  let n=Object.values(H).filter(Boolean).length;
+  let newMeet=[];
+  if(n<3 && S.month===8){   // 八月保底：見過面的人也會來，順勢結識
+    ['shen','wen','wei','bai','jiang'].forEach(id=>{ if(!H[id] && (S.seen||[]).includes(id) && mateHere(id)){ H[id]=true; newMeet.push(id); } });
+    n=Object.values(H).filter(Boolean).length;
+  }
+  if(n<2 || (n<3 && S.month!==8)) return;
   S.flags.rainNight=1; resetPair();
   setBg('cangjing_rain');
   await say([['n',(S.month===8?'八':'七')+'月底，傍晚。你去藏經閣還書，剛踏上樓梯，外頭就暗了。'],
     ['n','雷聲從秦嶺那邊滾過來。下一刻，雨像被人從天上整桶倒下來。'],['act','shake','all']]);
-  const useCG=STORY_CG.has('cg_rain_library');
+  const useCG=STORY_CG.has('cg_rain_library') && await cgOk('cg_rain_library');
   if(useCG){ cgShow('cg_rain_library'); await new Promise(r=>setTimeout(r,SKIP?80:1200)); }
   try{
+  if(newMeet.length) await say([['n',`${newMeet.map(id=>CH[id].nm).join('、')}——你在七試上見過${newMeet.length>1?'他們':'對方'}，卻一直沒機會說上話。今晚倒是被一場雨困在了一起。`]]);
   await say([
     ...IF(H.shen,['shen','這雨一時半刻停不了。……先別回去了。'],['shen','藏經閣的燈油還夠，我去多點幾盞。']),
     ...IF(H.bai,['n','門被撞開。白芷抱著藥簍衝了進來，渾身濕透。'],['bai','嗚哇——{sr}！外面雨好大！我的藥材！']),
@@ -4791,6 +4881,7 @@ async function rainNight(){
   ]);
   if(H.wen&&S.st.wu>=7) S.flags.wenReflex=1;
   } finally { if(useCG) await cgHide(); }
+  newMeet.forEach(id=>{ meet(id); toast(`結識 ${CH[id].nm}`); });
   setBg('cangjing_night');
   await say([
     ['n','雨停時已經過了三更。山路上全是積水，月亮從雲後頭露出半張臉。'],
@@ -5080,6 +5171,7 @@ function spotActs(id){
   if(!isAway()) toKnow().filter(m=>MATE_SPOT[m]===id).forEach(m=>A.unshift({lab:`結識・${CH[m].nm}`,sub:`${CH[m].t}・第一次說上話`,code:'x:know:'+m}));
   craftActs(id).forEach(a=>A.push(a));
   if(S.school && ART_SPOT[S.school]===id) A.unshift({lab:`本門修習・${L[art]}`,sub:`${L[art]} ${S.st[art]}・貢獻+2`,code:'x:train:art'});
+  if(S.school==='guzhu' && SPOT_ART[id]){ const a2=SPOT_ART[id]; A.unshift({lab:`谷主親傳・${L[a2]}`,sub:`${L[a2]} ${S.st[a2]}・貢獻+2`,code:'x:train:art-'+a2}); }
   // 七試後、拜師前：還不是正式弟子，只能結識、遊歷、休息
   if(!S.school) return A.filter(a=>/^x:(know|travel):/.test(a.code) || a.code==='a:rest');
   return A;
@@ -5102,7 +5194,7 @@ function actPreview(code){
   if(t==='x'){
     const pc=x=>Math.round(Math.max(0,Math.min(1,x))*100)+'%';
     if(k==='train'){ const bn=` (悟性加成 ${pc(S.st.wu/20)} 再+1)`;
-      if(v==='art') return P('體力 −16',`${L[art]} +2${bn}、貢獻 +2`);
+      if(v==='art'||v.startsWith('art-')){ const a3=v.startsWith('art-')?v.slice(4):art; return P('體力 −16',`${L[a3]} +2${bn}、貢獻 +2`); }
       const ex=isAway()?'':({ng:'、25% 心性+1',dx:'、20% 根骨+1',qg:'、30% 身法+1'}[v]||'');
       return P('體力 −16',`${L[v]} +1${bn}${ex}`); }
     if(k==='work'){
@@ -5683,7 +5775,12 @@ async function cgHide(){
   if(lay){ lay.classList.add('out'); await new Promise(r=>setTimeout(r,SKIP?60:700)); lay.remove(); }
   document.body.classList.remove('cgmode');
 }
+const CG_OK={};
+function cgOk(img){ if(img in CG_OK) return Promise.resolve(CG_OK[img]);
+  return new Promise(res=>{ const im=new Image(); let done=false; const fin=v=>{ if(done) return; done=true; CG_OK[img]=v; res(v); };
+    im.onload=()=>fin(true); im.onerror=()=>fin(false); setTimeout(()=>fin(true),4000); im.src=`img/${img}.webp`; }); }
 async function cgScene(img, lines, choices){
+  if(!(await cgOk(img))) return await say(lines, choices);   // 圖讀不到：直接進對話，不黑屏
   cgShow(img);
   await new Promise(r=>setTimeout(r,SKIP?80:1200));
   let r; try{ r=await say(lines, choices); } finally { await cgHide(); }
@@ -5716,7 +5813,7 @@ const DAILY=[
   /* 修習 */
   {id:'t_shen',on:/^train/,w:3,cond:()=>here('shen'),run:async()=>{
     await say([['n','你練得正專心，大師兄不知何時站在一旁看。'],['shen','手腕再沉穩些。……對，就是這樣。'],['n','他只說了一句，你卻覺得通了一處關節。'],['me','……多謝師兄。'],['shen','嗯。繼續。']]);
-    const k=ACT_K.split(':')[1]; const st=k==='art'?(SCHOOLS[S.school]?SCHOOLS[S.school].art:'cal'):(['ng','dx','qg'].includes(k)?k:'wu'); gain({[st]:1,aff:{shen:2}}); }},
+    const k=ACT_K.split(':')[1]||''; const st=k.startsWith('art-')?k.slice(4):k==='art'?(SCHOOLS[S.school]?SCHOOLS[S.school].art:'cal'):(['ng','dx','qg'].includes(k)?k:'wu'); gain({[st]:1,aff:{shen:2}}); }},
   {id:'t_jiang',on:/^train:qg/,w:3,cond:()=>here('jiang'),run:async()=>{ setBg('sanxing');
     await say([['n','你在石針間縱躍，一抬頭，看見江閒躺在樹枝上睡覺。'],['jiang','……腳下太使勁了。輕功不是硬跳，是借著風勢把自己送上去。'],['me','師兄，你到底是醒著，還是在夢裡？'],['jiang','……睡著。'],['n','他翻了個身，繼續睡。你照他說的試了一次，果然輕了許多。']]);
     gain({qg:1,sh:1,aff:{jiang:2}}); }},
