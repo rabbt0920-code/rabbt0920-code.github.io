@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.2.0 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.3.2 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.2.0 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.3.2 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -87,6 +87,7 @@ header{padding:10px 14px 8px;border-bottom:1px solid var(--line);background:rgba
 #box .more{position:absolute;right:12px;bottom:6px;font-size:calc(14px * var(--fs));color:var(--purple-d);animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.2}}
 #box.narr .txt{color:#3d3545;font-style:normal}
+#box .txt.read{color:#6a3f96}
 
 #choices{display:flex;flex-direction:column;gap:8px;padding:12px}
 #choices button{background:var(--bg2);border:1px solid var(--purple);color:var(--paper);padding:11px 14px;font-size:calc(17px * var(--fs));text-align:left;border-radius:2px;line-height:1.5}
@@ -833,7 +834,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.2.0 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.3.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -948,6 +949,7 @@ function buildPack() {
   try { pack.meta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (e) {}
   try { pack.fs = JSON.parse(localStorage.getItem(FS_KEY) || 'null'); } catch (e) {}
   try { if (typeof S !== 'undefined' && S && typeof busy !== 'undefined' && !busy) pack.slots.auto = JSON.parse(JSON.stringify(S)); } catch (e) {}
+  try { pack.read = localStorage.getItem(READ_KEY) || ''; } catch (e) {}
   return pack;
 }
 function applyPack(p) {
@@ -957,6 +959,7 @@ function applyPack(p) {
   ks.forEach(k => { const o = (typeof migrate === 'function') ? migrate(p.slots[k]) : p.slots[k]; localStorage.setItem(k === 'auto' ? SAVE_KEY : SAVE_KEY + '_s' + k, JSON.stringify(o)); });
   if (p.meta && typeof p.meta === 'object') localStorage.setItem(META_KEY, JSON.stringify(p.meta));
   if (p.fs != null) localStorage.setItem(FS_KEY, JSON.stringify(p.fs));
+  if (p.read && typeof readMerge === 'function') readMerge(p.read);
   return ks.length;
 }
 const BACKUP_KEY = 'wanhua_rumen_backup';
@@ -1656,7 +1659,17 @@ function stagePair(who, mood){
   [L,R].forEach(el=>{ const im=el.querySelector('img.pt'); if(!im) return;
     headFit(im); });   // 一律依頭部比例縮放：所有角色頭一樣大、呈半身
 }
+/* ---------- 已讀紀錄（跨周目）：已讀的句子顯示紫色，「快進」預設只跳過已讀 ---------- */
+const READ_KEY='wanhua_read', SKIPALL_KEY='wanhua_skipall';
+const READ=new Set((()=>{ try{ return (localStorage.getItem(READ_KEY)||'').split(',').filter(Boolean); }catch(e){ return []; } })());
+let readT=null;
+function readKey(who,txt){ const str=String(who).split(':')[0]+'|'+String(txt); let h=0x811c9dc5; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
+function readSave(){ clearTimeout(readT); readT=setTimeout(()=>{ try{ localStorage.setItem(READ_KEY,[...READ].join(',')); }catch(e){} },1200); }
+function readMerge(arr){ if(!arr) return; String(arr).split(',').filter(Boolean).forEach(k=>READ.add(k)); readSave(); }
+const skipAll=()=>{ try{ return localStorage.getItem(SKIPALL_KEY)==='1'; }catch(e){ return false; } };
 function showLine(who, txt){
+  const rk=readKey(who,txt), wasRead=READ.has(rk); if(!wasRead){ READ.add(rk); readSave(); }
+  $('#bTxt').classList.toggle('read', wasRead);
   let mood=''; if(typeof who==='string' && who.includes(':')){ [who,mood]=who.split(':'); }
   const box=$('#box'), wEl=$('#bWho');
   box.classList.toggle('narr', who==='n');
@@ -1671,6 +1684,7 @@ function showLine(who, txt){
     stagePair(who, mood||(who!=='me'?moodOf(who,txt):''));
   }
   requestAnimationFrame(()=>{ const st=$('#stage'); if(st) st.style.setProperty('--boxh', box.offsetHeight+'px'); });
+  return wasRead;
 }
 /* lines: [[who,text],...]  choices: [{t, req, note}] → 回傳選項 index */
 let GEN=0, AUTO=false, SKIP=false, autoT=null;
@@ -1705,7 +1719,8 @@ function say(lines, choices){
         if(gen!==GEN) return; box.onclick=next;
       }
       if(i<lines.length){
-        const [w,t]=lines[i++]; showLine(w,t);
+        const [w,t]=lines[i++]; const rd=showLine(w,t);
+        if(SKIP && !rd && !skipAll()){ SKIP=false; updQuick(); toast('遇到沒讀過的文字，快進停下了。'); }
         $('#bMore').style.display='block';
         if(i===lines.length && choices && choices.length){ fin(); return; }
         sched();
@@ -1963,6 +1978,75 @@ function prepMonthScene(){
     subMenu=null; selLoc=null; busy=false; render(); busy=true;
   }
 }
+/* ---------- 出師：達到「一代宗師」的條件（任一技藝≥25、內功＋點穴＋輕功≥25）時，師父讓你出師（一次） ---------- */
+const CHUSHI={
+  xinglin:{who:'sun',bg:'yaofang',gift:'一卷手抄的《千金方》',
+    a:[['sun','醫者，治的是病，看的是人。'],['sun','這兩樣，你都有了。老夫能教的，也就到這裡。']],
+    q:[['sun','最後問你一句：若有一天，病人是你的仇人，你救不救？']],
+    c:['「救。先救人，再算帳。」','「先問他為什麼是仇人。」'],
+    r:[['sun','……呵。當年老夫答的，也是這一句。'],['sun','……好。會先問的人，下針不會錯。']]},
+  danqing:{who:'lin',bg:'huashi',gift:'一支用舊了的狼毫',
+    a:[['lin','你最近畫的那幅山，我看了三天。'],['lin','畫裡已經看不出我的筆法了。……這才對。']],
+    q:[['lin','我問你，一幅畫畫到最後，最難畫的是什麼？']],
+    c:['「留白。」','「畫裡的人，心裡在想什麼。」'],
+    r:[['lin','對。不畫的地方，才是畫。'],['lin','……那是一輩子都畫不完的東西。你去畫吧。']]},
+  shumo:{who:'shen',bg:'cangjing',gift:'書聖親筆寫的一個「骨」字',
+    a:[['n','大師兄把一封信放在你案上。信封上的字方正有力——是書聖的字。'],['shen','老師從平原寄來的。他說，這封信要你親手拆。'],['n','信裡只有幾行。「知白來信，說你的字已經有了自己的骨。我在平原，看不見你的字，可我信他的眼光。」'],['n','「出師吧。往後寫的每一個字，都是你自己的。」']],
+    q:[['shen','老師要我問你一句：字裡的骨，是從哪裡來的？']],
+    c:['「從手腕來。」','「從心裡來。字正，是因為人站得正。」'],
+    r:[['shen','……手腕？你這是故意的吧。'],['shen','（大師兄笑了）……老師聽了，一定會喝一大杯。']]},
+  xingyi:{who:'wang',bg:'xianji',gift:'一枚磨得發亮的黑子',
+    a:[['wang','棋盤上能教的，老夫都教了。'],['wang','剩下的，都在棋盤外頭。']],
+    q:[['wang','最後一局，不擺棋子。你說，下棋的人，最該看的是什麼？']],
+    c:['「看對手。」','「看自己什麼時候該停手。」'],
+    r:[['wang','嗯，看對手，才知道自己輸在哪。'],['wang','……好。知道停手的人，才下得了一輩子的棋。']]},
+  shangyu:{who:'su',bg:'luoxing',gift:'一根她親手換下的琴弦',
+    a:[['su','你剛才那一曲，我在湖對岸聽完的。'],['su','琴音裡，已經聽不出我的影子了。這才叫出師。']],
+    q:[['su','我問你，琴聲最好聽的時候，是什麼時候？']],
+    c:['「弦還在響，手已經停下的時候。」','「有人在聽的時候。」'],
+    r:[['su','對。餘音，才是琴的心。'],['su','……是啊。這些年，我也是在等一個聽的人。']]},
+  tiangong:{who:'yixing',bg:'zhaixing',gift:'一具巴掌大的木製渾天儀',
+    a:[['yixing','善哉。貧僧算了一輩子天象，算得出星辰，算不出人心。'],['yixing','你造的東西裡，有人心。這一點，貧僧教不了你。']],
+    q:[['yixing','施主，機關做到極致，該是什麼樣子？']],
+    c:['「用的人，感覺不到它在那裡。」','「壞了，也還能修。」'],
+    r:[['yixing','善哉。最好的機關，是讓人忘了它。'],['yixing','……善哉。能修的東西，才走得長遠。人也一樣。']]},
+  fangzhu:{who:'yuqing',bg:'qingzhou',gift:'一包晴晝海的花種',
+    a:[['yuqing','今年晴晝海的花，有一半是你照顧的。'],['yuqing','花開得很好。我想，我沒什麼可以再教你了。']],
+    q:[['yuqing','你說，一朵花，開給誰看？']],
+    c:['「開給自己。」','「開給走過的人。」'],
+    r:[['yuqing','對。花不等人，也不為誰開。'],['yuqing','……那就把花種帶走吧。走到哪裡，就開到哪裡。']]},
+  guzhu:{who:'df',bg:'sanxing',gift:'谷主年輕時用過的一支判官筆',
+    a:[['df','七聖的東西，你都摸過了。'],['df','我收你當關門弟子那天，沒想過會有今天。……我沒什麼可以再教你了。']],
+    q:[['df','我問你：萬花谷，教你的是什麼？']],
+    c:['「七藝和武學。」','「不求獨避風雨外。」'],
+    r:[['df','……也對。那是你拿得走的東西。'],['df','（谷主看著遠方，很久沒說話）……那是我師父，當年跟我說的話。']]},
+};
+async function chushi(){
+  if(!S.school || S.flags.chushi || S.over) return;
+  if(isAway() || (S.year===3 && S.month===12)) return;
+  if(!FATE.master().every(x=>x[1])) return;
+  let D=CHUSHI[S.school]; if(!D) return;
+  if(S.school==='shumo' && S.flags.shenGone) D={...D, who:'df', bg:'zhaixing',
+    a:[['n','大師兄去了平原之後，書聖的信是谷主轉來的。'],['df','顏公給你的。他說，要你親手拆。'],['n','信裡只有幾行。「知白來信，說你的字已經有了自己的骨。他如今就在我身邊，天天念著你。」'],['n','「出師吧。往後寫的每一個字，都是你自己的。」']],
+    q:[['df','信末還有一句，是問你的：字裡的骨，是從哪裡來的？']],
+    r:[['df','……我替你回信。就說，萬花的弟子，手腕都很硬。'],['df','好。我會一字不改，寄到平原去。']]};
+  S.flags.chushi=1; resetPair();
+  if(BG_SET.has(D.bg)) setBg(D.bg);
+  const w=D.who, mn=S.school==='shumo'?(w==='shen'?'大師兄':'谷主'):SCHOOLS[S.school].master;
+  const narrow = S.school!=='guzhu' && ARTS.reduce((b,k)=>S.st[k]>S.st[b]?k:b,'med')!==SCHOOLS[S.school].art;
+  await say([['act','clear'],['n',`那天傍晚，${mn}差人來叫你。`],
+    ['act','enter',w,'L'],...D.a,
+    ...(narrow?[[w,'你最擅長的，不是我這一門。可走到頭的路，都一樣難。']]:[])]);
+  const c=await say([...D.q],D.c.map(t=>({t})));
+  await say([[w,D.r[c][1]]]);
+  await say([['n',`${mn}把${D.gift}交到你手上。`],
+    [w,S.year===3?'按規矩，出師的弟子可以下山了。……可我知道，你不會走。':'按規矩，出師的弟子可以下山了。'],
+    ['me',S.year===3?'萬花還沒守住，弟子哪裡也不去。':'弟子還想在谷裡多待幾年。'],
+    [w,S.year===3?'嗯。那就守完這一仗，再說吧。':'好。萬花的門，一直為你開著。'],
+    ['act','clear'],['n','當晚，谷主在名冊上你的名字旁邊，添了兩個字：「出師」。']]);
+  const tid=S.school==='shumo'?'yan':S.school==='guzhu'?'df':w; tAff(tid,10);
+  gain({fate:1,contrib:10,mood:12}); log(`得${SCHOOLS[S.school].master}准許出師。`); achGet('chushi');
+}
 async function monthStart(){
   renderHeader(); S._ms=monthSnap(); resetPair();
   const book = S.year===1?MAIN:S.year===2?MAIN2:MAIN3;
@@ -1972,6 +2056,7 @@ async function monthStart(){
   const ev=book[S.month];
   if(ev) await ev();
   resetPair();
+  if(!S.over) await chushi();
   if(S.school && !S.over) toast(`${SHOP_POOL[shopLoc()].nm}來了，可在行動中「商人」查看`);
   if(S.year===2 && S.away==='changan' && S.month>=3 && S.month<=8 && S.traits.includes('house')){ gain({money:30,mood:5},true); }
 }
@@ -2181,22 +2266,56 @@ const PLACES_CA = {
 };
 const PLACES_BY = () => ({gu:PLACES, changan:PLACES_CA, changbai:PLACES_Y3.changbai, taibai:PLACES_Y3.taibai, pingyuan:PLACES_Y3.pingyuan});
 const PLACES = {
-  luoxing:{nm:'落星湖',d:'散心・偶遇二師兄'},
+  luoxing:{nm:'落星湖',d:'散心・身法／內功／棋・偶遇二師兄'},
   qingzhou:{nm:'晴晝海',d:'花藝畫藝・偶遇師姐或小師妹'},
   sanxing:{nm:'三星望月',d:'輕功・偶遇大師兄'},
-  xianji:{nm:'仙跡岩',d:'悟性・偶遇師弟'},
+  xianji:{nm:'仙跡岩',d:'悟性・書／點穴／工・偶遇師弟'},
 };
+/* 收益偏低的遊歷地點：一半機率多一段小機緣，給武學或七藝 +1（同一地點輪流出現，不會一直重複） */
+const TRAVEL_BONUS={
+  luoxing:[
+    [[['n','夜裡的湖面倒映著滿天星斗。你踩著倒影裡的星位走了一遍，步子竟比平常輕快。']],{sh:1}],
+    [[['n','你在湖邊撿石子打水漂。石子一跳一跳，落點像一盤散開的棋。'],['me','（第三跳落在那裡……若是棋盤，正好是「天元」。）']],{go:1}],
+    [[['n','你在湖邊靜坐調息。一炷香過去，湖面沒起半點波紋，你丹田裡那口氣卻轉得更順了。']],{ng:1}],
+  ],
+  xianji:[
+    [[['n','你拿紙墨拓下岩上的古字。一筆一劃描下來，手腕的力道好像也跟著沉了。']],{cal:1}],
+    [[['n','岩壁上留著幾個極深的指印，像是前人以指代筆點出來的。'],['n','你照著指印的位置比劃了幾遍，指尖發麻，卻摸到了一點門道。']],{dx:1}],
+    [[['n','石縫裡卡著一隻壞掉的機關木鳥，翅膀斷了一邊。你拆開看了半天，記下了裡頭的機括。']],{mec:1}],
+  ],
+  tianchi:[
+    [[['n','你把手浸進天池的冰水裡運功。寒氣從指尖一路往上竄，你咬著牙，硬是把它化掉了。']],{ng:1}],
+    [[['n','池邊積雪很厚。你試著踏雪而行，走到第三十步，回頭看，雪上的腳印已經很淺了。']],{qg:1}],
+    [[['n','風吹過冰面，發出長長的嗡鳴，像有人在很遠的地方撥了一根弦。'],['me','（……這個音，回去要找琴試試。）']],{qin:1}],
+  ],
+  yanbing:[
+    [[['n','巡哨的腳步聲忽然轉了回來。你貼著牆根一縮，看著那盞燈籠從頭頂晃過去。'],['me','（……好險。身子再慢半分就被看見了。）']],{sh:1}],
+    [[['n','牆裡有人在教新進的閣眾點穴。手法狠，專挑讓人出不了聲的地方。'],['me','（萬花的點穴是救人的。……可這幾處穴位，記住了也好。）']],{dx:1}],
+  ],
+  zhaixing:[
+    [[['n','長梯又陡又長。你一口氣爬到頂，竟然沒怎麼喘。'],['me','（輕功，好像真的有長進。）']],{qg:1}],
+    [[['n','樓頂的值守弟子正在整理星圖，順手塞給你一卷舊書。'],['n','是前輩們觀星時寫的筆記，字跡工整得像刻出來的。']],{cal:1}],
+    [[['n','樓梯轉角藏著一道舊機關，木齒已經有些鬆了。你順手把它修好。']],{mec:1}],
+  ],
+};
+async function travelBonus(p){
+  const L=TRAVEL_BONUS[p]; if(!L || !chance(.5)) return;
+  S.flags.tb=S.flags.tb||{}; const n=S.flags.tb[p]||0; S.flags.tb[p]=n+1;
+  const [lines,g]=L[n%L.length];
+  resetPair(); await say([['act','clear'],...lines]); gain(g);
+}
 function actTravel(p){
   return doAction(async()=>{
     if(S.hp<10 && !S.traits.includes('donkey')){ await line('n','你走沒幾步就喘了，還是先歇息吧。'); return false; }
     const h0=S.hp;
     if(BG_SET.has(p)||AWAY_BG.has(p)) setBg(p);
-    await travelBody(p);
+    const art=await travelBody(p);
+    if(art!=='art' && !S.over) await travelBonus(p);
     if(S.traits.includes('donkey') && S.hp<h0){ S.hp=h0; toast('騎驢代步，不耗體力'); renderHeader(); }
   });
 }
 async function travelBody(p){
-    if(await artEncounter(p)) return;
+    if(await artEncounter(p)) return 'art';
     if(TRAVEL_Y3[p]) return TRAVEL_Y3[p]();
     if(p==='xishi'){
       await line('n','西市胡商雲集，波斯的琉璃、于闐的玉、范陽來的皮貨，擠滿了街道。');
@@ -2291,72 +2410,85 @@ function actVisit(id, gift){
    ========================================================= */
 const BONDS = {
   shen:{
-    20: async()=>{ await say([['n','沈知白在燈下替你批改功課，硃砂圈了滿紙。'],['shen','錯是多了些。'],['me','……我再寫下去，師兄的硃砂都要見底了。'],['shen','不過，萬花不收庸才，卻願意收肯學的人。你是後者。']]);
+    20: async()=>{ setBg('cangjing_night'); await say([['n','藏經閣二樓，只剩沈知白案前一盞燈。'],['n','你交上去的十張字，被他一張一張攤開，硃砂圈了滿紙。'],['shen','錯是多了些。'],['me','……我再寫下去，師兄的硃砂都要見底了。'],
+        ['shen','硃砂不貴。貴的是有人肯一直寫下去。'],['shen','我剛入谷那年，字比你還醜。前頭的師兄也是這樣，一張一張替我圈。'],['shen','萬花不收庸才，卻願意收肯學的人。你是後者。']]);
       const c=await say([],[opt('「多謝師兄。我明天再寫一遍。」'),opt('「師兄每晚都熬到這麼晚嗎？」'),opt('「這一筆的錯，是不是因為我懸腕時氣沒沉下去？」','cal10')]);
       if(c===1){ await say([['shen','谷裡事情多，總得有人照看。'],['me','總得有人管，可也不該什麼事都壓在師兄一個人身上。'],['shen','……別學我。']]); gain({aff:{shen:3}}); }
-      else if(c===2){ await say([['shen','（他抬頭看了你一眼，眼裡有一點驚訝）'],['shen','對。能看見自己的錯，比一口氣寫對一百個字還難。']]); gain({cal:2,aff:{shen:2}}); }
-      else gain({cal:1}); },
-    40: async()=>{ setBg('cangjing_night'); await say([['n','夜深，你看見沈知白房裡還亮著燈。他讀的不是碑帖，是《孫子》。'],['shen','……被你撞見了。'],['me','書墨閣的大師兄，半夜竟在讀兵書？'],['shen','書聖臨走前說，讀書人也得懂得守城。我從前不明白，如今……似乎懂了一點。']]);
+      else if(c===2){ await say([['shen','（他抬頭看了你一眼，眼裡有一點驚訝）'],['shen','對。能看見自己的錯，比一口氣寫對一百個字還難。'],['me','……原來是這樣。']]); gain({cal:2,aff:{shen:2}}); }
+      else { await say([['me','多謝師兄。我明天再寫一遍。'],['shen','嗯。寫完了，直接放我案上。不必等我醒著。']]); gain({cal:1}); } },
+    40: async()=>{ setBg('cangjing_night'); await say([['n','夜深，你看見沈知白房裡還亮著燈。他讀的不是碑帖，是《孫子》。'],['shen','……被你撞見了。'],['me','書墨閣的大師兄，半夜竟在讀兵書？'],['shen','書聖臨走前說，讀書人也得懂得守城。我從前不明白，如今……似乎懂了一點。'],
+        ['shen','他說萬花的牆不高，擋得住風雨，擋不住刀兵。'],['me','所以師兄夜裡讀這個。'],['shen','白天要管谷裡的事。只有夜裡，這些書才是我的。']]);
       S.flags.shenWar=1;
       const c=await say([],[opt('陪師兄讀到天亮'),opt('「書聖何時回谷？」'),opt('「師兄覺得，北邊要出事了？」','nature20|flag:ironRumor:聽過范陽收鐵的傳聞')]);
       if(c===0){ await say([['me','那我陪師兄讀吧。……讀到第幾篇了？'],['shen','〈九地〉。'],['n','天快亮時，他靠著書架睡著了。你替他披上外衣。']]); gain({cal:1,wu:1,hp:-8,aff:{shen:2}}); }
-      else if(c===1){ await say([['me','書聖什麼時候才回谷？'],['shen','平原那邊……恐怕沒那麼快回得來。']]); }
+      else if(c===1){ await say([['me','書聖什麼時候才回谷？'],['shen','平原那邊……恐怕沒那麼快回得來。'],['shen','書聖說他在平原蓋了一座很高的城牆。……蓋城牆的人，是不打算回來的。'],['me','……師兄。'],['shen','沒事。夜深了，去睡吧。']]); }
       else { await say([['me','師兄覺得，北邊要出事了？'],['shen','（他沉默了很久）'],['shen','書聖在信裡提到，范陽的兵一年比一年多。……這些話，先別告訴旁人。'],['me','我知道輕重。']]); S.flags.shenTrust=1; gain({aff:{shen:4},nature:3}); } },
-    60: async()=>{ setBg('luoxing'); await say([['n','落星湖畔，沈知白難得沒有帶著書。'],['shen','我在谷裡待了十年，從一個入門弟子，走到今天的大師兄。'],['shen','可偶爾也會想，谷外的天下，如今究竟變成什麼樣了。'],['me',V({world:'天下是亂了。可越是這時候，越不能袖手旁觀。',aloof:'谷外的天下，可沒有這片湖。',def:'師兄想出去看看？'})]]);
+    60: async()=>{ setBg('luoxing'); await say([['n','落星湖畔，沈知白難得沒有帶著書。'],
+        ['shen','我家在洛陽城南。父親是個教書先生，一輩子沒出過洛陽。'],['shen','他說讀書是為了明理。可我十六歲那年鄉里鬧饑荒，明理救不了一個人。'],['shen','所以我來了萬花。書聖說，字要寫得正，人要站得直，飯……也要讓人吃得上。'],
+        ['shen','我在谷裡待了十年，從一個入門弟子，走到今天的大師兄。'],['shen','可偶爾也會想，谷外的天下，如今究竟變成什麼樣了。'],['me',V({world:'天下是亂了。可越是這時候，越不能袖手旁觀。',aloof:'谷外的天下，可沒有這片湖。',def:'師兄想出去看看？'})]]);
       if(canRom('shen')){ await say([['shen','若有一天我離開萬花……{n}，你會怪我嗎？'],['n','他說完便別過頭去，耳根卻紅了。']]);
         const c=await say([],[opt('「我不怪師兄。可你若走了，我會去找你。」'),opt('「那師兄就別走。」'),opt('「我會怪師兄一輩子。所以，這回帶上我。」','aff:shen:70')]);
         await line('shen',['……傻話。（他笑了，卻沒有說不）','……我盡量。','（他愣住，然後很輕很輕地，點了一下頭）'][c]); gain({aff:{shen:[3,2,6][c]}}); }
       else { await say([['shen','若有一天我真走了，谷裡的事……就要拜託你了。'],['n','他拍了拍你的肩，像託付一件很重的東西。'],['me','師兄放心吧。……只是，我還是希望你別走。']]); } },
   },
   wen:{
-    20: async()=>{ await say([['wen','調墨得輕一些，像這樣。'],['wen','畫人嘛，得先畫眼睛。眼睛最不會說謊。'],['n','她三兩筆勾出你的眼睛，像得讓你心頭一跳。'],['me','師姐，這畫也太像了……像得我都有點心虛。'],['wen','怕什麼？'],['me','怕師姐一眼就把我看穿了。']]);
+    20: async()=>{ await say([['n','丹青畫室裡一股松煙墨的味道。溫棠招手，要你坐到她對面。'],['wen','調墨得輕一些，像這樣。'],['wen','畫人嘛，得先畫眼睛。眼睛最不會說謊。'],['n','她三兩筆勾出你的眼睛，像得讓你心頭一跳。'],['me','師姐，這畫也太像了……像得我都有點心虛。'],['wen','怕什麼？'],['me','怕師姐一眼就把我看穿了。']]);
       const c=await say([],[opt('「那我也畫師姐的眼睛。」'),opt('「師姐的眼睛，會說謊嗎？」'),opt('「這一筆側鋒，是林前輩的筆法吧？」','pai10')]);
       if(c===0){ await say([['n','你畫得歪歪扭扭。溫棠笑到墨都滴在紙上。'],['wen','嗯……是一雙很認真的眼睛呢。']]); gain({pai:1,aff:{wen:2}}); }
-      else if(c===1){ await say([['wen','（她筆尖一頓）'],['wen','……會喔。所以我從來不畫自己。']]); S.flags.wenEye=1; gain({aff:{wen:3}}); }
+      else if(c===1){ await say([['wen','（她筆尖一頓）'],['wen','……會喔。所以我從來不畫自己。'],['wen','畫自己的眼睛，就得先承認自己在想什麼。我還不想。']]); S.flags.wenEye=1; gain({aff:{wen:3}}); }
       else { await say([['wen','喲，看得出來？'],['wen','師父總說，我學他的畫最像，偏偏心思不像他。']]); gain({pai:2,aff:{wen:2}}); } },
-    40: async()=>{ await say([['n','溫棠的畫室裡，有一幅只畫了一半的雪山。山勢險峻，不像谷中任何一處。'],['n','她見你在看，若無其事地把畫蓋上。'],['wen','太白山。小時候……曾經去過一次。']]);
+    40: async()=>{ await say([['n','溫棠的畫室裡，有一幅只畫了一半的雪山。山勢險峻，不像谷中任何一處。'],['n','她見你在看，若無其事地把畫蓋上。'],['wen','太白山。小時候……曾經去過一次。'],
+        ['wen','那年冬天雪下得好大。有人牽著我的手，一路往山上走。'],['wen','我只記得山頂有一座很黑的院子，院子裡沒有花。'],['me','後來呢？'],['wen','後來啊……我就學會畫畫了。畫裡想要什麼花，就有什麼花。']]);
       S.flags.taibai=1;
       const c=await say([],[opt('「師姐是太白山人？」'),opt('不再追問，默默替她收好畫'),opt('「這山的皴法，跟凌雪閣送來的地圖一模一樣。」','pai15|flag:wenPingkang:在平康坊撞見溫棠')]);
       if(c===0){ await say([['wen','算是吧。那地方冷得很，冷到人連真話都不敢說。'],['me','那師姐現在呢？'],['wen','……現在暖一點了。']]); gain({aff:{wen:2}}); }
       else if(c===1){ await say([['me','畫我不看了。師姐什麼時候想說，我都在。'],['wen','……謝謝你沒有追問。']]); gain({aff:{wen:4}}); }
       else { await say([['wen','（她的笑容一瞬間消失了）'],['wen','……你這人，怎麼看得這麼仔細呀。'],['wen','這件事嘛，等我準備好了，自然會親口告訴你。好不好？'],['me','好。我等。']]); S.flags.wenSuspect=1; gain({aff:{wen:3},wu:1}); } },
-    60: async()=>{ setBg('qingzhou'); await say([['n','雨後的晴晝海，溫棠收起畫具，忽然看著你。'],['wen','要是哪天你發現，我其實不是你以為的那種人呢？']]);
+    60: async()=>{ setBg('qingzhou'); await say([['n','雨後的晴晝海，花瓣上全是水珠。溫棠沒有畫畫，只是抱著膝坐在田埂上。'],['wen','你知道嗎？我小時候，從來沒見過這麼多花。'],
+        ['wen','我待的地方，只教人怎麼看門、怎麼記路、怎麼在別人面前笑。'],['me','笑也要人教？'],['wen','要啊。笑得太真，會被人看穿；笑得太假，也會被人看穿。'],['wen','所以我練了好多年。……可是在你面前，我常常忘了要怎麼笑。'],
+        ['n','她收起畫具，忽然看著你。'],['wen','要是哪天你發現，我其實不是你以為的那種人呢？']]);
       const c=await say([],[opt('「那我就重新認識你一次。」'),opt('「師姐就是師姐。」'),opt('「我早就察覺了。可我到現在還在這裡。」','flag:wenSuspect:察覺溫棠的祕密')]);
       if(canRom('wen')){ await line('wen', ['……你這個人，真是。（她低頭笑了，卻悄悄握住你的袖角）','是嗎……那就好。（她的聲音很輕，很輕）','（她看著你，很久都沒說話。然後把臉埋進你的肩膀）……笨蛋。'][c]); }
       else { await line('wen', ['那你可要記得這句話。','嗯。師姐就是師姐。','……你啊。我真不知道該拿你怎麼辦。'][c]); }
+      await line('n','雨又落下來了。你們誰也沒有起身。');
       gain({aff:{wen:[4,2,7][c]}}); },
   },
   wei:{
-    20: async()=>{ await say([['n','練武場上，韋遠的手掌磨破了還在練，血滲進筆桿。'],['me','別動。把手給我。'],['wei','不用。']]);
+    20: async()=>{ await say([['n','練武場上，韋遠的手掌磨破了還在練，血滲進筆桿。'],['n','天已經黑了。整個練武場，只剩他一個人。'],['n','他每一招都是同一招——直刺咽喉，沒有收勢。'],['me','別動。把手給我。'],['wei','不用。'],['wei','……我不能比任何人慢。']]);
       const c=await say([],[opt('不由分說拉過他的手，替他包紮'),opt('「再練下去，筆怕是要先斷了。」'),opt('「傷口泡過井水了吧？會潰。我替你換藥。」','med10')]);
       if(c===2){ await say([['n','你用杏林的手法替他清創上藥。韋遠盯著你的手看了很久。'],['wei','……你學醫時，也這麼兇？'],['me','遇上不聽話的病人，我一向比較兇。']]); gain({med:1,aff:{wei:4}}); }
       else if(c===1){ await say([['wei','……'],['n','他看了看筆桿上的血，終於鬆開手。'],['wei','……謝。']]); gain({aff:{wei:2}}); }
-      else { await say([['n','你拉過他的手，替他包紮。他僵了一下，沒抽回去。'],['wei','……謝。']]); gain({med:1,aff:{wei:3}}); } },
-    40: async()=>{ await say([['n','你陪韋遠下棋。他的棋極狠，寧可兩敗俱傷也不退。'],['wei','棋盤上，吃掉的棋子……不會再回來。']]);
+      else { await say([['n','你拉過他的手，替他包紮。他僵了一下，沒抽回去。'],['me','明天再練。手廢了，什麼都練不成。'],['wei','……謝。']]); gain({med:1,aff:{wei:3}}); }
+      await line('n','你走的時候回頭看了一眼。他沒有再練，只是坐在場邊，看著包好的手。'); },
+    40: async()=>{ await say([['n','你陪韋遠下棋。他的棋極狠，寧可兩敗俱傷也不退。'],['n','你棄了一塊角，他卻沒有去吃，反而把自己的大龍送進你的包圍裡。'],['me','……這步棋，你是故意的？'],
+        ['wei','棋盤上，吃掉的棋子……不會再回來。'],['wei','我爹說過，下棋要捨得。可他沒教我，捨掉之後該怎麼辦。']]);
       const c=await say([],[opt('「你的家人呢？」'),opt('默默陪他下完這盤'),opt('「你這步不是衝著我來的。你是在等別人來殺你。」','go10')]);
       if(c===0){ await say([['n','他落子的手停了一瞬。'],['wei','都沒了。天寶五載那年。'],['me','……對不起。'],['wei','不用道歉。又不是你害的。']]); S.flags.weiFamily=1; gain({go:1,aff:{wei:2}}); }
-      else if(c===1){ await say([['n','一局下完，他輸了半目。他盯著棋盤，忽然開口。'],['wei','我家裡的人……天寶五載那年，全沒了。'],['me','嗯。我聽著。']]); S.flags.weiFamily=1; gain({go:1,aff:{wei:4}}); }
+      else if(c===1){ await say([['n','一局下完，他輸了半目。他盯著棋盤，忽然開口。'],['wei','我家裡的人……天寶五載那年，全沒了。'],['me','嗯。我聽著。'],['wei','……再下一盤吧。這一盤，我想好好下完。']]); S.flags.weiFamily=1; gain({go:1,aff:{wei:4}}); }
       else { await say([['wei','（他猛地抬頭）'],['wei','……你看得出來？'],['me','你每一步都往絕路上走……好像活下來，反倒比死還難。'],['wei','天寶五載。我爹娘，還有我妹妹……最後只剩我。']]); S.flags.weiFamily=1; gain({go:2,aff:{wei:5}}); } },
-    60: async()=>{ await say([['n','韋遠把一枚刻著「韋」字的舊玉珮放在你掌心。'],['wei','家裡就剩這個了。……我從沒拿給別人看。']]);
+    60: async()=>{ await say([['n','韋遠把一枚刻著「韋」字的舊玉珮放在你掌心。'],['n','玉珮缺了一角，邊緣磨得發亮，像是被人握了很多年。'],['wei','那晚我從後門跑出去，手裡就攥著這個。'],['wei','跑了一整夜，天亮的時候才發現，手心被它割破了。'],['wei','家裡就剩這個了。……我從沒拿給別人看。']]);
       const c=await say([],[opt('「我先替你收著。等哪天你想拿回去，再來找我。」'),opt('把玉珮放回他手裡：「你自己收好吧。我記得就行。」'),opt('「報仇的時候，算我一份。」','moral-20|flag:weiKnowsKiller:知道仇人的線索')]);
-      if(c===2){ await say([['wei','（他看著你，眼神第一次沒有那麼冷）'],['wei','……好。']]); gain({aff:{wei:5},moral:-3}); }
-      else { await line('me',c===0?'我替你收好。':'你自己留著。我記得就好。'); }
+      if(c===2){ await say([['wei','（他看著你，眼神第一次沒有那麼冷）'],['wei','……好。'],['me','你一個人扛了這麼多年。往後不用了。']]); gain({aff:{wei:5},moral:-3}); }
+      else if(c===0){ await say([['me','我替你收好。'],['wei','……嗯。別弄丟了。']]); }
+      else { await say([['me','你自己留著。我記得就好。'],['wei','……你記得就好。']]); }
       if(canRom('wei')) await line('wei','你是第一個……讓我想活久一點的人。');
       else await line('wei','你是我在這世上，唯一的朋友。');
+      await line('n','他把手收回去，握成拳，放在膝上。很久，都沒有鬆開。');
       gain({aff:{wei:3}}); },
   },
   bai:{
-    20: async()=>{ await say([['bai','送給你！這是我自己配的安神香，睡前點一點，保證一覺睡到天亮！'],['me','上回那顆蜜丸，我可還記得呢。'],['bai','這回真的不會出問題啦！'],['n','你問配方，她把手指豎在嘴邊。'],['bai','祕——密——']]);
+    20: async()=>{ await say([['n','白芷一路小跑進來，手裡捧著一個小紙包，臉上還沾著藥粉。'],['bai','送給你！這是我自己配的安神香，睡前點一點，保證一覺睡到天亮！'],['me','上回那顆蜜丸，我可還記得呢。'],['bai','這回真的不會出問題啦！'],['n','你問配方，她把手指豎在嘴邊。'],['bai','祕——密——']]);
       const c=await say([],[opt('「好，那我今晚就點。」'),opt('聞了聞：「夜交藤、合歡皮……還有一味，是北邊才有的藥。」','med10|flo10'),opt('「上回的蜜丸讓我苦了一整天。這回妳先點給我看。」')]);
+      if(c===0){ await say([['me','好，那我今晚就點。'],['bai','嘿嘿，明天早上要告訴我睡得好不好喔！'],['n','那天晚上，你點上安神香。屋子裡飄著淡淡的草藥香，像是晴晝海傍晚的風。'],['n','你一覺睡到了天亮。']]); gain({aff:{bai:1}}); }
       if(c===2){ await say([['bai','哼，點就點！我對自己的手藝可是很有信心的！'],['n','她點上香，深吸一口，得意地看著你。'],['bai','你看，一點事都沒有嘛——'],['n','話沒說完，她就趴在桌上睡著了，還打起了小呼嚕。'],['me','（……藥效倒是真的很好。）'],['n','你替她蓋了件外衣，把香收進懷裡。'],['bai','（夢話）……{sr}……這回……是甜的……']]); gain({aff:{bai:3}}); }
-      if(c===1){ await say([['bai','（她的笑容僵了一下）'],['bai','……{sr}，你的鼻子也太靈了吧！那、那是我娘教我的。']]); S.flags.baiNorth=1; gain({aff:{bai:2},med:1}); }
+      if(c===1){ await say([['bai','（她的笑容僵了一下）'],['bai','……{sr}，你的鼻子也太靈了吧！那、那是我娘教我的。'],['me','北邊的藥……妳娘是北方人？'],['bai','嗯……很北很北的地方。冬天的雪，會積到門檻那麼高。']]); S.flags.baiNorth=1; gain({aff:{bai:2},med:1}); }
       gain({mood:8}); },
-    40: async()=>{ await say([['n','白芷趴在藥房桌上睡著了，說著夢話。'],['bai','娘……別燒……名錄還在……'],['n','她猛然驚醒，看見你，立刻換上笑臉。'],['bai','我、我剛才是不是說了什麼？']]);
+    40: async()=>{ await say([['n','白芷趴在藥房桌上睡著了，手邊攤著一本翻爛的醫書。'],['n','窗外下著小雨。爐上的藥早就煎乾了，她也沒醒。'],['bai','娘……別燒……名錄還在……'],['n','她的手緊緊抓著衣襟，指節都發白了。'],['n','她猛然驚醒，看見你，立刻換上笑臉。'],['bai','我、我剛才是不是說了什麼？']]);
       S.flags.mingLu=1;
       const c=await say([],[opt('「沒有，妳睡得很香。」'),opt('「名錄是什麼？」'),opt('「妳在發抖。先喝口熱的，其他的等妳想說再說。」','moral20')]);
-      if(c===0){ await line('me','沒有。妳睡得很香，還流口水。'); await line('bai','才沒有！'); gain({aff:{bai:4}}); }
-      else if(c===1){ await line('bai','……沒什麼啦！是、是藥材名錄！'); gain({aff:{bai:-1}}); }
-      else { await say([['n','你倒了一杯薑茶塞進她手裡。她捧著杯子，眼淚掉進茶裡。'],['bai','……{sr}，謝謝你。等我準備好了……我一定會告訴你的。']]); gain({aff:{bai:6},moral:2}); } },
+      if(c===0){ await say([['me','沒有。妳睡得很香，還流口水。'],['bai','才沒有！'],['n','她鬆了一口氣，又偷偷看了你一眼，像是不太相信。']]); gain({aff:{bai:4}}); }
+      else if(c===1){ await say([['me','名錄是什麼？'],['bai','……沒什麼啦！是、是藥材名錄！'],['n','她低頭收拾醫書，手卻一直在抖。'],['me','（……她不想說。那就先別問了。）']]); gain({aff:{bai:-1}}); }
+      else { await say([['n','你倒了一杯薑茶塞進她手裡。她捧著杯子，眼淚掉進茶裡。'],['bai','……{sr}，謝謝你。等我準備好了……我一定會告訴你的。'],['n','雨聲很小。她一直捧著那杯茶，直到茶涼了都沒放下。']]); gain({aff:{bai:6},moral:2}); } },
     60: async()=>{ await say([['bai','嗯……一直叫你「{surT}」，好像太見外了。'],['bai','以後我叫你「{givT}」好不好？……不准說不好！'],['me','好。'],['bai','嘿嘿。{givT}，我教你一個只有我們知道的手勢！'],['n','她把你的手指彎成一個古怪的形狀，像一株草藥。'],['bai','這個記號……只有家裡人才知道喔。'],['me','像一株……當歸？'],['bai','對！當歸——應當歸來。']]);
       if(canRom('bai')) await line('bai','以後不管在哪裡，看到這個手勢，就知道是我在找你。');
       else await line('bai','所以你現在也是我的家人了，不准賴！');
@@ -2367,23 +2499,27 @@ const BONDS = {
       gain({aff:{bai:3}}); },
   },
   jiang:{
-    20: async()=>{ await say([['n','你陪江閒釣了一下午的魚，一條也沒釣到。'],['jiang','釣的不是魚，是心。']]);
+    20: async()=>{ setBg('luoxing'); await say([['n','你陪江閒釣了一下午的魚，一條也沒釣到。'],['n','他的魚竿斜插在石縫裡，人躺在草地上，斗笠蓋著臉。'],['me','師兄，你的浮標動了。'],['jiang','嗯。讓它動。'],['n','浮標沉下去，又浮上來。魚跑了。'],['jiang','釣的不是魚，是心。']]);
       const c=await say([],[opt('「師兄，你根本沒放餌吧？」'),opt('安靜地陪他坐到天黑'),opt('「這樣握竿，手腕很容易痠。師兄以前練的是劍吧？」','dx10|origin:escort')]);
       if(c===0){ await say([['jiang','放了。'],['me','放了什麼？'],['jiang','耐心啊。……可惜魚不領情。']]); gain({mood:8}); }
-      else if(c===1){ await say([['n','天黑了，江閒起身收竿。'],['jiang','你倒是坐得住。……下次再來。']]); gain({mood:8,xin:1,aff:{jiang:2}}); }
+      else if(c===1){ await say([['n','天黑了，江閒起身收竿。'],['jiang','你倒是坐得住。……下次再來。'],['me','（……其實，坐著什麼都不做，好像也不壞。）']]); gain({mood:8,xin:1,aff:{jiang:2}}); }
       else { await say([['jiang','（他握竿的手停了一瞬）'],['jiang','……以前的事了。'],['jiang','小鬼，眼睛別那麼利，容易把自己看累了。']]); S.flags.jiangSword=1; gain({aff:{jiang:3},xin:1}); } },
-    40: async()=>{ await say([['n','你練點穴卡了好幾天，江閒路過，隨口說了兩句。'],['n','你照著一試，竟豁然開朗——比師父講得還透。'],['jiang','啊？我胡說的，別當真。']]); S.flags.jiangSkill=1;
+    40: async()=>{ await say([['n','你練點穴卡了好幾天。同一個穴位點了上百次，木人身上的漆都掉了。'],['n','江閒路過，咬著一根草，在旁邊看了一會兒。'],['jiang','手腕別用力。點穴不是戳，是「找」。'],['jiang','你想像那個穴位在等你——你是去敲門，不是去踹門。'],
+        ['n','你照著一試，竟豁然開朗——比師父講得還透。'],['jiang','啊？我胡說的，別當真。']]); S.flags.jiangSkill=1;
       const c=await say([],[opt('「多謝師兄胡說。」'),opt('「師兄，這不像胡說。你以前究竟是什麼人？」'),opt('「這段口訣，是藏經閣那卷沒寫完的《截脈要略》吧？」','dx15|flag:jiangSword:察覺江閒的過去')]);
       if(c===1) await say([['jiang','我以前啊……也曾是個很認真的人。'],['jiang','後來就不認真了。'],['me','……'],['jiang','別這樣看我。去練吧。']]);
       else if(c===2) await say([['jiang','（他打了一半的呵欠停住了）'],['jiang','……那卷你都翻到了？藏經閣的灰，沒嗆死你啊。'],['me','後半卷是空白的。'],['jiang','嗯。寫到一半，就不想寫了。'],['jiang','……你要是練得下去，剩下的，我慢慢說給你聽。就當是……替那卷書找個收尾的人。']]);
       else await say([['me','多謝師兄胡說。'],['jiang','嗯，不謝。下回我再多胡說兩句。'],['n','他晃回湖邊，斗笠往臉上一蓋，好像剛才什麼都沒發生。']]);
       gain({dx:c===2?3:2,aff:{jiang:c===2?4:2}}); },
-    60: async()=>{ await say([['n','江閒拿著一支舊玉簪，看了很久。'],['jiang','以前有個人，嫌我太認真。'],['jiang','後來我就不再認真了。可她……也沒能回來。']]);
+    60: async()=>{ setBg('luoxing'); await say([['n','落星湖邊，江閒拿著一支舊玉簪，看了很久。'],['n','玉簪是素的，只在簪頭刻了一片小小的葉子。'],['jiang','這是我買給她的第一樣東西。在長安東市，花了我三個月的月錢。'],['jiang','她嫌太素，說我買東西跟我練劍一樣，一點花樣都沒有。'],
+        ['jiang','以前有個人，嫌我太認真。'],['jiang','後來我就不再認真了。可她……也沒能回來。']]);
       const c=await say([],[opt('「她叫什麼名字？」'),opt('什麼都不說，坐到他身邊'),opt('「她是不是中了毒？師兄翻的那些醫書，說的都是同一種毒吧？」','med15|flag:jiangSword:察覺江閒的過去')]);
-      if(c===0) await say([['jiang','阿蘅。……已經很久沒人問起她了。']]);
-      else if(c===2) await say([['jiang','（他把玉簪握得很緊）'],['jiang','……是。我救不了她。'],['me','不是師兄的錯。'],['jiang','我知道。可光知道，又有什麼用。']]);
+      if(c===0) await say([['jiang','阿蘅。……已經很久沒人問起她了。'],['jiang','她笑起來的時候，眼睛會彎成兩道月牙。……我好像，很久沒想起這個了。']]);
+      else if(c===1) await say([['n','你在他身邊坐下。湖面很靜，他把玉簪收回懷裡，又拿出來，又收回去。'],['jiang','……謝了。不問，比問還難。']]);
+      else await say([['jiang','（他把玉簪握得很緊）'],['jiang','……是。我救不了她。'],['me','不是師兄的錯。'],['jiang','我知道。可光知道，又有什麼用。']]);
       if(canRom('jiang')) await line('jiang','……你跟她一點都不像。可我還是怕。');
       else await line('jiang','你啊，別學我。該認真的時候，要認真。');
+      await line('n','天色暗下來。他站起身，拍了拍你的頭，晃回湖邊的小屋。');
       gain({aff:{jiang:[3,4,6][c]}}); },
   },
 };
@@ -2451,45 +2587,53 @@ async function festival(prompt, lines){
    隨機事件
    ========================================================= */
 const RANDOM = [
-  async()=>{ const c=await say([['n','琴廬的師兄急著要上課，偏偏一根弦斷了。'],['n','他抱著琴原地打轉，額頭全是汗。']],
+  async()=>{ const c=await say([['n','琴廬的師兄急著要上課，偏偏一根弦斷了。'],['n','他抱著琴原地打轉，額頭全是汗。'],['n','「今天是蘇前輩親自聽課，我要是彈不成……」'],['me','（那可就慘了。）']],
       [opt('「給我。」接過琴替他續弦','qin10'),opt('「我去找琴廬的管事。」'),opt('「斷了弦也能彈。少一根，就彈少一根弦的曲子。」','qin20')]);
-    if(c===0){ await say([['n','你三兩下替他續好弦、調準了音。'],['me','好了。下回弦一鬆就換，別等到斷了才想起來。'],['n','他連聲道謝，塞給你一包點心。']]); gain({qin:1,contrib:3,mood:4}); }
-    else if(c===2){ await say([['n','你接過斷了一弦的琴，當場改了指法，彈完一曲。'],['n','琴廬裡安靜了很久，然後有人開始拍手。']]); gain({qin:1,contrib:6,mood:8}); }
-    else { await say([['me','我去叫人！'],['n','等你帶著管事趕回來，課已經開始了。師兄只能清唱。']]); gain({mood:-2}); } },
-  async()=>{ const c=await say([['n','棋室裡，一位外門師兄擺下棋局。'],['n','「贏了我，今晚我請客。輸了，你請。」']],
+    if(c===0){ await say([['n','你三兩下替他續好弦、調準了音。'],['me','好了。下回弦一鬆就換，別等到斷了才想起來。'],['n','他連聲道謝，塞給你一包點心。'],['n','那天的課，他彈得格外認真。']]); gain({qin:1,contrib:3,mood:4}); }
+    else if(c===2){ await say([['n','你接過斷了一弦的琴，當場改了指法，彈完一曲。'],['n','琴廬裡安靜了很久，然後有人開始拍手。'],['n','下課時，琴廬的竹簾後傳來一聲輕笑。'],['su','……少一根弦，倒彈出了一點意思。']]); gain({qin:1,contrib:6,mood:8}); }
+    else { await say([['me','我去叫人！'],['n','等你帶著管事趕回來，課已經開始了。師兄只能清唱。'],['n','竹簾後，蘇雨鸞只說了一句：「下回，記得帶備弦。」'],['me','（……下回我也帶一根。）']]); gain({mood:-2}); } },
+  async()=>{ const c=await say([['n','棋室裡，一位外門師兄擺下棋局。'],['n','棋盤邊擱著一壺茶、一碟瓜子，看來是常駐這兒等人的。'],['n','「贏了我，今晚我請客。輸了，你請。」'],['me','……師兄平常都靠這個吃飯？'],['n','「靠本事吃飯，有什麼不對？」']],
       [opt('「請客的錢，你先準備好。」','go10'),opt('「我棋下得不好，看看就好。」'),opt('「你這盤殘棋，是照著《忘憂清樂集》擺的吧？」','go20')]);
     if(c===0){ await say([['n','你中盤就逼得他投子。'],['me','承讓。今晚吃什麼？'],['n','他苦著臉掏出錢袋。']]); gain({go:1,money:30}); }
-    else if(c===2){ await say([['n','他臉一紅，把棋子掃回棋盒。'],['n','「……你、你別說出去。」後來他請了你整整三頓。']]); gain({go:1,money:50}); }
-    else { await say([['me','我看看就好。'],['n','你看他把另一個新弟子殺得片甲不留，默默記下了幾手。']]); gain({go:chance(.5)?1:0}); } },
-  async()=>{ const c=await say([['n','灶房的水車卡住了，管事急得團團轉。'],['n','「今晚的飯，全靠它磨米！」']],
+    else if(c===2){ await say([['n','他臉一紅，把棋子掃回棋盒。'],['n','「……你、你別說出去。」後來他請了你整整三頓。'],['me','放心，我嘴很緊。……就是肚子有點餓。']]); gain({go:1,money:50}); }
+    else { await say([['me','我看看就好。'],['n','你看他把另一個新弟子殺得片甲不留，默默記下了幾手。'],['n','師兄心情大好，連你的茶錢也一起付了。']]); gain({go:chance(.5)?1:0}); } },
+  async()=>{ const c=await say([['n','灶房的水車卡住了，管事急得團團轉。'],['n','「今晚的飯，全靠它磨米！」'],['n','幾個雜役拿槓子撬了半天，水車軋軋響了兩聲，又不動了。'],['n','有個小師弟已經快哭了：「我不要喝粥……」']],
       [opt('鑽到水車底下看看','mec10'),opt('「我去挑水，先應急。」'),opt('「軸心偏了半分，在上游墊塊石頭就能校正。」','mec20')]);
-    if(c===0){ await say([['n','你鑽到水車底下，敲正了一根歪掉的軸。水車又轉了起來。'],['me','……下回記得上點油。']]); gain({mec:1,contrib:5}); }
-    else if(c===2){ await say([['n','你連手都沒弄髒，只在上游搬了塊石頭。水車吱呀一聲，轉得比以前還順。'],['n','管事看你的眼神，像在看一尊菩薩。']]); gain({mec:1,contrib:8}); }
-    else { await say([['me','我去挑水！'],['n','你挑了二十擔水，晚飯總算有著落。手臂痠了三天。']]); gain({hp:-10,contrib:3}); } },
-  async()=>{ const c=await say([['n','晴晝海邊有一片花，不知為何一夜之間全垂了頭。'],['n','照看花圃的老弟子急得直嘆氣。']],
+    if(c===0){ await say([['n','你鑽到水車底下，敲正了一根歪掉的軸。水車又轉了起來。'],['me','……下回記得上點油。'],['n','管事一高興，晚飯多給了你一碗。'],['n','小師弟捧著飯碗，衝你直點頭。']]); gain({mec:1,contrib:5}); }
+    else if(c===2){ await say([['n','你連手都沒弄髒，只在上游搬了塊石頭。水車吱呀一聲，轉得比以前還順。'],['n','管事看你的眼神，像在看一尊菩薩。'],['n','當晚，小師弟偷偷在你門口放了一顆滷蛋。'],['me','（……這大概是最高的謝禮了。）']]); gain({mec:1,contrib:8}); }
+    else { await say([['me','我去挑水！'],['n','小師弟也提著小桶跟來。走到一半摔了一跤，水灑了一大半。'],['me','……沒事。再挑一趟就好。'],['n','你挑了二十擔水，晚飯總算有著落。手臂痠了三天。']]); gain({hp:-10,contrib:3}); } },
+  async()=>{ const c=await say([['n','晴晝海邊有一片花，不知為何一夜之間全垂了頭。'],['n','那是今年新種的紫鳶尾，再過幾天就要開了。'],['n','照看花圃的老弟子蹲在花前，急得直嘆氣。'],['n','「是不是我哪裡照顧得不好……」']],
       [opt('蹲下來摸摸土','flo10'),opt('「是不是有人踩過？」'),opt('「不是水的問題，是根讓蟲咬了。灑些艾草灰試試。」','flo20|med15')]);
-    if(c===0){ await say([['me','土是濕的……積水了。'],['n','你挖了幾條溝。幾天後，花又抬起頭來。']]); gain({flo:1,mood:8,contrib:2}); }
-    else if(c===2){ await say([['n','老弟子半信半疑地照做。隔天，花全立起來了。'],['n','「你這孩子，是花聖的徒弟吧？」'],['me','還不是。'],['n','「那遲早是。」']]); gain({flo:1,mood:10,contrib:5}); }
-    else { await say([['me','是不是有人踩過？'],['n','老弟子搖頭。你們看了半天，誰也說不出原因。']]); gain({mood:-2}); } },
-  async()=>{ await say([['n','你在藏書閣角落翻出半卷沒有署名的舊譜，字跡清峻。'],['me',V({scholar:'這筆意……像是虞世南一路的。誰會把這種東西丟在角落？',def:'沒有署名。……寫的人，大概不在乎有沒有人記得他。'})]]); gain({wu:1,[pick(ARTS)]:1}); },
-  async()=>{ await say([['n','山中夜涼，你不慎受了風寒，咳了好幾天。'],['me',adept('med')?'……醫者不自醫，說的就是我。':'咳……早知道，昨晚就該多蓋一床被。']]); gain({hp:-12}); },
-  async()=>{ await say([['n','晴晝海的仙鹿蹭了蹭你的手心，一點也不怕人。'],['me',V({orphan:'山裡的鹿，見了人就跑。你倒好，一點都不怕。',def:'……我沒帶吃的喔。'})],['n','仙鹿舔了你一口，表示不信。']]); gain({mood:10}); },
-  async()=>{ const a=S.school?SCHOOLS[S.school].art:'cal'; await line('n',`師長突然抽考「${L[a]}」。`);
-    if((await destiny({title:'師長抽考',desc:`本門「${L[a]}」`,dc:60,mods:[stMod(a,4),stMod('wu',2)]})).ok){ await say([['n','你對答如流，師長滿意地點頭。'],['me','（幸好昨晚多看了一個時辰。）']]); gain({contrib:10}); }
-    else { await say([['n','你支支吾吾，被罰抄書。'],['me','（昨晚那個時辰，果然不該拿去睡覺。）']]); gain({mood:-5,hp:-5}); } },
-  async()=>{ const c=await say([['n','你半夜溜進灶房偷吃，被管事逮個正著。'],['n','「好啊！原來是你這小賊！」']],[opt('「我錯了。我明天來幫廚抵帳。」'),opt('「是二師兄叫我來的！」','met:jiang'),opt('「管事，您這鸞鳳酥的火候，連長安東市的都比不上。」','origin:merchant|moral-20')]);
-    if(c===0){ gain({contrib:-3,moral:3}); await line('n','管事哼了一聲，倒也沒再追究。'); }
-    else if(c===1){ gain({moral:-5},true); await say([['jiang','（打著呵欠走來）……嗯，是我叫的。順手替我也拿一個。'],['n','管事氣得說不出話。']]); gain({aff:{jiang:3},mood:5}); }
-    else { await say([['n','管事愣了一下，臉色緩和下來。'],['n','「……哼，算你識貨。拿兩個走，下不為例。」']]); gain({mood:8,moral:-2}); } },
-  async()=>{ await say([['n','家裡捎來書信，還夾著一點盤纏。字裡行間全是叮嚀。'],['me',V({orphan:'……寄信的，是山腳那戶收留過我的人家。他們還記得我。',merchant:'爹又在信裡算帳了。……算到最後一行，寫的是「勿念」。',escort:'鏢局的叔伯們一起寫的。字是醜了點，可一個字都沒錯。',def:'……娘的字，又歪了一點。'})]]); gain({mood:8,money:30}); },
-  async()=>{ await say([['n','你在落星湖淺灘撈到一枚古錢，看樣子是前朝的。'],['me',S.origin==='merchant'?'開皇五銖。拿去西市，至少值四十兩。':'前朝的錢……不知道它主人，當年拿它買了什麼。']]); gain({money:40}); },
+    if(c===0){ await say([['me','土是濕的……積水了。'],['n','你挖了幾條溝。幾天後，花又抬起頭來。'],['n','老弟子拉著你的手，非要送你一把剛剪的花。'],['me','（……屋裡總算有點顏色了。）']]); gain({flo:1,mood:8,contrib:2}); }
+    else if(c===2){ await say([['n','老弟子半信半疑地照做。隔天，花全立起來了。'],['n','「你這孩子，是花聖的徒弟吧？」'],['me',S.school==='fangzhu'?'……是。':'還不是。'],['n',S.school==='fangzhu'?'「難怪。宇晴教出來的，就是不一樣。」':'「那遲早是。」']]); gain({flo:1,mood:10,contrib:5}); }
+    else { await say([['me','是不是有人踩過？'],['n','老弟子搖頭。你們看了半天，誰也說不出原因。'],['n','過了幾天，那片花還是枯了。老弟子把它們一株一株拔起來，堆在田邊。'],['me','（……要是我懂得再多一點就好了。）']]); gain({mood:-2}); } },
+  async()=>{ await say([['n','你在藏書閣角落翻出半卷沒有署名的舊譜，字跡清峻。'],['n','紙已經黃得發脆，邊角被蟲蛀了好幾個洞。'],['n','譜裡夾著一片乾掉的花瓣，是晴晝海才有的那種。'],
+      ['me',V({scholar:'這筆意……像是虞世南一路的。誰會把這種東西丟在角落？',def:'沒有署名。……寫的人，大概不在乎有沒有人記得他。'})],
+      ['n','你把看得懂的幾頁抄了下來。抄到最後一頁，頁尾有一行很小的字：「留與後來人。」'],['me','（……那我就收下了。）'],['n','你把舊譜放回原處，在旁邊夾了一張紙條：「已讀，多謝。」'],['n','一陣風從窗外吹進來，書頁嘩啦啦地翻了一遍，又靜了。']]); gain({wu:1,[pick(ARTS)]:1}); },
+  async()=>{ await say([['n','山中夜涼，你不慎受了風寒，咳了好幾天。'],['n','頭昏腦脹，連筆都握不穩。'],['me',adept('med')?'……醫者不自醫，說的就是我。':'咳……早知道，昨晚就該多蓋一床被。'],
+      ['n','隔壁的同門端來一碗薑湯，什麼也沒說，放下就走了。'],['n','湯很辣，辣得你眼淚都出來了。'],['me','（……喝完，好像真的好一點了。）'],['n','你裹著被子睡了一整天。醒來時，窗外的天已經黑了。'],['me','（……下回晚上看書，記得關窗。）']]); gain({hp:-12}); },
+  async()=>{ await say([['n','晴晝海的仙鹿蹭了蹭你的手心，一點也不怕人。'],['n','牠頭上的角才冒出一點點，像兩顆小小的嫩芽。'],['me',V({orphan:'山裡的鹿，見了人就跑。你倒好，一點都不怕。',def:'……我沒帶吃的喔。'})],['n','仙鹿舔了你一口，表示不信。'],
+      ['n','牠在你身上聞來聞去，最後叼走了你袖子裡的一塊糕。'],['me','……那塊是我的午飯！'],['n','仙鹿嚼著糕，慢悠悠地走回花海裡，連頭都沒回。'],['me','（……算了。今天天氣好，不跟你計較。）']]); gain({mood:10}); },
+  async()=>{ const a=S.school?SCHOOLS[S.school].art:'cal';
+    await say([['n',`師長突然抽考「${L[a]}」。`],['n','講堂裡一陣哀嚎。有人連書都沒帶。'],['n','師長的目光掃過一圈，停在你身上。'],['me','（……為什麼是我。）']]);
+    if((await destiny({title:'師長抽考',desc:`本門「${L[a]}」`,dc:60,mods:[stMod(a,4),stMod('wu',2)]})).ok){ await say([['n','你對答如流，師長滿意地點頭。'],['n','「坐下吧。這幾天的功課，沒白做。」'],['me','（幸好昨晚多看了一個時辰。）'],['n','下課後，好幾個同門圍過來借你的筆記。']]); gain({contrib:10}); }
+    else { await say([['n','你支支吾吾，被罰抄書。'],['n','「十遍。明天早上交。」'],['me','（昨晚那個時辰，果然不該拿去睡覺。）'],['n','那天晚上，你抄到手都抽筋了。']]); gain({mood:-5,hp:-5}); } },
+  async()=>{ const c=await say([['n','你半夜餓得睡不著，溜進灶房找吃的。'],['n','蒸籠裡還剩幾塊鸞鳳酥，香得讓人邁不開腿。'],['n','你才剛咬下第一口，身後就亮起了燈。'],['n','「好啊！原來是你這小賊！」']],[opt('「我錯了。我明天來幫廚抵帳。」'),opt('「是二師兄叫我來的！」','met:jiang'),opt('「管事，您這鸞鳳酥的火候，連長安東市的都比不上。」','origin:merchant|moral-20')]);
+    if(c===0){ gain({contrib:-3,moral:3}); await say([['me','我錯了。我明天來幫廚抵帳。'],['n','管事哼了一聲，倒也沒再追究。'],['n','隔天你在灶房削了一上午的蘿蔔。收工時，管事塞給你一塊熱騰騰的鸞鳳酥。']]); }
+    else if(c===1){ gain({moral:-5},true); await say([['jiang','（打著呵欠走來）……嗯，是我叫的。順手替我也拿一個。'],['n','管事氣得說不出話。'],['me','（……師兄，你怎麼也醒著？）']]); gain({aff:{jiang:3},mood:5}); }
+    else { await say([['n','管事愣了一下，臉色緩和下來。'],['n','「……哼，算你識貨。拿兩個走，下不為例。」'],['me','（……這招居然有用。）']]); gain({mood:8,moral:-2}); } },
+  async()=>{ await say([['n','家裡捎來書信，還夾著一點盤纏。字裡行間全是叮嚀。'],['n','信紙折得整整齊齊，邊角卻有些皺，像是被人反覆拆開又折好。'],
+      ['me',V({orphan:'……寄信的，是山腳那戶收留過我的人家。他們還記得我。',merchant:'爹又在信裡算帳了。……算到最後一行，寫的是「勿念」。',escort:'鏢局的叔伯們一起寫的。字是醜了點，可一個字都沒錯。',def:'……娘的字，又歪了一點。'})],
+      ['n','你把信從頭讀到尾，又從尾讀回頭。'],['n','最後一行寫著：「天冷了，記得添衣。」'],['me','（……谷裡的冬天，其實也沒那麼冷。）'],['n','那天晚上，你點著燈寫了一封很長的回信。'],['n','寫到一半，才發現自己一直在笑。']]); gain({mood:8,money:30}); },
+  async()=>{ await say([['n','你在落星湖淺灘撈到一枚古錢，看樣子是前朝的。'],['n','錢上長滿了青綠的銅鏽，字卻還認得出來。'],['me',S.origin==='merchant'?'開皇五銖。拿去西市，至少值四十兩。':'前朝的錢……不知道它主人，當年拿它買了什麼。'],
+      ['n','路過的雜役探頭看了一眼：「喲，這可是好東西。」'],['n','「聽說湖底沉著不少前朝的東西。落星湖，不就是這麼得名的？」'],['me','（落下來的，原來不只是星星。）'],['n','你把古錢收進錢袋。沉甸甸的，像揣著一段別人的日子。'],['n','後來你還是拿它換了錢。換錢那天，你在錢莊門口站了很久。']]); gain({money:40}); },
   async()=>{ const id=pick(presentMates()); if(!id) return;
-    const L2={shen:[['shen','方才路過，順手給你帶了碗熱湯。'],['me','書墨閣離這兒可不近，師兄這趟哪裡算順路？'],['shen','……趁熱喝。']],
-      wen:[['wen','反正閒著也是閒著，就過來看看你。'],['me','師姐閒下來，不是總在畫畫嗎？'],['wen','今天想畫的，剛好在這裡。']],
-      wei:[['wei','……順路。'],['me','你住的地方可在練武場另一頭呢。'],['wei','……好，不順路。這樣行了吧。']],
-      bai:[['bai','{sr}～我又來找你玩啦！'],['me','妳的藥簍呢？'],['bai','我躲起來啦！只要孫爺爺找不到我，就不用去碾藥了！']],
-      jiang:[['jiang','你這屋裡比我那兒暖和，借我坐一會兒。'],['me','師兄已經躺下了。'],['jiang','嗯。借躺一下。']]}[id];
-    await say(L2); gain({aff:{[id]:3}}); },
+    const L2={shen:[['shen','方才路過，順手給你帶了碗熱湯。'],['me','書墨閣離這兒可不近，師兄這趟哪裡算順路？'],['shen','……趁熱喝。'],['n','他在門邊站了一會兒，看你把湯喝完，才點點頭。'],['shen','明天的功課，別熬太晚。'],['me','師兄也是。']],
+      wen:[['wen','反正閒著也是閒著，就過來看看你。'],['me','師姐閒下來，不是總在畫畫嗎？'],['wen','今天想畫的，剛好在這裡。'],['n','她拿出炭筆，靠在窗邊，一筆一筆地描。'],['me','……畫好了能給我看嗎？'],['wen','不行。畫完我就收起來。']],
+      wei:[['wei','……順路。'],['me','你住的地方可在練武場另一頭呢。'],['wei','……好，不順路。這樣行了吧。'],['n','他把一包東西放在桌上。是傷藥，還有兩塊烤餅。'],['wei','練武場的人說，你今天摔了一跤。'],['me','……你特地跑來，就為了這個？']],
+      bai:[['bai','{sr}～我又來找你玩啦！'],['me','妳的藥簍呢？'],['bai','我躲起來啦！只要孫爺爺找不到我，就不用去碾藥了！'],['n','話音剛落，窗外就傳來孫思邈的聲音：「芷兒——」'],['bai','啊！他怎麼找來的！'],['n','她從後窗翻出去，跑得比兔子還快。']],
+      jiang:[['jiang','你這屋裡比我那兒暖和，借我坐一會兒。'],['me','師兄已經躺下了。'],['jiang','嗯。借躺一下。'],['n','不到半盞茶的工夫，他就睡著了，還打起了呼。'],['me','（……這屋子到底是誰的。）'],['n','你嘆了口氣，替他蓋上一條毯子。']]}[id];
+    await say([['n','傍晚，你正在屋裡整理功課。'],['n','門外傳來敲門聲。'],...L2]); gain({aff:{[id]:3}}); },
 ];
 // 每個突發事件對應的場景（順序同 RANDOM）
 const RANDOM_BG=['dizi','xianji','dizi','qingzhou','cangjing','dizi','qingzhou','sanxing','dizi:n','dizi','luoxing','dizi'];
@@ -2890,9 +3034,11 @@ function getFs(){ try{ const v=parseFloat(localStorage.getItem(FS_KEY)); if(FS_L
 function setFs(v){ document.documentElement.style.setProperty('--fs',v); try{ localStorage.setItem(FS_KEY,String(v)); }catch(e){} }
 function fsRow(){ const c=getFs(); return `<div class="fsrow">${FS_LV.map(([n,v])=>`<button class="btn ${c===v?'on':''}" data-fs="${v}">${n}</button>`).join('')}</div>`; }
 function bindFs(root, after){ root.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{ setFs(parseFloat(b.dataset.fs)); after&&after(); }); }
+function skipRow(){ const a=skipAll(); return `<div class="fsrow"><button class="btn ${a?'':'on'}" data-skipall="0">只快進已讀</button><button class="btn ${a?'on':''}" data-skipall="1">全部快進</button></div><p class="hint" style="margin:6px 0 0">讀過的句子會變成<span style="color:#b48ee0">紫色</span>。</p>`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-skipall]'); if(!b) return; try{ localStorage.setItem(SKIPALL_KEY,b.dataset.skipall); }catch(er){} b.parentNode.querySelectorAll('[data-skipall]').forEach(x=>x.classList.toggle('on',x===b)); });
 function showFsDialog(){
-  const draw=()=>{ $('#overCard').innerHTML=`<h2>設 定</h2><div class="t2">文字大小・聲音（遊戲內「選單」也可調整）</div>${fsRow()}
-    <p class="fsdemo" style="margin-top:12px">萬花不同世外，俗禮免了。</p>${audRow()}
+  const draw=()=>{ $('#overCard').innerHTML=`<h2>設 定</h2><div class="t2">文字大小・聲音・快進（遊戲內「選單」也可調整）</div>${fsRow()}
+    <p class="fsdemo" style="margin-top:12px">萬花不同世外，俗禮免了。</p>${audRow()}<h3 style="margin-top:14px">快進</h3>${skipRow()}
     <div class="stack" style="margin-top:14px"><button class="btn gold" onclick="$('#over').classList.add('hidden')">完成</button></div>`; bindFs($('#overCard'),draw); bindAud($('#overCard')); };
   draw(); $('#over').classList.remove('hidden');
 }
@@ -2944,7 +3090,7 @@ function refreshSheet(){
   if(curTab==='mate') h=mateView();
   if(curTab==='bag') h=bagView();
   if(curTab==='log') h=`<div class="ltabs"><button class="${logView!=='fate'?'on':''}" onclick="logView='log';refreshSheet()">行事紀錄</button><button class="${logView==='fate'?'on':''}" onclick="logView='fate';refreshSheet()">命途</button></div>`+(logView==='fate'?fatePanel():`<div class="logbox big">${S.log.map(l=>{const [m,t]=l.split('｜');return `<div><em>${m}</em>${t}</div>`}).join('')||'尚無紀錄'}</div>`);
-  if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="showCloudDialog()">雲端存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
+  if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="panel" style="text-align:center"><h3>快進</h3>${skipRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="showCloudDialog()">雲端存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
   if(curTab==='backlog') h=`<div class="backlog">${BACKLOG.slice().reverse().map(([w,t])=>`<div>${w?`<b>${w}</b>`:''}<span class="${w?'':'n'}">${t}</span></div>`).join('')||'<p class="hint">尚無對話。</p>'}</div>`;
   if(curTab==='save'||curTab==='load') h=slotView(curTab);
   b.innerHTML=h; bindPanel(b);
@@ -3219,7 +3365,7 @@ const MATE_LORE={
     {a:0,t:'掛名的二師兄',x:'掛名天工門下，整天在落星湖邊釣魚。魚鉤上從來不掛餌。'},
     {a:20,t:'隨口一句',x:'他嘴上說自己是廢人，可被他隨口指點過的人，修習總會突然開竅。'},
     {a:20,c:()=>funSeen('chicken'),t:'信鴿',x:'他說自己養了一隻信鴿。後來大家才發現，那是一隻雞。'},
-    {a:40,c:()=>!!S.flags.aheng,t:'阿蘅',x:'落星湖邊有一座小墳，碑上只刻著兩個字：阿蘅。他每次去都只是坐著，一句話也不說。'},
+    {a:40,c:()=>!!S.flags.aheng,t:'阿蘅',x:'仙跡岩後的山坡上有一座小墳，碑上只刻著兩個字：阿蘅。他每次去都只是坐著，一句話也不說。'},
     {a:60,c:()=>!!S.flags.ahengTruth,t:'斷腸青',x:'阿蘅死於武家的毒「斷腸青」。他後來才知道，藥宗的「青蘅散」本來救得了她。'},
     {a:80,c:()=>!!S.flags.jiangArc,t:'同輩第一',x:'他曾是萬花同輩第一。阿蘅出事那天，他人在谷外與人比劍——贏了。從那以後，他再也不爭第一。'},
   ],
@@ -3582,6 +3728,7 @@ const ACH=[
   {id:'reroll',g:'修行',nm:'逆天改命',d:'用逆命點重擲，扭轉了一次失敗。',h:'失敗之後，還有一次機會'},
   {id:'allA',g:'修行',nm:'甲上連冠',d:'一年四次季考全部甲上。',h:'整整一年，每次考核都拿最好的成績'},
   {id:'grand',g:'修行',nm:'一藝宗師',d:'任一技藝修到 25。',h:'專精一門到極致'},
+  {id:'chushi',g:'修行',nm:'出師',d:'師父親口准你出師。',h:'技藝與武學，都練到極致'},
   {id:'allart',g:'修行',nm:'七藝皆通',d:'七藝全部修到 10 以上。',h:'七門都要入門'},
   {id:'teacher',g:'修行',nm:'傾囊相授',d:'任一位師長的好感達到 80。',h:'讓一位師長傾囊相授'},
   // 同門
@@ -4025,9 +4172,10 @@ function combat0(foe, carry){
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
     const TMAX=BOSSK?15:10, TNM=BOSSK?'十五':'十';
     // 決戰首領「金絲軟甲」：前 5 回合受到的所有傷害減少 40%；碎裂後轉為「心煩意亂」（他造成的傷害 +20%、10% 機率打空）
-    let armor=BOSSK?5:0, upset=false, rs=null;
-    const armorCap=()=>{ if(rs==null) return; if(armor && f.hp<rs){ const blk=Math.round((rs-f.hp)*0.4); if(blk>0){ f.hp+=blk; logs.push(`<span style="color:#e6c46a">金絲軟甲卸去了 ${blk} 點傷害。</span>`); fxq.push(['f','軟 甲','miss']); } } rs=f.hp; };
-    const ST_TIP={'金絲軟甲':'前 5 回合，受到的所有傷害減少 40%。軟甲碎裂後，會轉為「心煩意亂」。','心煩意亂':'金絲軟甲碎了，他亂了陣腳：出手傷害 +20%，但有 10% 機率打空。'};
+    const AP=(S.flags&&S.flags.armorPrep)||'', ARED=AP==='acu'?0.25:0.4;
+    let armor=BOSSK?(AP==='awl'?3:5):0, upset=false, rs=null;
+    const armorCap=()=>{ if(rs==null) return; if(armor && f.hp<rs){ const blk=Math.round((rs-f.hp)*ARED); if(blk>0){ f.hp+=blk; logs.push(`<span style="color:#e6c46a">金絲軟甲卸去了 ${blk} 點傷害。</span>`); fxq.push(['f','軟 甲','miss']); } } rs=f.hp; };
+    const ST_TIP={'金絲軟甲':`前 ${armor} 回合，受到的所有傷害減少 ${Math.round(ARED*100)}%。`+'軟甲碎裂後，會轉為「心煩意亂」。','心煩意亂':'金絲軟甲碎了，他亂了陣腳：出手傷害 +20%，但有 10% 機率打空。'};
     // 離經藥性遞減：每用一次治療招式，之後治療量 -10%，最低 30%
     const hMul=()=>LJ?Math.max(0.3,1-0.1*heals):1;
     const rage=()=>K==='langya'?1+0.04*turn:1;
@@ -4246,7 +4394,7 @@ function combat0(foe, carry){
       armorCap();
       if(settle()) return; draw(); setTimeout(foeTurn,450);
     };
-    logs.push(`——${f.nm}，請賜教。`); if(armor){ logs.push(`<b style="color:#e6c46a">${f.nm}衣下隱隱透出金光——是金絲軟甲。前 ${armor} 回合，你造成的傷害會被減少 40%。（點狀態可看說明）</b>`); fxq.push(['f','金絲軟甲','warn']); } if(HJ) logs.push('<span style="color:#c9a45c">胸有成竹，落筆之前，墨意已有三分。</span>'); draw(); menu();
+    logs.push(`——${f.nm}，請賜教。`); if(armor){ logs.push(`<b style="color:#e6c46a">${f.nm}衣下隱隱透出金光——${S.flags.armorIntel?'果然是那件':'是'}金絲軟甲。前 ${armor} 回合，你造成的傷害會被減少 ${Math.round(ARED*100)}%。（點狀態可看說明）</b>`); if(AP==='awl') logs.push('<span style="color:#e6c46a">你摸了摸袖中的破甲錐。這件甲，撐不了多久。</span>'); if(AP==='acu') logs.push('<span style="color:#e6c46a">你盯著他的頸側與腰眼——那裡，金絲護不到。</span>'); fxq.push(['f','金絲軟甲','warn']); } if(HJ) logs.push('<span style="color:#c9a45c">胸有成竹，落筆之前，墨意已有三分。</span>'); draw(); menu();
   });
 }
 
@@ -4265,34 +4413,43 @@ const CHAT2 = {
 };
 
 /* ---------- 好感 80：羈絆終章（可攻略者在冬天之後可以告白） ---------- */
-BONDS.shen[80] = async()=>{ await say([['n','沈知白把一卷字帖交給你，是他抄了十年的〈多寶塔碑〉。'],['shen','我這一生，好像總是在替別人扛事。'],['shen','只有在你面前，我才覺得……自己也能歇一會兒。']]);
+BONDS.shen[80] = async()=>{ setBg('cangjing_night'); await say([['n','沈知白把一卷字帖交給你，是他抄了十年的〈多寶塔碑〉。'],['n','紙邊都磨毛了。每一頁的角落，都寫著抄寫的日子。'],['me','……第一頁，寫的是天寶二載。'],['shen','那年我剛入谷。每天夜裡抄一頁，抄完了，才睡得著。'],
+    ['shen','我這一生，好像總是在替別人扛事。'],['shen','只有在你面前，我才覺得……自己也能歇一會兒。']]);
   const c=await say([],[opt('「那就先放下吧，換我替師兄扛一會兒。」'),opt('收下字帖：「我會好好臨。」'),opt('「十年來的字，偏偏最後一頁變了筆鋒。師兄在想誰？」','cal15')]);
   if(c===0) await say([['me','那就放下。我替師兄扛一會兒。'],['shen','……你真扛得動？'],['me','一個人扛不動，就兩個人一起扛。']]);
-  else if(c===1) await say([['me','我會好好臨。'],['shen','嗯。臨帖也別太久，記得歇一歇。']]);
+  else if(c===1) await say([['me','我會好好臨。'],['shen','嗯。臨帖也別太久，記得歇一歇。'],['n','他把字帖往你那邊推了推，自己靠著椅背，閉上了眼睛。']]);
   else await say([['shen','（他的耳根一下子紅了）'],['shen','……你的眼睛，還真是什麼都瞞不過。'],['shen','是在想你。這下滿意了吧。']]);
+  await line('n','窗外起了風。那一晚，藏經閣的燈比平常熄得早。');
   gain({cal:2,aff:{shen:[3,1,5][c]}}); };
-BONDS.wen[80] = async()=>{ await say([['n','溫棠畫了一幅畫送你。畫裡是萬花谷，晴晝海邊站著兩個人。'],['wen','這還是我頭一回，畫一個跟任務無關的人。'],['n','她說完自己愣住了，像是說漏了什麼。']]); S.flags.wenSlip=1;
+BONDS.wen[80] = async()=>{ await say([['n','溫棠畫了一幅畫送你。畫裡是萬花谷，晴晝海邊站著兩個人。'],['n','兩個人都背對著畫面，看不見臉。可其中一個的衣角上，畫著你外衫上那塊補丁。'],['me','……師姐連這個都畫上了。'],['wen','畫人要先畫眼睛。可有些人，看背影就夠了。'],
+    ['wen','這還是我頭一回，畫一個跟任務無關的人。'],['n','她說完自己愣住了，像是說漏了什麼。']]); S.flags.wenSlip=1;
   const c=await say([],[opt('「任務？」'),opt('裝作沒聽見：「畫得真好。我會掛在床頭。」'),opt('「師姐的凌雪閣任務……也包括我在內嗎？」','flag:wenLingxue:知道溫棠的身分')]);
   if(c===0) await say([['me','任務？'],['wen','……說錯了，是畫畫的功課。林師父交代的。'],['me','（她說謊的時候，會先笑一下。）']]);
   else if(c===1) await say([['me','畫得真好。我會掛在床頭。'],['wen','……掛在床頭也太顯眼了吧。'],['n','她嘴上抱怨，嘴角卻一直沒放下來。']]);
   else await say([['wen','（她沉默了很久）'],['wen','……以前是。現在不是了。'],['wen','現在嘛，你是唯一一個……我不想拿去交差的人。']]);
   gain({pai:2,aff:{wen:[1,3,6][c]}}); };
-BONDS.wei[80] = async()=>{ setBg('lianwu:n'); await say([['act','stand','me','L'],['n','韋遠第一次主動來找你。'],['act','enter','wei','R'],['n','他手裡提著兩壺酒。'],['wei','今天是我爹娘的忌日。'],['wei','以前都是我一個人過。……今年，我想找個人陪。']]);
+BONDS.wei[80] = async()=>{ setBg('lianwu:n'); await say([['act','stand','me','L'],['n','韋遠第一次主動來找你。'],['act','enter','wei','R'],['n','他手裡提著兩壺酒。'],['wei','今天是我爹娘的忌日。'],['wei','以前都是我一個人過。……今年，我想找個人陪。'],
+    ['n','他沒再多說，在練武場邊的石階上坐下，把一壺酒推到你面前。']]);
   const c=await say([],[opt('接過酒：「我陪你。」'),opt('「你爹娘，是什麼樣的人？」'),opt('「我不喝酒，不過可以陪你坐到天亮。」','xin10')]);
   if(c===1) await say([['wei','我爹棋下得很好。我娘做的餅……很好吃。'],['wei','我妹妹……那年才六歲。'],['me','……'],['wei','你是頭一個問我的人。']]);
-  else await say([['me',c===0?'我陪你。':'我不喝酒。可我陪你坐到天亮。'],['n','那一夜，他說了很多話。比他入谷一年半加起來還多。']]);
+  else await say([['me',c===0?'我陪你。':'我不喝酒。可我陪你坐到天亮。'],['n','那一夜，他說了很多話。比他入谷以來說過的加起來還多。'],['wei','……明年這一天，你還來嗎？'],['me','來。']]);
+  await line('n','天亮時，他把空酒壺整整齊齊地擺在石階上，像是擺給誰看。');
   gain({xin:2,aff:{wei:[3,5,4][c]}}); };
-BONDS.bai[80] = async()=>{ await say([['n','白芷把一個小香囊繫在你腰上，裡面裝著曬乾的金線蓮。'],['bai','這是藥宗的護身符。娘說過，要把它送給最重要的人。'],['bai','我想了好久好久……最後還是想送給你。']]);
+BONDS.bai[80] = async()=>{ await say([['n','白芷把一個小香囊繫在你腰上，裡面裝著曬乾的金線蓮。'],['n','香囊的針腳歪歪扭扭，上頭繡著一株看不太出來的當歸。'],['bai','我繡了好幾個晚上……手指都扎腫了。'],
+    ['bai','這是藥宗的護身符。娘說過，要把它送給最重要的人。'],['bai','以前家裡的人出遠門，就會繫一個在身上。這樣不管走多遠，都找得到回家的路。'],['bai','我想了好久好久……最後還是想送給你。']]);
   const c=await say([],[opt('「我會一直帶著。」'),opt('「那妳的護身符呢？」'),opt('把自己的玉珮解下來，繫在她腰上','origin:merchant|origin:scholar|origin:doctor')]);
   if(c===1) await say([['bai','我的……我已經給你了呀。'],['me','那我把我的給妳。'],['bai','……嘿嘿。']]);
   else if(c===2) await say([['me','交換。'],['bai','（她低頭看著腰間的玉珮，臉紅到了耳根）……這樣，我們就真的像一家人了。']]);
   else await say([['me','我會一直帶著。'],['bai','洗澡也要戴著喔！……啊不對，洗澡時得拿下來啦！']]);
+  await line('n','香囊很輕。可你總覺得，腰間沉甸甸的。');
   gain({med:2,aff:{bai:[2,3,5][c]}}); };
-BONDS.jiang[80] = async()=>{ setBg('xianji'); await say([['n','江閒帶你到阿蘅的墳前，把那支舊玉簪埋進了土裡。'],['jiang','我為她難過了這麼多年，也該試著放下了。'],['jiang','往後啊……我想好好過日子。就是和你一起的那種。']]);
+BONDS.jiang[80] = async()=>{ setBg('xianji'); await say([['n','江閒帶你到仙跡岩後那座小墳前。墳很乾淨，連一根雜草都沒有。'],['n','他蹲下來，把那支舊玉簪埋進了土裡。'],['jiang','這些年，我每個月都來。拔草，坐著，什麼也不說。'],['jiang','她要是看見我現在這副樣子，大概會拿竹竿敲我的頭。'],
+    ['jiang','我為她難過了這麼多年，也該試著放下了。'],['jiang','往後啊……我想好好過日子。就是和你一起的那種。']]);
   const c=await say([],[opt('「好啊。往後我們一起，好好過日子。」'),opt('「師兄想清楚了嗎？放下，不代表要忘記。」'),opt('對著墓碑說：「阿蘅姑娘，他以後交給我了。」','aff:jiang:85')]);
   if(c===1) await say([['jiang','我知道。我不會忘記她。'],['jiang','可我想把她好好記在心裡，再往前走。']]);
   else if(c===2) await say([['jiang','（他愣了一下，然後笑出了聲）'],['jiang','……你這小鬼。她會笑你的。'],['jiang','她一定會說：「早就該有人管管你這根懶骨頭了。」']]);
   else await say([['me','好。往後我們就一起，好好過日子。'],['jiang','嗯，從明天開始。……至於今天嘛，先容我再偷懶一天。']]);
+  await line('n','山坡上起了風，墳前的草輕輕晃了一下，像是有人點了點頭。');
   gain({xin:2,mood:10,aff:{jiang:[3,2,6][c]}}); };
 
 const CONFESS_BONUS = {
@@ -4625,8 +4782,8 @@ async function offerTrip(id, cond, extraLines=[]){
 }
 
 const PLACES_Y3 = {
-  changbai:{tianchi:{nm:'天池',d:'心境・悟性'}, yaogu:{nm:'藥谷',d:'醫・花'}},
-  taibai:{niaobugui:{nm:'鳥不歸',d:'身法・輕功・危險'}, yanbing:{nm:'厭兵院外',d:'情報'}},
+  changbai:{tianchi:{nm:'天池',d:'心境・悟性・內功／輕功／琴'}, yaogu:{nm:'藥谷',d:'醫・花'}},
+  taibai:{niaobugui:{nm:'鳥不歸',d:'身法・輕功・危險'}, yanbing:{nm:'厭兵院外',d:'情報・身法／點穴'}},
   pingyuan:{chengtou:{nm:'城頭',d:'根骨・守備'}, liangcang:{nm:'糧倉',d:'工・貢獻'}},
 };
 const TRAVEL_Y3 = {
@@ -4846,6 +5003,7 @@ const MAIN3 = {
       ['n','千斤石門緩緩落下。最後一道月光，從石縫裡消失了。'],['me','（……萬花，我一定會守住你。）']]);
     if(S.flags.shenGone){ await say([['n','大師兄從平原寄來一封信，信上只有四個字：「平原不降。」'],['me','……師兄，萬花絕不會降。']]); }
     if(S.flags.baiStay){ await say([['n','白芷從長白山寄來一包藥，附了一張字條：「{sr}要活著。」'],['me','……傻丫頭。']]); addItem('pill'); toast('獲得九轉丹'); }
+    await armorIntel();
     await line('n','這個月，是最後的準備時間。佈防、修習、和想見的人說說話吧。');
   },
   12: async()=>{
@@ -4908,6 +5066,30 @@ async function villainTalk(key){
   return 0;
 }
 
+/* 決戰首領由前兩年的線索決定（六月之前就已定下） */
+function bossKeyOf(){ const f=S.flags; return (f.weiKnowsKiller||f.wenDefect||f.sawShuangren)?'shuangren':(f.wuPlot||f.baiTrust||f.sawWuboss)?'wuboss':'langya'; }
+/* 十一月：金絲軟甲的情報與對策（工・破甲錐：軟甲只撐 3 回合；醫・認穴：減傷 40%→25%） */
+async function armorIntel(){
+  const k=bossKeyOf(), f=S.flags; resetPair();
+  if(k==='shuangren'){
+    if(f.wenDefect && S.met.includes('wen')) await say([['act','stand','wen','L'],['n','封谷那夜之後，溫棠來找你。她手裡拿著一片薄薄的金色甲片。'],['wen','這是閣裡發的。吳鉤使出任務，衣服底下都穿著這個。'],['wen','金絲軟甲。刀劃不開，筆也點不透——至少頭幾招是這樣。'],['wen','甲是死的，金絲會鬆。打久了，總會露出縫。'],['me','……師姐，謝謝。'],['wen','別謝我。這種東西，我穿了很多年。']]);
+    else await say([['n','封谷第三天，值守的弟子在隧道外拿住一名黑衣探子。他咬碎了藏在牙裡的藥，什麼也沒說。'],['n','搜身時，從他衣襟裡抖出一件薄甲。金絲編成，輕得像一層紗。'],['df','凌雪閣的金絲軟甲。連探子都配了，帶頭的那個，只會更好。'],['df','這東西刀劍難入。不過金絲會鬆——撐不了一整夜。']]);
+  } else if(k==='wuboss'){
+    await say([['n','封谷前，最後一封從長安來的信，送到了谷主手上。'],['df','西市的金匠鋪，去年替武府打過一件東西：金絲軟甲。花了三百兩黃金。'],['df','武長風年紀大了，惜命。他會穿著它來。'],
+      ...(S.met.includes('bai')&&!f.baiStay?[['act','stand','bai','L'],['bai','……三百兩。夠杏林買十年的藥了。'],['bai','{sr}，那件甲，總有破的時候吧？'],['me','會的。']]:[['me','……再好的甲，也總有破的時候。']])]);
+  } else {
+    await say([['n',f.youWent||f.metYan?'書聖從平原送來最後一封信，信裡夾著一張草圖。':'谷口的斥候帶回消息，還有一張從狼牙軍營外撿來的草圖。'],['n','圖上畫的，是一件貼身的金絲甲。'],['df','安祿山起兵前，給麾下校尉以上的人，都賞了金絲軟甲。'],['df','說是賞賜，其實是要他們打頭陣，死得慢一些。'],['me','……他們頭陣打得越久，死的人就越多。']]);
+  }
+  f.armorIntel=1;
+  const c=await say([['n','金絲軟甲，前幾招幾乎傷不了他。等甲上的金絲鬆了，才有機會。'],['n','還有一個月。要怎麼準備？']],
+    [opt('去天工坊，打幾支專拆金絲的破甲錐','mec10',{note:'軟甲只撐 3 回合'}),
+     opt('翻醫書，記熟軟甲護不住的穴位','med10',{note:'軟甲減傷 40%→25%'}),
+     opt('「甲會壞。先撐過去就好。」')]);
+  if(c===0){ f.armorPrep='awl'; await say([['n','你在天工坊待了好幾個晚上。爐火映著你的臉，錘子一下一下落在錐尖上。'],['n','錐身細長，帶著倒鉤。扎進金絲的縫裡一擰，整片甲就會鬆開。'],['me','（三招。最多三招，就讓它散了。）']]); gain({mec:1}); }
+  else if(c===1){ f.armorPrep='acu'; await say([['n','你把《黃帝明堂經》翻到快散開。'],['n','軟甲護得住胸腹，護不住頸側、腋下、腰眼——這些地方的穴位，金絲擋不了。'],['me','（不用打穿它。打它護不到的地方就好。）']]); gain({med:1}); }
+  else { await line('me','甲會壞。先撐過去，等它碎了，就是我的機會。'); gain({xin:1}); }
+}
+
 /* ---------- 萬花谷之戰 ---------- */
 async function wanhuaBattle(){
   const def=Math.min(10,S.defense||0);
@@ -4919,8 +5101,8 @@ async function wanhuaBattle(){
   const atkMul = S.flags.youWent?0.85:1;
   const carry0Allies=()=>[jiangHelp,weiHelp,wenHelp,shenHelp,baiHelp].filter(Boolean).length;
   const artGo=master('go'), artQin=master('qin'), artMec=master('mec'), artFlo=master('flo');   // 精通（≥20）才有決戰支援
-  const boss = (S.flags.weiKnowsKiller||S.flags.wenDefect||S.flags.sawShuangren) ? {id:'npc',nm:'霜刃（凌雪閣吳鉤使）',hp:360,atk:27,key:'shuangren'}
-            : (S.flags.wuPlot||S.flags.baiTrust||S.flags.sawWuboss) ? {id:'npc',nm:'武長風（武氏家主）',hp:360,atk:27,key:'wuboss'}
+  const boss = bossKeyOf()==='shuangren' ? {id:'npc',nm:'霜刃（凌雪閣吳鉤使）',hp:360,atk:27,key:'shuangren'}
+            : bossKeyOf()==='wuboss' ? {id:'npc',nm:'武長風（武氏家主）',hp:360,atk:27,key:'wuboss'}
             : {id:'npc',nm:'赫連拔（狼牙軍校尉）',hp:360,atk:27,key:'langya'};
   S.flags.boss=boss.key; boss.mood='angry'; boss.kit=boss.key;
   // 首領的隊友：同伴或技藝可以事先拔除
@@ -5552,8 +5734,8 @@ const VISIT_EV=[
     await say([['n','你往落星湖走，半路撞見白芷。她低著頭跑過去，眼眶紅紅的。'],['bai','……{sr}，沒事。我沒事。'],
       ['act','stand','jiang','R'],['n','湖邊，江閒一個人坐著，腳邊倒了兩個空酒罈。'],['act','enter','me','L'],
       ['jiang','來啦。坐。……別看了，就兩罈。'],['me','剛才小師妹——'],['jiang','嗯。我把她弄哭了。'],
-      ['jiang','她來送藥，我問她：「藥宗的人當年在哪裡？」'],['jiang','天寶七載，她還是個拖著鼻涕的小丫頭。……我問她這個做什麼。'],
-      ['n','他仰頭灌了一口酒，手卻在抖。'],['jiang','七年了。我一直以為是病，是我書讀得不夠，是我命不好。'],['jiang','結果是毒。有人下的。'],
+      ['jiang','她來送藥，我問她：「藥宗的人當年在哪裡？」'],['jiang','天寶七載，她才十來歲，還在雪山上跟著她娘認藥。……我問她這個做什麼。'],
+      ['n','他仰頭灌了一口酒，手卻在抖。'],['jiang','六年了。我一直以為是病，是我書讀得不夠，是我命不好。'],['jiang','結果是毒。有人下的。'],
       ['jiang','小鬼，你知道最可笑的是什麼嗎？知道了是誰，我反而不知道……該恨誰才好。']]);
     const c=await say([],[opt('拿起一罈酒：「我陪師兄喝。」'),opt('「去跟小師妹道歉。現在就去。」'),opt('「師兄氣的不是她。是你自己。」','xin8'),opt('把他的酒罈拿走：「今晚不喝了。」')]);
     if(c===0){ await say([['n','你們喝到月亮升起。他話不多，偶爾笑一下，笑得很難看。'],['jiang','……你酒量比大師兄好。']]); gain({aff:{jiang:5},hp:-5}); }
@@ -5723,7 +5905,7 @@ function spotActs(id){
     case 'dizi': add('休息','體力・心境','a:rest'); add('幫廚','銀兩・心境','x:work:kitchen'); break;
     case 'gukou': if(S.school) add('行腳商人',SHOP_POOL[shopLoc()].nm+'・不耗行動','a:shop'); if(y3) add('佈防','萬花守備+1・工','x:work:guard'); break;
     case 'qingzhou': case 'luoxing': case 'sanxing': case 'xianji': add('遊歷',PLACES[id].d+artMark(id),'x:travel:'+id); break;
-    case 'zhaixing': add('登樓遠眺','心境・悟性'+artMark(id),'x:travel:zhaixing'); break;
+    case 'zhaixing': add('登樓遠眺','心境・悟性・輕功／書／工'+artMark(id),'x:travel:zhaixing'); break;
     case 'huashi': add('觀畫','畫・心境'+artMark(id),'x:travel:huashi'); break;
   }
   if(!isAway()) toKnow().filter(m=>MATE_SPOT[m]===id).forEach(m=>A.unshift({lab:`結識・${CH[m].nm}`,sub:`${CH[m].t}・第一次說上話`,code:'x:know:'+m}));
@@ -5760,8 +5942,8 @@ function actPreview(code){
       if(inChangan()) return v==='herb'?P('體力 −12','銀兩 30~50＋書畫加成'):v==='copy'?P('體力 −10','銀兩 30~45、50% 書+1'):P('體力 −12','銀兩 35~50、心境 +3、朝堂見聞');
       return {herb:P('體力 −12','銀兩 25~40、貢獻 +3、40% 醫+1'),copy:P('體力 −10','銀兩 20~35、貢獻 +4、40% 書+1'),kitchen:P('體力 −12','銀兩 25~35、貢獻 +2、心境 +6'),guard:P('體力 −14',`守備 +${adept('mec')?2:1}${adept('mec')?'':'（工≥10 時 +2）'}、貢獻 +4、40% 工+1`)}[v];
     }
-    if(k==='travel'){ const pl=(PLACES_BY()[curLoc()]||{})[v]||PLACES[v]; const extra={zhaixing:'心境 +10、40% 悟性+1',huashi:'畫 +1、心境'}[v];
-      return P(S.traits.includes('donkey')?'不耗體力（騎驢）':'體力 −5~12', extra||(pl?pl.d:'見聞')); }
+    if(k==='travel'){ const pl=(PLACES_BY()[curLoc()]||{})[v]||PLACES[v]; const extra={zhaixing:'心境 +10、40% 悟性+1、50% 機緣（輕功／書／工 +1）',huashi:'畫 +1、心境'}[v];
+      return P(S.traits.includes('donkey')?'不耗體力（騎驢）':'體力 −5~12', extra||((pl?pl.d:'見聞')+(TRAVEL_BONUS[v]?'（50% 機緣 +1）':''))); }
   }
   return P('','');
 }
@@ -6376,76 +6558,78 @@ const DAILY=[
     await say([['n','你在石針間縱躍，一抬頭，看見江閒躺在樹枝上睡覺。'],['jiang','……腳下太使勁了。輕功不是硬跳，是借著風勢把自己送上去。'],['me','師兄，你到底是醒著，還是在夢裡？'],['jiang','……睡著。'],['n','他翻了個身，繼續睡。你照他說的試了一次，果然輕了許多。']]);
     gain({qg:1,sh:1,aff:{jiang:2}}); }},
   {id:'t_wei',on:/^train:(dx|ng)/,w:3,cond:()=>here('wei'),run:async()=>{
-    await say([['wei','一個人練沒意思。來，過兩招。'],['n','韋遠的筆又快又狠。你被逼退了三步，手臂上多了一道墨痕。'],['wei','還行。明天再來。'],['me','明天就輪到我在你衣袖上留一道墨了。']]);
+    await say([['wei','一個人練沒意思。來，過兩招。'],['n','韋遠的筆又快又狠。你被逼退了三步，手臂上多了一道墨痕。'],['wei','還行。明天再來。'],['me','明天就輪到我在你衣袖上留一道墨了。'],['wei','……說大話。'],['n','他轉身走了，嘴角卻像是往上提了一下。']]);
     gain({gen:1,dx:1,hp:-6,aff:{wei:2}}); }},
   {id:'t_hurt',on:/^train/,w:2,cond:()=>true,run:async()=>{
-    await say([['n',pick(['你運氣時走岔了一口氣，胸口悶了大半天。','落地時扭了腳踝，只好一跛一跛地回去。','練得太狠，手腕腫得握不住筆。'])],['me','（……欲速則不達。）']]);
+    await say([['n',pick(['你運氣時走岔了一口氣，胸口悶了大半天。','落地時扭了腳踝，只好一跛一跛地回去。','練得太狠，手腕腫得握不住筆。'])],['n','路過的師姐看了你一眼，搖搖頭。'],['n','「練功又不是趕集，急什麼？」'],['me','……是。'],['me','（……欲速則不達。）']]);
     gain({hp:-8,mood:-3}); }},
   {id:'t_insight',on:/^train/,w:2,cond:()=>S.st.xin>=8,run:async()=>{
-    await say([['n','收功時，你忽然想起師長說過的一句話。原本不懂的地方，一下子都懂了。'],['me','……原來是這個意思。']]);
+    await say([['n','收功時，你閉著眼調息，心裡忽然一片安靜。'],['n','師長說過的一句話，就在這時浮了上來。'],['n','原本不懂的地方，一下子都懂了。'],['me','……原來是這個意思。'],['n','你睜開眼，窗外的風，好像也比平常溫柔了些。']]);
     gain({wu:1,mood:6}); }},
   /* 研讀 */
   {id:'s_note',on:/^study/,w:3,cond:()=>true,run:async()=>{
     const a=ACT_K.split(':')[1]||pick(ARTS);
-    await say([['n','書頁間夾著一張發黃的紙條，是前人留下的批注，字字切中要害。'],['me','（寫這張紙條的人，當年也卡在這裡吧。）']]);
+    await say([['n','書頁間夾著一張發黃的紙條，是前人留下的批注。'],['n','字跡很小，卻字字切中要害——正好是你卡了好幾天的地方。'],['me','（寫這張紙條的人，當年也卡在這裡吧。）'],['n','紙條的最後一行寫著：「過了這關，後面就好讀了。」'],['me','（……謝謝你，不知道是哪一位前輩。）']]);
     gain({[ARTS.includes(a)?a:pick(ARTS)]:1}); }},
-  {id:'s_keeper',on:/^study/,w:2,cond:()=>!!S.school,run:async()=>{
-    await say([['n','藏書閣的老管事拄著拐杖走過來，隨手抽了一卷書考你。']]);
+  {id:'s_keeper',on:/^study/,w:2,cond:()=>!!S.school&&!isAway(),run:async()=>{
+    await say([['n','藏書閣的老管事拄著拐杖走過來，隨手抽了一卷書考你。'],['n','「年輕人，這一段，你說說看是什麼意思？」']]);
     const a=SCHOOLS[S.school].art;
-    if(S.st[a]>=10){ await say([['n','你對答如流。老人點點頭，在簿子上記了一筆：「這孩子，用功。」'],['me','老丈太客氣了。']]); gain({contrib:4}); }
-    else { await say([['n','你答得結結巴巴。老人嘆了口氣：「書是拿來讀的，不是拿來枕的。」'],['me','……弟子下回一定睜著眼讀。']]); gain({mood:-2}); } }},
+    if(S.st[a]>=10){ await say([['n','你對答如流。老人點點頭，在簿子上記了一筆：「這孩子，用功。」'],['me','老丈太客氣了。'],['n','「客氣什麼。好些人在這裡坐了三年，連書都沒翻開過。」']]); gain({contrib:4}); }
+    else { await say([['n','你答得結結巴巴。老人嘆了口氣：「書是拿來讀的，不是拿來枕的。」'],['me','……弟子下回一定睜著眼讀。'],['n','老人哼了一聲，慢慢踱回櫃檯後面去了。']]); gain({mood:-2}); } }},
   {id:'s_sleep',on:/^study/,w:2,cond:()=>S.hp<50,run:async()=>{
-    await say([['n','讀著讀著，你趴在書上睡著了。醒來時，身上多了一件不知是誰披的外衣。'],['me','（……是誰的？）']]);
+    await say([['n','讀著讀著，字開始在眼前打轉。'],['n','你趴在書上睡著了。'],['n','醒來時，身上多了一件不知是誰披的外衣。燈也被人撥亮了一點。'],['me','（……是誰的？）'],['n','外衣上有淡淡的墨香。你把它疊好，放在門邊。']]);
     gain({hp:6,mood:4}); }},
   /* 打工 */
   {id:'w_rare',on:/^work:herb/,w:3,cond:()=>!isAway(),run:async()=>{
-    await line('n','採藥時，你在一塊背陰的石頭下發現一株罕見的靈芝。');
-    if(S.st.med>=10||S.st.flo>=10){ await say([['me','……雪山靈芝？這地方竟也長得出來。'],['n','你小心地連土挖起，用濕布包好。']]); addItem('lingzhi'); toast('獲得 雪山靈芝'); gain({med:1}); }
-    else { await line('n','你不太確定它是什麼，拿去藥房換了些錢。'); gain({money:35}); } }},
+    await say([['n','採藥時，你在一塊背陰的石頭下發現一株罕見的靈芝。'],['n','傘蓋是暗紅色的，邊緣帶著一圈白霜似的紋路。']]);
+    if(S.st.med>=10||S.st.flo>=10){ await say([['me','……雪山靈芝？這地方竟也長得出來。'],['n','你小心地連土挖起，用濕布包好。'],['me','（這東西救命用的。得留著。）']]); addItem('lingzhi'); toast('獲得 雪山靈芝'); gain({med:1}); }
+    else { await say([['me','……長得挺好看。能吃嗎？'],['n','你不太確定它是什麼，拿去藥房換了些錢。'],['n','藥房的師兄看見它，眼睛都直了。']]); gain({money:35}); } }},
   {id:'w_snake',on:/^work:herb/,w:2,cond:()=>!isAway(),run:async()=>{
-    await line('n','草叢裡竄出一條青蛇，在你手背上咬了一口。');
-    if(S.st.med>=10){ await say([['me','是青竹絲，毒性不算深。'],['n','你立刻割開傷口擠出毒血，嚼了幾片葉子敷上。']]); gain({hp:-4,med:1}); }
-    else if(here('bai')){ await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['bai','{sr}！你怎麼又弄成這樣啦？別動，我來幫你！']]); gain({hp:-14,mood:-4}); }
+    await say([['n','你撥開一叢草，正要伸手去採。'],['n','草叢裡竄出一條青蛇，在你手背上咬了一口。']]);
+    if(S.st.med>=10){ await say([['me','是青竹絲，毒性不算深。'],['n','你立刻割開傷口擠出毒血，嚼了幾片葉子敷上。'],['me','（……還好，平常沒白讀醫書。）']]); gain({hp:-4,med:1}); }
+    else if(here('bai')){ await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['bai','{sr}！你怎麼又弄成這樣啦？別動，我來幫你！'],['n','她手腳俐落地替你放了毒血，又敷上一層涼涼的藥膏。']]); gain({hp:-14,mood:-4}); }
     else { await say([['n','你一路跑回杏林，手腫得像個饅頭。'],['sun','……又是你。手伸出來。'],['n','孫思邈一針下去，你痛得眼淚都出來了。']]); gain({hp:-14,mood:-4}); } }},
   {id:'w_scroll',on:/^work:copy/,w:3,cond:()=>true,run:async()=>{
-    const a=pick(['qin','go','pai','med']);
-    await line('n',`抄書時，你在一疊舊稿裡翻到半卷${{qin:'琴譜',go:'棋譜',pai:'畫論',med:'古方'}[a]}，忍不住多讀了幾遍。`);
+    const a=pick(['qin','go','pai','med']); const nm={qin:'琴譜',go:'棋譜',pai:'畫論',med:'古方'}[a];
+    await say([['n',`抄書時，你在一疊舊稿裡翻到半卷${nm}。`],['n','紙頁上有好幾種不同的字跡，像是經過好幾代人的手。'],['me','（……抄書的時候偷看一下，應該不算偷懶吧。）'],['n','你忍不住多讀了幾遍，等回過神來，蠟燭已經短了一截。'],['me','（……今晚的書，大概要抄到半夜了。）']]);
     gain({[a]:1}); }},
   {id:'w_kitchen',on:/^work:kitchen/,w:3,cond:()=>!isAway(),run:async()=>{
-    await line('n','灶房管事今天心情好，收工時多塞給你一包點心，還有幾文賞錢。');
+    await say([['n','灶房管事今天心情好，一邊炒菜一邊哼著小曲。'],['n','「今天的蘿蔔切得不錯，粗細都一樣。」'],['me','管事今天怎麼這麼高興？'],['n','「我閨女來信了，說下個月要回來看我！」'],['n','收工時，他多塞給你一包點心，還有幾文賞錢。']]);
     gain({money:15,mood:5}); }},
   {id:'w_guard',on:/^work:guard/,w:2,cond:()=>true,run:async()=>{
-    await say([['n','守夜時，你看見隧道口外的山林裡有火光一閃即逝。'],['me','（……有人在外面看著萬花。）'],['n','你記下了方位，回報給谷主。']]);
+    await say([['n','守夜時，你看見隧道口外的山林裡有火光一閃即逝。'],['n','你屏住呼吸等了很久。火光再也沒有亮起來。'],['me','（……有人在外面看著萬花。）'],['n','你記下了方位，天一亮就回報給谷主。'],['df','……知道了。這件事，先別聲張。']]);
     S.info=(S.info||0)+1; toast('情報+1'); gain({contrib:3}); }},
   /* 遊歷 */
   {id:'v_deer',on:/^travel/,w:3,cond:()=>!isAway(),run:async()=>{
-    await say([['n','一頭仙鹿從林子裡探出頭，一路跟著你走。'],['me','……我真沒帶吃的，別找我。'],['n','牠跟到弟子居門口，才甩甩尾巴走了。']]);
+    await say([['n','一頭仙鹿從林子裡探出頭，一路跟著你走。'],['me','……我真沒帶吃的，別找我。'],['n','牠歪著頭看你，好像聽懂了，又好像沒聽懂。'],['n','牠一路跟到弟子居門口，才甩甩尾巴走了。'],['me','（……明天出門，還是帶塊糕吧。）']]);
     gain({mood:8}); }},
   {id:'v_peddler',on:/^travel/,w:2,cond:()=>!isAway(),run:async()=>{
-    await say([['peddler','哎呀，這不是上回那位{xd}嗎！這包蜜餞還剩些，送你嚐嚐。'],['me','這怎麼好意思收——'],['n','貨郎笑嘻嘻地塞給你一個紙包，扛著擔子走了。']]);
+    await say([['peddler','哎呀，這不是上回那位{xd}嗎！這包蜜餞還剩些，送你嚐嚐。'],['me','這怎麼好意思收——'],['peddler','拿著拿著！萬花的人照顧我生意，這點東西算什麼。'],['peddler','下回進谷，我給你帶長安的胡餅！'],['n','貨郎笑嘻嘻地塞給你一個紙包，扛著擔子走了。']]);
     addItem('candy'); toast('獲得 蜜餞'); }},
   {id:'v_rain',on:/^travel/,w:2,cond:()=>!isAway(),run:async()=>{
-    await line('n','走到半路下起了大雨。你躲在岩下等雨停，看著雨絲落進花海。');
+    await say([['n','走到半路，天色一下子暗了下來。'],['n','大雨說下就下。你躲進岩下，衣襬還是濕了一半。'],['n','雨絲落進花海裡，整片晴晝海像蒙上了一層紗。'],['me','（……被雨困住，好像也不全是壞事。）'],['n','雨停的時候，天邊掛著一道很淡的虹。']]);
     gain({hp:-5,mood:4}); }},
   {id:'v_kid',on:/^travel/,w:2,cond:()=>!isAway(),run:async()=>{
-    await say([['n','谷裡幾個孩子纏著你講江湖故事。'],['me',V({escort:'以前跟鏢車走太行山時，我們撞上一夥山賊——',scholar:'從前有個書生，進京趕考途中——',orphan:'山裡有頭老熊，每到冬天就會——',def:'從前從前，有一座開滿花的山谷——'})],['n','你講了一個下午，嗓子都啞了。']]);
+    await say([['n','谷裡幾個孩子纏著你講江湖故事。'],['me',V({escort:'以前跟鏢車走太行山時，我們撞上一夥山賊——',scholar:'從前有個書生，進京趕考途中——',orphan:'山裡有頭老熊，每到冬天就會——',def:'從前從前，有一座開滿花的山谷——'})],
+      ['n','孩子們聽得眼睛都不眨一下。'],['n','「然後呢？然後呢？」'],['n','你講了一個下午，嗓子都啞了。']]);
     gain({moral:2,mood:5,hp:-3}); }},
   /* 休息 */
   {id:'r_visit',on:/^rest/,w:4,cond:()=>presentMates().length>0,run:async()=>{
     const id=pick(presentMates());
     const L2={shen:'聽說你今天休息？正好，這卷書拿去翻翻。記得別看得太晚。',wen:'我帶了桂花糕，趁熱吃呀。……看我做什麼？快吃。',wei:'……路過而已。這藥膏，你用得著。',bai:'{sr}！我煮了安神湯，喝了晚上會睡得很好喔！而且真的不苦！',jiang:'借你床上躺一會兒。……逗你的，給你帶了條魚。'};
     const R2={shen:'師兄，你也別熬得太晚了。',wen:'……師姐，這是妳親手做的？',wei:'你怎麼看出我手上有傷？',bai:'上次妳也說不苦……',jiang:'……至少這條魚還活著。'};
-    await say([['n','你正躺著，門外有人敲門。'],[id,L2[id]],['me',R2[id]]]);
+    const E2={shen:['shen','……我盡量。'],wen:['wen','買的。……騙你的，是我做的。'],wei:['wei','……你上回練功時，一直揉手腕。'],bai:['bai','這次是真的！不信你喝一口嘛！'],jiang:['jiang','活的才新鮮。煮湯吧。']};
+    await say([['n','你正躺著，門外有人敲門。'],[id,L2[id]],['me',R2[id]],E2[id],['n','人走了之後，屋裡好像還暖著。']]);
     gain({aff:{[id]:3},mood:4}); }},
   {id:'r_dream',on:/^rest/,w:2,cond:()=>true,run:async()=>{
-    await say([['n','你夢見了家鄉。醒來時枕頭有點濕，心裡卻很平靜。'],['me',S.origin==='orphan'?'（……我哪有什麼家鄉。夢裡那座山，大概就是了。）':'（……該寫封信回家了。）']]);
+    await say([['n','你夢見了家鄉。'],['n',S.origin==='orphan'?'夢裡是一座很高的山，山腳下有人在喊你的名字。':'夢裡的院子還是老樣子，灶房飄出熟悉的味道。'],['n','醒來時枕頭有點濕，心裡卻很平靜。'],['me',S.origin==='orphan'?'（……我哪有什麼家鄉。夢裡那座山，大概就是了。）':'（……該寫封信回家了。）'],['n','你在床上又躺了一會兒，才慢慢起身。']]);
     gain({mood:6}); }},
   {id:'r_letter',on:/^rest/,w:2,cond:()=>!isAway()&&S.origin!=='orphan',run:async()=>{
-    await line('n','有人捎來一封家書，信裡夾著幾兩碎銀，和一句「在外平安就好」。');
+    await say([['n','有人捎來一封家書。'],['n','信很短，裡頭夾著幾兩碎銀。'],['n','最後一行寫著：「在外平安就好。」'],['me','（……就這麼一句。）'],['n','你把信看了好幾遍，才小心地收進枕頭底下。']]);
     gain({money:20,mood:6}); }},
   /* 拜訪 */
   {id:'p_tea',on:/^(visit|gift)/,w:2,cond:()=>true,run:async()=>{
-    await line('n','回程路上，你在茶寮歇腳。煮茶的老伯說，今年的茶比往年都香。');
+    await say([['n','回程路上，你在茶寮歇腳。'],['n','煮茶的老伯替你倒了一碗，說今年的茶比往年都香。'],['me','老伯天天在這裡煮茶？'],['n','「三十年了。萬花的人來來去去，茶的味道倒是沒變。」'],['n','你慢慢喝完那碗茶，心裡也跟著靜了下來。']]);
     gain({mood:4}); }},
 ];
 function dailyWeight(e){ return e.w*Math.pow(DAILY_DECAY,evc(e.id)); }
