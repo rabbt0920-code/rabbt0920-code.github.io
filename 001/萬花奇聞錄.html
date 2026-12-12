@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.4.2 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.4.6 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.4.2 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.4.6 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -835,7 +835,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.4.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.4.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1243,13 +1243,20 @@ const toKnowAway=()=>(S.seen||[]).filter(id=>CH[id]&&!S.met.includes(id)&&!mateH
 const ART_T={med:'sun',pai:'lin',cal:'yan',go:'wang',qin:'su',mec:'yixing',flo:'yuqing'};
 function myMasterT(){ if(!S.school) return null; const mk=SCHOOLS[S.school].mk; return mk==='shen'?'yan':mk; }
 function tAff(id,v){ if(!S.taff) S.taff={}; S.taff[id]=clamp((S.taff[id]||0)+v,0,100); }
+let AFF_BOND=false;
 function gain(o, silent){
   const parts=[];
   for(const k in o){
     if(o[k]===0) continue;
     if(k==='aff'){
       for(const id in o.aff){
-        const v=o.aff[id]; if(!v||!CH[id]) continue; S.aff[id]=clamp((S.aff[id]||0)+v,0,100);
+        let v=o.aff[id]; if(!v||!CH[id]) continue;
+        const old=S.aff[id]||0;
+        /* 同門好感 80 以上：羈絆事件照常；其他來源收益減半，且最多到 90（90 以上只能靠羈絆事件；送禮在 actGift 另外擋掉） */
+        if(v>0 && !AFF_BOND && MATES.includes(id) && old+v>80){
+          if(old>=90){ parts.push(`${CH[id].nm}好感已到 90（之後要靠羈絆事件）`); continue; }
+          const under=Math.max(0,80-old); v=Math.min(90-old, under+Math.max(1,Math.round((v-under)/2))); }
+        S.aff[id]=clamp(old+v,0,100);
         parts.push(`${CH[id].nm}好感${v>=0?'+':''}${v}`);
       }
     } else if(k==='hp'||k==='mood'){
@@ -2410,7 +2417,7 @@ function actVisit(id, gift){
     if(await arcCheck(id)){ gain({aff:{[id]:2},mood:3,hp:-4}); return; }
     // 羈絆事件
     const th=(S.year>=2?[20,40,60,80]:[20,40,60]).find(t=>S.aff[id]>=t && !S.bonds[id+t] && BONDS[id][t] && bondGate(id,t));
-    if(th){ S.bonds[id+th]=1; await BONDS[id][th](); }
+    if(th){ S.bonds[id+th]=1; AFF_BOND=true; try{ await BONDS[id][th](); } finally { AFF_BOND=false; } }
     else { const ln=pick(CHAT[id].concat(S.year>=2&&CHAT2[id]?CHAT2[id]:[])); await say(Array.isArray(ln)?[[id,ln[0]],['me',ln[1]],[id,ln[2]]]:[[id,ln]]); }
     let v=rnd(3,5)+(S.st.xin>=9?1:0)+(gift?4:0);
     gain(gift?{aff:{[id]:v},mood:3,hp:-4,money:-30}:{aff:{[id]:v},mood:3,hp:-4});
@@ -4124,7 +4131,8 @@ function giftView(id){
     const gifts=bagOf('gift');
     return `<div class="subhead"><b>送禮給${CH[id].nm}</b><button class="back" data-a="back">返回</button></div>
       ${gifts.length?`<div class="shop">${gifts.map(e=>`<div class="sitem"><div><b>${IT[e.id].nm}</b><small>${IT[e.id].d}</small></div><button class="back" data-give="${id}|${e.u}">送出</button></div>`).join('')}</div>`
-      :'<p class="hint">行囊中沒有禮物。可以向每月來訪的行腳商人購買。</p>'}`;
+      :'<p class="hint">行囊中沒有禮物。可以向每月來訪的行腳商人購買。</p>'}
+      <p class="hint">${(S.flags.giftM||{})[id]===absM()?'這個月已經送過一次了，再送效果減半。':'同一個月第二次送同一人，效果減半。'}${MATES.includes(id)&&S.aff[id]>=80?'好感已到 80，送禮不會再增加好感。':''}</p>`;
   };
 }
 function actGift(id,u){
@@ -4143,9 +4151,13 @@ function actGift(id,u){
     else if(p.like.includes(e.id)){ v=Math.round(rnd(7,9)*fm); txt={shen:'多謝，我很喜歡。',wei:'……謝了。我很喜歡。',jiang:'謝啦，這個我喜歡。'}[id]||'謝謝，我很喜歡。'; }
     else if(p.hate.includes(e.id)){ v=-3; txt={shen:'……心意我領了。',wen:'嗯……謝謝。',wei:'我用不著這個。',bai:'呃……這個我不太喜歡耶。',jiang:'這東西……還是你留著吧。'}[id]; }
     else { v=Math.round(4*fm); txt={shen:'多謝。',wei:'……謝了。',jiang:'謝啦。'}[id]||'謝謝你。'; }
+    S.flags.giftM=S.flags.giftM||{}; const again=S.flags.giftM[id]===absM(); S.flags.giftM[id]=absM();
+    if(again && v>0) v=Math.max(1,Math.round(v/2));
+    const capped = MATES.includes(id) && (S.aff[id]||0)>=80 && v>0; if(capped) v=0;
     const give={shen:'師兄，這個給你。',wen:'師姐，送妳的。',wei:'拿著。',bai:'小師妹，給妳。',jiang:'師兄，順路帶的。'}[id];
     await say([['me',give],[id,txt]]);
     gain({aff:{[id]:v},mood:3,hp:-4});
+    if(capped) toast(`${CH[id].nm}好感已到 80，送禮不再增加好感`);
   });
 }
 
@@ -4180,14 +4192,14 @@ function combat0(foe, carry){
     const FP_BURST=60;
     const fpPct=()=>clamp(Math.floor((S.st.med||0)/5),1,5)/100;
     // 決戰機制：K＝招式組；adds＝隊友（n 名，dmg 每回合齊射傷害，guard 護主減傷）
-    const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
+    const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K), UPS=K==='langya'?1.1:1.2; let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
     const TMAX=BOSSK?15:10, TNM=BOSSK?'十五':'十';
     // 決戰首領「金絲軟甲」：前 5 回合受到的所有傷害減少 40%；碎裂後轉為「心煩意亂」（他造成的傷害 +20%、10% 機率打空）
     const AP=(S.flags&&S.flags.armorPrep)||'', ARED=AP==='acu'?0.25:0.4;
     let armor=BOSSK?(AP==='awl'?3:5):0, upset=false, rs=null;
     const armorCap=()=>{ if(rs==null) return; if(armor && f.hp<rs){ const blk=Math.round((rs-f.hp)*ARED); if(blk>0){ f.hp+=blk; logs.push(`<span style="color:#e6c46a">金絲軟甲卸去了 ${blk} 點傷害。</span>`); fxq.push(['f','軟 甲','miss']); } } rs=f.hp; };
-    const ST_TIP={'金絲軟甲':`前 ${armor} 回合，受到的所有傷害減少 ${Math.round(ARED*100)}%。`+'軟甲碎裂後，會轉為「心煩意亂」。','心煩意亂':'金絲軟甲碎了，他亂了陣腳：出手傷害 +20%，但有 10% 機率打空。'};
+    const ST_TIP={'金絲軟甲':`前 ${armor} 回合，受到的所有傷害減少 ${Math.round(ARED*100)}%。`+'軟甲碎裂後，會轉為「心煩意亂」。','心煩意亂':`金絲軟甲碎了，他亂了陣腳：出手傷害 +${Math.round((UPS-1)*100)}%，但有 10% 機率打空。`};
     // 離經藥性遞減：每用一次治療招式，之後治療量 -10%，最低 30%
     const hMul=()=>LJ?Math.max(0.3,1-0.1*heals):1;
     const rage=()=>K==='langya'?1+0.04*turn:1;
@@ -4255,7 +4267,7 @@ function combat0(foe, carry){
     };
     const end=(r)=>{ if(r==='win' && BOSSK && armor>0 && f.hp<=0) S.flags.armorBreak=1; document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
     const inkGuard=(d)=>HJ&&ink?Math.round(d*(1-0.05*ink)):d;   // 花間「墨意護體」：每層墨意減傷 5%（開場即有三層墨意）
-    const hitMe=(d,notBoss)=>{ if(upset&&!notBoss) d=Math.round(d*1.2); d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
+    const hitMe=(d,notBoss)=>{ if(upset&&!notBoss) d=Math.round(d*UPS); d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
     const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))) || (upset && chance(.1)); sure=false; dodge=0; return ok; };
     const foeTurn=()=>{
       if(gen!==GEN) return;
@@ -4266,7 +4278,8 @@ function combat0(foe, carry){
       if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(bleed){ const d=Math.round(me.max*0.06); me.hp-=d; bleed--; logs.push(`<span style="color:#e08a6a">傷口血流不止，失去 ${d} 點氣血。</span>`); }
       if(poison){ const d=Math.round(me.max*0.035*poison); me.hp-=d; logs.push(`<span style="color:#b6e07a">斷腸青發作，失去 ${d} 點氣血。</span>`);
-        if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.025*poison); f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
+        if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.015*poison); f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
+      if(poison && K==='wuboss' && carry && (carry.allies||[]).includes('bai')){ poison--; logs.push('<span style="color:#8fd19e">白芷的銀針從旁扎進你的穴位——斷腸青散去一層。</span>'); }
       if(adds && adds.n>0 && adds.dmg){ const d=hitMe(adds.n*adds.dmg,true); logs.push(`${adds.nm}${adds.verb||'出手'}，你受了 ${d} 點傷。`); }
       if(me.hp<=0){ me.hp=0; f.hp=Math.max(0,f.hp); logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }   // 持續傷害或敵方隊友已擊倒你，敵人不再出手
       if(BOSSK && !phase2 && f.hp<=f.max*0.5){ phase2=true; sfx('warn'); fxq.push(['f',{shuangren:'鎖 喉',wuboss:'養 毒',langya:'血 戰'}[K],'warn']);
@@ -4278,7 +4291,7 @@ function combat0(foe, carry){
         if(!hide){ hide=true; logs.push(`<b style="color:#e08a6a">${f.nm}的身影融進夜色——他隱匿了。點穴能逼他現身，否則下一招就是背刺！</b>`); fxq.push(['f','隱 匿','warn']); sfx('warn'); }
         else { hide=false;
           if(evade()){ logs.push(`背後一涼——你早有防備，背刺落空！`); fxq.push(['me','閃 避','miss']); if(counter){ const d=Math.round(atk()*0.8); f.hp-=d; logs.push(`太陰指！你借勢反擊，造成 ${d} 點傷害。`); } }
-          else { const d=inkGuard(Math.round(f.atk*1.8*(weak?0.7:1)*(upset?1.2:1))); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
+          else { const d=inkGuard(Math.round(f.atk*1.8*(weak?0.7:1)*(upset?UPS:1))); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
           counter=false; if(weak) weak--; }
       }
       else if(K==='wuboss' && !f.charge && turn%3===2){
@@ -4457,7 +4470,7 @@ BONDS.bai[80] = async()=>{ await say([['n','白芷把一個小香囊繫在你腰
   gain({med:2,aff:{bai:[2,3,5][c]}}); };
 BONDS.jiang[80] = async()=>{ setBg('xianji'); await say([['n','江閒帶你到仙跡岩後那座小墳前。墳很乾淨，連一根雜草都沒有。'],['n','他蹲下來，把那支舊玉簪埋進了土裡。'],['jiang','這些年，我每個月都來。拔草，坐著，什麼也不說。'],['jiang','她要是看見我現在這副樣子，大概會拿竹竿敲我的頭。'],
     ['jiang','我為她難過了這麼多年，也該試著放下了。'],['jiang','往後啊……我想好好過日子。就是和你一起的那種。']]);
-  const c=await say([],[opt('「好啊。往後我們一起，好好過日子。」'),opt('「師兄想清楚了嗎？放下，不代表要忘記。」'),opt('對著墓碑說：「阿蘅姑娘，他以後交給我了。」','aff:jiang:85')]);
+  const c=await say([],[opt('「好啊。往後我們一起，好好過日子。」'),opt('「師兄想清楚了嗎？放下，不代表要忘記。」'),opt('對著墓碑說：「阿蘅姑娘，他以後交給我了。」','aff:jiang:80')]);
   if(c===1) await say([['jiang','我知道。我不會忘記她。'],['jiang','可我想把她好好記在心裡，再往前走。']]);
   else if(c===2) await say([['jiang','（他愣了一下，然後笑出了聲）'],['jiang','……你這小鬼。她會笑你的。'],['jiang','她一定會說：「早就該有人管管你這根懶骨頭了。」']]);
   else await say([['me','好。往後我們就一起，好好過日子。'],['jiang','嗯，從明天開始。……至於今天嘛，先容我再偷懶一天。']]);
@@ -4891,13 +4904,20 @@ const MAIN3 = {
     if(go){
       await say([['me','走吧。我不放心讓你一個人去。'],['n','五月，長安。這座城比去年更亂了，街上到處是募兵的告示。'],['n','你們找到當年經辦韋堅案的舊吏。他嚇得發抖，什麼都不肯說。']]);
       const c=await say([],[opt('用邸報上的消息套他的話',{note:`情報 ${S.info||0}/2`,req:()=>(S.info||0)>=2,need:'情報≥2'}),opt('讓韋遠嚇他'),opt('塞錢給他','money80',{note:'80 兩'}),opt('「老丈，您的手抖成這樣，是心悸。這帖藥，我送您。」','med15')]);
-      if(c===0||c===2||c===3){ if(c===2) gain({money:-80});
+      let scare=null;
+      if(c===1){
+        await say([['act','stand','wei','L'],['act','stand','clerk','R'],['n','韋遠一腳踩上長凳，吳鉤「鏘」地一聲拍在桌上。'],['wei','老東西。天寶五載，韋家十七口——是誰動的手？'],['act','shake','all','hit'],['act','jump','clerk']]);
+        scare=await destiny({title:'裝模作樣',desc:'韋遠的刀不會真的落下去。可老吏不知道。',dc:51,
+          mods:[[`韋遠好感 ${S.aff.wei}`,Math.floor(S.aff.wei/10)],['你在一旁唱白臉（機變）',S.moral<=-20?8:0],['手上的情報',(S.info||0)>=1?6:0],stMod('dx',0.5)]});
+      }
+      if(c===0||c===2||c===3||(scare&&scare.ok)){ if(c===2) gain({money:-80});
+        if(c===1) await say([['me','（輕聲）老丈，他這個人說到做到。您不開口，我也攔不住他。'],['n','老吏的嘴唇抖了半天，眼睛一直盯著那柄吳鉤。'],['act','exit','clerk','R']]);
         if(c===0) await line('me','老丈，天寶五載的邸報上，經辦人寫的可是您的名字。');
         if(c===2) await line('me','老丈，這點心意，替您買幾帖安神藥。');
         if(c===3) await say([['me','老丈，您手抖得厲害，是心悸的症狀。這帖藥先拿去，不收您錢。'],['n','老吏愣了很久，眼淚忽然掉了下來。「……九年了。九年沒人跟我好好說過一句話。」']]);
         S.flags.weiKnowsKiller=1;
         await say([['n','老吏終於開口。'],['n','「那年動手的，是凌雪閣吳鉤台的人，代號『霜刃』。聽說……他現在專管江湖各派的暗樁。」'],['wei','暗樁……'],['n','韋遠的手在抖。你知道他在想誰。'],['me','（師姐……）']]); gain({wu:1}); }
-      else { await say([['me','韋遠，等等——'],['act','stand','wei','L'],['act','stand','clerk','R'],['act','shake','all','hit'],['act','jump','clerk'],['n','韋遠一拳砸在桌上，老吏嚇得昏了過去。'],['act','exit','clerk','R'],['n','什麼也沒問出來。'],['wei','……是我太急了。']]); gain({moral:-3,aff:{wei:2}}); }
+      else { await say([['me','韋遠，等等——'],['n','韋遠一拳砸在桌上，老吏嚇得昏了過去。'],['act','exit','clerk','R'],['n','什麼也沒問出來。'],['wei','……是我太急了。']]); gain({moral:-3,aff:{wei:2}}); }
       await weiOldHome();
     } else if(ok) { await line('n','韋遠一個人在練武場練到深夜。你遠遠看著，沒有過去。'); gain({aff:{wei:-2}}); }
     else { await line('n','五月，大師兄開始教低年弟子寫兵書上的字。「以防萬一。」他說。'); gain({cal:1}); }
@@ -4930,7 +4950,7 @@ const MAIN3 = {
     const go = await offerTrip('taibai', ok, [['wen','閣裡傳令，要我回去述職。'],['wen','……我本不該開口。可你若願意，就陪我走一趟吧。讓你看看真正的我。']]);
     if(go){
       setBg('niaobugui:n'); await say([['me','我陪妳去。'],['n','七月，太白山。鳥不歸的密林盡頭，是一座建在天坑裡的樓閣。'],['n','巨大的非天像俯視著每一個人。溫棠在像前跪下，接過一卷任務絹畫。'],['n','鎏紫燈下，絹上的字慢慢浮現：「萬花谷變，取推背圖。知情者，不留。」'],['wen','……知情者。'],['n','她看向你。你們都知道，你就是那個知情者。']]);
-      const c=await say([],[opt('「師姐，跟我回萬花。」',{note:'天命骰・關鍵'}),opt('「妳想怎麼做，我都接受。」'),opt('「妳在萬花畫的每幅畫，都不是任務。妳自己最清楚。」','flag:wenSlip:聽溫棠說漏嘴|aff:wen:85')]);
+      const c=await say([],[opt('「師姐，跟我回萬花。」',{note:'天命骰・關鍵'}),opt('「妳想怎麼做，我都接受。」'),opt('「妳在萬花畫的每幅畫，都不是任務。妳自己最清楚。」','flag:wenSlip:聽溫棠說漏嘴|aff:wen:80')]);
       if(c===0){ await line('me','師姐，跟我回萬花。');
         const r=await destiny({title:'說服溫棠',desc:'她要背叛的，是養大她的地方。',dc:70,key:true,mods:[affMod('wen'),stMod('xin',2),['林白軒的話',S.flags.linTruth?15:0],['師父親口說的話',S.flags.wenLin&&!S.flags.linTruth?10:0]].concat(S.flags.keptWenSecret?[['你替她守過祕密',12]]:[]).concat(S.partner==='wen'?[['相許',15]]:[])});
         if(r.ok){ S.flags.wenDefect=1; await say([['wen','……好。'],['wen','這是我這輩子第二次違抗命令。……而這一次，是為了你。']]); gain({aff:{wen:8},moral:4}); }
@@ -5105,23 +5125,29 @@ async function armorIntel(){
 /* ---------- 萬花谷之戰 ---------- */
 async function wanhuaBattle(){
   const def=Math.min(10,S.defense||0);
-  const jiangHelp = S.met.includes('jiang') && (S.aff.jiang>=60 || S.flags.jiangReveal || S.flags.jiangGuard);
-  const wenHelp = S.met.includes('wen') && !!S.flags.wenDefect && S.flags.triangle!=='wei';
-  const shenHelp = !!S.flags.shenStay;
-  const baiHelp = S.met.includes('bai') && !S.flags.baiStay && S.aff.bai>=40;
-  const weiHelp = S.met.includes('wei') && S.aff.wei>=50 && S.flags.triangle!=='wen';
+  /* 同門援護：男性同門好感超過 40、女性同門好感超過 60（另需劇情條件：溫棠倒戈、大師兄留谷、白芷在谷中） */
+  /* 相許對象：人在谷中一定援護；不在谷中（大師兄赴平原、溫棠未倒戈、白芷留長白）就在決戰前送來信物，首領攻擊 -10% */
+  const P=S.partner;
+  const pAway = P==='shen' ? (!!S.flags.shenGone && !S.flags.shenStay) : P==='wen' ? !S.flags.wenDefect : P==='bai' ? !!S.flags.baiStay : false;
+  const pIn = id => P===id && !pAway;
+  const jiangHelp = pIn('jiang') || (S.met.includes('jiang') && (S.aff.jiang>40 || S.flags.jiangGuard));
+  const wenHelp = pIn('wen') || (S.met.includes('wen') && !!S.flags.wenDefect && S.aff.wen>60 && S.flags.triangle!=='wei');
+  const shenHelp = pIn('shen') || (!!S.flags.shenStay && S.aff.shen>40);
+  const baiHelp = pIn('bai') || (S.met.includes('bai') && !S.flags.baiStay && S.aff.bai>60);
+  const weiHelp = pIn('wei') || (S.met.includes('wei') && S.aff.wei>40 && S.flags.triangle!=='wen');
+  const farToken = P && pAway ? P : null;
   const atkMul = S.flags.youWent?0.85:1;
   const carry0Allies=()=>[jiangHelp,weiHelp,wenHelp,shenHelp,baiHelp].filter(Boolean).length;
   const artGo=master('go'), artQin=master('qin'), artMec=master('mec'), artFlo=master('flo');   // 精通（≥20）才有決戰支援
   const boss = bossKeyOf()==='shuangren' ? {id:'npc',nm:'霜刃（凌雪閣吳鉤使）',hp:360,atk:27,key:'shuangren'}
             : bossKeyOf()==='wuboss' ? {id:'npc',nm:'武長風（武氏家主）',hp:360,atk:27,key:'wuboss'}
-            : {id:'npc',nm:'赫連拔（狼牙軍校尉）',hp:360,atk:27,key:'langya'};
+            : {id:'npc',nm:'赫連拔（狼牙軍校尉）',hp:360,atk:25,key:'langya'};
   S.flags.boss=boss.key; boss.mood='angry'; boss.kit=boss.key;
   // 首領的隊友：同伴或技藝可以事先拔除
   const BADDS={
     shuangren:{nm:'凌雪暗樁',verb:'從暗處射出袖箭',dmg:5,n:2-(wenHelp?2:0)-(S.flags.jiangGuard?1:0)},
     wuboss:{nm:'武府死士',guard:1,n:2-(weiHelp?1:0)-(shenHelp?1:0)},
-    langya:{nm:'狼牙弓手',verb:'放出一輪箭雨',dmg:4,n:3-(S.flags.jiangGuard?2:jiangHelp?1:0)-(artMec?1:0)},
+    langya:{nm:'狼牙弓手',verb:'放出一輪箭雨',dmg:3,n:Math.max(1,3-(S.flags.jiangGuard?2:jiangHelp?1:0)-(artMec?1:0)-(weiHelp?1:0)-(shenHelp?1:0))},
   }[boss.key]; BADDS.n=Math.max(0,BADDS.n); boss.adds=BADDS;
   await battleBanner('萬花谷之戰','天寶十四載・臘月');
   await say([['n','天寶十四載，臘月。洛陽陷落的消息傳來的那一夜，萬花谷口亮起了火把。'],
@@ -5133,6 +5159,7 @@ async function wanhuaBattle(){
   if(shenHelp) allies.push(S.flags.youWent?'大師兄留在谷中，帶著低年弟子守摘星樓':'大師兄留了下來，筆在手，書在懷');
   if(baiHelp) allies.push('白芷在杏林待命，每一波之間替你療傷');
   if(S.flags.youWent) allies.push('你從平原帶回的情報，讓敵人的攻勢慢了半拍');
+  if(farToken) allies.push({shen:'大師兄從平原寄來一幅字，你折好收在懷裡（首領攻擊 -10%）',wen:'溫棠託人捎來一張小畫，背面寫滿了對手的出手習慣（首領攻擊 -10%）',bai:'白芷從長白山寄來一包護心丹，紙包上畫了個笑臉（首領攻擊 -10%）'}[farToken]);
   if(artMec) allies.push('你在隧道口佈下的機關，會先替你擋一陣（工）');
   if(artFlo) allies.push('晴晝海的花叢裡，你藏了令人昏沉的迷香（花）');
   if(artGo) allies.push('你早把敵人可能的路線推演過一遍，看得穿對手的棋路（棋）');
@@ -5177,6 +5204,7 @@ async function wanhuaBattle(){
     if(i===2 && artGo) await line('n','他的第一刀還沒出手，你已經知道第三刀會落在哪裡。');
     if(i===2 && S.flags.floYuqing) await line('n','你拔開宇晴給的那瓶花露，聞了一下。心跳慢了下來。');
     if(i===2 && shenHelp) await line('shen','{jr}，我在你身後。');
+    if(i===2 && farToken) await line('n',{shen:'你摸了摸懷裡那幅字。墨跡是平原的墨，一筆一畫都很穩。',wen:'你想起那張小畫背面的字跡。她說過，這一次不會再畫錯。',bai:'你吞下一顆護心丹。很苦，可是心口一下就暖了。'}[farToken]);
     if(i===2 && boss.key==='shuangren' && S.met.includes('wei')) await line('wei','霜刃——我等這一天，等了九年。');
     if(i===2){ const vm=await villainTalk(boss.key); if(vm) w.mul*=vm; }
     if(i===2) await bossBrief(boss, {wenHelp,weiHelp,shenHelp,jiangHelp,artMec});
@@ -5184,11 +5212,11 @@ async function wanhuaBattle(){
     // 準備越充分敵人越弱，但血量有下限（首領保留 45%、前兩戰 40%），讓第二階段等機制一定打得到；超過下限的削減改成降低攻擊力（最多 -25%）
     const rawMul=w.mul*(i===goPick?0.85:1)*(1-def*0.06), floor=i===2?0.45:0.40;
     const hpMul=Math.max(floor,rawMul), extra=rawMul<floor?Math.min(0.25,(floor-rawMul)*0.6):0;
-    const foe={...w.foe, hp:Math.round(w.foe.hp*hpMul), atk:Math.round(w.foe.atk*atkMul*(1-extra)), noYield:true};
+    const foe={...w.foe, hp:Math.round(w.foe.hp*hpMul), atk:Math.round(w.foe.atk*atkMul*(1-extra)*(i===2&&farToken?0.9:1)), noYield:true};
     const r=await combat(foe, carry);
     if(i===2) finalHow = r==='win' ? (carry.winHow||'ko') : 'saved';
     if(r!=='win'){
-      const r2=await destiny({title:'死守',desc:scars?'傷口又裂開了。再倒下一次，就站不起來了。':'倒下的話，身後就是萬花。',dc:95+scars*12,key:true,mods:[stMod('gen',2),stMod('xin',2),['身邊的同伴',allies.length*12]].concat(keepsakeMod())});
+      const r2=await destiny({title:'死守',desc:scars?'傷口又裂開了。再倒下一次，就站不起來了。':'倒下的話，身後就是萬花。',dc:95+scars*12,key:true,mods:[stMod('gen',2),stMod('xin',2),['身邊的同伴',(allies.length-(farToken?0.5:0))*12]].concat(keepsakeMod())});
       if(!r2.ok) await endRun('death','war', battleNotes());
       scars++;
       await say([['n','你咬著牙站了起來。身後的人替你擋住了最後一刀。'],['me','……事情還沒完。']]);
@@ -5328,6 +5356,8 @@ async function bossBrief(boss, h){
     if(S.flags.jiangGuard) L.push(['jiang','弓手那邊，我替你清了兩個。']);
     else if(h.jiangHelp) L.push(['n','一枚黑色棋子破空而去，城樓上的一名弓手應聲而倒。']);
     if(h.artMec) L.push(['n','你佈在摘星樓下的機關彈起，又掀翻了一名弓手。']);
+    if(h.weiHelp) L.push(['wei','城樓左邊那個，我去。']);
+    if(h.shenHelp) L.push(['shen','右邊的弓手交給我。{jr}，你只管往前。']);
     if(a.n) L.push(['n',`石階上方，還剩 ${a.n} 名狼牙弓手拉滿了弓。`]);
   }
   await say(L);
@@ -5429,7 +5459,8 @@ const ARC3 = {
         opt('「師兄怕的不是守不住，是又一次來不及。」','xin8|aff:jiang:75'),
         opt('「那谷口我去。師兄教了我一整年，也該驗收了。」','dx15|qg15'),
         opt('在阿蘅的那一側坐下，拈起白子：「這盤棋，我替她下完。」','go15'),
-        opt('「不想守就別守。師兄不想做的事，沒人能逼你。」','nature-20')]);
+        opt('「不想守就別守。師兄不想做的事，沒人能逼你。」','nature-20'),
+        opt('「……我陪師兄把這盤棋看完。」')]);
       if(c===0){
         await say([['jiang','（他的手停在棋罐上）'],['jiang','……你這小鬼，倒是會挑地方戳。專挑我不想碰的說。'],
           ['me','因為師兄一痛，就會說真話。'],
@@ -5451,6 +5482,13 @@ const ARC3 = {
           ['me','現在看出來了。'],
           ['jiang','嗯。捨三子，換一條活路。……谷口交給我吧，我守。']]);
         S.flags.jiangGuard=1; gain({aff:{jiang:10},go:2,wu:1});
+      } else if(c===4){
+        await say([['me','……我陪師兄把這盤棋看完。'],['n','你在石凳上坐下，什麼也沒再問。湖面的風吹過棋盤，吹動了棋子上的薄灰。'],
+          ['n','江閒看著那盤棋，看了很久，一子也沒落。'],
+          ['jiang','……你這小鬼，連勸都不勸一句。'],['me','師兄想說的時候，自然會說。'],
+          ['jiang','谷口的事，讓棋聖另外找人吧。我還沒想好。'],
+          ['jiang','不過嘛……你要是站在那兒，我多半也會跟過去。']]);
+        S.flags.jiangQuiet=1; gain({aff:{jiang:4},xin:1});
       } else {
         await say([['jiang','（他愣了一下，像是沒想到你會這麼說）'],['jiang','……整個谷裡，就你一個會這麼說。'],
           ['jiang','大家都等著我「振作」，只有你肯讓我繼續爛著。'],
@@ -5780,6 +5818,32 @@ const VISIT_EV=[
     }
     await line('n','溫棠重新鋪開一張紙。這一次，她先畫了眼睛。');
     log('在丹青畫室，聽林白軒和溫棠說了一席話。');
+  }},
+  {id:'weiSpar',who:'wei',when:()=>S.year===3&&S.month>=7&&S.month<=10&&S.aff.wei>40,
+   run:async()=>{
+    setBg('lianwu');
+    await say([['act','stand','wei','R'],['n','入秋的練武場，落葉被刀風捲起來又落下。韋遠一個人在練，刀一下比一下快。'],['act','enter','me','L'],
+      ['wei','……來得正好。陪我過幾招。'],['me','你今天怎麼這麼有興致？'],['wei','年底要打仗。'],['wei','到時候我顧不上你。你得自己站得住。']]);
+    const c=await say([],[opt('「那就別手下留情。」'),opt('「你先教我，怎麼躲你的刀。」'),opt('「顧不上我？那我顧你。」')]);
+    if(c===0) await say([['me','那就別手下留情。'],['wei','……這可是你說的。'],['n','他的刀背一次次拍在你肩上、腰上。你摔了七回，第八回，終於架住了。'],['wei','嗯。還行。']]);
+    else if(c===1) await say([['me','你先教我怎麼躲你的刀。'],['wei','看肩，不要看刀。刀會騙人，肩膀不會。'],['n','你們一來一回，直到天色暗了。你躲開了他最後一刀。'],['wei','……學得挺快。']]);
+    else await say([['me','顧不上我？那我顧你。'],['wei','（他愣了一下，耳根有點紅）……說什麼傻話。'],['wei','好啊。那你得先追得上我。'],['n','那天你們繞著練武場跑了十幾圈。誰也沒先停下來。']]);
+    await say([['n','收刀的時候，韋遠把水囊丟給你。'],['wei','……明天還來嗎？'],['me','來。'],['wei','嗯。']]);
+    gain({ng:1,qg:1,dx:1,aff:{wei:3}}); S.flags.weiSpar=1;
+    log('秋天，在練武場陪韋遠練了好幾天的刀。');
+  }},
+  {id:'baiSpar',who:'bai',when:()=>S.year===3&&S.month>=7&&S.month<=10&&S.aff.bai>60,
+   run:async()=>{
+    setBg('lianwu');
+    await say([['act','stand','bai','R'],['n','入秋的午後，你在練武場撞見白芷。她握著一枝判官筆，比劃得歪歪扭扭的。'],['act','enter','me','L'],
+      ['bai','啊！{sr}……你、你什麼時候來的？'],['me','妳在練點穴？'],['bai','嗯……年底要打仗了嘛。'],['bai','我不想每次都躲在杏林等人家抬傷員回來。至少……要能保護自己。']]);
+    const c=await say([],[opt('「來，我教妳。先從認穴開始。」'),opt('「那妳教我認藥，我教妳打架。」'),opt('「有我在，妳不用學這個。」')]);
+    if(c===0) await say([['me','來，我教妳。點穴第一步，是認準穴位。'],['bai','認穴我最會了！……咦，原來點下去要這麼用力？'],['n','她學得很認真。你在她手背上點了一下曲池，她「哇」地叫出聲。']]);
+    else if(c===1) await say([['me','妳教我認藥，我教妳打架。'],['bai','成交！不過{sr}要是認錯，就要喝我配的苦茶喔。'],['n','那天你喝了三杯苦茶。她也摔了好幾跤，摔完就笑。']]);
+    else await say([['me','有我在，妳不用學這個。'],['bai','（她鼓起臉）就是因為有{sr}在，我才要學啊。'],['bai','不然你受傷的時候，誰去救你？'],['n','你沒話說了，只好拿起筆，陪她一招一招練。']]);
+    await say([['n','天黑之前，她已經能在三步之內點中你的肩井。'],['bai','嘿嘿……{sr}，明天也要來喔。']]);
+    gain({ng:1,qg:1,dx:1,aff:{bai:3}}); S.flags.baiSpar=1;
+    log('秋天，在練武場陪白芷練了好幾天的點穴。');
   }},
   {id:'baiSun',who:'bai',when:()=>S.year===2&&S.month>=9&&S.month<=12&&S.flags.baiReveal&&S.aff.bai>=40,
    run:async()=>{
