@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.9 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.2.0 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.9 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.2.0 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -733,6 +733,9 @@ body.cgmode .endcg{display:none}
 .combat.c2 .cst .st-ink.full{color:#ffd77a;box-shadow:0 0 8px rgba(255,200,90,.6)}
 .combat.c2 .cst .st-regen{background:rgba(70,160,100,.3);color:#a8f0bf}
 .combat.c2 .cst .st-dodge{background:rgba(107,143,201,.3);color:#cfe4ff}
+[data-tab].newdot{position:relative}[data-tab].newdot::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:#e6c46a;box-shadow:0 0 6px #e6c46a}
+.booktabs button small{margin-left:4px;opacity:.7;font-size:.75em}h3.achg{margin:16px 0 6px;color:var(--gold);font-size:calc(16px * var(--fs));letter-spacing:.2em}.bk.achon{border-color:rgba(230,196,106,.7);background:rgba(230,196,106,.08)}
+.clcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;text-align:left}.clcmp>div{border:1px solid rgba(201,164,92,.3);border-radius:6px;padding:8px}.clcmp>div.warn{border-color:#e6c46a;background:rgba(230,196,106,.1)}.clcmp b{display:block;font-size:.9em;color:var(--gold)}.clcmp span{display:block}.clcmp small{opacity:.7}
 .combat.c2 .cst .st-buff{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 2px;cursor:help;border:1px solid}
 .combat.c2 .cst .st-buff b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;font-size:11px;font-weight:700}
 .combat.c2 .cst .st-buff em{font-style:normal;font-weight:700;margin-left:2px}
@@ -830,7 +833,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.1.9 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.2.0 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -956,6 +959,16 @@ function applyPack(p) {
   if (p.fs != null) localStorage.setItem(FS_KEY, JSON.stringify(p.fs));
   return ks.length;
 }
+const BACKUP_KEY = 'wanhua_rumen_backup';
+/* 存檔進度摘要：用自動存檔（沒有就用最新的手動欄位）顯示「第幾年幾月」 */
+function packProg(p) {
+  if (!p || !p.slots) return '（沒有存檔）';
+  const ss = Object.values(p.slots).filter(o => o && o.year);
+  if (!ss.length) return '（沒有存檔）';
+  const o = p.slots.auto && p.slots.auto.year ? p.slots.auto : ss.sort((a, b) => (b._at || 0) - (a._at || 0))[0];
+  const MO = ['', '正月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '臘月'];
+  return `${o.name || ''} 第${o.year}年${MO[o.month] || o.month + '月'}`;
+}
 function errMsg(e) {
   const m = {
     'auth/invalid-credential': '帳號或密碼不正確',
@@ -984,13 +997,27 @@ const CloudSave = {
     clearTimeout(this._timer);
     this._timer = setTimeout(() => this.uploadNow(true), 5000);
   },
-  async uploadNow(silent) {
+  conflict: null,
+  seenAt() { try { return Number(localStorage.getItem('wanhua_cloud_seen_' + this.user.uid) || 0); } catch (e) { return 0; } },
+  setSeen(t) { try { localStorage.setItem('wanhua_cloud_seen_' + this.user.uid, String(t || 0)); } catch (e) {} },
+  async uploadNow(silent, force) {
     if (!this.ready || !this.user) { if (!silent && window.toast) toast('請先登入雲端帳號'); return false; }
     try {
+      // 上傳前先比對：雲端如果在這台裝置上次同步之後被別的裝置更新過，就不自動覆蓋
+      if (!force) {
+        const info = await this.getCloudInfo();
+        if (info && info.at && info.at > this.seenAt() + 1000) {
+          this.conflict = info;
+          if (window.toast) toast(silent ? '雲端有另一台裝置較新的存檔，已暫停自動上傳。請到「雲端存檔」選擇要保留哪一邊。' : '雲端的存檔比較新，請先確認要保留哪一邊');
+          if (window.refreshCloudUI) refreshCloudUI();
+          if (!silent && window.showCloudDialog) showCloudDialog();
+          return false;
+        }
+      }
       const pack = buildPack();
       if (!Object.keys(pack.slots).length && !pack.meta) { if (!silent && window.toast) toast('沒有可上傳的存檔'); return false; }
       await setDoc(doc(db, 'saves', this.user.uid), Object.assign({}, pack, { updatedAt: serverTimestamp() }));
-      this.lastSync = Date.now();
+      this.lastSync = Date.now(); this.setSeen(pack.at); this.conflict = null;
       if (!silent && window.toast) toast('已上傳雲端存檔');
       if (window.refreshCloudUI) refreshCloudUI();
       return true;
@@ -1002,8 +1029,9 @@ const CloudSave = {
       const snap = await getDoc(doc(db, 'saves', this.user.uid));
       if (!snap.exists()) { if (window.toast) toast('雲端還沒有存檔'); return false; }
       const p = snap.data();
+      try { localStorage.setItem(BACKUP_KEY, JSON.stringify(Object.assign(buildPack(), { backupAt: Date.now() }))); } catch (e) {}   // 下載前先備份本機，下載錯了可以還原
       const n = applyPack(p);
-      this.lastSync = Date.now();
+      this.lastSync = Date.now(); this.setSeen(p.at || Date.now()); this.conflict = null;
       if (window.refreshTitle) refreshTitle();
       if (window.refreshSheet) refreshSheet();
       if (window.toast) toast('已下載雲端存檔（' + n + ' 個欄位）');
@@ -1011,13 +1039,20 @@ const CloudSave = {
       return true;
     } catch (e) { console.warn('[雲端存檔] 下載失敗', e); if (window.toast) toast('下載失敗：' + errMsg(e)); return false; }
   },
+  backupInfo() { try { const b = JSON.parse(localStorage.getItem(BACKUP_KEY) || 'null'); return b ? { at: b.backupAt || b.at, prog: packProg(b) } : null; } catch (e) { return null; } },
+  restoreBackup() {
+    try { const b = JSON.parse(localStorage.getItem(BACKUP_KEY) || 'null'); if (!b) return false; applyPack(b); this.setSeen(0);   // 還原後下次上傳會先問，不會默默蓋掉雲端
+      if (window.refreshTitle) refreshTitle(); if (window.toast) toast('已還原下載前的本機存檔'); return true; }
+    catch (e) { if (window.toast) toast('還原失敗'); return false; }
+  },
+  localProg() { return packProg(buildPack()); },
   async getCloudInfo() {
     if (!this.ready || !this.user) return null;
     try {
       const snap = await getDoc(doc(db, 'saves', this.user.uid));
       if (!snap.exists()) return null;
       const d = snap.data();
-      return { at: d.at || (d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : 0), slots: d.slots ? Object.keys(d.slots).length : 0 };
+      return { at: d.at || (d.updatedAt && d.updatedAt.toMillis ? d.updatedAt.toMillis() : 0), slots: d.slots ? Object.keys(d.slots).length : 0, prog: packProg(d) };
     } catch (e) { return null; }
   },
   async signUp(email, pw) {
@@ -1263,6 +1298,7 @@ function wheelSVG(need){
 function destiny(o){ mcReveal(); return showTip('dice').then(()=>destiny0(o)); }
 function destiny0({title, desc='', dc=60, mods=[], key=false}){
   return new Promise(resolve=>{
+    let rr=false;
     mods=mods.concat(moodMods()).concat(specMods(title)).filter(m=>m[1]!==0).map(m=>[m[0],Math.round(m[1])]);
     const bonus=mods.reduce((a,m)=>a+m[1],0);
     const need=clamp(dc-bonus,6,95);
@@ -1302,10 +1338,11 @@ function destiny0({title, desc='', dc=60, mods=[], key=false}){
       res={ok,crit,fumble,roll:r,total:r+bonus};
       if(crit && S.fate<FATE_MAX){ S.fate++; toast('大成功！逆命點+1'); $('#dFate').textContent=S.fate; }
       btn.textContent='接 受'; btn.disabled=false;
+      if(ok && rr) achGet('reroll');
       btn.onclick=()=>{ $('#dice').classList.add('hidden'); renderHeader(); resolve(res); };
       if(!ok && S.fate>=cost){ re.textContent=`逆天改命（逆命點 −${cost}）`; re.classList.remove('hidden'); }
     };
-    re.onclick=()=>{ S.fate-=cost; $('#dFate').textContent=S.fate; log(`消耗逆命點 ${cost}，重擲「${title}」。`); roll(); };
+    re.onclick=()=>{ rr=true; S.fate-=cost; $('#dFate').textContent=S.fate; log(`消耗逆命點 ${cost}，重擲「${title}」。`); roll(); };
     btn.onclick=roll;
   });
 }
@@ -1841,6 +1878,7 @@ async function endRun(kind, id, extra=''){
   m.runs++;
   const firstBig = kind==='ending' && S.flags.battle==='大勝' && !m.bigWin; if(firstBig) m.bigWin=1;
   saveMeta(m);
+  try{ achCheck(kind==='ending' && ENDINGS[id] && ENDINGS[id].final ? id : null); }catch(e){}
   const unlocked=ALL_TRAITS.filter(t=>lockedBefore.includes(t.id) && t.lock(m));
   S.over=true; S.ended={kind,id};
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
@@ -1929,6 +1967,7 @@ async function monthStart(){
   renderHeader(); S._ms=monthSnap(); resetPair();
   const book = S.year===1?MAIN:S.year===2?MAIN2:MAIN3;
   preloadMonth(book[S.month]);
+  fateWatch(); achCheck();
   if(EV_BG[`${S.year}-${S.month}`]) setBg(EV_BG[`${S.year}-${S.month}`]);
   const ev=book[S.month];
   if(ev) await ev();
@@ -2833,6 +2872,7 @@ function axisBar(v,left,right){
   return `<div class="axis"><span>${left}</span><div class="axt"><i style="left:${pct}%"></i></div><span>${right}</span></div>`;
 }
 function renderHeader(){
+  try{ markFateTab(); }catch(e){}
   if(!S) return;
   $('#hDate').innerHTML=`${YEARS[S.year]} · ${MONTHS[S.month]}${S.half===0?'上':'下'}`;
   $('#hChap').textContent=CHAPTERS[S.year]+(isAway()?'・'+LOC_NM[curLoc()]:'');
@@ -3379,6 +3419,7 @@ function refreshCloudUI(){
   const C=window.CloudSave;
   if(!C || !C.ready){ el.textContent='雲端存檔：未設定（填入 Firebase 設定後啟用）'; return; }
   if(!C.user){ el.textContent='雲端存檔：未登入'; return; }
+  if(C.conflict){ el.textContent='雲端存檔：雲端有較新的進度，自動上傳已暫停——請點「雲端存檔」確認'; el.style.color='#e6c46a'; return; } el.style.color='';
   el.textContent='雲端存檔：已登入 '+(C.user.email||'')+(C.lastSync?'・上次同步 '+new Date(C.lastSync).toLocaleString('zh-TW',{hour12:false}):'');
 }
 async function showCloudDialog(){
@@ -3409,17 +3450,24 @@ async function showCloudDialog(){
     return;
   }
   const info=await C.getCloudInfo();
-  const cloudAt=info&&info.at?new Date(info.at).toLocaleString('zh-TW',{hour12:false}):'雲端還沒有存檔';
+  const fmtT=t=>t?new Date(t).toLocaleString('zh-TW',{hour12:false}):'';
+  const cloudAt=info&&info.at?fmtT(info.at):'雲端還沒有存檔';
+  const newer = info && info.at && info.at > C.seenAt()+1000;   // 雲端比這台裝置上次同步的還新
+  const bk=C.backupInfo();
   card.innerHTML=`<h2>雲端存檔</h2><div class="t2">已登入：${C.user.email||''}</div>
-    <p class="hint" style="text-align:left">雲端存檔：${cloudAt}${info?'（'+info.slots+' 個欄位）':''}<br>本機存檔會在每次行動後自動上傳（登入時）。下載會覆蓋本機的對應欄位。</p>
+    <div class="clcmp"><div><b>這台裝置</b><span>${C.localProg()}</span></div><div class="${newer?'warn':''}"><b>雲端${newer?'（比較新）':''}</b><span>${info?info.prog:'（沒有存檔）'}</span><small>${cloudAt}</small></div></div>
+    ${newer?`<p class="hint" style="text-align:left;color:#e6c46a">雲端在這台裝置上次同步之後，被另一台裝置更新過。為了不蓋掉那邊的進度，自動上傳已暫停。請選擇要保留哪一邊：「下載雲端存檔」用雲端的進度；「用這台覆蓋雲端」保留這台的進度。</p>`
+      :`<p class="hint" style="text-align:left">登入時，每次行動後會自動上傳。下載雲端存檔前，會先把這台裝置的存檔備份起來。</p>`}
     <div class="stack" style="margin-top:14px">
-    <button class="btn gold" id="clUp">立即上傳</button>
+    <button class="btn gold" id="clUp">${newer?'用這台覆蓋雲端':'立即上傳'}</button>
     <button class="btn" id="clDown">下載雲端存檔</button>
+    ${bk?`<button class="btn" id="clRestore">還原下載前的存檔<small style="display:block;opacity:.7;font-size:.75em">${bk.prog}・${fmtT(bk.at)}</small></button>`:''}
     <button class="btn" id="clOut">登出</button>
     <button class="btn" onclick="$('#over').classList.add('hidden')">返回</button></div>`;
   over.classList.remove('hidden');
-  $('#clUp').onclick=async()=>{ await C.uploadNow(false); showCloudDialog(); };
-  $('#clDown').onclick=async()=>{ if(!confirm('下載會覆蓋本機的雲端對應欄位，確定嗎？')) return; await C.downloadNow(); showCloudDialog(); };
+  $('#clUp').onclick=async()=>{ if(newer && !confirm(`雲端的進度是「${info.prog}」，這台裝置是「${C.localProg()}」。\n確定要用這台裝置的存檔覆蓋雲端嗎？`)) return; await C.uploadNow(false, !!newer); showCloudDialog(); };
+  $('#clDown').onclick=async()=>{ if(!confirm(`下載會用雲端的進度「${info?info.prog:''}」覆蓋這台裝置的存檔。\n這台裝置目前的存檔會先備份，之後可以用「還原下載前的存檔」找回。確定嗎？`)) return; await C.downloadNow(); showCloudDialog(); };
+  if($('#clRestore')) $('#clRestore').onclick=()=>{ if(!confirm('要把存檔還原成下載雲端存檔之前的樣子嗎？')) return; C.restoreBackup(); showCloudDialog(); };
   $('#clOut').onclick=async()=>{ await C.signOut(); refreshTitle(); showCloudDialog(); };
 }
 /* 標題畫面的讀檔視窗 */
@@ -3517,18 +3565,89 @@ function newGameFlow(){
     newGameFlow();
   });
 }
+/* ---------- 成就：跨周目保存在花名冊（meta.ach），和結局、死法放在一起 ---------- */
+const ACH=[
+  // 決戰
+  {id:'win_big',g:'決戰',nm:'萬花守谷人',d:'萬花谷之戰・大勝：三戰都沒倒下，並親手擊倒首領。',h:'三場仗一次都別倒下'},
+  {id:'win_close',g:'決戰',nm:'劫後餘生',d:'萬花谷之戰・險勝。',h:'守住萬花谷'},
+  {id:'win_grim',g:'決戰',nm:'浴火者',d:'萬花谷之戰・慘勝：倒下兩次，仍然守住了萬花。',h:'倒下了，又站起來'},
+  {id:'fate_kill',g:'決戰',nm:'落子無悔',d:'大勝之後，親手了結首領。',h:'大勝之後，由你決定'},
+  {id:'fate_capture',g:'決戰',nm:'交由谷主發落',d:'大勝之後，擒下首領。',h:'大勝之後，由你決定'},
+  {id:'fate_spare',g:'決戰',nm:'萬花不殺放下刀的人',d:'大勝之後，放首領離去。',h:'大勝之後，由你決定'},
+  {id:'fate_wei',g:'決戰',nm:'九年',d:'把霜刃交給韋遠。',h:'有個人等這一刀，等了很久'},
+  {id:'armor',g:'決戰',nm:'金絲寸斷',d:'在金絲軟甲碎裂之前，就擊倒了決戰首領。',h:'別等軟甲碎了'},
+  // 修行
+  {id:'seven',g:'修行',nm:'七試全過',d:'入谷七試，七關全過。',h:'入谷那天，一關都別失手'},
+  {id:'guzhu',g:'修行',nm:'谷主親傳',d:'七聖搶人時擲出天命，拜入谷主門下。',h:'七聖相爭，天命所歸'},
+  {id:'reroll',g:'修行',nm:'逆天改命',d:'用逆命點重擲，扭轉了一次失敗。',h:'失敗之後，還有一次機會'},
+  {id:'allA',g:'修行',nm:'甲上連冠',d:'一年四次季考全部甲上。',h:'整整一年，每次考核都拿最好的成績'},
+  {id:'grand',g:'修行',nm:'一藝宗師',d:'任一技藝修到 25。',h:'專精一門到極致'},
+  {id:'allart',g:'修行',nm:'七藝皆通',d:'七藝全部修到 10 以上。',h:'七門都要入門'},
+  {id:'teacher',g:'修行',nm:'傾囊相授',d:'任一位師長的好感達到 80。',h:'讓一位師長傾囊相授'},
+  // 同門
+  {id:'lore_all',g:'同門',nm:'知心',d:'看完一位同門全部的小故事。',h:'把一個人的故事聽完'},
+  {id:'five',g:'同門',nm:'五人同心',d:'五位同門的好感都達到 80。',h:'和每一個人都成為知己'},
+  {id:'rain',g:'同門',nm:'雨夜藏經閣',d:'和同門一起被暴雨困在藏經閣。',h:'夏天的雷雨夜'},
+  {id:'cat',g:'同門',nm:'牠今天吃過魚乾沒有',d:'慘勝之後，韋遠醒來第一句話問的是黑子。',h:'有人醒來時，先問起一隻貓'},
+  // 祕聞
+  {id:'mole',g:'祕聞',nm:'答案不在谷裡',d:'在萬花谷之戰中，查出東瀛人的地圖從何而來。',h:'谷裡真的有內應嗎？'},
+  {id:'snowlotus',g:'祕聞',nm:'雪中蓮',d:'和白芷約好，藥宗回來了就去摘那株蓮——並且等到了那一天。',h:'晴晝海瀑布後頭的約定'},
+  {id:'yangchun',g:'祕聞',nm:'陽春',d:'凌雪雙影之後，彈完那首〈陽春〉。',h:'有人以前待的地方，不許人彈琴'},
+  {id:'clear',g:'祕聞',nm:'終章',d:'走到任一終章結局。',h:'走完三年'},
+  {id:'allend',g:'祕聞',nm:'花名冊',d:'收齊花名冊上的所有結局。',h:'每一條路都走過一次'},
+];
+function achGet(id){
+  try{ const m=loadMeta(); m.ach=m.ach||{}; if(m.ach[id]) return; const a=ACH.find(x=>x.id===id); if(!a) return;
+    m.ach[id]=Date.now(); saveMeta(m); toast(`風雨錄・${a.g}：「${a.nm}」`); sfx&&sfx('win'); }catch(e){}
+}
+/* 依目前狀態檢查能不能解鎖（每月初、結局時、戰鬥後呼叫） */
+function achCheck(final){
+  if(!S) return; const f=S.flags||{};
+  if(S.trials && Object.keys(S.trials).length>=7) achGet('seven');
+  if(S.school==='guzhu') achGet('guzhu');
+  for(const y of [1,2,3]){ const g=[3,6,9,12].map(mo=>S.exams&&S.exams[`${y}-${mo}`]); if(g.every(x=>x==='甲上')) achGet('allA'); }
+  if(ARTS.some(k=>S.st[k]>=25)) achGet('grand');
+  if(ARTS.every(k=>S.st[k]>=10)) achGet('allart');
+  try{ if(typeof TEACHERS!=='undefined' && Object.keys(TEACHERS).some(id=>tAffOf(id)>=80)) achGet('teacher'); }catch(e){}
+  try{ if(MATES.some(id=>S.met.includes(id) && (MATE_LORE[id]||[]).every(e=>loreOpen(id,e)))) achGet('lore_all'); }catch(e){}
+  if(MATES.every(id=>S.met.includes(id) && S.aff[id]>=80)) achGet('five');
+  if(f.rainNight) achGet('rain');
+  if(f.moleSolved) achGet('mole');
+  if(f.battle){ achGet({大勝:'win_big',險勝:'win_close',慘勝:'win_grim'}[f.battle]); if(f.hurt==='wei') achGet('cat'); }
+  if(f.bossFate) achGet({kill:'fate_kill',capture:'fate_capture',spare:'fate_spare',wei:'fate_wei'}[f.bossFate]);
+  if(f.armorBreak) achGet('armor');
+  if(final){ achGet('clear');
+    if(final==='yaozong' && f.floBai) achGet('snowlotus');
+    if(final==='lingxue' && f.qinWen) achGet('yangchun');
+    const m=loadMeta(); if(Object.keys(ENDINGS).every(k=>m.endings[k])) achGet('allend'); }
+}
+function achPanel(){
+  const m=loadMeta(), got=m.ach||{}, G=[...new Set(ACH.map(a=>a.g))];
+  return G.map(g=>`<h3 class="achg">${g}</h3><div class="book ach">${ACH.filter(a=>a.g===g).map(a=>got[a.id]?`<div class="bk on achon"><b>${a.nm}</b><small>${a.d}</small></div>`:`<div class="bk"><b>？？？</b><small>提示：${a.h}</small></div>`).join('')}</div>`).join('');
+}
+let BOOK_TAB='花名冊';
 function showBook(){
   const m=loadMeta();
   const E=Object.entries(ENDINGS), D=Object.entries(DEATHS);
-  $('#overCard').innerHTML=`<h2>花 名 冊</h2><div class="t2">結局圖鑑 ${Object.keys(m.endings).length} / ${E.length}</div>
+  const nAch=Object.keys(m.ach||{}).length;
+  const tabs=[['花名冊',`${Object.keys(m.endings).length}/${E.length}`],['相許',`${Object.keys(m.love||{}).length}/5`],['風雨錄',`${Object.keys(m.deaths).length+nAch}/${D.length+ACH.length}`]];
+  const bar=`<div class="ptabs booktabs">${tabs.map(([t,c])=>`<button data-booktab="${t}" class="${t===BOOK_TAB?'on':''}">${t}<small>${c}</small></button>`).join('')}</div>`;
+  const SEC={};
+  SEC['花名冊']=`<h2>花 名 冊</h2><div class="t2">結局圖鑑 ${Object.keys(m.endings).length} / ${E.length}</div>
     <div class="book">${E.map(([k,e])=>m.endings[k]?`<div class="bk on${CG_SET.has(k)?' hascg':''}" ${CG_SET.has(k)?`onclick="viewCG('${k}')"`:''}>${CG_SET.has(k)?`<img class="bkcg" src="img/cg_${k}.webp" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>${e.final?'終章・':''}${e.tip||''}${m.runs?`<br><em>路線：</em>${e.hint}`:'<br><em>完成一輪後顯示詳細路線</em>'}</small></div>`).join('')}</div>
-    <h2 style="margin-top:22px">相 許</h2><div class="t2">互許終生 ${Object.keys(m.love||{}).length} / 5</div>
+`;
+  SEC['相許']=`<h2>相 許</h2><div class="t2">互許終生 ${Object.keys(m.love||{}).length} / 5</div>
     <div class="book">${['shen','wen','wei','bai','jiang'].map(k=>(m.love||{})[k]?`<div class="bk on hascg" onclick="viewCG('love_${k}')"><img class="bkcg" src="img/cg_love_${k}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${CH[k].nm}</b><small>${CH[k].t||''}</small></div>`:`<div class="bk"><b>？？？</b><small>與${CH[k].nm}互許終生</small></div>`).join('')}</div>
-    <h2 style="margin-top:22px">風 雨 錄</h2><div class="t2">死法收集 ${Object.keys(m.deaths).length} / ${D.length}</div>
+`;
+  SEC['風雨錄']=`<h2>風 雨 錄</h2><div class="t2">死法 ${Object.keys(m.deaths).length} / ${D.length}・事蹟 ${nAch} / ${ACH.length}</div>
+    <h3 class="achg">死法</h3>
     <div class="book">${D.map(([k,e])=>m.deaths[k]?`<div class="bk on dead"><b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>提示：${e.hint}</small></div>`).join('')}</div>
+${achPanel()}`;
+  $('#overCard').innerHTML=bar+SEC[BOOK_TAB]+`
     <p class="hint" style="text-align:center">已完成 ${m.runs} 輪・抵達終章 ${m.clear||0} 次・周目繼承點數 +${legacyPts(m)}</p>
     <div class="stack" style="margin-top:12px"><button class="btn gold" onclick="$('#over').classList.add('hidden')">關閉</button></div>`;
   $('#over').classList.remove('hidden');
+  document.querySelectorAll('[data-booktab]').forEach(b=>b.onclick=()=>{ BOOK_TAB=b.dataset.booktab; showBook(); $('#overCard').scrollTop=0; });
 }
 $('#btnNew').onclick=()=>{ if(load() && !confirmReset()) return; cPage=0; cCat='exp'; cTierSel={exp:1,wealth:1,skill:1}; newGameFlow(); };
 $('#btnBackTitle').onclick=()=>toTitle();
@@ -3544,7 +3663,7 @@ $('#btnStart').onclick=()=>{
 $('#btnContinue').onclick=()=>{
   const s=load(); if(!s) return; abortRun(); S=s; curTab='act'; subMenu=null; showScreen('game'); render();
 };
-$('#btnBook').onclick=()=>showBook();
+$('#btnBook').onclick=()=>{ BOOK_TAB='花名冊'; showBook(); };
 $('#btnLoad').onclick=()=>showLoadDialog();
 $('#btnSet').onclick=()=>showFsDialog();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{ if(!S) return; openSheet(b.dataset.tab); });
@@ -3974,7 +4093,7 @@ function combat0(foe, carry){
       if(dM<-3) fxFloat('me','+'+Math.round(-dM),'healn');
       fxq.forEach(([w,t,c])=>fxFloat(w,t,c)); fxq=[];
     };
-    const end=(r)=>{ document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
+    const end=(r)=>{ if(r==='win' && BOSSK && armor>0 && f.hp<=0) S.flags.armorBreak=1; document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
     const inkGuard=(d)=>HJ&&ink?Math.round(d*(1-0.05*ink)):d;   // 花間「墨意護體」：每層墨意減傷 5%（開場即有三層墨意）
     const hitMe=(d,notBoss)=>{ if(upset&&!notBoss) d=Math.round(d*1.2); d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
     const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))) || (upset && chance(.1)); sure=false; dodge=0; return ok; };
@@ -5218,7 +5337,20 @@ const FATE = {
   master:()=>{ const mx=Math.max(...ARTS.map(k=>S.st[k])), w=S.st.ng+S.st.dx+S.st.qg;
     return [[`任一技藝 ≥ 25（最高 ${mx}）`, mx>=25],[`內功＋點穴＋輕功 ≥ 25（目前 ${w}）`, w>=25]]; },
 };
+/* 命途提醒：某個結局的條件剛好全部達成時，跳一次提示，並在「紀錄」按鈕上標記 */
+function fateWatch(){
+  if(!S || !S.school) return;
+  const seen=S.flags.fateOk||[], m=loadMeta(); let fresh=[];
+  Object.keys(FATE).forEach(k=>{ if(k==='guard') return; let ok=false; try{ ok=FATE[k]().every(x=>x[1]); }catch(e){}
+    if(ok && !seen.includes(k)){ seen.push(k); fresh.push(m.endings[k]?ENDINGS[k].nm:FINAL_COND[k].t); } });
+  S.flags.fateOk=seen;
+  if(!S.flags.fateIntro && S.year>=2){ S.flags.fateIntro=1; S.flags.fateNew=1; toast('「紀錄」裡的「命途」，可以看到每個終章去向需要的條件。'); }
+  if(fresh.length){ S.flags.fateNew=1; toast(`命途有了新的可能：${fresh.join('、')}（紀錄 → 命途）`); }
+  markFateTab();
+}
+function markFateTab(){ const b=document.querySelector('[data-tab="log"]'); if(b) b.classList.toggle('newdot', !!(S&&S.flags.fateNew)); }
 function fatePanel(){
+  if(S && S.flags.fateNew){ S.flags.fateNew=0; setTimeout(markFateTab,0); }
   const m=loadMeta();
   return `<div class="fate"><p class="hint">終章時，條件全部達成的去向才能選。已見過的結局會顯示名稱。</p>${Object.keys(FATE).map(k=>{
     const L=FATE[k](), ok=L.every(x=>x[1]);
