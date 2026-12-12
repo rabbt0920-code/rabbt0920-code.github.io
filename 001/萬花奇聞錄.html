@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.4.6 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.4.8 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.4.6 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.4.8 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -835,7 +835,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.4.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.4.8 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -1867,6 +1867,7 @@ const TIPS={
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。休息回復體力 35～55，看睡得好不好，心情太差時比較容易失眠。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
   combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；開場就有三層；每層墨意也能減少受到的傷害（墨意護體）；被重擊會震散兩層；療傷效果略弱（九成）。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；點穴附帶「花毒」，最多疊三層，醫術越高毒性越烈，滿三層再點穴會引爆；但療傷越用越弱（每次 -10%，最低三成）。','招式可在「屬性・武學」切換，同一欄學過的招式都能換上。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合（決戰十五回合）到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
+  tired:{t:'體力與休息',b:['體力低於 10 時，月底就會累倒。第一次只是昏睡三天，這是最後的警告。','再倒下一次要擲骰判定，失敗就是「積勞而逝」，這一輪直接結束。','修習、遊歷、差事都會消耗體力；「休息」能回復 35～55 點。','體力低於 30 時，記得排一次休息。心境太低也一樣危險，可以去散心或找同門聊天。']},
   exam:{t:'季考',b:['春夏秋冬各有一次考核，依本門技藝與能力判定，評等從丙到甲上。','評等影響貢獻與師長印象；連續三次不及格會被逐出師門。','平時多研讀本門技藝，考前記得休息養好體力。']},
 };
 function showTip(id){
@@ -1907,7 +1908,6 @@ async function endRun(kind, id, extra=''){
   let title, name, desc, isNew=false, book;
   if(kind==='death'){ book='風雨錄'; title='風 雨 錄'; name=DEATHS[id].nm; desc=DEATHS[id].d+extra; isNew=!m.deaths[id]; m.deaths[id]=1; }
   else if(kind==='ending'){ book='花名冊'; title=ENDINGS[id].final?'終 章':'花 名 冊'; name=ENDINGS[id].nm; desc=fmt(id==='pingyuan'&&S.flags.youWent?'你又去了平原。書聖的城牆很高，城頭的風很冷。你在城頭寫下一個「守」字，守了一整個冬天。萬花那頭，大師兄替你守著書墨閣。':ENDINGS[id].d)+extra; isNew=!m.endings[id]; m.endings[id]=1; if(ENDINGS[id].final) m.clear=(m.clear||0)+1; }
-  else { book='章節'; title='夏 風 ・ 完'; name='第二章〈夏風〉通關'; desc='天寶十三載的冬天過去了。谷外的風，已經吹到了萬花谷口。\n第三章〈秋菊〉製作中。'; isNew=!m.clear; m.clear=(m.clear||0)+1; }
   m.runs++;
   const firstBig = kind==='ending' && S.flags.battle==='大勝' && !m.bigWin; if(firstBig) m.bigWin=1;
   saveMeta(m);
@@ -2092,6 +2092,7 @@ async function monthEnd(){
       S.flags.sickWarn=1;
       await say([['n','你積勞成疾，昏睡了三天三夜。'],['sun','年輕人，性命只有一條。再這麼折騰下去，老夫也未必救得了你。']]);
       gain({hp:35,mood:-10,contrib:-3});
+      await showTip('tired');
     }
   } else if(S.hp<25){
     setBg('dizi');
@@ -5145,7 +5146,7 @@ async function wanhuaBattle(){
   S.flags.boss=boss.key; boss.mood='angry'; boss.kit=boss.key;
   // 首領的隊友：同伴或技藝可以事先拔除
   const BADDS={
-    shuangren:{nm:'凌雪暗樁',verb:'從暗處射出袖箭',dmg:5,n:2-(wenHelp?2:0)-(S.flags.jiangGuard?1:0)},
+    shuangren:{nm:'凌雪暗樁',verb:'從暗處射出袖箭',dmg:5,n:2-(wenHelp?2:0)-(S.flags.jiangGuard?1:0)-(weiHelp?1:0)},
     wuboss:{nm:'武府死士',guard:1,n:2-(weiHelp?1:0)-(shenHelp?1:0)},
     langya:{nm:'狼牙弓手',verb:'放出一輪箭雨',dmg:3,n:Math.max(1,3-(S.flags.jiangGuard?2:jiangHelp?1:0)-(artMec?1:0)-(weiHelp?1:0)-(shenHelp?1:0))},
   }[boss.key]; BADDS.n=Math.max(0,BADDS.n); boss.adds=BADDS;
@@ -5343,8 +5344,11 @@ async function bossBrief(boss, h){
   if(boss.key==='shuangren'){
     L.push(['n','霜刃的身形時隱時現，像夜裡的一道風。——點穴能逼他現身。']);
     if(h.wenHelp) L.push(['wen','樓頂那兩個暗樁，我已經拔了。剩下的，交給你。']);
-    else if(S.flags.jiangGuard) L.push(['jiang','屋簷上那個放冷箭的，我順手收拾了。……還剩一個，小心頭頂。']);
-    else L.push(['n','屋簷上，還伏著兩個凌雪暗樁。']);
+    else {
+      if(S.flags.jiangGuard) L.push(['jiang','屋簷上那個放冷箭的，我順手收拾了。']);
+      if(h.weiHelp) L.push(['wei','霜刃身邊的人，我來。……他本人，等我回來再說。']);
+      L.push(['n', a.n ? `屋簷上，還伏著${a.n===2?'兩':'一'}個凌雪暗樁。${a.n===1?'小心頭頂。':''}` : '屋簷上已經沒有人了。只剩他。']);
+    }
   } else if(boss.key==='wuboss'){
     L.push(['n','武長風的袖口泛著青光。那是斷腸青——調息類招式能解毒。']);
     if(S.flags.antidote) L.push(['me','（青蘅散的藥性還在。這毒，壓得住。）']);
