@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.7 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.1.9 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.7 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.1.9 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -733,6 +733,11 @@ body.cgmode .endcg{display:none}
 .combat.c2 .cst .st-ink.full{color:#ffd77a;box-shadow:0 0 8px rgba(255,200,90,.6)}
 .combat.c2 .cst .st-regen{background:rgba(70,160,100,.3);color:#a8f0bf}
 .combat.c2 .cst .st-dodge{background:rgba(107,143,201,.3);color:#cfe4ff}
+.combat.c2 .cst .st-buff{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 2px;cursor:help;border:1px solid}
+.combat.c2 .cst .st-buff b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:3px;font-size:11px;font-weight:700}
+.combat.c2 .cst .st-buff em{font-style:normal;font-weight:700;margin-left:2px}
+.combat.c2 .cst .st-armor{background:rgba(200,160,60,.18);border-color:rgba(230,196,106,.75);color:#f3dc9a}.combat.c2 .cst .st-armor b{background:linear-gradient(#f3d27a,#b8862e);color:#3a2608}
+.combat.c2 .cst .st-upset{background:rgba(170,60,90,.22);border-color:rgba(230,120,150,.7);color:#f6b9c9}.combat.c2 .cst .st-upset b{background:linear-gradient(#e58aa5,#9b3456);color:#fff}
 .combat.c2 .cst .st-shield{background:rgba(150,120,200,.3);color:#e2d4ff}
 .combat.c2 .callies{display:flex;align-items:center;gap:6px;margin-top:6px}
 .combat.c2 .callies small{color:#b9a9c6;font-size:calc(11px * var(--fs));letter-spacing:.2em;writing-mode:vertical-rl}
@@ -825,7 +830,7 @@ body.cgmode .endcg{display:none}
   </div>
   <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
   <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.1.7 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver"><span id="verNo">v1.1.9 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
 </section>
 
@@ -3900,6 +3905,10 @@ function combat0(foe, carry){
     const K=f.kit||null, BOSSK=['shuangren','wuboss','langya'].includes(K); let hide=false, bleed=0, poison=0, phase2=false, iai=false; const adds=f.adds&&f.adds.n>0?{...f.adds}:null;
     const CTL=['jiemai','furong','jueyin'], HEAL=['tiaoxi','chunni','changzhen','tizhen'];
     const TMAX=BOSSK?15:10, TNM=BOSSK?'十五':'十';
+    // 決戰首領「金絲軟甲」：前 5 回合受到的所有傷害減少 40%；碎裂後轉為「心煩意亂」（他造成的傷害 +20%、10% 機率打空）
+    let armor=BOSSK?5:0, upset=false, rs=null;
+    const armorCap=()=>{ if(rs==null) return; if(armor && f.hp<rs){ const blk=Math.round((rs-f.hp)*0.4); if(blk>0){ f.hp+=blk; logs.push(`<span style="color:#e6c46a">金絲軟甲卸去了 ${blk} 點傷害。</span>`); fxq.push(['f','軟 甲','miss']); } } rs=f.hp; };
+    const ST_TIP={'金絲軟甲':'前 5 回合，受到的所有傷害減少 40%。軟甲碎裂後，會轉為「心煩意亂」。','心煩意亂':'金絲軟甲碎了，他亂了陣腳：出手傷害 +20%，但有 10% 機率打空。'};
     // 離經藥性遞減：每用一次治療招式，之後治療量 -10%，最低 30%
     const hMul=()=>LJ?Math.max(0.3,1-0.1*heals):1;
     const rage=()=>K==='langya'?1+0.04*turn:1;
@@ -3914,6 +3923,7 @@ function combat0(foe, carry){
     const gen=GEN; box.style.display='none'; big.style.opacity=0; stage.classList.add('fighting'); resetPair();
     $('#mapLayer').classList.add('hidden'); $('#stage').classList.remove('mapmode');
     const cv=document.createElement('div'); cv.className='combat c2'; stage.appendChild(cv);
+    cv.addEventListener('click',e=>{ const t=e.target.closest('[data-tip]'); if(t&&ST_TIP[t.dataset.tip]) toast(`${t.dataset.tip}：${ST_TIP[t.dataset.tip]}`); });
     const meBack='me_'+(S.gender==='f'?'f':'m')+'_back';
     const allies=(carry&&carry.allies)||[];
     cv.innerHTML=`<div class="cvign"></div>
@@ -3950,7 +3960,7 @@ function combat0(foe, carry){
       q('.cround').innerHTML=`第 ${Math.min(TMAX,turn+1)} 回合<small>限${TNM}回合・須破 55%</small>`;
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
-      q('.cbar-foe .cst').innerHTML=[stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒${fpN}層 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
+      q('.cbar-foe .cst').innerHTML=[armor?`<i class="st-buff st-armor" data-tip="金絲軟甲"><b>甲</b>金絲軟甲<em>${armor}</em></i>`:'',upset?'<i class="st-buff st-upset" data-tip="心煩意亂"><b>亂</b>心煩意亂</i>':'',stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒${fpN}層 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
       q('.cbar-me .cnums').textContent=`氣血 ${Math.ceil(Math.max(0,me.hp))}/${me.max}　內力 ${me.qi}/${me.qmax}`;
       q('.hpm div').style.width=Math.max(0,me.hp/me.max*100)+'%';
       q('.qib div').style.width=Math.max(0,me.qi/me.qmax*100)+'%';
@@ -3966,18 +3976,19 @@ function combat0(foe, carry){
     };
     const end=(r)=>{ document.removeEventListener('keydown',onKey); const pa0=$('#panelArea'); pa0.classList.remove('c2'); sfx(r==='win'?'win':'lose'); setTimeout(()=>fxl.remove(),900); if(carry) carry.hp=Math.max(0,Math.round(me.hp)); if(carry) carry.winHow=winHow; S.flags.winHow=winHow; setTimeout(()=>{ if(gen!==GEN) return; cv.remove(); stage.classList.remove('fighting'); box.style.display=''; setPanel(''); resolve(r); },900); };
     const inkGuard=(d)=>HJ&&ink?Math.round(d*(1-0.05*ink)):d;   // 花間「墨意護體」：每層墨意減傷 5%（開場即有三層墨意）
-    const hitMe=(d)=>{ d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
-    const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))); sure=false; dodge=0; return ok; };
+    const hitMe=(d,notBoss)=>{ if(upset&&!notBoss) d=Math.round(d*1.2); d=inkGuard(d); if(me.shield){ d=Math.round(d*0.5); me.shield--; } me.hp-=d; return d; };
+    const evade=()=>{ const ok = sure || chance(Math.min(.95,(dodge||0)+(master('flo')?.1:0))) || (upset && chance(.1)); sure=false; dodge=0; return ok; };
     const foeTurn=()=>{
       if(gen!==GEN) return;
       if(f.dot){ const d=Math.round(atk()*0.35); f.hp-=d; f.dot--; logs.push(`商陽指勁力發作，${f.nm}受了 ${d} 點傷。`); }
       if(fp){ const d=Math.max(1,Math.round(f.max*fpPct()*fpN)); f.hp-=d; fp--; logs.push(`<span style="color:#b98fd6">花毒${fpN>1?fpN+'層':''}發作，${f.nm}受了 ${d} 點傷。</span>`); if(!fp) fpN=0; }
+      armorCap();
       if(f.hp<=0){ f.hp=0; winHow='ko'; logs.push(`<b style="color:#c9a45c">${f.nm}收手後退，你贏了。</b>`); draw(); return end('win'); }
       if(regen){ const h=Math.round(healAmt()*0.3); me.hp=Math.min(me.max,me.hp+h); regen--; logs.push(`<span style="color:#8fd19e">生息流轉，回復 ${h} 點氣血。</span>`); }
       if(bleed){ const d=Math.round(me.max*0.06); me.hp-=d; bleed--; logs.push(`<span style="color:#e08a6a">傷口血流不止，失去 ${d} 點氣血。</span>`); }
       if(poison){ const d=Math.round(me.max*0.035*poison); me.hp-=d; logs.push(`<span style="color:#b6e07a">斷腸青發作，失去 ${d} 點氣血。</span>`);
         if(phase2 && K==='wuboss'){ const h=Math.round(f.max*0.025*poison); f.hp=Math.min(f.max,f.hp+h); logs.push(`<span style="color:#b6e07a">以毒養功——${f.nm}回復了 ${h} 點氣血。</span>`); } }
-      if(adds && adds.n>0 && adds.dmg){ const d=hitMe(adds.n*adds.dmg); logs.push(`${adds.nm}${adds.verb||'出手'}，你受了 ${d} 點傷。`); }
+      if(adds && adds.n>0 && adds.dmg){ const d=hitMe(adds.n*adds.dmg,true); logs.push(`${adds.nm}${adds.verb||'出手'}，你受了 ${d} 點傷。`); }
       if(me.hp<=0){ me.hp=0; f.hp=Math.max(0,f.hp); logs.push(`<b style="color:#e08a6a">你氣力不支，敗下陣來。</b>`); draw(); return end('lose'); }   // 持續傷害或敵方隊友已擊倒你，敵人不再出手
       if(BOSSK && !phase2 && f.hp<=f.max*0.5){ phase2=true; sfx('warn'); fxq.push(['f',{shuangren:'鎖 喉',wuboss:'養 毒',langya:'血 戰'}[K],'warn']);
         logs.push({shuangren:'<b style="color:#e08a6a">霜刃扯下面巾，吳鉤出鞘。之後被他擊中，傷口會流血不止。</b>',
@@ -3988,7 +3999,7 @@ function combat0(foe, carry){
         if(!hide){ hide=true; logs.push(`<b style="color:#e08a6a">${f.nm}的身影融進夜色——他隱匿了。點穴能逼他現身，否則下一招就是背刺！</b>`); fxq.push(['f','隱 匿','warn']); sfx('warn'); }
         else { hide=false;
           if(evade()){ logs.push(`背後一涼——你早有防備，背刺落空！`); fxq.push(['me','閃 避','miss']); if(counter){ const d=Math.round(atk()*0.8); f.hp-=d; logs.push(`太陰指！你借勢反擊，造成 ${d} 點傷害。`); } }
-          else { const d=inkGuard(Math.round(f.atk*1.8*(weak?0.7:1))); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
+          else { const d=inkGuard(Math.round(f.atk*1.8*(weak?0.7:1)*(upset?1.2:1))); me.hp-=d; logs.push(`<b style="color:#e08a6a">吳鉤自背後刺入！你受了 ${d} 點傷（無視護盾）。</b>`); if(phase2){ bleed=3; logs.push('吳鉤鎖喉，傷口血流不止。'); } }
           counter=false; if(weak) weak--; }
       }
       else if(K==='wuboss' && !f.charge && turn%3===2){
@@ -4020,6 +4031,9 @@ function combat0(foe, carry){
           counter=false; if(weak) weak--;
         }
       }
+      armorCap();
+      if(armor){ armor--; if(!armor){ upset=true; sfx('warn'); fxq.push(['f','軟甲碎裂','big']);
+        logs.push(`<b style="color:#e6c46a">金絲軟甲碎了！${f.nm}亂了陣腳——之後出手更狠（傷害 +20%），卻也更容易落空（10% 機率打空）。</b>`); } }
       turn++;
       if(master('qin')) me.qi=Math.min(me.qmax,me.qi+3);
       if(master('pai') && turn%3===2 && !f.charge && !stun) logs.push(`<span style="color:#9fc3e8">你看出${f.nm}重心下沉——下一招要蓄勢了。</span>`);
@@ -4032,6 +4046,7 @@ function combat0(foe, carry){
     const items=()=>S.bag.filter(e=>IT[e.id].battle);
     const menu=()=>{
       if(gen!==GEN) return;
+      rs=f.hp;   // 本回合起點（金絲軟甲以此計算每回合承受上限）
       const pa=$('#panelArea'); pa.className='pcombat c2'; pa.style.cssText='';
       if(itemMode){
         const its=items();
@@ -4066,7 +4081,7 @@ function combat0(foe, carry){
       if(k.startsWith('i:')){
         itemMode=false; const e=S.bag.find(x=>x.u===k.slice(2)); const b=IT[e.id].battle;
         showSk(IT[e.id].nm); removeItem(e.u); if(b.dmg){ f.hp=Math.max(0,f.hp-b.dmg); logs.push(`${IT[e.id].nm}破空而出，${f.nm}受了 ${b.dmg} 點傷。`); } if(b.hp) me.hp=Math.min(me.max,me.hp+b.hp); if(b.qi) me.qi=Math.min(me.qmax,me.qi+b.qi);
-        if(!b.dmg) logs.push(`你用了${IT[e.id].nm}。`); if(settle()) return; draw(); setTimeout(foeTurn,450); return;
+        if(!b.dmg) logs.push(`你用了${IT[e.id].nm}。`); armorCap(); if(settle()) return; draw(); setTimeout(foeTurn,450); return;
       }
       const id=sl[k], sk=SK[id]; me.qi-=sk.qi; pendSk=id; f._lastHp=f.hp; showSk(sk.nm); if(ATK_SK.includes(id)||['jiemai','furong','jueyin'].includes(id)) lunge();
       const roll=()=>0.8+Math.random()*0.4;
@@ -4109,9 +4124,10 @@ function combat0(foe, carry){
         if(firstHit){ const fh0=f._lastHp; if(fh0!=null && f.hp<fh0){ const bonus=Math.round((fh0-f.hp)*.5); f.hp-=bonus; logs.push(`棋・先手：多造成 ${bonus} 點傷害。`); } firstHit=false; }
         if(master('cal') && !stun && f.hp>0 && chance(.2)){ stun=1; f.charge=false; logs.push(`書・筆法：筆鋒帶穴，${f.nm}一時動彈不得。`); }
       }
+      armorCap();
       if(settle()) return; draw(); setTimeout(foeTurn,450);
     };
-    logs.push(`——${f.nm}，請賜教。`); if(HJ) logs.push('<span style="color:#c9a45c">胸有成竹，落筆之前，墨意已有三分。</span>'); draw(); menu();
+    logs.push(`——${f.nm}，請賜教。`); if(armor){ logs.push(`<b style="color:#e6c46a">${f.nm}衣下隱隱透出金光——是金絲軟甲。前 ${armor} 回合，你造成的傷害會被減少 40%。（點狀態可看說明）</b>`); fxq.push(['f','金絲軟甲','warn']); } if(HJ) logs.push('<span style="color:#c9a45c">胸有成竹，落筆之前，墨意已有三分。</span>'); draw(); menu();
   });
 }
 
