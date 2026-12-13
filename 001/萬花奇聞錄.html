@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.1 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.2 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.1 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.2 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1077,6 +1077,61 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 
 .cr2 #cSum .crtrait{color:#2a1f1a!important;background:rgba(255,255,255,.45);border-color:rgba(90,70,50,.55);font-weight:600}
 .cr2 #cSum .crmuted{color:#5a4636}
+
+/* ===== v1.7.2 讀檔（回谷）視窗 ===== */
+#overCard.ldcard{background:none;border:none;box-shadow:none;padding:0;max-width:min(880px,94vw);width:100%}
+.ldbox{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(80,60,100,.35),transparent 60%),linear-gradient(180deg,#1f1629,#160f1e);border:1px solid rgba(201,164,92,.35);padding:clamp(22px,4vh,40px) clamp(18px,4vw,40px) clamp(18px,3vh,30px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ldbox .ldc{position:absolute;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a45c' stroke-width='1.4'%3E%3Cpath d='M1 23V1h22'/%3E%3Cpath d='M5 19V5h12v8H9V9h4'/%3E%3C/svg%3E") center/contain no-repeat}
+.ldbox .tl{left:-4px;top:-4px}.ldbox .tr{right:-4px;top:-4px;transform:scaleX(-1)}.ldbox .bl{left:-4px;bottom:-4px;transform:scaleY(-1)}.ldbox .br{right:-4px;bottom:-4px;transform:scale(-1,-1)}
+.ldbox h2{margin:0;text-align:center;font-size:clamp(30px,3.2vw,42px);letter-spacing:.5em;margin-right:-.5em;color:#f3ecdd;font-weight:900}
+.ldbox .ldsub{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 clamp(14px,2.6vh,24px);color:#cfc5db;letter-spacing:.35em;font-size:calc(14px * min(var(--fs),1.2))}
+.ldbox .ldsub::before,.ldbox .ldsub::after{content:'';width:clamp(30px,6vw,60px);height:1px;background:rgba(201,164,92,.5)}
+.ldrow{display:grid;grid-template-columns:clamp(84px,11vw,120px) 1fr auto auto;align-items:center;gap:clamp(10px,2vw,26px);width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(201,164,92,.16);padding:clamp(10px,1.6vh,16px) clamp(10px,1.6vw,20px);color:#e8e0f0;font-family:inherit;cursor:pointer;transition:background .2s}
+button.ldrow:hover,button.ldrow:focus-visible{background:rgba(201,164,92,.08);outline:none}
+.ldrow.auto{background:rgba(255,255,255,.045);border:none;border-radius:6px}
+button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
+.ldrow .ldlab{display:flex;align-items:center;gap:6px;color:var(--gold);letter-spacing:.25em;font-size:calc(14px * min(var(--fs),1.2))}
+.ldrow .ldmain{display:flex;flex-direction:column;gap:4px;min-width:0}
+.ldrow .ldmain b{font-size:calc(21px * min(var(--fs),1.2));letter-spacing:.12em;font-weight:600;color:#f3ecdd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ldrow .ldwhen{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:calc(14px * min(var(--fs),1.2));color:#cfc5db}
+.ldrow .ldsch{font-style:normal;border:1px solid rgba(201,164,92,.6);color:#e8cf95;padding:0 7px;font-size:.92em;letter-spacing:.1em;border-radius:2px}
+.ldrow .ldts{font-size:calc(13.5px * min(var(--fs),1.2));color:#a89fb4;white-space:nowrap}
+.ldrow .ldgo{color:#f0dcae;letter-spacing:.2em;white-space:nowrap;font-size:calc(15px * min(var(--fs),1.2))}
+.ldrow.empty{cursor:default}
+.ldrow .ldnone{color:#8b8297;letter-spacing:.35em}
+.ldbox .ldsec{display:flex;align-items:center;gap:14px;margin:clamp(14px,2.4vh,22px) 4px 2px;color:#b5abc0;letter-spacing:.3em;font-size:calc(13.5px * min(var(--fs),1.2))}
+.ldbox .ldsec::after{content:'';flex:1;height:1px;background:rgba(201,164,92,.25)}
+.ldbox .ldnav{display:flex;justify-content:center;margin-top:clamp(16px,3vh,26px)}
+.ldbox .ldback{background:rgba(14,11,18,.5);border:1px solid rgba(201,164,92,.5);color:#efe6d3;font-family:inherit;letter-spacing:.5em;padding:10px 56px 10px 62px;cursor:pointer;font-size:calc(16px * min(var(--fs),1.2))}
+.ldbox .ldback:hover{background:rgba(201,164,92,.15)}
+@media (max-width:640px){
+  .ldrow{grid-template-columns:1fr auto;grid-template-areas:"lab ts" "main go";row-gap:6px}
+  .ldrow .ldlab{grid-area:lab}.ldrow .ldts{grid-area:ts;justify-self:end}.ldrow .ldmain{grid-area:main}.ldrow .ldgo{grid-area:go;align-self:center;justify-self:end}
+  .ldrow.empty{grid-template-areas:"lab ts" "main main"}
+  .ldbox h2{letter-spacing:.35em;margin-right:-.35em}
+}
+
+#overCard .ldbox h2{color:#f3ecdd}
+.ldbox{max-height:calc(100dvh - 36px);overflow-y:auto}
+.ldrow .ldwhen{flex-wrap:nowrap;white-space:nowrap}
+@media (max-height:720px){
+  .ldbox{padding:16px 28px 14px}
+  .ldbox h2{font-size:28px}
+  .ldbox .ldsub{margin:4px 0 10px}
+  .ldrow{padding:6px 16px}
+  .ldrow .ldmain{gap:1px}
+  .ldrow .ldmain b{font-size:18px}
+  .ldbox .ldsec{margin:8px 4px 0}
+  .ldbox .ldnav{margin-top:10px}
+  .ldbox .ldback{padding:7px 46px 7px 52px}
+}
+@media (max-width:640px){
+  .ldbox{padding:20px 14px 16px}
+  .ldrow{padding:10px 10px;row-gap:3px}
+  .ldrow .ldmain b{font-size:19px}
+  .ldrow .ldwhen{font-size:13px;gap:6px}
+  .ldrow .ldts{font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -1096,7 +1151,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.7.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.7.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -4004,14 +4059,24 @@ async function showCloudDialog(){
 }
 /* 標題畫面的讀檔視窗 */
 function showLoadDialog(){
-  const rows=[['auto','自動存檔'],[1,'存檔一'],[2,'存檔二'],[3,'存檔三'],[4,'存檔四']].map(([k,nm])=>{ const o=slotInfo(k);
-    const d=o?`${o.name}・${YEARS[o.year]} ${MONTHS[o.month]}${o.half?'下':'上'}・${o.school?SCHOOLS[o.school].nm:'待拜師'}${o._at?'・'+new Date(o._at).toLocaleString('zh-TW',{hour12:false}):''}`:'（空）';
-    return `<div class="slot"><div>${nm}<small>${d}</small></div><button class="back" data-lslot="${k}" ${o?'':'disabled'}>讀取</button></div>`; }).join('');
-  $('#overCard').innerHTML=`<h2>回 谷</h2><div class="t2">選擇要讀取的存檔</div><div class="slots" style="text-align:left">${rows}</div>
-    <div class="stack" style="margin-top:14px"><button class="btn" id="ldBack">返回</button></div>`;
-  $('#over').classList.remove('hidden');
-  $('#overCard').querySelectorAll('[data-lslot]').forEach(b=>b.onclick=()=>{ const k=b.dataset.lslot; $('#over').classList.add('hidden'); slotAct('load',k==='auto'?'auto':+k); });
-  $('#ldBack').onclick=()=>$('#over').classList.add('hidden');
+  const tsFmt=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const row=(k,nm,auto)=>{ const o=slotInfo(k);
+    const lab=`<span class="ldlab">${auto?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>':''}${nm}</span>`;
+    if(!o) return `<div class="ldrow empty${auto?' auto':''}">${lab}<span class="ldmain"><span class="ldnone">尚 無 存 檔</span></span></div>`;
+    const sch=o.school&&SCHOOLS[o.school]?SCHOOLS[o.school].nm:'待拜師';
+    return `<button class="ldrow${auto?' auto':''}" data-lslot="${k}">${lab}
+      <span class="ldmain"><b>${o.name||'無名'}</b><span class="ldwhen">${YEARS[o.year]||''}・${MONTHS[o.month]||''}${o.half?'下':'上'}<i class="ldsch">${sch}</i></span></span>
+      <span class="ldts">${o._at?tsFmt(o._at):''}</span><span class="ldgo">讀取 ›</span></button>`; };
+  $('#overCard').innerHTML=`<div class="ldbox"><i class="ldc tl"></i><i class="ldc tr"></i><i class="ldc bl"></i><i class="ldc br"></i>
+    <h2>回 谷</h2><div class="ldsub">選擇要讀取的存檔</div>
+    ${row('auto','自動存檔',true)}
+    <div class="ldsec">手動存檔</div>
+    ${row(1,'存檔一')}${row(2,'存檔二')}${row(3,'存檔三')}${row(4,'存檔四')}
+    <div class="ldnav"><button class="ldback" id="ldBack">返 回</button></div></div>`;
+  $('#overCard').classList.add('ldcard'); $('#over').classList.remove('hidden');
+  const close=()=>{ $('#over').classList.add('hidden'); $('#overCard').classList.remove('ldcard'); };
+  $('#overCard').querySelectorAll('[data-lslot]').forEach(b=>b.onclick=()=>{ const k=b.dataset.lslot; close(); slotAct('load',k==='auto'?'auto':+k); });
+  $('#ldBack').onclick=close;
 }
 
 /* =========================================================
