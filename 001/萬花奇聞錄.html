@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.2 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.2 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1200,7 +1200,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   mix-blend-mode:normal}
 #sheet.slotmode .sheetin{position:relative;z-index:1}
 
-/* ===== v1.8.1 正式版：谷內主畫面 ===== */
+/* ===== v1.8.2 正式版：谷內主畫面 ===== */
 :root{--kai:'LXGW WenKai TC','Noto Serif TC',serif}
 /* 書法日期 */
 #hud .date{align-items:baseline}
@@ -1219,7 +1219,9 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 #hubMoney b{font-size:calc(22px * min(var(--fs),1.2));color:#f0dcae;font-weight:600;letter-spacing:.04em}
 #stage.mapmode #hubMoney{display:flex}
 /* 谷內：右下拿掉重複的存讀檔 */
-#stage.hub #quick [data-q="save"],#stage.hub #quick [data-q="load"]{display:none}
+#stage.hub.mapmode #quick [data-q="save"],#stage.hub.mapmode #quick [data-q="load"]{display:none}
+/* 進入事件（地圖收起）時，主角頭像、說話框、邊緣箭頭、季節粒子一律不顯示 */
+#stage:not(.mapmode) #meHub,#stage:not(.mapmode) #edgeHints,#stage:not(.mapmode) #season,#stage:not(.mapmode) #mist,#stage.fighting #meHub,#stage.fighting #edgeHints{display:none!important}
 /* 地點名牌：平常淡、指到才亮；有事的地點保持明顯 */
 #stage.hub .hot{background:rgba(22,17,28,.62);border-color:rgba(201,164,92,.45);transition:background .2s,border-color .2s,transform .2s}
 #stage.hub .hot.alert,#stage.hub .hot:hover,#stage.hub .hot.on{background:rgba(22,17,28,.88);border-color:var(--gold)}
@@ -1462,7 +1464,7 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.8.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.8.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnMemoir" class="tlink tmem" title="翻看走完的每一輪入谷手札"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>回憶錄</span><em id="memoirN"></em></button><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -7191,7 +7193,7 @@ function renderMap(){
 }
 
 /* =========================================================
-   v1.8.1 正式版：谷內主畫面（主角立繪＋稱號、地點台詞、季節氣氛、邊緣提示）
+   v1.8.2 正式版：谷內主畫面（主角立繪＋稱號、地點台詞、季節氣氛、邊緣提示）
    ========================================================= */
 const HUB_LINES={
   zhaixing:['摘星樓……爬上去，整座谷都在腳下。','谷主就住在最上頭。不知道他每天都在看什麼。','站高一點，心也會寬一點吧。'],
