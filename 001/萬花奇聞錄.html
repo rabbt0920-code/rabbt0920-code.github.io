@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.4.8 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.5.1 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.4.8 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.5.1 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -816,27 +816,77 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   .skhint{display:none}.skrow{padding:4px 0}
   .skcur{display:block!important;grid-column:2;margin-top:-2px;font-size:calc(13px * var(--fs));color:var(--muted)}
 }
+.diary{background:rgba(239,230,211,.05);border:1px solid rgba(201,164,92,.35);border-radius:6px;padding:10px 14px;max-height:none}
+.diary .drow{padding:6px 0;border-bottom:1px dashed rgba(201,164,92,.18)}
+.diary .drow:last-child{border-bottom:none}
+.diary small{color:var(--gold);letter-spacing:.15em;font-size:calc(12px * var(--fs))}
+.diary p{margin:2px 0 0;font-size:calc(15px * var(--fs));line-height:1.65;color:var(--paper)}
+.diary .dnew p{color:#efe6d3}
+
+/* ===== v1.5.1 主選單：左側標題＋直排詩 ===== */
+#title{display:block;overflow:hidden;padding:0;text-align:left;height:100vh;height:100dvh}
+.tbg{filter:saturate(.95)}
+.tbg::after{background:radial-gradient(ellipse 70% 65% at 60% 48%,rgba(20,17,24,.05) 25%,rgba(16,13,20,.6) 68%,rgba(8,6,12,.95) 100%),linear-gradient(90deg,rgba(14,11,18,.72) 0%,rgba(14,11,18,.35) 38%,rgba(14,11,18,0) 60%)}
+#title .tblur{position:fixed;inset:0 auto 0 0;width:52%;z-index:0;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(90deg,#000 0%,#000 55%,transparent 100%);pointer-events:none}
+#title .tmain{position:absolute;left:6vw;top:50%;transform:translateY(-52%);z-index:2;display:flex;flex-direction:column;align-items:flex-start;max-width:min(560px,46vw)}
+#title h1{margin:0;letter-spacing:0;text-shadow:none;font-size:inherit;line-height:0}
+#title .tlogo{display:block;width:min(470px,38vw);height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
+#title .tlogo-txt{display:none}
+#title h1.nologo{line-height:1.2}
+#title h1.nologo .tlogo-txt{display:block;font-size:clamp(40px,6vw,76px);font-weight:900;letter-spacing:.12em;color:var(--paper);text-shadow:0 0 24px rgba(141,107,179,.45)}
+#title .sub{margin:16px 0 0;padding-left:4px;color:var(--gold);letter-spacing:.45em;font-size:clamp(14px,1.5vw,19px);display:flex;align-items:center;gap:14px}
+#title .sub::before{content:'';width:42px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#title .tmenu{margin-top:clamp(26px,6vh,56px);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(6px,1.6vh,14px);max-width:none;flex-wrap:nowrap}
+#title .tmenu .btn{position:relative;background:none;border:none;box-shadow:none;padding:6px 18px 10px 26px;margin:0;min-width:0;width:auto;text-align:left;font-size:clamp(17px,1.55vw,21px);letter-spacing:.32em;color:#e8e0f0;text-shadow:0 1px 6px rgba(0,0,0,.85);transition:color .25s}
+#title .tmenu .btn.gold{color:#f0dcae}
+#title .tmenu .btn::before{content:'✿';position:absolute;left:0;top:50%;transform:translate(-4px,-58%) scale(.6) rotate(-30deg);color:var(--gold);font-size:.8em;opacity:0;transition:opacity .25s,transform .35s}
+#title .tmenu .btn::after{content:'';position:absolute;left:22px;right:-30px;bottom:0;height:9px;opacity:0;transform:scaleX(.2);transform-origin:left center;transition:opacity .25s,transform .45s cubic-bezier(.2,.8,.2,1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23e9cf8f'/%3E%3Cstop offset='.6' stop-color='%23c9a45c'/%3E%3Cstop offset='1' stop-color='%23c9a45c' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2 7 C30 3 70 4 110 5 C150 6 180 5 198 6 L196 8 C160 9 120 10 80 9 C50 9 20 10 3 10 Z' fill='url(%23g)'/%3E%3Cpath d='M20 9 L60 8.4 M90 4.6 L140 5' stroke='%23f3e2b3' stroke-width='.6' opacity='.6'/%3E%3C/svg%3E") left center/100% 100% no-repeat}
+#title .tmenu .btn:hover,#title .tmenu .btn:focus-visible{color:#fff;outline:none;background:none}
+#title .tmenu .btn:hover::before,#title .tmenu .btn:focus-visible::before{opacity:1;transform:translate(0,-58%) scale(1) rotate(0)}
+#title .tmenu .btn:hover::after,#title .tmenu .btn:focus-visible::after{opacity:1;transform:scaleX(1)}
+#title .poem{position:absolute;top:clamp(28px,7vh,64px);right:clamp(24px,4vw,64px);z-index:2;margin:0;display:flex;flex-direction:row-reverse;gap:clamp(8px,1.2vw,16px);writing-mode:horizontal-tb;line-height:1;font-size:clamp(14px,1.25vw,18px);letter-spacing:0;color:#ddd3e8}
+#title .poem span{writing-mode:vertical-rl;text-orientation:upright;letter-spacing:.32em;display:block;width:1.3em;text-align:center;opacity:0;animation:poemIn 2.4s ease forwards}
+#title .poem span:nth-child(1){animation-delay:.6s}#title .poem span:nth-child(2){animation-delay:1.6s}#title .poem span:nth-child(3){animation-delay:2.6s}#title .poem span:nth-child(4){animation-delay:3.6s}
+@keyframes poemIn{from{opacity:0;transform:translateY(-8px);filter:blur(3px)}to{opacity:.9;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#title .poem span{animation:none;opacity:.9}}
+#title .tver{position:fixed;left:16px;bottom:10px;margin:0;z-index:3;font-size:calc(12px * min(var(--fs),1.15));opacity:.55;letter-spacing:.08em}
+#title .tcorner{position:fixed;right:14px;bottom:8px;z-index:3;display:flex;gap:14px;align-items:center}
+#title .tcorner .tlink{position:static;display:inline-flex;align-items:center;gap:7px;background:none;border:none;padding:4px 6px;color:var(--muted);opacity:.6;font-size:calc(12.5px * min(var(--fs),1.15));letter-spacing:.12em;cursor:pointer;font-family:inherit}
+#title .tcorner .tlink:hover,#title .tcorner .tlink:focus-visible{opacity:1;outline:none;color:var(--paper)}
+#title .cdot{width:7px;height:7px;border-radius:50%;background:#6b6478;display:inline-block;flex:none}
+@media (max-width:760px),(orientation:portrait){
+  #title .tblur{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 42%,#000 62%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 42%,#000 62%,#000 100%)}
+  .tbg::after{background:radial-gradient(ellipse 90% 60% at 50% 30%,rgba(20,17,24,0) 20%,rgba(10,8,14,.85) 100%),linear-gradient(180deg,rgba(14,11,18,0) 25%,rgba(14,11,18,.6) 60%,rgba(14,11,18,.8) 100%)}
+  #title .tmain{left:8vw;right:8vw;top:auto;bottom:calc(52px + 6vh);transform:none;max-width:none}
+  #title .tlogo{width:min(84vw,420px)}
+  #title .poem{top:22px;right:18px;font-size:14px;gap:8px}
+  #title .tmenu{margin-top:clamp(18px,4vh,32px)}
+  #title .tmenu .btn{font-size:18px}
+  #title .tver{left:12px;bottom:34px;font-size:11px}
+  #title .tcorner{left:6px;right:6px;bottom:6px;justify-content:space-between}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <!-- 標題 -->
-<section id="title"><div class="tbg"></div>
-  <h1>萬花奇聞錄</h1>
+<section id="title"><div class="tbg"></div><div class="tblur"></div>
+  <div class="poem" aria-label="春蘭秋菊夏清風，三星望月掛夜空，不求獨避風雨外，只笑桃源非夢中"><span>春蘭秋菊夏清風</span><span>三星望月掛夜空</span><span>不求獨避風雨外</span><span>只笑桃源非夢中</span></div>
+  <div class="tmain">
+  <h1><img class="tlogo" src="img/logo_title.webp" alt="萬花奇聞錄" onerror="this.parentNode.classList.add('nologo');this.remove()"><span class="tlogo-txt">萬花奇聞錄</span></h1>
   <div class="sub">最後一個太平春</div>
-  <div class="poem">春蘭秋菊夏清風<br>三星望月掛夜空<br>不求獨避風雨外<br>只笑桃源非夢中</div>
-  <div class="stack">
+  <div class="stack tmenu">
     <button class="btn gold" id="btnContinue">繼續修行</button>
     <button class="btn" id="btnLoad">回谷</button>
     <button class="btn" id="btnNew">新入谷</button>
     <button class="btn" id="btnBook">花名冊・風雨錄</button>
     <button class="btn" id="btnSet">設定</button>
   </div>
-  <button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button>
-  <button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端">雲端存檔</button>
-  <div class="ver"><span id="verNo">v1.4.8 正式版</span> · 天寶十二載 · 劍網三同人</div>
-  <div class="ver" id="cloudStatus">雲端存檔：未設定</div>
+  </div>
+  <div class="ver tver"><span id="verNo">v1.5.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
 <!-- 捏人 -->
@@ -3007,21 +3057,85 @@ async function finale(){
   await showSummary();
 }
 function showSummary(){ return new Promise(res=>{ window._sumRes=res; buildSummary(); }); }
-const SUM_TXT = {1:['春蘭・完','天寶十二載 · 第一年結算','迎接第二年〈夏風〉'],2:['夏風・完','天寶十三載 · 第二年結算','迎接第三年〈秋菊〉']};
-function buildSummary(){
-  const top=ARTS.reduce((m,k)=>S.st[k]>S.st[m]?k:m,'med');
-  const TITLE={med:'杏林新秀',cal:'筆底生風',pai:'丹青妙手',go:'弈林新星',qin:'琴心劍膽',mec:'巧手天工',flo:'花間閒人'};
+/* ---------- 章節結束卡：入谷手札（主角成長） ----------
+   入谷時寫下的一句（依出身）＋每年年底添一行（依當年的你自動生成）＋決戰前夜的自問＋天亮後補上的最後一句。
+   文字第一次產生時存進 S.flags.diary，之後重看不變。 */
+const SUM_TXT = {1:['春蘭・完','天寶十二載 · 入谷手札','迎接第二年〈夏風〉'],2:['夏風・完','天寶十三載 · 入谷手札','迎接第三年〈秋菊〉'],3:['秋菊・完','天寶十四載 · 三年回顧','走向下一段路']};
+const DIARY_ORIGIN={
+  scholar:'爹說，讀書是為了光宗耀祖。我想先弄明白，字到底是寫給誰看的。',
+  doctor:'家裡世代行醫。我想知道，萬花的醫術，能不能救那些我家救不了的人。',
+  escort:'鏢局散了。總得找個地方落腳，學一身能護住別人的本事。',
+  merchant:'爹說來萬花能結交貴人。我只想知道，世上有沒有銀子買不到的東西。',
+  orphan:'我沒有地方可回。如果這裡肯收我，我想留久一點。'};
+const DIARY_WHO={scholar:'一個想弄懂字的書生',doctor:'一個想多救幾個人的醫家子弟',escort:'一個找地方落腳的鏢師',merchant:'一個想找銀子買不到的東西的商家子弟',orphan:'一個沒有地方可回的孩子'};
+const DIARY_SPOT={med:'杏林藥房',cal:'書墨閣',pai:'丹青畫室',go:'棋室',qin:'琴廬',mec:'天工坊',flo:'晴晝海'};
+function topArt(){ return ARTS.reduce((m,k)=>S.st[k]>S.st[m]?k:m,'med'); }
+function bestMate(){ const ms=S.met.filter(id=>MATES.includes(id)); return ms.length?ms.reduce((a,b)=>(S.aff[b]||0)>(S.aff[a]||0)?b:a):null; }
+function diaryY1(){
+  const k=topArt(), b=bestMate(), a=b?(S.aff[b]||0):0;
+  const mate = !b||a<20 ? '谷裡的人還很陌生。可是不知道為什麼，我不覺得孤單。'
+    : a<40 ? `和${CH[b].nm}說得上話了。`
+    : a<60 ? `${CH[b].nm}是我在谷裡最先記住的人。`
+    : canRom(b) ? `${CH[b].nm}——寫到這裡，筆停了很久。` : `${CH[b].nm}待我很好。好到我有時候忘了自己是新來的。`;
+  return `一年了。我最常待的地方，是${DIARY_SPOT[k]}。${mate}`;
+}
+function diaryY2(){
+  const L=[];
+  L.push(S.nature>=20?'谷外的事，我越來越放不下。':S.nature<=-20?'外面越亂，我越想守住這裡。':'谷裡谷外，我還沒想好要站在哪一邊。');
+  if(S.moral>=20) L.push('遇到難處，我還是先想別人。');
+  else if(S.moral<=-20) L.push('我學會了先算清楚，再出手。');
   const clues=['oddMark','wenHook','jiangStone','pingyuan','wetNight','aheng','fakeMerchant','taibai','mingLu','shenWar','weiFamily'].filter(k=>S.flags[k]).length;
-  const mates=S.met.filter(id=>CH[id]).map(id=>`${CH[id].nm}：${stageOf(id)}（${S.aff[id]}）${canRom(id)?'♡':''}`).join('<br>');
+  if(clues>=6) L.push('這一年知道了太多祕密，有些只能寫在心裡。');
+  if(S.partner) L.push(`還有${CH[S.partner].nm}。`);
+  return L.join('');
+}
+const VOW_TXT={home:'守住萬花。這裡是我的家。',world:'打完這一仗，我想去看看天下。',noregret:'不管明天怎樣，我不後悔來過。',love:p=>`明天以後，我想和${CH[p].nm}一起過日子。`,people:'明天，我要把每一個人都帶回來。'};
+function vowText(){ const d=S.flags.diary||{}; if(!d.vow) return ''; const v=VOW_TXT[d.vow]; return typeof v==='function'?v(d.vowP||S.partner):v; }
+function diaryEnd(){
+  const k=topArt(), sp=SPEC[k], title=S.st[k]>=MASTER?sp.title2:sp.title;
+  const L=[`三年前，我是${DIARY_WHO[S.origin]||DIARY_WHO.scholar}。現在，谷裡的人叫我「${title}」。`];
+  L.push({大勝:'萬花還在，大家都在。',險勝:'萬花還在。塌了的地方，可以再修。',慘勝:'萬花還在。代價很重，我會一直記得。'}[S.flags.battle]||'萬花還在。');
+  if(S.partner) L.push(`${CH[S.partner].nm}在我身邊。`);
+  if(S.flags.diary&&S.flags.diary.vow) L.push('昨夜寫下的那句話，我沒有劃掉。');
+  return L.join('');
+}
+function diaryFill(){
+  const d=S.flags.diary=S.flags.diary||{};
+  if(!d.o) d.o=DIARY_ORIGIN[S.origin]||DIARY_ORIGIN.scholar;
+  if(S.year>=1 && !d.y1) d.y1=diaryY1();
+  if(S.year>=2 && !d.y2) d.y2=diaryY2();
+  if(S.year>=3 && !d.end && S.flags.battle) d.end=diaryEnd();
+  return d;
+}
+function diaryHTML(d, upto, page){
+  const row=(lab,t,isNew)=>t?`<div class="drow${isNew?' dnew':''}"><small>${lab}</small><p>${fmt(t)}</p></div>`:'';
+  if(upto>=3 && page===2) return `<div class="diary">${row('決戰前夜',vowText(),false)}${row('天亮之後',d.end,true)}</div>`;
+  return `<div class="diary">${row('入谷那天',d.o)}${row('第一年末',d.y1,upto===1)}${upto>=2?row('第二年末',d.y2,upto===2):''}</div>`;
+}
+function buildSummary(page){
+  const yr=Math.min(3,S.year), T=SUM_TXT[yr], d=diaryFill(); page=page||1;
+  const clues=['oddMark','wenHook','jiangStone','pingyuan','wetNight','aheng','fakeMerchant','taibai','mingLu','shenWar','weiFamily'].filter(k=>S.flags[k]).length;
+  const lead = yr===1?'入谷那天，你在紙上寫下一句話。一年過去，你在下面添了一行。':yr===2?'你又翻開那頁紙。字跡比去年穩了一些。':page===1?'天亮了。你最後一次攤開那頁紙。':'紙的最下面，是昨夜和今晨寫的字。';
+  const btn = yr===3&&page===1 ? `<button class="btn gold" onclick="buildSummary(2)">往下看</button>` : `<button class="btn gold" onclick="closeOver()">${T[2]}</button>`;
   $('#overCard').innerHTML=`
-    <h2>${(SUM_TXT[S.year]||SUM_TXT[1])[0]}</h2><div class="t2">${(SUM_TXT[S.year]||SUM_TXT[1])[1]}</div>
-    <p style="text-align:center;font-size:calc(22px * var(--fs));color:var(--paper)">「${TITLE[top]}」</p>
-    <p>師門：${S.school&&SCHOOLS[S.school]?`${SCHOOLS[S.school].nm}・${SCHOOLS[S.school].master}門下`:'尚未拜師'}<br>七試成績：${S.trialScore||0}/7<br>貢獻：${S.contrib}　銀兩：${S.money}</p>
-    <p style="color:var(--gold)">同門</p><p style="font-size:calc(16px * var(--fs))">${mates}</p>
-    <p style="color:var(--gold)">伏筆</p><p style="font-size:calc(16px * var(--fs))">已察覺 ${clues} / 11 條線索。${S.year===1?'有些祕密，要到明年才會浮出水面。':''}${S.partner?'<br>與'+CH[S.partner].nm+'相許。':''}</p>
-    <p style="font-size:calc(16px * var(--fs))">性情：${moralName()}・${natureName()}　逆命點：${S.fate}</p>
-    <div class="stack" style="margin-top:14px"><button class="btn gold" onclick="closeOver()">${SUM_TXT[S.year][2]}</button></div>`;
+    <h2>${T[0]}</h2><div class="t2">${T[1]}</div>
+    <p class="hint" style="text-align:center;margin:6px 0 10px">${lead}</p>
+    ${diaryHTML(d,yr,page)}
+    ${yr===3&&page===1?'':`<p class="hint" style="text-align:center;margin:10px 0 0">${moralName()}・${natureName()}　線索 ${clues}/11　逆命點 ${S.fate}</p>`}
+    <div class="stack" style="margin-top:14px">${btn}</div>`;
   $('#over').classList.remove('hidden');
+}
+/* 決戰前夜的自問（案一精簡版） */
+async function diaryVow(){
+  const d=diaryFill();
+  setBg('dizi:n');
+  await say([['n','回到弟子居，你點上燈，攤開入谷時寫的那頁紙。'],['n',`「${fmt(d.o)}」`],['n','底下還有兩行，是這兩年添上的。'],['n',`「${fmt(d.y1)}」`],['n',`「${fmt(d.y2)}」`],['me','（……明天之前，最後再寫一句吧。）']]);
+  const keys=['home','world','noregret','people']; if(S.partner) keys.splice(3,0,'love');
+  const c=await say([],keys.map(k=>opt(`「${k==='love'?VOW_TXT.love(S.partner):VOW_TXT[k]}」`)));
+  d.vow=keys[c]; if(d.vow==='love') d.vowP=S.partner;
+  await say([['n','你寫下最後一行，吹熄了燈。'],['me','……睡吧。明天見。']]);
+  gain({mood:3,xin:1},true);
+  log('決戰前夜，在入谷手札上寫下：「'+vowText()+'」');
 }
 function closeOver(){ $('#over').classList.add('hidden'); if(window._sumRes){ const r=window._sumRes; window._sumRes=null; r(); } else render(); }
 
@@ -3583,10 +3697,12 @@ function refreshTitle(){
 function refreshCloudUI(){
   const el=$('#cloudStatus'); if(!el) return;
   const C=window.CloudSave;
-  if(!C || !C.ready){ el.textContent='雲端存檔：未設定（填入 Firebase 設定後啟用）'; return; }
-  if(!C.user){ el.textContent='雲端存檔：未登入'; return; }
-  if(C.conflict){ el.textContent='雲端存檔：雲端有較新的進度，自動上傳已暫停——請點「雲端存檔」確認'; el.style.color='#e6c46a'; return; } el.style.color='';
-  el.textContent='雲端存檔：已登入 '+(C.user.email||'')+(C.lastSync?'・上次同步 '+new Date(C.lastSync).toLocaleString('zh-TW',{hour12:false}):'');
+  const dot=document.querySelector('#btnCloud .cdot'); const setDot=c=>{ if(dot) dot.style.background=c; };
+  if(!C || !C.ready){ el.textContent='雲端存檔：未設定'; setDot('#6b6478'); return; }
+  if(!C.user){ el.textContent='雲端存檔：未登入'; setDot('#6b6478'); return; }
+  if(C.conflict){ el.textContent='雲端存檔：有較新的進度，請點此確認'; el.style.color='#e6c46a'; setDot('#e6c46a'); return; } el.style.color='';
+  el.textContent='雲端存檔：已登入'; setDot('#c9a45c');
+  el.parentNode.title='已登入 '+(C.user.email||'')+(C.lastSync?'・上次同步 '+new Date(C.lastSync).toLocaleString('zh-TW',{hour12:false}):'');
 }
 async function showCloudDialog(){
   const C=window.CloudSave;
@@ -5041,7 +5157,9 @@ const MAIN3 = {
   },
   12: async()=>{
     await lastNight();
+    await diaryVow();
     await wanhuaBattle();
+    await showSummary();
     await finalEnding();
   },
 };
