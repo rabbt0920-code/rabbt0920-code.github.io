@@ -1252,9 +1252,34 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 @keyframes mistA{from{transform:translateX(0)}to{transform:translateX(25%)}}
 @media (prefers-reduced-motion:reduce){ #mist i{animation:none} }
 /* 地點小卡（指到時）微調 */
-#stage.hub .htip{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:rgba(246,240,228,.72);color:#2b2230;border:1px solid rgba(201,164,92,.8);box-shadow:0 8px 24px rgba(0,0,0,.45)}
-#stage.hub .htip b{color:#7a2a2a;font-family:var(--kai);font-size:calc(19px * min(var(--fs),1.2))}
-#stage.hub .htip em{color:#7c6f80}
+/* 水墨卡框（九宮格）：上排含牌匾、下排含遠山，左右墨邊與中間紙面可伸縮；流蘇另外疊上去 */
+.ink9{--k:.5;border-style:solid;border-width:0;border-color:transparent;border-image-source:url(img/ui_card9.webp);border-image-slice:100 80 180 450 fill;border-image-width:calc(100px * var(--k)) calc(80px * var(--k)) calc(180px * var(--k)) calc(450px * var(--k));border-image-repeat:stretch;min-height:calc(280px * var(--k))}
+.ink9::before{content:'';position:absolute;left:0;top:calc(40px * var(--k));width:calc(100px * var(--k));height:calc(228px * var(--k));background:url(img/ui_tassel.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:3}
+.ink9 .plq{position:absolute;left:calc(92px * var(--k));top:calc(6px * var(--k));width:calc(280px * var(--k));height:calc(72px * var(--k));display:flex;align-items:center;justify-content:center;margin:0;color:#f6efe2;font-family:var(--kai);letter-spacing:.2em;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap;z-index:2}
+/* 指到地點的說明卡：內容少時只用上下兩排 */
+#stage.hub .htip{--k:calc(.427 * min(var(--fs),1.15));width:calc(820px * var(--k));background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.5));color:#2b2230;padding:calc(100px * var(--k)) calc(70px * var(--k)) calc(64px * var(--k)) calc(106px * var(--k));font-size:calc(14.5px * min(var(--fs),1.2));line-height:1.75;box-sizing:border-box;border-style:solid;border-width:0;border-color:transparent;border-image-source:url(img/ui_card9.webp);border-image-slice:100 80 180 450 fill;border-image-width:calc(100px * var(--k)) calc(80px * var(--k)) calc(180px * var(--k)) calc(450px * var(--k));min-height:calc(280px * var(--k))}
+#stage.hub .htip::before{content:'';position:absolute;left:0;top:calc(40px * var(--k));width:calc(100px * var(--k));height:calc(228px * var(--k));background:url(img/ui_tassel.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+#stage.hub .htip b{position:absolute;left:calc(92px * var(--k));top:calc(6px * var(--k));width:calc(280px * var(--k));height:calc(72px * var(--k));display:flex;align-items:center;justify-content:center;margin:0;color:#f6efe2;font-family:var(--kai);font-size:calc(18px * min(var(--fs),1.2));letter-spacing:.2em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#stage.hub .htip em{color:#7a2a2a;font-weight:600}
+#stage.hub .hot.up .htip{bottom:calc(100% + 4px)}
+/* 點地點後的行動面板：內容多，用完整九宮格 */
+#stage.hub #panelArea:has(> .pc-hd){--k:.52;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 26px rgba(0,0,0,.55));color:#2b2230;padding:calc(104px * var(--k)) calc(64px * var(--k)) calc(70px * var(--k)) calc(104px * var(--k));border-style:solid;border-width:0;border-color:transparent;border-image-source:url(img/ui_card9.webp);border-image-slice:100 80 180 450 fill;border-image-width:calc(100px * var(--k)) calc(80px * var(--k)) calc(180px * var(--k)) calc(450px * var(--k));min-height:calc(280px * var(--k));overflow:visible}
+#stage.hub #panelArea:has(> .pc-hd)::before{content:'';position:absolute;left:0;top:calc(40px * var(--k));width:calc(100px * var(--k));height:calc(228px * var(--k));background:url(img/ui_tassel.webp) 0 0/100% 100% no-repeat;pointer-events:none;z-index:3}
+#stage.hub #panelArea .pc-hd{margin:0}
+#stage.hub #panelArea .pc-hd b{position:absolute;left:calc(92px * var(--k));top:calc(6px * var(--k));width:calc(280px * var(--k));height:calc(72px * var(--k));display:flex;align-items:center;justify-content:center;color:#f6efe2;font-family:var(--kai);font-size:calc(20px * min(var(--fs),1.2));letter-spacing:.2em;text-shadow:0 1px 3px rgba(0,0,0,.6);white-space:nowrap}
+#stage.hub #panelArea .pc-hd .back{position:absolute;right:calc(72px * var(--k));top:calc(96px * var(--k));z-index:2;background:rgba(43,34,48,.08);border:1px solid rgba(43,34,48,.35);color:#4a3d50;padding:2px 9px;line-height:1.4}
+#stage.hub #panelArea .pc-d{color:#5a4f5e;margin-bottom:10px;padding-right:36px}
+#stage.hub #panelArea .arow{background:rgba(255,252,246,.55);border:1px solid rgba(90,70,80,.28);color:#2b2230}
+#stage.hub #panelArea .arow:hover:not(:disabled){background:rgba(255,252,246,.85);border-color:#8a6a3a}
+#stage.hub #panelArea .arow .cg .c{color:#a8402f}
+#stage.hub #panelArea .arow .cg .g{color:#2f6b3a}
+#stage.hub #panelArea .arow .cg .f{color:#8a6a24}
+#stage.hub #panelArea .hint{color:#6f6372}
+#stage.hub #panelArea .pc-mates{border-top-color:rgba(90,70,80,.3)}
+#stage.hub #panelArea .pc-mates .mate{background:rgba(255,252,246,.5);border-color:rgba(90,70,80,.25);color:#2b2230}
+#stage.hub #panelArea .pc-mates .mate .r{color:#6f6372}
+#stage.hub #panelArea .pc-mates .back{background:rgba(255,252,246,.6);color:#2b2230;border-color:rgba(90,70,80,.35)}
+@media (max-width:760px),(orientation:portrait){ #stage.hub #panelArea:has(> .pc-hd){--k:.46;max-height:none} }
 /* 邊緣提示（手機） */
 #edgeHints{position:absolute;left:0;right:0;top:50%;z-index:7;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}
 #edgeHints .ehl,#edgeHints .ehr{display:flex;flex-direction:column;gap:6px}
@@ -7164,7 +7189,7 @@ function hubUpdate(){
   $('#hots').querySelectorAll('.hot[data-spot]').forEach(h=>{
     const k=h.dataset.spot;
     h.classList.toggle('alert', !!hubAlertAt(k));
-    h.onmouseenter=()=>{ HUB_HOVER=k; hubSay(hubLine(k)); };
+    h.onmouseenter=()=>{ HUB_HOVER=k; hubSay(hubLine(k)); requestAnimationFrame(()=>{ const t=h.querySelector('.htip'); if(!t) return; t.style.marginLeft='0px'; const r=t.getBoundingClientRect(), sr=$('#stage').getBoundingClientRect(); let dx=0; if(r.right>sr.right-8) dx=sr.right-8-r.right; if(r.left+dx<sr.left+8) dx=sr.left+8-r.left; t.style.marginLeft=dx+'px'; }); };
     h.onmouseleave=()=>{ HUB_HOVER=null; hubSay(hubLine(selLoc)); };
   });
   hubSay(hubLine(HUB_HOVER||selLoc));
