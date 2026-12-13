@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 測試版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 測試版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -133,7 +133,7 @@ nav button.on{color:var(--gold)}
 @media (max-width:600px){.fate{grid-template-columns:1fr}}
 
 #toast{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
-#toast div{background:rgba(29,24,36,.95);border:1px solid var(--gold);color:var(--paper);padding:6px 14px;font-size:calc(16px * var(--fs));border-radius:2px;animation:tin .25s,tout .4s 2.2s forwards}
+#toast div{background:rgba(29,24,36,.95);border:1px solid var(--gold);color:var(--paper);padding:6px 14px;font-size:calc(16px * var(--fs));border-radius:2px;animation:tin .25s,tout .35s calc(var(--td,2600ms) - 350ms) forwards;max-width:min(92vw,640px);text-align:center}
 @keyframes tin{from{opacity:0;transform:translateY(-6px)}}
 @keyframes tout{to{opacity:0}}
 
@@ -1200,7 +1200,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   mix-blend-mode:normal}
 #sheet.slotmode .sheetin{position:relative;z-index:1}
 
-/* ===== v1.8.1 測試版：谷內主畫面 ===== */
+/* ===== v1.8.1 正式版：谷內主畫面 ===== */
 :root{--kai:'LXGW WenKai TC','Noto Serif TC',serif}
 /* 書法日期 */
 #hud .date{align-items:baseline}
@@ -1280,6 +1280,17 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 #stage.hub #panelArea .pc-mates .mate .r{color:#6f6372}
 #stage.hub #panelArea .pc-mates .back{background:rgba(255,252,246,.6);color:#2b2230;border-color:rgba(90,70,80,.35)}
 @media (max-width:760px),(orientation:portrait){ #stage.hub #panelArea:has(> .pc-hd){--k:.46;max-height:none} }
+/* 手機數值列：兩條橫條一行，貢獻／逆命／行動一行 */
+@media (max-width:760px),(orientation:portrait){
+  #hud .bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 10px;align-items:center}
+  #hud .bars .bar{grid-column:span 3;display:flex;align-items:center;gap:6px}
+  #hud .bars .bar .track{flex:1;width:auto}
+  #hud .bars .res{grid-column:span 1;white-space:nowrap}
+  #hud .bars .acts2{grid-column:span 4}
+  #hud .bars .acts2 .ex{margin-left:6px}
+}
+#toast{top:calc(var(--hudb,84px) + 6px)}
+@media (max-width:760px),(orientation:portrait){ #toast{top:calc(var(--hudb,150px) + 4px);width:92vw} #toast div{font-size:calc(14.5px * var(--fs));padding:6px 12px} }
 /* 邊緣提示（手機） */
 #edgeHints{position:absolute;left:0;right:0;top:50%;z-index:7;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}
 #edgeHints .ehl,#edgeHints .ehr{display:flex;flex-direction:column;gap:6px}
@@ -1298,6 +1309,55 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   #hubMoney b{font-size:18px}
   #hud .date b{font-size:28px}
 }
+
+/* ===== v1.8.1 花名冊・風雨錄 ===== */
+.ldbox.bkbox{max-width:900px;margin:0 auto}
+.bkbox h2{margin-bottom:8px;font-size:clamp(26px,2.6vw,34px)}
+.bktabs{margin-bottom:14px!important}
+.bktabs{display:flex;justify-content:center;gap:0;border-bottom:1px solid rgba(201,164,92,.3);margin:0 auto 4px;max-width:560px}
+.bktabs button{flex:1;background:none;border:none;border-bottom:2px solid transparent;color:#a89fb4;font-family:inherit;font-size:calc(15px * min(var(--fs),1.2));letter-spacing:.2em;padding:6px 4px 8px;cursor:pointer;margin-bottom:-1px}
+.bktabs button small{display:block;font-size:.75em;letter-spacing:.05em;color:#8b8297;margin-top:1px}
+.bktabs button.on{color:#f0dcae;border-bottom-color:var(--gold)}
+.bktabs button.on small{color:#c9a45c}
+.bkbox .ldsub{margin:10px 0 14px}
+.bkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bkc{display:flex;flex-direction:column;gap:4px;text-align:left;background:rgba(14,11,18,.45);border:1px solid rgba(201,164,92,.22);color:#a89fb4;font-family:inherit;padding:8px 8px 10px;cursor:pointer;min-width:0;transition:border-color .2s,background .2s}
+.bkc:hover{border-color:rgba(201,164,92,.6);background:rgba(201,164,92,.06)}
+.bkc.on{color:#efe6d3;border-color:rgba(201,164,92,.45)}
+.bkc b{font-size:calc(15px * min(var(--fs),1.2));letter-spacing:.1em;font-weight:600;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bkc.on b{color:#f3ecdd}
+.bkc small{font-size:calc(12.5px * min(var(--fs),1.2));line-height:1.5;color:#8b8297;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:3em}
+.bkc.on small{min-height:0}
+.bkimg{display:block;width:100%;aspect-ratio:2/1;background:#1a1420 center/cover no-repeat;position:relative}
+.bkimg.ink{filter:grayscale(.3)}
+.bkimg.lock,.bkbig.lock{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 90' preserveAspectRatio='none'%3E%3Cpath d='M0 90 L0 62 C18 50 30 44 44 52 C56 40 70 30 86 44 C98 38 112 34 128 46 C140 42 152 46 160 52 L160 90Z' fill='%23332a3d'/%3E%3Cpath d='M0 90 L0 74 C26 66 50 70 70 76 C96 64 124 66 160 74 L160 90Z' fill='%23271f30'/%3E%3Ccircle cx='122' cy='22' r='9' fill='%233a3046'/%3E%3C/svg%3E") center/100% 100% no-repeat,#1c1623}
+.bkimg.lock i,.bkbig.lock i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;color:rgba(201,164,92,.45);font-size:26px;font-family:var(--kai)}
+.bkc.ach{cursor:default;padding:10px 12px}
+.bkc.ach em{font-style:normal;font-size:11.5px;color:#8b8297;letter-spacing:.2em}
+.bkc.ach.on em{color:#c9a45c}
+.bkdetail{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;min-height:240px}
+.bkbig{position:relative;width:100%;aspect-ratio:16/9;background:#1a1420 center/cover no-repeat;border:1px solid rgba(201,164,92,.35);cursor:zoom-in}
+.bkbig.lock{cursor:default}
+.bkbig.ink{filter:grayscale(.3)}
+.bkbig span{position:absolute;right:8px;bottom:6px;font-size:12px;color:#efe6d3;background:rgba(0,0,0,.5);padding:2px 8px;letter-spacing:.1em}
+.bktxt h3{font-family:var(--kai);color:#f0dcae;font-size:calc(24px * min(var(--fs),1.2));letter-spacing:.2em;margin:0 0 10px}
+#overCard .bktxt p{color:#e8e0f0;line-height:1.9;font-size:calc(15.5px * min(var(--fs),1.2));margin:0 0 10px}
+.bktxt .bkhint{color:#b5abc0;font-size:calc(14px * min(var(--fs),1.2))}
+.bktxt .bkhint em{font-style:normal;color:#c9a45c;margin-right:8px;letter-spacing:.2em}
+#overCard .bkfoot{text-align:center;line-height:1.5;color:#8b8297;font-size:12.5px;margin:10px 0 0;letter-spacing:.04em}
+.bkbox .ldnav{margin-top:12px}
+@media (max-width:760px),(orientation:portrait){
+  .bkgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bkc{padding:6px 6px 8px}
+  .bkdetail{grid-template-columns:1fr;gap:12px;min-height:0}
+  .bktabs button{letter-spacing:.08em;font-size:14px}
+  .bkbox{padding:16px 12px 12px}
+  .bkfx{display:none}
+  .bkimg{aspect-ratio:16/7}
+  .bkbox .ldback{padding:7px 40px 7px 46px}
+}
+@media (max-height:720px) and (min-width:761px){ .bkgrid{gap:8px} .bkbox .ldsub{margin:4px 0 8px} .bkc small{min-height:0} }
 /* ===== v1.7.6 回憶錄 ===== */
 .mmlist{display:flex;flex-direction:column}
 .mmrow .mmbook{font-style:normal;border:1px solid rgba(201,164,92,.6);color:#e8cf95;padding:1px 8px;font-size:calc(13px * min(var(--fs),1.2));letter-spacing:.15em;border-radius:2px;white-space:nowrap}
@@ -1402,7 +1462,7 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.8.1 測試版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.8.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnMemoir" class="tlink tmem" title="翻看走完的每一輪入谷手札"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>回憶錄</span><em id="memoirN"></em></button><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1745,8 +1805,8 @@ const ALL_TRAITS = Object.values(TRAITS).flatMap(c=>c.list);
 const ENDINGS = {
   office:{nm:'長安入仕',tip:'長安的繁華，也許會留住一個有才又想入世的人。',hint:'第二年七月長安遊學時，婉拒不了秘書省的賞識，選擇留下（需入世≥20、書或畫≥10）。',d:'你留在長安，做了秘書省的一名校書郎。天寶十五載，長安陷落那天，你在燃燒的書庫裡，想起萬花谷的花。'},
   north:{nm:'北上長白',tip:'小師妹離谷那天，有人跟著她走了。',hint:'第二年十一月白芷離谷時，選擇陪她北上（需白芷好感≥70）。',d:'你陪白芷離開萬花谷，一路向北。多年後，長白山下重新立起一塊寫著「藥宗」的木牌。'},
-  ruin_legacy:{nm:'萬花劫・薪火',final:1,tip:'有人用自己的命，換了你一條路。',hint:'決戰前準備不足（守備 2 以下、援護的同門不到兩人、沒有查出內應，至少兩項），又在萬花谷之戰中倒下時，有人願意救你。之後選擇把萬花傳下去。',d:'你帶著大家教你的一切離開了萬花谷。多年以後，終南山深處有一間小小的學堂，教醫、教書、教畫、教棋、教琴、教機關，也教種花。學生問起師承，你只說：「萬花。」他們沒聽過這個門派。你說，沒關係，現在聽過了。'},
-  ruin_grave:{nm:'萬花劫・守墓',final:1,tip:'有人用自己的命，換了你一條路。',hint:'決戰前準備不足（守備 2 以下、援護的同門不到兩人、沒有查出內應，至少兩項），又在萬花谷之戰中倒下時，有人願意救你。之後選擇留在谷裡。',d:'你留在谷裡，替每一個人立了碑。碑上沒有刻生卒年，只刻了他們最常說的一句話。第二年春天，你在晴晝海撒下花種。花開的時候，谷口的燈，又亮了一盞。'},
+  ruin_legacy:{nm:'萬花劫・薪火',final:1,tip:'有人用自己的命，換了你一條路。你帶著它走了出去。',hint:'決戰前準備不足（守備 2 以下、援護的同門不到兩人、沒有查出內應，至少兩項），又在萬花谷之戰中倒下時，有人願意救你。之後選擇把萬花傳下去。',d:'你帶著大家教你的一切離開了萬花谷。多年以後，終南山深處有一間小小的學堂，教醫、教書、教畫、教棋、教琴、教機關，也教種花。學生問起師承，你只說：「萬花。」他們沒聽過這個門派。你說，沒關係，現在聽過了。'},
+  ruin_grave:{nm:'萬花劫・守墓',final:1,tip:'有人用自己的命，換了你一條路。你哪裡也沒有去。',hint:'決戰前準備不足（守備 2 以下、援護的同門不到兩人、沒有查出內應，至少兩項），又在萬花谷之戰中倒下時，有人願意救你。之後選擇留在谷裡。',d:'你留在谷裡，替每一個人立了碑。碑上沒有刻生卒年，只刻了他們最常說的一句話。第二年春天，你在晴晝海撒下花種。花開的時候，谷口的燈，又亮了一盞。'},
   expel:{nm:'逐出萬花',tip:'萬花不收庸才。',hint:'季考連續三次不及格。',d:'三次考核不過，你被請出了萬花谷。走出隧道時，你回頭看了一眼——桃源的入口，已經被藤蔓蓋住了。'},
   army:{nm:'隨軍濟世',final:1,tip:'萬花的醫術與筆墨，總有一天要帶出谷去。',hint:'終章選擇隨軍濟世（需入世≥20）。',d:'至德二年，萬花開谷濟世。你背著藥箱、握著判官筆，隨一隊同門投入張巡軍中，往睢陽去了。'},
   guard:{nm:'留谷守護',final:1,tip:'不論如何，總有人要留下來守著這盞燈。',hint:'終章選擇留在谷中。',d:'長安陷落，萬花封谷。你留了下來，守著隧道口那盞燈。谷外烽火連天，谷內的花，照開。'},
@@ -1802,9 +1862,23 @@ function fmt(t){
           .replace(/\{xd\}/g,f?'姑娘':'小兄台')
           .replace(/\{school\}/g,S.school?SCHOOLS[S.school].nm:'');
 }
+/* 提示排隊：手機一次一則、電腦最多三則，其餘依序出現；排很多時自動加快 */
+const TQ=[];
 function toast(msg){
-  const d=document.createElement('div'); d.textContent=msg; $('#toast').appendChild(d);
-  setTimeout(()=>d.remove(),2700);
+  if(!msg) return;
+  if(TQ[TQ.length-1]===msg) return;
+  const box=$('#toast'); if(box && [...box.children].some(d=>d.textContent===msg && !d.classList.contains('bye'))) return;
+  TQ.push(msg); toastPump();
+}
+function toastPump(){
+  const box=$('#toast'); if(!box) return;
+  const max = (innerWidth<=760 || innerHeight>innerWidth) ? 1 : 3;
+  while(TQ.length && box.children.length<max){
+    const m=TQ.shift(), d=document.createElement('div'); d.textContent=m;
+    const dur = TQ.length>=3 ? 1500 : TQ.length ? 2000 : 2600;
+    d.style.setProperty('--td', dur+'ms'); box.appendChild(d);
+    setTimeout(()=>{ d.classList.add('bye'); d.remove(); toastPump(); }, dur);
+  }
 }
 function log(msg){ S.log.unshift(`${S.year===2?'次年':''}${MONTHS[S.month]}｜${msg}`); if(S.log.length>150) S.log.pop(); }
 /* 性格與道德軸 */
@@ -3768,7 +3842,7 @@ function showFsDialog(){
   draw(); $('#over').classList.remove('hidden');
 }
 setFs(getFs());
-function syncHud(){ const hd=$('#hud'), st=$('#stage'); if(hd&&st) st.style.setProperty('--hudh', hd.offsetHeight+'px'); }
+function syncHud(){ const hd=$('#hud'), st=$('#stage'); if(hd&&st){ st.style.setProperty('--hudh', hd.offsetHeight+'px'); const r=hd.getBoundingClientRect(); if(r.height) document.documentElement.style.setProperty('--hudb', Math.round(r.bottom)+'px'); } }
 try{ new ResizeObserver(syncHud).observe(document.querySelector('#hud')); }catch(e){}
 window.addEventListener('resize',syncHud);
 function setPanel(html, cls=''){
@@ -4672,29 +4746,48 @@ function achPanel(){
   const m=loadMeta(), got=m.ach||{}, G=[...new Set(ACH.map(a=>a.g))];
   return G.map(g=>`<h3 class="achg">${g}</h3><div class="book ach">${ACH.filter(a=>a.g===g).map(a=>got[a.id]?`<div class="bk on achon"><b>${a.nm}</b><small>${a.d}</small></div>`:`<div class="bk"><b>？？？</b><small>提示：${a.h}</small></div>`).join('')}</div>`).join('');
 }
-let BOOK_TAB='花名冊';
+let BOOK_TAB='花名冊', BOOK_PG=0, BOOK_SEL=null;
+function bookItems(tab,m){
+  if(tab==='花名冊') return Object.entries(ENDINGS).map(([k,e])=>({k,on:!!m.endings[k],nm:e.nm,tip:(e.final?'終章・':'')+(e.tip||''),d:e.d,hint:e.hint,img:CG_SET.has(k)?'cg_'+k:(k.startsWith('ruin_')?'cg_death_war':''),cg:CG_SET.has(k)?k:''}));
+  if(tab==='相許') return ['shen','wen','wei','bai','jiang'].map(k=>({k,on:!!(m.love||{})[k],nm:'與'+CH[k].nm+'相許',tip:'與'+CH[k].nm+'互許終生',d:CH[k].t||'',img:'cg_love_'+k,cg:'love_'+k}));
+  if(tab==='風雨錄') return Object.entries(DEATHS).map(([k,e])=>({k,on:!!m.deaths[k],nm:e.nm,tip:'提示：'+(e.hint||''),d:e.d,hint:e.hint,img:'cg_death_'+k,cg:'death_'+k,ink:1}));
+  return ACH.map(a=>({k:a.id,on:!!(m.ach||{})[a.id],nm:a.nm,tip:'提示：'+a.h,d:a.d,g:a.g,ach:1}));
+}
+function bookPer(tab){ const mob=innerWidth<=760||innerHeight>innerWidth; return tab==='事蹟' ? (mob?6:12) : (mob?6:8); }
 function showBook(){
   const m=loadMeta();
-  const E=Object.entries(ENDINGS), D=Object.entries(DEATHS);
-  const nAch=Object.keys(m.ach||{}).length;
-  const tabs=[['花名冊',`${Object.keys(m.endings).length}/${E.length}`],['相許',`${Object.keys(m.love||{}).length}/5`],['風雨錄',`${Object.keys(m.deaths).length+nAch}/${D.length+ACH.length}`]];
-  const bar=`<div class="ptabs booktabs">${tabs.map(([t,c])=>`<button data-booktab="${t}" class="${t===BOOK_TAB?'on':''}">${t}<small>${c}</small></button>`).join('')}</div>`;
-  const SEC={};
-  SEC['花名冊']=`<h2>花 名 冊</h2><div class="t2">結局圖鑑 ${Object.keys(m.endings).length} / ${E.length}</div>
-    <div class="book">${E.map(([k,e])=>m.endings[k]?`<div class="bk on${CG_SET.has(k)?' hascg':''}" ${CG_SET.has(k)?`onclick="viewCG('${k}')"`:''}>${CG_SET.has(k)?`<img class="bkcg" src="img/cg_${k}.webp" alt="" loading="lazy" onerror="this.remove()">`:''}<b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>${e.final?'終章・':''}${e.tip||''}${m.runs?`<br><em>路線：</em>${e.hint}`:'<br><em>完成一輪後顯示詳細路線</em>'}</small></div>`).join('')}</div>
-`;
-  SEC['相許']=`<h2>相 許</h2><div class="t2">互許終生 ${Object.keys(m.love||{}).length} / 5</div>
-    <div class="book">${['shen','wen','wei','bai','jiang'].map(k=>(m.love||{})[k]?`<div class="bk on hascg" onclick="viewCG('love_${k}')"><img class="bkcg" src="img/cg_love_${k}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${CH[k].nm}</b><small>${CH[k].t||''}</small></div>`:`<div class="bk"><b>？？？</b><small>與${CH[k].nm}互許終生</small></div>`).join('')}</div>
-`;
-  SEC['風雨錄']=`<h2>風 雨 錄</h2><div class="t2">死法 ${Object.keys(m.deaths).length} / ${D.length}・事蹟 ${nAch} / ${ACH.length}</div>
-    <h3 class="achg">死法</h3>
-    <div class="book">${D.map(([k,e])=>m.deaths[k]?`<div class="bk on dead hascg" onclick="viewCG('death_${k}')"><img class="bkcg ink" src="img/cg_death_${k}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${e.nm}</b><small>${e.d}</small></div>`:`<div class="bk"><b>？？？</b><small>提示：${e.hint}</small></div>`).join('')}</div>
-${achPanel()}`;
-  $('#overCard').innerHTML=bar+SEC[BOOK_TAB]+`
-    <p class="hint" style="text-align:center">已完成 ${m.runs} 輪・抵達終章 ${m.clear||0} 次・周目繼承點數 +${legacyPts(m)}</p>
-    <div class="stack" style="margin-top:12px"><button class="btn gold" onclick="$('#over').classList.add('hidden')">關閉</button></div>`;
-  $('#over').classList.remove('hidden');
-  document.querySelectorAll('[data-booktab]').forEach(b=>b.onclick=()=>{ BOOK_TAB=b.dataset.booktab; showBook(); $('#overCard').scrollTop=0; });
+  const tabs=['花名冊','相許','風雨錄','事蹟'];
+  const cnt=t=>{ const L=bookItems(t,m); return `${L.filter(x=>x.on).length}/${L.length}`; };
+  const L=bookItems(BOOK_TAB,m), per=bookPer(BOOK_TAB), pages=Math.max(1,Math.ceil(L.length/per)); BOOK_PG=Math.min(BOOK_PG,pages-1);
+  const bar=`<div class="bktabs">${tabs.map(t=>`<button data-booktab="${t}" class="${t===BOOK_TAB?'on':''}">${t}<small>${cnt(t)}</small></button>`).join('')}</div>`;
+  let body;
+  if(BOOK_SEL!==null && L[BOOK_SEL]){
+    const it=L[BOOK_SEL];
+    const pic = it.img ? (it.on ? `<div class="bkbig${it.ink?' ink':''}" style="background-image:url(img/${it.img}.webp)" ${it.cg?`onclick="viewCG('${it.cg}')"`:''}>${it.cg?'<span>點擊看大圖</span>':''}</div>` : `<div class="bkbig lock"><i>？</i></div>`) : '';
+    const txt = it.on ? `<h3>${it.nm}</h3><p>${it.d}</p>` : `<h3>？？？</h3><p>${it.tip}</p>${BOOK_TAB==='花名冊'?(m.runs?`<p class="bkhint"><em>路線</em>${it.hint}</p>`:'<p class="bkhint">完成一輪後顯示詳細路線。</p>'):''}`;
+    body=`<div class="bkdetail">${pic}<div class="bktxt">${txt}</div></div><div class="mmpager"><button id="bkBack">‹ 回 列 表</button></div>`;
+  } else {
+    const card=(it,i)=>{ const idx=BOOK_PG*per+i;
+      if(it.ach) return `<div class="bkc ach${it.on?' on':''}"><em>${it.g}</em><b>${it.on?it.nm:'？？？'}</b><small>${it.on?it.d:it.tip}</small></div>`;
+      const im = it.on && it.img ? `<span class="bkimg${it.ink?' ink':''}" style="background-image:url(img/${it.img}.webp)"></span>` : `<span class="bkimg lock"><i>？</i></span>`;
+      return `<button class="bkc${it.on?' on':''}" data-bksel="${idx}">${im}<b>${it.on?it.nm:'？？？'}</b><small>${it.on?'':it.tip}</small></button>`; };
+    body=`<div class="bkgrid${BOOK_TAB==='事蹟'?' achg2':''}">${L.slice(BOOK_PG*per,BOOK_PG*per+per).map(card).join('')}</div>
+      ${pages>1?`<div class="mmpager"><button id="bkPrev" ${BOOK_PG?'':'disabled'}>‹</button><span>${BOOK_PG+1} / ${pages}</span><button id="bkNext" ${BOOK_PG<pages-1?'':'disabled'}>›</button></div>`:''}`;
+  }
+  const SUB={'花名冊':'結局圖鑑','相許':'互許終生','風雨錄':'死法','事蹟':'事蹟'}[BOOK_TAB];
+  $('#overCard').innerHTML=`<div class="ldbox bkbox"><i class="ldc tl"></i><i class="ldc tr"></i><i class="ldc bl"></i><i class="ldc br"></i>
+    <h2>${BOOK_TAB.split('').join(' ')}</h2>${bar}
+    ${body}
+    <p class="bkfoot">已完成 ${m.runs} 輪・抵達終章 ${m.clear||0} 次<span class="bkfx">・周目繼承點數 +${legacyPts(m)}</span></p>
+    <div class="ldnav"><button class="ldback" id="bkClose">關 閉</button></div></div>`;
+  $('#overCard').classList.add('ldcard'); $('#over').classList.remove('hidden');
+  const C=$('#overCard');
+  C.querySelectorAll('[data-booktab]').forEach(b=>b.onclick=()=>{ BOOK_TAB=b.dataset.booktab; BOOK_PG=0; BOOK_SEL=null; showBook(); });
+  C.querySelectorAll('[data-bksel]').forEach(b=>b.onclick=()=>{ BOOK_SEL=+b.dataset.bksel; showBook(); });
+  if($('#bkPrev')) $('#bkPrev').onclick=()=>{ BOOK_PG--; showBook(); };
+  if($('#bkNext')) $('#bkNext').onclick=()=>{ BOOK_PG++; showBook(); };
+  if($('#bkBack')) $('#bkBack').onclick=()=>{ BOOK_SEL=null; showBook(); };
+  $('#bkClose').onclick=()=>{ BOOK_SEL=null; $('#over').classList.add('hidden'); C.classList.remove('ldcard'); };
 }
 $('#btnNew').onclick=()=>{ if(load() && !confirmReset()) return; cPage=0; cCat='exp'; cTierSel={exp:1,wealth:1,skill:1}; newGameFlow(); };
 $('#btnBackTitle').onclick=()=>toTitle();
@@ -4721,7 +4814,7 @@ $('#btnStart').onclick=()=>{
 $('#btnContinue').onclick=()=>{
   const s=load(); if(!s) return; abortRun(); S=s; curTab='act'; subMenu=null; showScreen('game'); render();
 };
-$('#btnBook').onclick=()=>{ BOOK_TAB='花名冊'; showBook(); };
+$('#btnBook').onclick=()=>{ BOOK_TAB='花名冊'; BOOK_PG=0; BOOK_SEL=null; showBook(); };
 $('#btnLoad').onclick=()=>showLoadDialog();
 $('#btnSet').onclick=()=>showFsDialog();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{ if(!S) return; openSheet(b.dataset.tab); });
@@ -7098,7 +7191,7 @@ function renderMap(){
 }
 
 /* =========================================================
-   v1.8.1 測試版：谷內主畫面（主角立繪＋稱號、地點台詞、季節氣氛、邊緣提示）
+   v1.8.1 正式版：谷內主畫面（主角立繪＋稱號、地點台詞、季節氣氛、邊緣提示）
    ========================================================= */
 const HUB_LINES={
   zhaixing:['摘星樓……爬上去，整座谷都在腳下。','谷主就住在最上頭。不知道他每天都在看什麼。','站高一點，心也會寬一點吧。'],
