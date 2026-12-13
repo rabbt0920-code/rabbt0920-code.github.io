@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.5.1 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.5.2 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.5.1 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.5.2 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -866,6 +866,128 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   #title .tver{left:12px;bottom:34px;font-size:11px}
   #title .tcorner{left:6px;right:6px;bottom:6px;justify-content:space-between}
 }
+
+/* ===== v1.5.2 創角：卷軸名帖風格 ===== */
+#create.cr2{position:relative;max-width:none;width:100%;height:100vh;height:100dvh;overflow:hidden;padding:0;display:grid;grid-template-columns:clamp(64px,7vw,96px) minmax(280px,36%) 1fr;margin:0}
+#create.cr2.hidden{display:none}
+.cr2 .crbg{position:absolute;inset:0;z-index:0;background:url(img/bg_title.webp) center/cover no-repeat;filter:blur(14px) brightness(.32) saturate(.8);transform:scale(1.08)}
+.cr2 .crbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 45%,rgba(30,24,38,.2),rgba(10,8,14,.85) 80%)}
+.cr2>*:not(.crbg){position:relative;z-index:1}
+/* 左側步驟 */
+.cr2 .crail{background:none;border:none;box-shadow:none;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:20px 0}
+.cr2 .crail button{background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:6px 4px;font-family:inherit}
+.cr2 .crail em{font-style:normal;font-size:clamp(22px,2.2vw,30px);line-height:1;color:#8b8297;font-weight:300}
+.cr2 .crail span{writing-mode:vertical-rl;letter-spacing:.3em;font-size:calc(13px * min(var(--fs),1.15))}
+.cr2 .crail button.on em{color:#d2564a}.cr2 .crail button.on span{color:#e6b9a8}
+.cr2 .crail button.on::after{content:'';width:5px;height:5px;border-radius:50%;background:#d2564a}
+.cr2 .crail .crline{display:block;width:1px;height:clamp(18px,4vh,34px);background:linear-gradient(transparent,#5a5266,transparent)}
+.cr2 .crail button:hover em{color:var(--paper)}
+/* 左：立繪 */
+.cr2 .crleft{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding-bottom:4vh}
+.cr2 .crmoon{position:absolute;left:50%;top:44%;width:min(30vw,52vh);aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 45% 40%,rgba(236,228,214,.5),rgba(206,196,186,.32) 55%,rgba(170,160,160,.1) 71%,transparent 73%);filter:blur(.5px)}
+.cr2 .crfig{position:relative;height:min(66vh,560px);aspect-ratio:2/3;display:flex;justify-content:center}
+.cr2 .crfig img{height:100%;width:auto;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.6));-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%);animation:crFig .5s ease}
+@keyframes crFig{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cr2 .cricon{position:absolute;left:calc(50% + min(11vw,19vh));top:calc(44% - min(13vw,22vh));width:clamp(40px,4vw,54px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,164,92,.6);background:rgba(20,16,26,.75);color:var(--gold);display:grid;place-items:center}
+.cr2 .cricon svg{width:56%;height:56%}
+.cr2 .crcap{text-align:center;margin-top:10px}
+.cr2 .crcap b{display:block;font-size:clamp(19px,1.8vw,24px);letter-spacing:.4em;color:#efe6d3;margin-right:-.4em}
+.cr2 .crcap small{display:block;margin-top:6px;color:#b6a98f;letter-spacing:.15em;font-size:calc(13px * min(var(--fs),1.15))}
+/* 右：內容 */
+.cr2 .crright{display:flex;flex-direction:column;min-height:0;padding:clamp(18px,5vh,44px) clamp(20px,5vw,64px) clamp(14px,3vh,26px) clamp(10px,2vw,24px)}
+.cr2 .crhead small{display:flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:.35em;font-size:calc(12.5px * min(var(--fs),1.15))}
+.cr2 .crhead small::before{content:'';width:34px;height:1px;background:var(--gold)}
+.cr2 .crhead h2{margin:8px 0 clamp(10px,2.4vh,22px);font-size:clamp(26px,2.8vw,38px);letter-spacing:.3em;color:#f3ecdd;font-weight:900}
+.cr2 .cpage{display:none;min-height:0}.cr2 .cpage.cur{display:block}
+.cr2 .crpaper{position:relative;background:linear-gradient(180deg,#efe6d2,#e4d8bf);color:#3a2e26;border-radius:2px;padding:clamp(12px,2.2vh,20px) clamp(16px,2vw,26px);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 40px rgba(150,120,80,.18);transform:rotate(-.4deg)}
+.cr2 .crpaper::before{content:'';position:absolute;inset:6px;border:1px solid rgba(150,90,70,.35);pointer-events:none}
+.cr2 .crname{display:grid;grid-template-columns:minmax(80px,.8fr) minmax(120px,1.4fr) auto auto;align-items:end;gap:0 clamp(12px,2vw,26px)}
+.cr2 .crfield label{display:block;font-size:12px;color:#9a5a44;letter-spacing:.2em;margin-bottom:2px}
+.cr2 .crfield input{width:100%;background:none;border:none;border-bottom:1px dashed rgba(90,70,50,.45);font-family:inherit;font-size:clamp(28px,3.2vw,44px);color:#241a14;padding:0 2px 4px;letter-spacing:.12em;outline:none}
+.cr2 .crfield input:focus{border-bottom-color:#9a5a44}
+.cr2 .crroll{align-self:center;background:none;border:none;color:#6b4a36;font-family:inherit;letter-spacing:.2em;font-size:13px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px}
+.cr2 .crroll:hover{color:#9a3d2c}
+.cr2 .crgender{align-self:center;border-left:1px solid rgba(90,70,50,.25);padding-left:clamp(12px,2vw,24px);text-align:center}
+.cr2 .crgender label{display:block;font-size:12px;color:#9a5a44;letter-spacing:.2em;margin-bottom:6px}
+.cr2 .crgender #cGender{display:flex;gap:8px}
+.cr2 .crgender .opt{width:40px;height:40px;padding:0;display:grid;place-items:center;text-align:center;letter-spacing:0;border:1px solid rgba(60,45,35,.45);background:rgba(255,255,255,.25);color:#3a2e26;font-size:17px;border-radius:2px;min-width:0;margin:0}
+.cr2 .crgender .opt.on{background:#2a1f1a;color:#f0e2c2;border-color:#2a1f1a;box-shadow:0 0 0 2px rgba(201,164,92,.6)}
+.cr2 .crhint{grid-column:1/-1;margin-top:10px;font-size:12.5px;color:#6b5a4a;letter-spacing:.08em}
+.cr2 .crsec{display:flex;align-items:center;gap:16px;margin:clamp(14px,3vh,28px) 0 clamp(8px,1.6vh,14px)}
+.cr2 .crsec h3{margin:0;font-size:clamp(18px,1.7vw,22px);letter-spacing:.35em;color:#efe6d3;font-weight:600}
+.cr2 .crsec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,164,92,.5),transparent)}
+.cr2 .crorig{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.cr2 .crocard{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(14px,2.6vh,24px) 6px clamp(12px,2.2vh,20px);background:linear-gradient(180deg,rgba(30,24,36,.92),rgba(20,16,26,.92));border:none;color:#e8e0f0;cursor:pointer;font-family:inherit;margin:7px 0;transition:background .2s}
+.cr2 .crocard::before,.cr2 .crocard::after{content:'';position:absolute;left:-3px;right:-3px;height:5px;border-radius:3px;background:linear-gradient(180deg,#b38a52,#6e5232)}
+.cr2 .crocard::before{top:-5px}.cr2 .crocard::after{bottom:-5px}
+.cr2 .crocard .croi{width:24px;height:24px;color:var(--gold)}
+.cr2 .crocard b{font-size:clamp(15px,1.35vw,18px);letter-spacing:.2em;font-weight:600}
+.cr2 .crocard:hover{background:linear-gradient(180deg,rgba(52,40,60,.95),rgba(30,24,38,.95))}
+.cr2 .crocard.on{background:linear-gradient(180deg,rgba(78,62,92,.95),rgba(48,38,60,.95));box-shadow:inset 0 0 0 1px rgba(201,164,92,.7)}
+.cr2 .crchips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;font-size:12.5px;color:#d9cfb8}
+.cr2 .crchip{display:inline-flex;align-items:center;gap:3px}
+.cr2 .crchip i{font-style:normal;width:17px;height:17px;border-radius:50%;border:1px solid rgba(201,164,92,.7);display:inline-grid;place-items:center;font-size:10.5px;color:var(--gold)}
+/* 特質頁 */
+.cr2 #cPts{margin:0 0 10px;color:#cfc6dc;letter-spacing:.15em}
+.cr2 #cPts b{color:var(--gold);font-size:22px}
+.cr2 #cPts small{color:var(--muted);letter-spacing:.05em}
+.cr2 .tcats{display:flex;gap:0;margin-bottom:10px;border-bottom:1px solid rgba(201,164,92,.25)}
+.cr2 .tcats button{flex:none;background:none;border:none;border-bottom:2px solid transparent;border-radius:0;padding:8px 18px;color:var(--muted);letter-spacing:.3em;font-size:16px}
+.cr2 .tcats button.on{color:#f3ecdd;border-bottom-color:var(--gold)}
+.cr2 .ttiers{display:flex;gap:8px;margin-bottom:10px}
+.cr2 .ttiers button{flex:none;padding:4px 14px;border-radius:14px;background:rgba(20,16,26,.7);border:1px solid rgba(201,164,92,.25);color:var(--muted);font-size:13px}
+.cr2 .ttiers button.on{border-color:var(--gold);color:var(--gold)}
+.cr2#create.tabmode .tgrp.cur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cr2 .trow{margin:0!important;background:linear-gradient(180deg,rgba(30,24,36,.9),rgba(20,16,26,.9));border:1px solid rgba(201,164,92,.18);border-radius:2px}
+.cr2 .trow.on{background:linear-gradient(180deg,rgba(78,62,92,.95),rgba(48,38,60,.95));border-color:rgba(201,164,92,.75)}
+.cr2 .tdesc{display:none}
+/* 確認頁 */
+.cr2 .crsum{display:flex;flex-direction:column;gap:10px}
+.cr2 .crsumname{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px dashed rgba(90,70,50,.35);padding-bottom:8px}
+.cr2 .crsumname small,.cr2 .crsumrow small{font-size:12px;color:#9a5a44;letter-spacing:.2em;min-width:4.5em}
+.cr2 #cSum .crsumname b{font-size:clamp(28px,3vw,40px);letter-spacing:.12em;color:#241a14}
+.cr2 .crsumname span{color:#5a4636;letter-spacing:.2em}
+.cr2 .crsumrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cr2 .crsum .crchips{color:#3a2e26;justify-content:flex-start}
+.cr2 .crsum .crchip i{border-color:#9a5a44;color:#9a5a44}
+.cr2 .crtrait{font-style:normal;display:inline-block;margin:2px 6px 2px 0;padding:2px 10px;border:1px solid rgba(90,70,50,.4);background:rgba(255,255,255,.3);font-size:14px}
+.cr2 .crmuted{color:#7a6a5a;font-size:13px}
+.cr2 .crtoggles{display:flex;flex-direction:column;gap:10px}
+.cr2 .crtog{display:flex;align-items:flex-start;gap:14px;padding:12px 16px;background:rgba(20,16,26,.75);border:1px solid rgba(201,164,92,.2);cursor:pointer}
+.cr2 .crtog input{position:absolute;opacity:0;pointer-events:none}
+.cr2 .crtog i{flex:none;width:20px;height:20px;margin-top:2px;border:1px solid rgba(201,164,92,.7);display:grid;place-items:center}
+.cr2 .crtog input:checked+i::after{content:'✓';color:var(--gold);font-style:normal;font-size:15px}
+.cr2 .crtog input:focus-visible+i{outline:2px solid var(--gold);outline-offset:2px}
+.cr2 .crtog b{display:block;color:#efe6d3;letter-spacing:.15em;font-weight:600}
+.cr2 .crtog small{display:block;margin-top:3px;color:var(--muted);font-size:13px;line-height:1.6}
+/* 底部按鈕 */
+.cr2 .crnav{margin-top:auto;padding-top:14px;display:flex;justify-content:flex-end;align-items:center;gap:clamp(14px,2vw,28px)}
+.cr2 .crback{background:none;border:none;color:#8b8297;letter-spacing:.35em;font-family:inherit;font-size:14px;cursor:pointer;padding:8px}
+.cr2 .crback:hover{color:var(--paper)}
+.cr2 .crbtn{position:relative;background:rgba(14,11,18,.6);border:1px solid rgba(201,164,92,.55);color:#f3ecdd;font-family:inherit;letter-spacing:.4em;font-size:17px;padding:12px 40px 12px 44px;cursor:pointer;transition:background .2s}
+.cr2 .crbtn::before,.cr2 .crbtn::after{content:'';position:absolute;width:12px;height:12px;border:2px solid var(--gold)}
+.cr2 .crbtn::before{left:-5px;top:-5px;border-right:none;border-bottom:none}
+.cr2 .crbtn::after{right:-5px;bottom:-5px;border-left:none;border-top:none}
+.cr2 .crbtn:hover,.cr2 .crbtn:focus-visible{background:rgba(201,164,92,.16);outline:none}
+#btnStart.crbtn{color:#f0dcae}
+/* 手機／直向 */
+@media (max-width:860px),(orientation:portrait){
+  #create.cr2{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .cr2 .crleft{display:none}
+  .cr2 .crail{flex-direction:row;padding:10px 0 0;gap:10px}
+  .cr2 .crail button{flex-direction:row;gap:6px}
+  .cr2 .crail span{writing-mode:horizontal-tb}
+  .cr2 .crail .crline{width:24px;height:1px;background:#5a5266}
+  .cr2 .crail button.on::after{display:none}
+  .cr2 .crright{padding:8px 16px 12px;overflow-y:auto}
+  .cr2 .crname{grid-template-columns:1fr 1.5fr;gap:6px 14px}
+  .cr2 .crroll{justify-self:start}
+  .cr2 .crgender{border-left:none;padding-left:0;display:flex;align-items:center;gap:10px;justify-self:end}
+  .cr2 .crgender label{margin:0}
+  .cr2 .crorig{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 6px}
+  .cr2#create.tabmode .tgrp.cur{grid-template-columns:1fr}
+  .cr2 .crbtn{padding:10px 26px 10px 30px}
+}
 </style>
 </head>
 <body>
@@ -885,42 +1007,50 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.5.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.5.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
 <!-- 捏人 -->
-<section id="create" class="hidden">
-  <div class="ctabs" id="cTabs"></div>
-  <div class="cpage" data-p="0">
-    <div class="panel">
-      <h3>入谷名帖</h3>
-      <div class="field"><label>姓名</label><div class="namerow"><input type="text" id="cSur" maxlength="2" placeholder="姓" aria-label="姓"><input type="text" id="cGiven" maxlength="3" placeholder="名" aria-label="名"><button type="button" class="dice" onclick="rollName()" title="隨機取名">⚄ 隨機</button></div><small class="hint">同門會依交情深淺，用姓或名稱呼你。</small></div>
-      <div class="field"><label>性別</label><div class="opts" id="cGender"></div></div>
-    </div>
-    <div class="panel">
-      <h3>出身</h3>
-      <div class="opts" id="cOrigin"></div>
-    </div>
+<section id="create" class="hidden cr2">
+  <div class="crbg"></div>
+  <nav class="crail" id="cTabs" aria-label="入谷步驟"></nav>
+  <div class="crleft" aria-hidden="true">
+    <div class="crmoon"></div>
+    <div class="crfig" id="cFig"></div>
+    <div class="crcap"><b id="cCapN"></b><small id="cCapD"></small></div>
   </div>
-  <div class="cpage" data-p="1">
-    <div class="panel">
-      <h3>出生特質</h3>
-      <p class="hint" id="cPts" style="margin:0 0 10px"></p>
+  <div class="crright">
+    <div class="crhead"><small id="cKicker">新入谷・第一卷</small><h2 id="cTitle">入谷名帖</h2></div>
+    <div class="cpage" data-p="0">
+      <div class="crpaper crname">
+        <div class="crfield"><label for="cSur">姓</label><input type="text" id="cSur" maxlength="2" placeholder="姓" aria-label="姓"></div>
+        <div class="crfield crgiven"><label for="cGiven">名</label><input type="text" id="cGiven" maxlength="3" placeholder="名" aria-label="名"></div>
+        <button type="button" class="crroll" onclick="rollName()" title="隨機取名"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg>隨緣取名</button>
+        <div class="crgender"><label>性別</label><div id="cGender"></div></div>
+        <small class="crhint">同門會依交情深淺，用姓或名稱呼你。</small>
+      </div>
+      <div class="crsec"><h3>出身</h3></div>
+      <div class="crorig" id="cOrigin"></div>
+    </div>
+    <div class="cpage" data-p="1">
+      <p id="cPts"></p>
       <div id="cTraits"></div>
     </div>
-  </div>
-  <div class="cpage" data-p="2">
-    <div class="panel">
-      <h3>情緣</h3>
-      <label class="toggle"><input type="checkbox" id="cSame"><span>開啟同性戀愛<small>開啟後，五位同門不論性別皆可攻略；關閉時只能攻略異性同門，同性同門可發展為摯友。</small></span></label>
+    <div class="cpage" data-p="2">
+      <div class="crpaper crsum" id="cSum"></div>
+      <div class="crsec"><h3>入谷之前</h3></div>
+      <div class="crtoggles">
+        <label class="crtog"><input type="checkbox" id="cSame"><i></i><span><b>開啟同性戀愛</b><small>五位同門不論性別皆可攻略；關閉時只能攻略異性同門，同性同門可發展為摯友。</small></span></label>
+        <label class="crtog"><input type="checkbox" id="cAutoRead"><i></i><span><b>已讀劇情自動快轉</b><small>讀過的句子會自動快速翻過，遇到沒讀過的文字就停下來。適合二週目，遊戲中也可以在「設定」隨時開關。</small></span></label>
+      </div>
     </div>
-    <div class="panel" id="cSum"></div>
-  </div>
-  <div class="stack cnav">
-    <button class="btn gold" id="btnStart">叩 谷</button>
-    <div class="cnavrow"><button class="btn" id="cPrev">上一頁</button><button class="btn gold" id="cNext">下一頁</button></div>
-    <button class="back" id="btnBackTitle">返回</button>
+    <div class="crnav">
+      <button class="crback" id="btnBackTitle">返回</button>
+      <button class="crback" id="cPrev">上一頁</button>
+      <button class="crbtn" id="cNext">下 一 頁</button>
+      <button class="crbtn" id="btnStart">叩 谷</button>
+    </div>
   </div>
 </section>
 
@@ -1755,7 +1885,7 @@ function showLine(who, txt){
   return wasRead;
 }
 /* lines: [[who,text],...]  choices: [{t, req, note}] → 回傳選項 index */
-let GEN=0, AUTO=false, SKIP=false, autoT=null;
+let GEN=0, AUTO=false, SKIP=false, autoT=null, lastRd=false;
 function say(lines, choices){
   const gen=GEN;
   return new Promise(resolve=>{
@@ -1772,10 +1902,11 @@ function say(lines, choices){
     };
     const sched=()=>{
       clearTimeout(autoT);
-      if(!(AUTO||SKIP)) return;
+      const ar = !!(S && S.autoRead && lastRd);
+      if(!(AUTO||SKIP||ar)) return;
       if(i===lines.length && choices && choices.length) return;
       const t=i>0?String(lines[i-1][1]||''):'';
-      autoT=setTimeout(()=>{ if(gen===GEN && box.onclick===next) next(); }, SKIP?70:Math.min(5200,1200+t.length*70));
+      autoT=setTimeout(()=>{ if(gen===GEN && box.onclick===next) next(); }, (SKIP||ar)?(SKIP?70:110):Math.min(5200,1200+t.length*70));
     };
     const next=async()=>{
       if(gen!==GEN) return;
@@ -1787,7 +1918,7 @@ function say(lines, choices){
         if(gen!==GEN) return; box.onclick=next;
       }
       if(i<lines.length){
-        const [w,t]=lines[i++]; const rd=showLine(w,t);
+        const [w,t]=lines[i++]; const rd=showLine(w,t); lastRd=!!rd;
         if(SKIP && !rd && !skipAll()){ SKIP=false; updQuick(); toast('遇到沒讀過的文字，快進停下了。'); }
         $('#bMore').style.display='block';
         if(i===lines.length && choices && choices.length){ fin(); return; }
@@ -1872,7 +2003,7 @@ async function chooseCompanion(prompt){
    ========================================================= */
 function newState(o){
   const s={
-    v:3, name:o.name, sur:o.sur||'', given:o.given||'', gender:o.gender, origin:o.origin, same:o.same, traits:o.traits||[],
+    v:3, name:o.name, sur:o.sur||'', given:o.given||'', gender:o.gender, origin:o.origin, same:o.same, traits:o.traits||[], autoRead:!!o.autoRead,
     year:1, month:1, half:0, school:null, over:false, xinfa:null, away:null, partner:null,
     st:{gen:5,wu:5,sh:5,xin:5, med:0,cal:0,pai:0,go:0,qin:0,mec:0,flo:0, ng:1,dx:1,qg:1},
     hp:100, mood:70, money:80, contrib:0, fate:1, moral:0, nature:0,
@@ -3168,7 +3299,8 @@ function getFs(){ try{ const v=parseFloat(localStorage.getItem(FS_KEY)); if(FS_L
 function setFs(v){ document.documentElement.style.setProperty('--fs',v); try{ localStorage.setItem(FS_KEY,String(v)); }catch(e){} }
 function fsRow(){ const c=getFs(); return `<div class="fsrow">${FS_LV.map(([n,v])=>`<button class="btn ${c===v?'on':''}" data-fs="${v}">${n}</button>`).join('')}</div>`; }
 function bindFs(root, after){ root.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{ setFs(parseFloat(b.dataset.fs)); after&&after(); }); }
-function skipRow(){ const a=skipAll(); return `<div class="fsrow"><button class="btn ${a?'':'on'}" data-skipall="0">只快進已讀</button><button class="btn ${a?'on':''}" data-skipall="1">全部快進</button></div><p class="hint" style="margin:6px 0 0">讀過的句子會變成<span style="color:#b48ee0">紫色</span>。</p>`; }
+function skipRow(){ const a=skipAll(); return `<div class="fsrow"><button class="btn ${a?'':'on'}" data-skipall="0">只快進已讀</button><button class="btn ${a?'on':''}" data-skipall="1">全部快進</button></div><p class="hint" style="margin:6px 0 0">讀過的句子會變成<span style="color:#b48ee0">紫色</span>。</p>${S?`<div class="fsrow" style="margin-top:8px"><button class="btn ${S.autoRead?'on':''}" data-autoread="1">已讀劇情自動快轉：${S.autoRead?'開':'關'}</button></div>`:''}`; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-autoread]'); if(!b||!S) return; S.autoRead=!S.autoRead; b.classList.toggle('on',S.autoRead); b.textContent='已讀劇情自動快轉：'+(S.autoRead?'開':'關'); });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-skipall]'); if(!b) return; try{ localStorage.setItem(SKIPALL_KEY,b.dataset.skipall); }catch(er){} b.parentNode.querySelectorAll('[data-skipall]').forEach(x=>x.classList.toggle('on',x===b)); });
 function showFsDialog(){
   const draw=()=>{ $('#overCard').innerHTML=`<h2>設 定</h2><div class="t2">文字大小・聲音・快進（遊戲內「選單」也可調整）</div>${fsRow()}
@@ -3775,6 +3907,12 @@ const COMPOUND_SUR=['慕容','上官','歐陽','南宮','司空','東方','令�
 function randName(g){ return [pick(NAME_SUR), pick(g==='f'?NAME_F:NAME_M)]; }
 function splitName(n){ n=String(n||''); const c=COMPOUND_SUR.find(x=>n.startsWith(x)&&n.length>2); if(c) return [c,n.slice(2)]; if(n.length>=4) return [n.slice(0,2),n.slice(2)]; return [n.slice(0,1),n.slice(1)]; }
 function rollName(){ const r=randName(cGender), gv=$('#cGiven'); $('#cSur').value=r[0]; gv.value=r[1]; gv.dataset.auto=1; gv.dataset.g=cGender; gv.oninput=()=>{ delete gv.dataset.auto; }; }
+let cAutoRead=false;
+const ORI_TAG={scholar:'筆墨薰陶長大，字裡自有天地。',doctor:'藥香裡長大，見慣了生老病死。',escort:'刀口上討生活，走過大江南北。',merchant:'算盤聲裡長大，懂得人情世故。',orphan:'山風養大的孩子，林間處處是家。'};
+const _svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ORI_ICON={scholar:_svg('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>'),doctor:_svg('<path d="M10 3h4M11 3v3a4 4 0 0 0-2 3.5c0 1 .4 1.8 1 2.4A5 5 0 1 0 14 12a3.5 3.5 0 0 0 1-2.5A4 4 0 0 0 13 6V3"/><path d="M10 16h4M12 14v4"/>'),escort:_svg('<path d="M6 21V4"/><path d="M6 4h11l-2.5 3.5L17 11H6"/><path d="M9.5 6.5l1.5 1.5 2-2"/>'),merchant:_svg('<rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M3.5 10h17M7.5 5v14M11.5 5v14M15.5 5v14"/><circle cx="7.5" cy="7.5" r=".8"/><circle cx="11.5" cy="13" r=".8"/><circle cx="15.5" cy="15" r=".8"/>'),orphan:_svg('<path d="M2 19l6-9 4 5 3-4 7 8z"/><path d="M15 7c0-1.5 1.5-2.5 2.5-3 .3 1.5-.3 3-2.5 3zM17.5 4v6"/>')};
+const ORI_AB={money:'銀',gen:'骨',wu:'悟',sh:'身',xin:'心'};
+function oriChips(o){ return Object.entries(o.fx).map(([k,v])=>`<span class="crchip"><i>${ORI_AB[k]||(L[k]||k).charAt(0)}</i>+${v}</span>`).join(''); }
 let cGender='m', cOrigin='scholar', cTraits=[], cPage=0, cCat='exp', cTierSel={exp:1,wealth:1,skill:1};
 const TRAIT_TIER=['初階','中階','高階'];
 /* 高階特質需先選取下一階特質：t.tier≥2 時，同類別需已有 tier-1 階的特質 */
@@ -3787,8 +3925,7 @@ function fitTraits(){
   const c=$('#create'); if(!c) return;
   c.classList.remove('tabmode');
   if(cPage!==1) return;
-  const nav=c.querySelector('.cnav'); if(!nav) return;
-  if(innerWidth<760 || nav.getBoundingClientRect().bottom>innerHeight-6) c.classList.add('tabmode');
+  c.classList.add('tabmode');
 }
 addEventListener('resize',()=>{ if(!$('#create').classList.contains('hidden')) fitTraits(); });
 function traitsHTML(m){
@@ -3818,18 +3955,26 @@ function newGameFlow(){
   showScreen('create');
   const gv=$('#cGiven'); if(!$('#cSur').value || (gv.dataset.auto && gv.dataset.g!==cGender)){ rollName(); }
   const m=loadMeta();
-  $('#cGender').innerHTML=[['m','男'],['f','女']].map(([k,v])=>`<button class="opt ${cGender===k?'on':''}" data-g="${k}">${v}</button>`).join('');
-  $('#cOrigin').innerHTML=ORIGINS.map(o=>`<button class="opt ${cOrigin===o.id?'on':''}" data-o="${o.id}">${o.nm}<small>${o.d}</small></button>`).join('');
+  $('#cGender').innerHTML=[['m','男'],['f','女']].map(([k,v])=>`<button class="opt ${cGender===k?'on':''}" data-g="${k}" aria-pressed="${cGender===k}">${v}</button>`).join('');
+  $('#cOrigin').innerHTML=ORIGINS.map(o=>`<button class="crocard ${cOrigin===o.id?'on':''}" data-o="${o.id}" aria-pressed="${cOrigin===o.id}"><b>${o.nm}</b><span class="crchips">${oriChips(o)}</span></button>`).join('');
   const left=traitBudget()-traitSpent();
   $('#cPts').innerHTML=`剩餘點數 <b>${left}</b> / ${traitBudget()}${m.runs>=1?`<small>（基礎 3＋周目繼承 ${legacyPts(m)}）</small>`:'<small>（完成一輪後解鎖周目繼承，可獲得更多點數與特質）</small>'}`;
   $('#cTraits').innerHTML=traitsHTML(m);
-  const PAGES=['名帖','特質','確認'];
-  $('#cTabs').innerHTML=PAGES.map((n,i)=>`<button class="${cPage===i?'on':''}" data-p="${i}">${i+1}　${n}</button>`).join('');
+  const PAGES=['名帖','特質','確認'], NUM=['一','二','三'];
+  $('#cTabs').innerHTML=PAGES.map((n,i)=>`${i?'<i class="crline"></i>':''}<button class="${cPage===i?'on':''}" data-p="${i}" aria-current="${cPage===i?'step':'false'}"><em>${NUM[i]}</em><span>${n}</span></button>`).join('');
+  $('#cKicker').textContent='新入谷・第'+NUM[cPage]+'卷'; $('#cTitle').textContent=['入谷名帖','出生特質','確認入谷'][cPage];
+  const ogx=ORIGINS.find(o=>o.id===cOrigin);
+  { const src=`img/me_${cGender==='f'?'f':'m'}.webp`, fg=$('#cFig'); if(fg.dataset.src!==src){ fg.dataset.src=src; fg.innerHTML=`<img src="${src}" alt="" onerror="this.remove()">`; } }
+  $('#cCapN').textContent=ogx?ogx.nm:''; $('#cCapD').textContent=ORI_TAG[cOrigin]||'';
+  $('#cAutoRead').checked=!!cAutoRead; $('#cAutoRead').onchange=e=>{ cAutoRead=e.target.checked; };
   document.querySelectorAll('.cpage').forEach(e=>e.classList.toggle('cur',+e.dataset.p===cPage));
-  $('#cPrev').style.display=cPage>0?'':'none'; $('#cNext').style.display=cPage<2?'':'none';
+  $('#cPrev').style.display=cPage>0?'':'none'; $('#cNext').style.display=cPage<2?'':'none'; $('#create').dataset.p=cPage;
   $('#btnStart').style.display=cPage===2?'':'none'; $('#btnBackTitle').style.display=cPage===0?'':'none';
   const og=ORIGINS.find(o=>o.id===cOrigin);
-  $('#cSum').innerHTML=`<b>${cGender==='f'?'女':'男'}</b>・出身 <b>${og?og.nm:''}</b><br>出生特質：${cTraits.length?cTraits.map(id=>ALL_TRAITS.find(t=>t.id===id).nm).join('、'):'無'}　<small>（剩餘 ${left} 點）</small>`;
+  const nmS=cleanName($('#cSur').value)||'？', nmG=cleanName($('#cGiven').value)||'？';
+  $('#cSum').innerHTML=`<div class="crsumname"><small>入谷名帖</small><b>${nmS}${nmG}</b><span>${cGender==='f'?'女':'男'}・${og?og.nm:''}</span></div>
+    <div class="crsumrow"><small>出身</small><span class="crchips">${og?oriChips(og):''}</span></div>
+    <div class="crsumrow"><small>出生特質</small><span>${cTraits.length?cTraits.map(id=>`<em class="crtrait">${ALL_TRAITS.find(t=>t.id===id).nm}</em>`).join(''):'<span class="crmuted">未選特質</span>'}<span class="crmuted">　剩餘 ${left} 點</span></span></div>`;
   $('#cTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ cPage=+b.dataset.p; newGameFlow(); });
   $('#cPrev').onclick=()=>{ cPage=Math.max(0,cPage-1); newGameFlow(); };
   $('#cNext').onclick=()=>{ cPage=Math.min(2,cPage+1); newGameFlow(); };
@@ -3941,7 +4086,7 @@ $('#btnStart').onclick=()=>{
   if(!sur||!given){ const r=randName(cGender); sur=sur||r[0]; given=given||r[1]; }
   const name=sur+given;
   abortRun(); curTab='act'; subMenu=null; BACKLOG.length=0;
-  startGame({name, sur, given, gender:cGender, origin:cOrigin, same:$('#cSame').checked, traits:cTraits.slice()});
+  startGame({name, sur, given, gender:cGender, origin:cOrigin, same:$('#cSame').checked, traits:cTraits.slice(), autoRead:!!cAutoRead});
 };
 $('#btnContinue').onclick=()=>{
   const s=load(); if(!s) return; abortRun(); S=s; curTab='act'; subMenu=null; showScreen('game'); render();
