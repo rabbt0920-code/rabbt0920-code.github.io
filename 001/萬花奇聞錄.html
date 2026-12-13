@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.5.2 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.5.3 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.5.2 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.5.3 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -988,6 +988,92 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
   .cr2#create.tabmode .tgrp.cur{grid-template-columns:1fr}
   .cr2 .crbtn{padding:10px 26px 10px 30px}
 }
+
+/* ===== v1.5.3 創角：字級放大、出身完整說明、特質卡片 ===== */
+.cr2 .crail em{font-size:clamp(30px,2.6vw,44px);color:#a49bb0;font-weight:400}
+.cr2 .crail span{font-size:clamp(15px,1vw,18px);color:#b5abc0}
+.cr2 .crail button.on em{color:#e0614f}.cr2 .crail button.on span{color:#f0c7b6}
+.cr2 .crail button.on::after{width:6px;height:6px}
+.cr2 .crhead small{font-size:clamp(14px,.9vw,17px)}
+.cr2 .crhead h2{font-size:clamp(32px,3vw,50px)}
+.cr2 .crfield label,.cr2 .crgender label{font-size:clamp(14px,.85vw,16px)}
+.cr2 .crfield input{font-size:clamp(32px,3vw,52px)}
+.cr2 .crroll{font-size:clamp(15px,.9vw,17px)}
+.cr2 .crgender .opt{width:clamp(44px,3vw,54px);height:clamp(44px,3vw,54px);font-size:clamp(18px,1.2vw,22px)}
+.cr2 .crhint{font-size:clamp(14px,.85vw,16px)}
+.cr2 .crsec h3{font-size:clamp(20px,1.6vw,26px)}
+.cr2 .crcap b{font-size:clamp(22px,1.8vw,30px)}
+.cr2 .crcap small{font-size:clamp(15px,1vw,18px);max-width:26em;margin-left:auto;margin-right:auto;line-height:1.6}
+.cr2 .crback{font-size:clamp(15px,1vw,18px)}
+.cr2 .crbtn{font-size:clamp(17px,1.2vw,21px)}
+.cr2 .crocard{justify-content:flex-start;gap:10px;padding:clamp(14px,2.4vh,24px) clamp(10px,1vw,18px)}
+.cr2 .crocard b{font-size:clamp(17px,1.35vw,23px)}
+.cr2 .crstats{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:clamp(14px,.95vw,17px);color:#f0dcae}
+.cr2 .crstats em{font-style:normal;color:#d9cfe6;margin-right:3px}
+.cr2 .crwhy{display:block;font-size:clamp(13.5px,.85vw,16px);line-height:1.7;color:#b9afc6;text-align:left;border-top:1px solid rgba(201,164,92,.2);padding-top:10px;margin-top:2px}
+.cr2 .crocard.on .crwhy{color:#e2d8ee}
+.cr2 .crsum .crstats{justify-content:flex-start;color:#3a2e26}
+.cr2 .crsum .crstats em{color:#6b4a36}
+.cr2 .crsumname small,.cr2 .crsumrow small{font-size:clamp(13px,.85vw,15px)}
+.cr2 .crsumname span{font-size:clamp(15px,1vw,18px)}
+.cr2 .crtrait{font-size:clamp(14px,.95vw,17px)}
+.cr2 .crmuted{font-size:clamp(13px,.9vw,16px)}
+.cr2 .crtog b{font-size:clamp(16px,1.15vw,20px)}
+.cr2 .crtog small{font-size:clamp(14px,.9vw,16px)}
+.cr2 #cPts{font-size:clamp(15px,1vw,18px)}
+.cr2 #cPts b{font-size:clamp(22px,1.6vw,28px)}
+.cr2 #cPts small{font-size:clamp(13px,.85vw,15px)}
+.cr2 .crrule{display:block;margin-top:4px;font-size:clamp(13px,.85vw,15px);color:var(--muted);letter-spacing:.05em}
+.cr2 .tcats button{font-size:clamp(16px,1.15vw,20px)}
+.cr2 .tcats button i{font-style:normal;color:var(--gold);margin-left:4px;font-size:.85em}
+/* 桌面：特質卡片網格（同類別一次看完，依階級排序） */
+.cr2.crdesk .tcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(170px,13vw,230px),1fr));gap:clamp(8px,.8vw,12px)}
+.cr2 .tcard{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:clamp(9px,1.3vh,14px) clamp(12px,1vw,16px)!important;min-height:0;cursor:pointer;font-family:inherit;color:#e8e0f0}
+.cr2 .tcard .tchead{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px}
+.cr2 .tcard .tcmark{font-size:clamp(12px,.75vw,14px);letter-spacing:.1em;color:#8fb4e0}
+.cr2 .tcard .tcmark.t2{color:#c9a45c}.cr2 .tcard .tcmark.t3{color:#e0884f}.cr2 .tcard .tcmark.t0{color:#d06a6a}
+.cr2 .tcard .tcost{position:static;font-size:clamp(12px,.75vw,14px);color:var(--gold);border:1px solid rgba(201,164,92,.45);padding:1px 7px;border-radius:10px;background:none;min-width:0;height:auto}
+.cr2 .tcard.neg .tcost{color:#e08a7a;border-color:rgba(224,138,122,.5)}
+.cr2 .tcard b{font-size:clamp(16px,1.15vw,20px);letter-spacing:.12em;font-weight:600}
+.cr2 .tcard small{font-size:clamp(13.5px,.9vw,16px);color:#cfc5db;line-height:1.5}
+.cr2 .tcard .tcwhy{font-style:normal;font-size:clamp(12.5px,.8vw,14px);color:#d08a6a}
+.cr2 .tcard.dis{opacity:.45;cursor:default}
+.cr2 .tcard.on{box-shadow:inset 0 0 0 1px rgba(201,164,92,.85),0 0 14px rgba(201,164,92,.15)}
+.cr2 .tcard.on b{color:#f3e2b3}
+.cr2 .tcard:not(.dis):hover{background:linear-gradient(180deg,rgba(52,40,60,.95),rgba(30,24,38,.95))}
+/* 高度不足時，收起出身說明 */
+@media (max-height:700px) and (orientation:landscape){ .cr2 .crwhy{display:none} }
+@media (max-width:860px),(orientation:portrait){
+  .cr2 .crail em{font-size:22px}.cr2 .crail span{font-size:15px}
+  .cr2 .crwhy{display:none}
+  .cr2 .crstats{font-size:13.5px;gap:2px 8px}
+  .cr2 .crstats span{white-space:nowrap}
+  .cr2 .crfield input{font-size:30px}
+}
+
+.cr2 .crright{overflow:hidden}
+.cr2 .crstats{line-height:1.5}
+@media (min-height:701px) and (orientation:landscape) and (min-width:861px){ .cr2 .crstats{min-height:3em;align-content:flex-start} }
+.cr2 .crail em{font-weight:700}
+/* 特質卡片：空間不夠時改精簡排版 */
+.cr2.tcompact .crrule,.cr2.tcompact #cPts small{display:none}
+.cr2.tcompact .tcgrid{gap:6px}
+.cr2.tcompact .tcard{padding:6px 10px!important;gap:1px}
+.cr2.tcompact .tcard .tcmark,.cr2.tcompact .tcard .tcost{font-size:11.5px}
+.cr2.tcompact .tcard b{font-size:15px}
+.cr2.tcompact .tcard small,.cr2.tcompact .tcard .tcwhy{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cr2.tcompact .tcats button{padding:4px 16px}
+.cr2.tcompact .crhead h2{margin-bottom:6px}
+
+.cr2.tcompact .tcgrid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+.cr2.tcompact .tcard .tcwhy{display:none}
+.cr2.tcompact .tcard .tchead{line-height:1.2}
+.cr2.tcompact #cPts{margin-bottom:4px}
+.cr2.tcompact .tcats{margin-bottom:6px}
+
+.cr2 .crsum .crstats{min-height:0!important}
+.cr2 .crwhym{display:none}
+@media (max-width:860px),(orientation:portrait){ .cr2 .crwhym{display:block;margin:14px 2px 0;font-size:14.5px;line-height:1.75;color:#cfc5db;border-left:2px solid rgba(201,164,92,.5);padding-left:12px} }
 </style>
 </head>
 <body>
@@ -1007,7 +1093,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.5.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.5.3 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1032,6 +1118,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
       </div>
       <div class="crsec"><h3>出身</h3></div>
       <div class="crorig" id="cOrigin"></div>
+      <p class="crwhym" id="cWhyM"></p>
     </div>
     <div class="cpage" data-p="1">
       <p id="cPts"></p>
@@ -3912,6 +3999,15 @@ const ORI_TAG={scholar:'筆墨薰陶長大，字裡自有天地。',doctor:'藥�
 const _svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ORI_ICON={scholar:_svg('<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6M9 11h4"/>'),doctor:_svg('<path d="M10 3h4M11 3v3a4 4 0 0 0-2 3.5c0 1 .4 1.8 1 2.4A5 5 0 1 0 14 12a3.5 3.5 0 0 0 1-2.5A4 4 0 0 0 13 6V3"/><path d="M10 16h4M12 14v4"/>'),escort:_svg('<path d="M6 21V4"/><path d="M6 4h11l-2.5 3.5L17 11H6"/><path d="M9.5 6.5l1.5 1.5 2-2"/>'),merchant:_svg('<rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M3.5 10h17M7.5 5v14M11.5 5v14M15.5 5v14"/><circle cx="7.5" cy="7.5" r=".8"/><circle cx="11.5" cy="13" r=".8"/><circle cx="15.5" cy="15" r=".8"/>'),orphan:_svg('<path d="M2 19l6-9 4 5 3-4 7 8z"/><path d="M15 7c0-1.5 1.5-2.5 2.5-3 .3 1.5-.3 3-2.5 3zM17.5 4v6"/>')};
 const ORI_AB={money:'銀',gen:'骨',wu:'悟',sh:'身',xin:'心'};
+const FULL_NM={med:'醫術',cal:'書道',pai:'畫藝',go:'棋道',qin:'琴道',mec:'機關',flo:'花藝',gen:'根骨',wu:'悟性',sh:'身法',xin:'心性',money:'銀兩',ng:'內功',dx:'點穴',qg:'輕功'};
+const ORI_WHY={scholar:'家中藏書萬卷，卻總覺得讀不懂字外的東西。聽說萬花七聖各有絕藝，便收拾書箱，來求一個答案。',
+  doctor:'家傳的方子救不了那年的疫病。聽說藥聖孫思邈隱居萬花谷，你想學醫書上沒寫的那一半。',
+  escort:'鏢局散了，弟兄們各奔東西。一身力氣無處可去，聽說萬花谷不問出身，你便來了。',
+  merchant:'家裡不缺銀子，缺個讀書人的名頭。爹盼你結交貴人，你只想看看谷裡有什麼是買不到的。',
+  orphan:'從小在山裡採藥打柴過活。有一天跟著滿地花瓣走進谷口，就再也不想出去。'};
+function oriStats(o){ return Object.entries(o.fx).map(([k,v])=>`<span><em>${FULL_NM[k]||L[k]||k}</em>+${v}</span>`).join(''); }
+const SHORT2FULL={'醫':'醫術','書':'書道','畫':'畫藝','棋':'棋道','琴':'琴道','工':'機關','花':'花藝','逆命':'逆命點'};
+function fullFx(d){ return String(d).replace(/(逆命(?!點)|醫|書|畫|棋|琴|工|花)(?=[+-]\d)/g,m=>SHORT2FULL[m]||m).replace(/([+-]\d+)/g,' $1').replace(/\s+/g,' ').replace(/ ([+-])/g,'$1').replace(/([+-]\d+) /g,'$1　'); }
 function oriChips(o){ return Object.entries(o.fx).map(([k,v])=>`<span class="crchip"><i>${ORI_AB[k]||(L[k]||k).charAt(0)}</i>+${v}</span>`).join(''); }
 let cGender='m', cOrigin='scholar', cTraits=[], cPage=0, cCat='exp', cTierSel={exp:1,wealth:1,skill:1};
 const TRAIT_TIER=['初階','中階','高階'];
@@ -3923,11 +4019,31 @@ function traitSpent(){ return cTraits.reduce((a,id)=>a+ALL_TRAITS.find(t=>t.id==
 /* 特質頁：三欄放得下就並排；放不下（小螢幕／大字級）改為「分類＋階級」分頁，不使用捲動 */
 function fitTraits(){
   const c=$('#create'); if(!c) return;
-  c.classList.remove('tabmode');
+  c.classList.remove('tabmode','tcompact');
   if(cPage!==1) return;
-  c.classList.add('tabmode');
+  if(!c.classList.contains('crdesk')){ c.classList.add('tabmode'); return; }
+  const r=c.querySelector('.crright'); if(r && r.scrollHeight>r.clientHeight+2) c.classList.add('tcompact');
 }
-addEventListener('resize',()=>{ if(!$('#create').classList.contains('hidden')) fitTraits(); });
+addEventListener('resize',()=>{ if($('#create').classList.contains('hidden')) return; const mb=crMobile(); if(mb!==window._crMb){ window._crMb=mb; newGameFlow(); } else fitTraits(); });
+function crMobile(){ return matchMedia('(max-width:860px),(orientation:portrait)').matches; }
+function traitsHTML2(m){
+  const ents=Object.entries(TRAITS);
+  const catSpent=c=>cTraits.filter(id=>c.list.some(t=>t.id===id)).reduce((a,id)=>a+ALL_TRAITS.find(t=>t.id===id).cost,0);
+  const tabs=`<div class="tcats">${ents.map(([ck,c])=>`<button class="${cCat===ck?'on':''}" data-cat="${ck}">${c.nm}<i>${catSpent(c)}</i></button>`).join('')}</div>`;
+  const c=TRAITS[cCat]||ents[0][1];
+  const order=t=>t.tier===0?9:t.tier;
+  const TL={1:'初階',2:'中階',3:'高階',0:'缺陷'};
+  const cards=c.list.slice().sort((a,b)=>order(a)-order(b)).map(t=>{
+    const locked=t.lock && !t.lock(m), on=cTraits.includes(t.id);
+    const need=traitNeed(c,t), afford=on||(traitSpent()+t.cost<=traitBudget());
+    const dis=!on&&(locked||!need||!afford);
+    const why=locked?'':(!need?'需先選一個'+TRAIT_TIER[t.tier-2]+'特質':(!afford?'點數不足':''));
+    return `<button class="trow tcard ${on?'on':''} ${t.cost<0?'neg':''} ${dis?'dis':''} ${locked?'lk':''}" data-t="${t.id}" data-n="${locked?'？？？':t.nm}" data-d="${locked?'解鎖條件：'+t.how:t.d}" aria-pressed="${on}">
+      <span class="tchead"><span class="tcmark t${t.tier}">${t.tier?'◆'.repeat(t.tier)+' ':''}${TL[t.tier]}</span><span class="tcost">${t.cost>0?t.cost+' 點':'退還 '+(-t.cost)+' 點'}</span></span>
+      <b>${locked?'？？？':t.nm}</b><small>${locked?'解鎖：'+t.how:fullFx(t.d)}</small>${why?`<em class="tcwhy">${why}</em>`:''}</button>`;
+  }).join('');
+  return `${tabs}<div class="tcgrid">${cards}</div>`;
+}
 function traitsHTML(m){
   const ents=Object.entries(TRAITS);
   const catSpent=c=>cTraits.filter(id=>c.list.some(t=>t.id===id)).reduce((a,id)=>a+ALL_TRAITS.find(t=>t.id===id).cost,0);
@@ -3935,7 +4051,7 @@ function traitsHTML(m){
     const locked=t.lock && !t.lock(m), on=cTraits.includes(t.id);
     const need=traitNeed(c,t), afford=on||(traitSpent()+t.cost<=traitBudget());
     const dis=!on&&(locked||!need||!afford);
-    const why=locked?'解鎖條件：'+t.how:(!need?'需先選取'+TRAIT_TIER[t.tier-2]+'特質':(!afford?'點數不足':t.d));
+    const why=locked?'解鎖條件：'+t.how:(!need?'需先選取'+TRAIT_TIER[t.tier-2]+'特質':(!afford?'點數不足':fullFx(t.d)));
     const dm=t.tier>0?'◆'.repeat(t.tier):'▽';
     return `<button class="trow ${on?'on':''} ${t.cost<0?'neg':''} ${dis?'dis':''} ${locked?'lk':''}" data-t="${t.id}" data-n="${locked?'？？？':t.nm}" data-d="${why}">
       <span class="tdm t${t.tier}">${dm}</span><span class="tbody"><b>${locked?'？？？':t.nm}</b><small>${why}</small></span><span class="tcost">${t.cost>0?'-'+t.cost:'+'+(-t.cost)}</span></button>`;
@@ -3956,16 +4072,18 @@ function newGameFlow(){
   const gv=$('#cGiven'); if(!$('#cSur').value || (gv.dataset.auto && gv.dataset.g!==cGender)){ rollName(); }
   const m=loadMeta();
   $('#cGender').innerHTML=[['m','男'],['f','女']].map(([k,v])=>`<button class="opt ${cGender===k?'on':''}" data-g="${k}" aria-pressed="${cGender===k}">${v}</button>`).join('');
-  $('#cOrigin').innerHTML=ORIGINS.map(o=>`<button class="crocard ${cOrigin===o.id?'on':''}" data-o="${o.id}" aria-pressed="${cOrigin===o.id}"><b>${o.nm}</b><span class="crchips">${oriChips(o)}</span></button>`).join('');
+  $('#cOrigin').innerHTML=ORIGINS.map(o=>`<button class="crocard ${cOrigin===o.id?'on':''}" data-o="${o.id}" aria-pressed="${cOrigin===o.id}"><b>${o.nm}</b><span class="crstats">${oriStats(o)}</span><span class="crwhy">${ORI_WHY[o.id]||''}</span></button>`).join('');
   const left=traitBudget()-traitSpent();
-  $('#cPts').innerHTML=`剩餘點數 <b>${left}</b> / ${traitBudget()}${m.runs>=1?`<small>（基礎 3＋周目繼承 ${legacyPts(m)}）</small>`:'<small>（完成一輪後解鎖周目繼承，可獲得更多點數與特質）</small>'}`;
-  $('#cTraits').innerHTML=traitsHTML(m);
+  $('#cPts').innerHTML=`剩餘點數 <b>${left}</b> / ${traitBudget()}${m.runs>=1?`<small>（基礎 3＋周目繼承 ${legacyPts(m)}）</small>`:'<small>（完成一輪後解鎖周目繼承，可獲得更多點數與特質）</small>'}<span class="crrule">同類特質要先選低一階，才能選高一階；缺陷特質會退還點數。</span>`;
+  $('#cTraits').innerHTML=crMobile()?traitsHTML(m):traitsHTML2(m); $('#create').classList.toggle('crdesk',!crMobile());
   const PAGES=['名帖','特質','確認'], NUM=['一','二','三'];
   $('#cTabs').innerHTML=PAGES.map((n,i)=>`${i?'<i class="crline"></i>':''}<button class="${cPage===i?'on':''}" data-p="${i}" aria-current="${cPage===i?'step':'false'}"><em>${NUM[i]}</em><span>${n}</span></button>`).join('');
   $('#cKicker').textContent='新入谷・第'+NUM[cPage]+'卷'; $('#cTitle').textContent=['入谷名帖','出生特質','確認入谷'][cPage];
   const ogx=ORIGINS.find(o=>o.id===cOrigin);
   { const src=`img/me_${cGender==='f'?'f':'m'}.webp`, fg=$('#cFig'); if(fg.dataset.src!==src){ fg.dataset.src=src; fg.innerHTML=`<img src="${src}" alt="" onerror="this.remove()">`; } }
-  $('#cCapN').textContent=ogx?ogx.nm:''; $('#cCapD').textContent=ORI_TAG[cOrigin]||'';
+  if(cPage===1){ $('#cCapN').textContent='已選特質'; $('#cCapD').textContent=cTraits.length?cTraits.map(id=>ALL_TRAITS.find(t=>t.id===id).nm).join('、'):'尚未選擇'; }
+  else { $('#cCapN').textContent=ogx?ogx.nm:''; $('#cCapD').textContent=ORI_TAG[cOrigin]||''; }
+  $('#cWhyM').textContent=ORI_WHY[cOrigin]||'';
   $('#cAutoRead').checked=!!cAutoRead; $('#cAutoRead').onchange=e=>{ cAutoRead=e.target.checked; };
   document.querySelectorAll('.cpage').forEach(e=>e.classList.toggle('cur',+e.dataset.p===cPage));
   $('#cPrev').style.display=cPage>0?'':'none'; $('#cNext').style.display=cPage<2?'':'none'; $('#create').dataset.p=cPage;
@@ -3973,7 +4091,7 @@ function newGameFlow(){
   const og=ORIGINS.find(o=>o.id===cOrigin);
   const nmS=cleanName($('#cSur').value)||'？', nmG=cleanName($('#cGiven').value)||'？';
   $('#cSum').innerHTML=`<div class="crsumname"><small>入谷名帖</small><b>${nmS}${nmG}</b><span>${cGender==='f'?'女':'男'}・${og?og.nm:''}</span></div>
-    <div class="crsumrow"><small>出身</small><span class="crchips">${og?oriChips(og):''}</span></div>
+    <div class="crsumrow"><small>出身加成</small><span class="crstats">${og?oriStats(og):''}</span></div>
     <div class="crsumrow"><small>出生特質</small><span>${cTraits.length?cTraits.map(id=>`<em class="crtrait">${ALL_TRAITS.find(t=>t.id===id).nm}</em>`).join(''):'<span class="crmuted">未選特質</span>'}<span class="crmuted">　剩餘 ${left} 點</span></span></div>`;
   $('#cTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ cPage=+b.dataset.p; newGameFlow(); });
   $('#cPrev').onclick=()=>{ cPage=Math.max(0,cPage-1); newGameFlow(); };
