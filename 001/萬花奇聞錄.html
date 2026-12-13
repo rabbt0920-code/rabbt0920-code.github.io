@@ -1074,6 +1074,9 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 .cr2 .crsum .crstats{min-height:0!important}
 .cr2 .crwhym{display:none}
 @media (max-width:860px),(orientation:portrait){ .cr2 .crwhym{display:block;margin:14px 2px 0;font-size:14.5px;line-height:1.75;color:#cfc5db;border-left:2px solid rgba(201,164,92,.5);padding-left:12px} }
+
+.cr2 #cSum .crtrait{color:#2a1f1a!important;background:rgba(255,255,255,.45);border-color:rgba(90,70,50,.55);font-weight:600}
+.cr2 #cSum .crmuted{color:#5a4636}
 </style>
 </head>
 <body>
@@ -4200,6 +4203,16 @@ $('#btnBackTitle').onclick=()=>toTitle();
 $('#btnImport').onclick=()=>importSave();
 $('#btnCloud').onclick=()=>showCloudDialog();
 $('#btnStart').onclick=()=>{
+  const left=traitBudget()-traitSpent();
+  if(left>0 && !window._crPtsOk){
+    $('#overCard').innerHTML=`<h2>還有點數沒用完</h2><div class="t2">出生特質剩餘 ${left} 點</div>
+      <p style="text-align:center;line-height:1.8">入谷之後就不能再選出生特質了。<br>確定要帶著剩下的 ${left} 點叩谷嗎？</p>
+      <div class="stack" style="margin-top:14px"><button class="btn" id="crPtsBack">回去選特質</button><button class="btn gold" id="crPtsGo">確定叩谷</button></div>`;
+    $('#over').classList.remove('hidden');
+    $('#crPtsBack').onclick=()=>{ $('#over').classList.add('hidden'); cPage=1; newGameFlow(); };
+    $('#crPtsGo').onclick=()=>{ $('#over').classList.add('hidden'); window._crPtsOk=true; try{ $('#btnStart').onclick(); } finally { window._crPtsOk=false; } };
+    return;
+  }
   let sur=cleanName($('#cSur').value).replace(/\s/g,'').slice(0,2), given=cleanName($('#cGiven').value).replace(/\s/g,'').slice(0,3);
   if(!sur||!given){ const r=randName(cGender); sur=sur||r[0]; given=given||r[1]; }
   const name=sur+given;
