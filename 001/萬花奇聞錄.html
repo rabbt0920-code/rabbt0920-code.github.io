@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.5 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.6 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.5 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.6 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -854,6 +854,9 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 #title .tcorner{position:fixed;right:14px;bottom:8px;z-index:3;display:flex;gap:14px;align-items:center}
 #title .tcorner .tlink{position:static;display:inline-flex;align-items:center;gap:7px;background:none;border:none;padding:4px 6px;color:var(--muted);opacity:.6;font-size:calc(12.5px * min(var(--fs),1.15));letter-spacing:.12em;cursor:pointer;font-family:inherit}
 #title .tcorner .tlink:hover,#title .tcorner .tlink:focus-visible{opacity:1;outline:none;color:var(--paper)}
+#title .tcorner .tmem{color:#e8cf95;opacity:.85}
+#title .tcorner .tmem em{font-style:normal;font-size:.85em;color:#c9a45c;letter-spacing:0}
+#title .tcorner .tmem em:empty{display:none}
 #title .cdot{width:7px;height:7px;border-radius:50%;background:#6b6478;display:inline-block;flex:none}
 @media (max-width:760px),(orientation:portrait){
   #title .tblur{width:100%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 42%,#000 62%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 42%,#000 62%,#000 100%)}
@@ -1078,6 +1081,18 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 .cr2 #cSum .crtrait{color:#2a1f1a!important;background:rgba(255,255,255,.45);border-color:rgba(90,70,50,.55);font-weight:600}
 .cr2 #cSum .crmuted{color:#5a4636}
 
+
+/* ===== v1.7.6 回憶錄 ===== */
+.mmlist{display:flex;flex-direction:column}
+.mmrow .mmbook{font-style:normal;border:1px solid rgba(201,164,92,.6);color:#e8cf95;padding:1px 8px;font-size:calc(13px * min(var(--fs),1.2));letter-spacing:.15em;border-radius:2px;white-space:nowrap}
+.mmrow .mmbook.dth{border-color:rgba(190,120,120,.6);color:#e2b0a8}
+.mmpager{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:10px;color:#b5abc0;font-size:calc(14px * min(var(--fs),1.2));letter-spacing:.2em}
+.mmpager button{background:none;border:1px solid rgba(201,164,92,.4);color:#efe6d3;font-family:inherit;padding:4px 14px;cursor:pointer}
+.mmpager button:disabled{opacity:.3;cursor:default}
+.mmhead{text-align:center;margin:-6px 0 12px;color:#cfc5db;font-size:calc(14px * min(var(--fs),1.2));letter-spacing:.12em;line-height:1.7}
+.mmhead b{display:block;color:#f3ecdd;font-size:calc(22px * min(var(--fs),1.2));letter-spacing:.25em;font-weight:600}
+.ldbox .diary p{font-size:calc(16px * min(var(--fs),1.2))}
+.mmend{white-space:pre-wrap}
 /* ===== v1.7.2 讀檔（回谷）視窗 ===== */
 #overCard.ldcard{background:none;border:none;box-shadow:none;padding:0;max-width:min(880px,94vw);width:100%}
 .ldbox{position:relative;background:radial-gradient(ellipse at 50% 0%,rgba(80,60,100,.35),transparent 60%),linear-gradient(180deg,#1f1629,#160f1e);border:1px solid rgba(201,164,92,.35);padding:clamp(22px,4vh,40px) clamp(18px,4vw,40px) clamp(18px,3vh,30px);box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -1132,6 +1147,12 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
   .ldrow .ldwhen{font-size:13px;gap:6px}
   .ldrow .ldts{font-size:12.5px}
 }
+.ldrow.mmrow{grid-template-columns:auto 1fr auto auto}
+@media (max-width:640px){
+  .ldrow.mmrow{grid-template-columns:1fr auto;grid-template-areas:"bk ts" "main go";row-gap:4px}
+  .ldrow.mmrow .mmbook{grid-area:bk;justify-self:start}.ldrow.mmrow .ldmain{grid-area:main}.ldrow.mmrow .ldts{grid-area:ts;justify-self:end}.ldrow.mmrow .ldgo{grid-area:go}
+  .mmhead{font-size:13px}
+}
 
 /* v1.7.4 援護頭像移到玩家名字旁，臉置中 */
 .cbar-me .cbn{display:flex;align-items:center;gap:10px}
@@ -1165,8 +1186,8 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.7.5 正式版</span> · 天寶十二載 · 劍網三同人</div>
-  <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
+  <div class="ver tver"><span id="verNo">v1.7.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="tcorner"><button id="btnMemoir" class="tlink tmem" title="翻看走完的每一輪入谷手札"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>回憶錄</span><em id="memoirN"></em></button><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
 <!-- 捏人 -->
@@ -1510,7 +1531,7 @@ const ENDINGS = {
   army:{nm:'隨軍濟世',final:1,tip:'萬花的醫術與筆墨，總有一天要帶出谷去。',hint:'終章選擇隨軍濟世（需入世≥20）。',d:'至德二年，萬花開谷濟世。你背著藥箱、握著判官筆，隨一隊同門投入張巡軍中，往睢陽去了。'},
   guard:{nm:'留谷守護',final:1,tip:'不論如何，總有人要留下來守著這盞燈。',hint:'終章選擇留在谷中。',d:'長安陷落，萬花封谷。你留了下來，守著隧道口那盞燈。谷外烽火連天，谷內的花，照開。'},
   pingyuan:{nm:'平原書劍',final:1,tip:'大師兄心裡一直惦記著平原。',hint:'第三年八月讓大師兄赴平原（且好感≥80或相許），或由你代他前往。',d:'你去了平原。書聖的城牆很高，大師兄的背影很直。你們在城頭寫下一個「守」字，守了一整個冬天。'},
-  lingxue:{nm:'凌雪雙影',final:1,tip:'師姐的祕密，需要有人陪她一起面對。',hint:'溫棠好感≥80或相許，並走到第三年七月（溫棠回凌雪閣述職；不論最後她站在哪一邊都算）。',d:'凌雪閣的名冊上，從此多了一個名字，又少了一個名字。有人說，在亂世的屋脊上，常看見兩道並肩的黑影。'},
+  lingxue:{nm:'凌雪雙影',final:1,tip:'師姐的祕密，需要有人陪她一起面對。',hint:'溫棠好感≥80或相許；第三年七月隨她赴太白山，或第二年十一月替她守住祕密。',d:'凌雪閣的名冊上，從此多了一個名字，又少了一個名字。有人說，在亂世的屋脊上，常看見兩道並肩的黑影。'},
   yaozong:{nm:'藥宗重光',final:1,tip:'小師妹的家，在很冷很遠的北方。',hint:'白芷好感≥80或相許；並幫助過藥宗：第三年三月隨她北上、第二年九月她坦白身世時許下守護，或第三年五～十月（好感≥60 時拜訪她）陪她默完藥宗名錄。',d:'你隨白芷北上長白。數年後，長白山下的藥宗重新開門收徒，門口那塊木牌，是你寫的字。'},
   wugou:{nm:'吳鉤了恩仇',final:1,tip:'師弟的仇，需要有人陪他查到底。',hint:'韋遠好感≥80或相許；先知道韋家舊事，第三年五月陪他重返長安查出仇人。',d:'那柄吳鉤，最後被韋遠沉進了落星湖。他說，仇報完了，往後的日子，想替自己活。'},
   luoxing:{nm:'落星閒雲',final:1,tip:'二師兄的那盤棋，十年都沒下完。',hint:'江閒好感≥80或相許、入世≤0，且第三年四～十月（好感≥60 時拜訪他）陪他下完落星湖的殘局。',d:'戰事平息後，落星湖邊多了兩根魚竿。江閒說，這次他不隨緣了——他是認真地，想陪你過完這一生。'},
@@ -2272,6 +2293,7 @@ async function endRun(kind, id, extra=''){
   if(kind==='death'){ book='風雨錄'; title='風 雨 錄'; name=DEATHS[id].nm; desc=DEATHS[id].d+extra; isNew=!m.deaths[id]; m.deaths[id]=1; }
   else if(kind==='ending'){ book='花名冊'; title=ENDINGS[id].final?'終 章':'花 名 冊'; name=ENDINGS[id].nm; desc=fmt(id==='pingyuan'&&S.flags.youWent?'你又去了平原。書聖的城牆很高，城頭的風很冷。你在城頭寫下一個「守」字，守了一整個冬天。萬花那頭，大師兄替你守著書墨閣。':ENDINGS[id].d)+extra; isNew=!m.endings[id]; m.endings[id]=1; if(ENDINGS[id].final) m.clear=(m.clear||0)+1; }
   m.runs++;
+  try{ memoirAdd(m, kind, id, book, name); }catch(e){ console.warn('memoir',e); }
   const firstBig = kind==='ending' && S.flags.battle==='大勝' && !m.bigWin; if(firstBig) m.bigWin=1;
   saveMeta(m);
   try{ achCheck(kind==='ending' && ENDINGS[id] && ENDINGS[id].final ? id : null); }catch(e){}
@@ -4023,6 +4045,7 @@ function refreshTitle(){
   $('#btnContinue').style.display=load()?'':'none';
   $('#btnLoad').style.display=['auto',1,2,3,4].some(k=>slotInfo(k))?'':'none';
   refreshCloudUI();
+  const mn=$('#memoirN'); if(mn){ const n=(loadMeta().memoir||[]).length; mn.textContent=n?n:''; }
 }
 /* ---------- 雲端存檔（Firebase，選用） ---------- */
 function refreshCloudUI(){
@@ -4084,6 +4107,64 @@ async function showCloudDialog(){
   $('#clOut').onclick=async()=>{ await C.signOut(); refreshTitle(); showCloudDialog(); };
 }
 /* 標題畫面的讀檔視窗 */
+
+/* ---------- v1.7.6 回憶錄：每輪結束時收起入谷手札 ----------
+   存在 meta.memoir（跟著備份與雲端走），最新在前，最多 30 筆。文字在收錄當下就格式化好。 */
+const MEMOIR_MAX=30;
+function memoirAdd(m, kind, id, book, name){
+  const d=S.flags.diary||{}, rows=[];
+  rows.push(['入谷那天', fmt(d.o||DIARY_ORIGIN[S.origin]||DIARY_ORIGIN.scholar)]);
+  if(d.y1) rows.push(['第一年末', fmt(d.y1)]);
+  if(d.y2) rows.push(['第二年末', fmt(d.y2)]);
+  const late=[];
+  if(d.vow) late.push(['決戰前夜', fmt(vowText())]);
+  if(d.end) late.push(['天亮之後', fmt(d.end)]);
+  const src = kind==='death' ? DEATHS[id] : ENDINGS[id];
+  const fin = src ? fmt(kind==='ending'&&id==='pingyuan'&&S.flags.youWent?'你又去了平原。書聖的城牆很高，城頭的風很冷。你在城頭寫下一個「守」字，守了一整個冬天。萬花那頭，大師兄替你守著書墨閣。':src.d) : '';
+  const e={at:Date.now(), kind, id, book, nm:name, who:S.name, g:S.gender,
+    sch:S.school&&SCHOOLS[S.school]?SCHOOLS[S.school].nm:'', when:`${YEARS[S.year]||''}・${MONTHS[S.month]||''}`,
+    mate:S.partner?CH[S.partner].nm:'', battle:S.flags.battle||'', rows, late, fin};
+  m.memoir=[e].concat(m.memoir||[]).slice(0,MEMOIR_MAX);
+}
+const MM_PER=4;
+function memoirBox(inner){
+  $('#overCard').innerHTML=`<div class="ldbox"><i class="ldc tl"></i><i class="ldc tr"></i><i class="ldc bl"></i><i class="ldc br"></i>${inner}</div>`;
+  $('#overCard').classList.add('ldcard'); $('#over').classList.remove('hidden');
+}
+function memoirClose(){ $('#over').classList.add('hidden'); $('#overCard').classList.remove('ldcard'); }
+function showMemoir(page){
+  const L=loadMeta().memoir||[]; page=page||0;
+  const pages=Math.max(1,Math.ceil(L.length/MM_PER)); page=Math.min(page,pages-1);
+  const dt=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`; };
+  const rows=L.slice(page*MM_PER,page*MM_PER+MM_PER).map((e,i)=>`<button class="ldrow mmrow" data-mm="${page*MM_PER+i}">
+      <i class="mmbook${e.kind==='death'?' dth':''}">${e.book||''}</i>
+      <span class="ldmain"><b>「${e.nm}」</b><span class="ldwhen">${e.who||'無名'}${e.sch?`<i class="ldsch">${e.sch}</i>`:''}${e.when}</span></span>
+      <span class="ldts">${dt(e.at)}</span><span class="ldgo">翻開 ›</span></button>`).join('');
+  memoirBox(`<h2>回 憶 錄</h2><div class="ldsub">${L.length?`收著 ${L.length} 本手札`:'走過的路'}</div>
+    ${L.length?`<div class="mmlist">${rows}</div>`:`<div class="ldrow empty"><span class="ldmain" style="grid-column:1/-1;text-align:center"><span class="ldnone">尚 無 回 憶</span><span class="hint" style="margin-top:6px">走完一輪之後，那一輪的入谷手札會收在這裡。</span></span></div>`}
+    ${pages>1?`<div class="mmpager"><button id="mmPrev" ${page?'':'disabled'}>‹</button><span>${page+1} / ${pages}</span><button id="mmNext" ${page<pages-1?'':'disabled'}>›</button></div>`:''}
+    <div class="ldnav"><button class="ldback" id="mmBack">返 回</button></div>`);
+  $('#overCard').querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>showMemoirEntry(+b.dataset.mm,0,page));
+  if($('#mmPrev')) $('#mmPrev').onclick=()=>showMemoir(page-1);
+  if($('#mmNext')) $('#mmNext').onclick=()=>showMemoir(page+1);
+  $('#mmBack').onclick=memoirClose;
+}
+function showMemoirEntry(i, pg, listPage){
+  const e=(loadMeta().memoir||[])[i]; if(!e) return showMemoir(listPage);
+  const row=(lab,t,cls)=>t?`<div class="drow"><small>${lab}</small><p class="${cls||''}">${t}</p></div>`:'';
+  // 第一頁：入谷～第二年末；第二頁：決戰前夜、天亮之後、結局
+  const p2=[...(e.late||[]).map(r=>row(r[0],r[1])), row(e.kind==='death'?'最後':'後來',e.fin,'mmend')].join('');
+  const body = pg===0 ? e.rows.map(r=>row(r[0],r[1])).join('') : p2;
+  const meta=[e.who||'無名', e.sch?e.sch+'門下':'', e.mate?'與'+e.mate+'相許':'', e.battle?'萬花谷之戰・'+e.battle:''].filter(Boolean).join('・');
+  memoirBox(`<h2>${e.book==='風雨錄'?'風 雨 錄':'入 谷 手 札'}</h2><div class="ldsub">${e.when}</div>
+    <div class="mmhead"><b>「${e.nm}」</b>${meta}</div>
+    <div class="diary">${body}</div>
+    <div class="mmpager"><button id="mmPrev" ${pg?'':'disabled'}>‹</button><span>${pg+1} / 2</span><button id="mmNext" ${pg?'disabled':''}>›</button></div>
+    <div class="ldnav"><button class="ldback" id="mmBack">回 列 表</button></div>`);
+  $('#mmPrev').onclick=()=>showMemoirEntry(i,0,listPage);
+  $('#mmNext').onclick=()=>showMemoirEntry(i,1,listPage);
+  $('#mmBack').onclick=()=>showMemoir(listPage);
+}
 function showLoadDialog(){
   const tsFmt=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
   const row=(k,nm,auto)=>{ const o=slotInfo(k);
@@ -4322,6 +4403,7 @@ $('#btnNew').onclick=()=>{ if(load() && !confirmReset()) return; cPage=0; cCat='
 $('#btnBackTitle').onclick=()=>toTitle();
 $('#btnImport').onclick=()=>importSave();
 $('#btnCloud').onclick=()=>showCloudDialog();
+$('#btnMemoir').onclick=()=>showMemoir();
 $('#btnStart').onclick=()=>{
   const left=traitBudget()-traitSpent();
   if(left>0 && !window._crPtsOk){
@@ -6025,7 +6107,7 @@ const FINAL_COND = {
   army:{t:'隨軍濟世',ok:()=>S.nature>=20,how:'入世≥20'},
   guard:{t:'留谷守護',ok:()=>true,how:''},
   pingyuan:{t:'奔赴平原',ok:()=>(S.flags.shenGone||S.flags.youWent)&&(S.partner==='shen'||S.aff.shen>=80||S.flags.youWent),how:'大師兄已赴平原且心意相通，或曾代他前往平原'},
-  lingxue:{t:'與溫棠同行',ok:()=>(S.partner==='wen'||S.aff.wen>=80)&&(S.flags.wenDefect||S.flags.wenLoyal),how:'與師姐相許或好感≥80，且走過第三年七月溫棠的去留'},
+  lingxue:{t:'與溫棠同行',ok:()=>(S.partner==='wen'||S.aff.wen>=80)&&lingxueKey(),how:'與師姐相許或好感≥80，且隨她去過太白山或替她守過祕密'},
   yaozong:{t:'北上長白',ok:()=>(S.partner==='bai'||S.aff.bai>=80)&&(S.flags.yaozongHelp||S.flags.baiTrust||S.flags.baiLegacy),how:'與小師妹相許或好感≥80，且幫助過藥宗'},
   wugou:{t:'陪韋遠了結恩仇',ok:()=>(S.partner==='wei'||S.aff.wei>=80)&&S.flags.weiKnowsKiller,how:'與師弟相許或好感≥80，且查出仇人'},
   luoxing:{t:'與江閒歸隱',ok:()=>(S.partner==='jiang'||S.aff.jiang>=80)&&S.nature<=0&&!!S.flags.jiangVow,how:'與二師兄相許或好感≥80、性格偏避世，且陪他下完殘局'},
@@ -6202,13 +6284,15 @@ async function arcCheck(id){
 }
 
 /* 終章去向：條件檢查清單（紀錄頁「命途」與花名冊共用） */
+/* 凌雪雙影：第三年七月隨她去過太白山，或第二年十一月替她守住祕密（S.trips 兼容舊存檔） */
+function lingxueKey(){ return !!(S.flags.keptWenSecret || (S.trips||[]).includes('taibai')); }
 const FATE = {
   army:()=>[[`入世 ≥ 20（目前 ${S.nature}）`, S.nature>=20]],
   guard:()=>[['終章時選擇留在谷中', true]],
   pingyuan:()=>[['第三年八月：讓大師兄赴平原，或由你代他前往', !!(S.flags.shenGone||S.flags.youWent)],
     [`大師兄好感 ≥ 80 或相許（目前 ${S.aff.shen}）；代他前往則免`, S.partner==='shen'||S.aff.shen>=80||!!S.flags.youWent]],
   lingxue:()=>[[`溫棠好感 ≥ 80 或相許（目前 ${S.aff.wen}）`, S.partner==='wen'||S.aff.wen>=80],
-    ['第三年七月：溫棠回凌雪閣述職之後（不論她最後站在哪一邊）', !!(S.flags.wenDefect||S.flags.wenLoyal)]],
+    ['第三年七月隨她赴太白山，或第二年十一月替她守住祕密', lingxueKey()]],
   yaozong:()=>[[`白芷好感 ≥ 80 或相許（目前 ${S.aff.bai}）`, S.partner==='bai'||S.aff.bai>=80],
     ['守住藥宗：第三年三月隨她北上、第二年九月她坦白身世時許下守護，或第三年五～十月陪她默完名錄', !!(S.flags.yaozongHelp||S.flags.baiTrust||S.flags.baiLegacy)]],
   wugou:()=>[[`韋遠好感 ≥ 80 或相許（目前 ${S.aff.wei}）`, S.partner==='wei'||S.aff.wei>=80],
