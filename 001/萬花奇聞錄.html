@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.2 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.4 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.2 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.4 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1132,6 +1132,20 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
   .ldrow .ldwhen{font-size:13px;gap:6px}
   .ldrow .ldts{font-size:12.5px}
 }
+
+/* v1.7.4 援護頭像移到玩家名字旁，臉置中 */
+.cbar-me .cbn{display:flex;align-items:center;gap:10px}
+.cbar-me .cbn .cnums{margin-left:auto}
+.cbar-me .callies{display:inline-flex;align-items:center;gap:5px;margin:0}
+.cbar-me .callies small{writing-mode:horizontal-tb;font-size:calc(11.5px * var(--fs));letter-spacing:.15em;color:#c9b8d6;margin-right:2px}
+.cbar-me .callies .chead{position:relative;width:32px!important;height:32px!important}
+.cbar-me .callies .chead img{margin:0!important}
+.cbar-me .callies small{writing-mode:horizontal-tb!important}
+
+.cbar-me .cbn{flex-wrap:wrap;row-gap:4px}
+.cbar-me .cbn>b{flex:none;white-space:nowrap}
+.cbar-me .cbn .cnums{white-space:nowrap}
+@media (max-width:640px){ .cbar-me .callies small{display:none!important} .cbar-me .callies{gap:3px} .cbar-me .callies .chead{width:28px!important;height:28px!important} }
 </style>
 </head>
 <body>
@@ -1151,7 +1165,7 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.7.2 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.7.4 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1907,6 +1921,14 @@ const HEADM={me_m:[5,9.5],me_f:[6,9],shen:[6,11],wen:[7,11.5],wei:[6,13],bai:[10
   yixing:[3.5,8.5],yan:[6,9],yuqing:[4,8],chenyue:[6,8],shuangren:[5,9],wuboss:[6,8],langya:[4,10],langya_soldier:[5,8.5],ronin:[5,8.5],
   merchant:[5,8.5],merchant2:[6,8.6],peddler:[6,8.2],official:[5,8],clerk:[13,18.5],su:[4,19],wu:[22,10.5]};
 const HEAD_T=13.5, SKULL_T=7;
+/* 頭像：依立繪實測的臉部位置（中心 x%、中心 y%、臉高%，以整張圖為準）裁成圓框，臉放在正中 */
+const FACE={shen:[56.6,20.3,17.4],wen:[52.5,21.7,20.2],wei:[51.8,23.2,17.3],bai:[56.2,22.7,18.3],jiang:[52.1,20.3,23.2],me_m:[52.3,15.1,13.1],me_f:[52.9,12.8,9.6]};
+function headImg(k,size){
+  const [cx,cy,fh]=FACE[baseKey(k)]||[50,18,18];
+  const w=size/(1.25*fh/100*1.5);              // 臉高約占圓框 80%
+  const left=size/2-cx/100*w, top=size/2-cy/100*1.5*w;
+  return `<img src="img/${k}.webp" alt="" style="position:absolute;width:${w.toFixed(1)}px;max-width:none;left:${left.toFixed(1)}px;top:${top.toFixed(1)}px" onerror="this.parentNode.style.display='none'">`;
+}
 const baseKey=k=>k.replace(/_(dark|serious|smile|worry|blush|resolute|startled|sad|cold|angry|tired|laugh|pout|cry|secret|yawn|grief)$/,'');
 function headScale(k){ const m=HEADM[baseKey(k)]; return m?Math.max(.6,Math.min(2,HEAD_T/m[1])):1; }
 function headFit(im){   // 設定縮放、縮放原點（頭頂）、垂直位移
@@ -2514,7 +2536,11 @@ async function applyGrade(nm, g, away=false){
   if(letter) await say([['act','clear'],['act','stand','me','L'],['n',`過了些日子，谷裡寄來一封信。是${tname}的字。`]]);
   if(g==='甲上'){ await say([T('好！這才是萬花的弟子。'),['me',V({escort:'嘿，這回總算沒給鏢局丟臉。',scholar:'不負師恩。',orphan:'……（忍不住笑了）',def:'謝師父！'})]]); gain({contrib:25,mood:10,fate:1});
     const pool=Object.keys(IT).filter(k=>IT[k].src==='wanhua' && IT[k].tier<=2 && !S.bag.some(e=>e.id===k) && !(S.learned||[]).includes(k));
-    if(pool.length){ const k=pick(pool); addItem(k); await say([letter?['n',`信裡還夾著一本《${IT[k].nm}》，說是賞你的。`]:[mk,`這本《${IT[k].nm}》，賞你了。`]]); log(`師父賜下《${IT[k].nm}》。`); } }
+    /* 優先賜下玩家還沒有的類型（攻擊／控制／身法／調息／心法數值）；每種都有了才照常隨機 */
+    const catOf=k=>IT[k].skill&&SK[IT[k].skill]?SK[IT[k].skill].slot:'stat';
+    const have=new Set((S.learned||[]).concat(S.bag.map(e=>e.id)).filter(k=>IT[k]&&IT[k].type==='book').map(catOf));
+    const fresh=pool.filter(k=>!have.has(catOf(k)));
+    if(pool.length){ const k=pick(fresh.length?fresh:pool); addItem(k); await say([letter?['n',`信裡還夾著一本《${IT[k].nm}》，說是賞你的。`]:[mk,`這本《${IT[k].nm}》，賞你了。`]]); log(`師父賜下《${IT[k].nm}》。`); } }
   else if(g==='甲'){ await say([T('不錯，繼續保持。'),['me',V({kind:'多謝師父。',shrewd:'下回我可要拿甲上。',def:'是。'})]]); gain({contrib:18,mood:8}); }
   else if(g==='乙'){ await say([T('中規中矩。還能更好。'),['me','（中規中矩……這評語，聽著比不及格還難受。）']]); gain({contrib:8}); }
   else { await say([T(g==='丁'?'……你這是在胡鬧。':'不及格。回去好好想想。'),['me',g==='丁'?'……弟子知錯。':'是。']]); gain({contrib:-10,mood:-10}); }
@@ -4708,9 +4734,8 @@ function combat0(foe, carry){
       <div class="fighter cf-foe${cbKey(f)?' cbimg':FACE_R.has(portraitKey(f.id,f.nm).replace(/_(dark|serious|cold|angry)$/,''))?' flip':''}"><div class="cshadow"></div>${cbKey(f)?`<span class="ptw"><img class="pt" src="img/${cbKey(f)}.webp" alt="" onerror="this.style.display='none'"></span>`:portrait(f.id,f.nm,f.mood)}</div>
       <div class="fighter cf-me"><span class="ptw"><img class="pt" src="img/${meBack}.webp" alt="" onerror="this.onerror=null;this.src='img/me_${S.gender==='f'?'f':'m'}.webp'"></span></div>
       <div class="cround"></div>
-      <div class="cbar cbar-foe"><div class="cbn"><b>${f.nm}</b><span class="cnums"></span></div><div class="hpb hpf"><div></div></div><div class="cst"></div>
-        ${allies.length?`<div class="callies"><small>援護</small>${allies.map(id=>`<span class="chead" title="${CH[id]?CH[id].nm:''}"><img src="img/${portraitKey(id)}.webp" alt="" onerror="this.parentNode.style.display='none'"></span>`).join('')}</div>`:''}</div>
-      <div class="cbar cbar-me"><div class="cbn"><b>${S.name}</b><span class="cnums"></span></div><div class="hpb hpm"><div></div></div><div class="hpb qib"><div></div></div><div class="cst"></div></div>
+      <div class="cbar cbar-foe"><div class="cbn"><b>${f.nm}</b><span class="cnums"></span></div><div class="hpb hpf"><div></div></div><div class="cst"></div></div>
+      <div class="cbar cbar-me"><div class="cbn"><b>${S.name}</b>${allies.length?`<span class="callies" aria-label="援護同門"><small>援護</small>${allies.map(id=>`<span class="chead" title="${CH[id]?CH[id].nm:''}">${headImg(portraitKey(id),innerWidth<=640?28:32)}</span>`).join('')}</span>`:''}<span class="cnums"></span></div><div class="hpb hpm"><div></div></div><div class="hpb qib"><div></div></div><div class="cst"></div></div>
       <div class="clog"></div>
       <div class="cskname"></div>`;
     const q=(sel)=>cv.querySelector(sel);
@@ -4731,11 +4756,16 @@ function combat0(foe, carry){
     const fxSk=(who,k)=>{ const p=fxAt(who); if(!p) return; const d=document.createElement('div'); d.className='csk sk-'+k; d.style.left=p.x+'px'; d.style.top=p.y+'px'; fxl.appendChild(d); setTimeout(()=>d.remove(),900); };
     const shake=(big)=>{ stage.classList.remove('cshake','cshake2'); void stage.offsetWidth; stage.classList.add(big?'cshake2':'cshake'); setTimeout(()=>stage.classList.remove('cshake','cshake2'),450); };
     const SKFX={bifeng:'ink',yangming:'gold',shangyang:'jade',lancui:'petal',jiemai:'seal',furong:'seal',jueyin:'seal',lingkong:'ghost',xinglou:'ghost',taiyin:'ghost',tiaoxi:'heal',chunni:'heal',changzhen:'heal',tizhen:'heal',kuaixue:'snow',yushi:'blood'};
+    const placeRound=()=>{ const cr=q('.cround'), fb=q('.cbar-foe'); if(!cr||!fb) return;
+      if(getComputedStyle(cr).transform==='none'){ const par=(cr.offsetParent||cv).getBoundingClientRect(); cr.style.top=(fb.getBoundingClientRect().bottom-par.top+10)+'px'; } else cr.style.top=''; };
+    addEventListener('resize',()=>{ if(cv.isConnected) placeRound(); });
+    setTimeout(()=>{ try{ const ro=new ResizeObserver(()=>{ if(cv.isConnected) placeRound(); }); ro.observe(q('.cbar-foe')); const hd=document.querySelector('#hud'); if(hd) ro.observe(hd); placeRound(); }catch(e){ console.warn('[萬花] 回合位置',e); } },0);
     const draw=()=>{
       const dF=_ph?_ph[0]-f.hp:0, dM=_ph?_ph[1]-me.hp:0;
       if(_ph){ if(dF>0) sfx('hit'); if(dM>0) sfx('hurt'); else if(dM<-3) sfx('heal'); }
       _ph=[f.hp,me.hp];
       q('.cround').innerHTML=`第 ${Math.min(TMAX,turn+1)} 回合<small>限${TNM}回合・須破 55%</small>`;
+      requestAnimationFrame(placeRound);
       q('.cbar-foe .cnums').textContent=`${Math.ceil(Math.max(0,f.hp))} / ${f.max}`;
       q('.hpf div').style.width=Math.max(0,f.hp/f.max*100)+'%';
       q('.cbar-foe .cst').innerHTML=[armor?`<i class="st-buff st-armor" data-tip="金絲軟甲"><b>甲</b>金絲軟甲<em>${armor}</em></i>`:'',upset?'<i class="st-buff st-upset" data-tip="心煩意亂"><b>亂</b>心煩意亂</i>':'',stun?`<i class="st-stun">穴道受制 ${stun}</i>`:'',f.charge?'<i class="st-charge">蓄勢</i>':'',f.dot?`<i class="st-dot">商陽 ${f.dot}</i>`:'',fp?`<i class="st-dot">花毒${fpN}層 ${fp}</i>`:'',weak?`<i class="st-weak">截脈 ${weak}</i>`:'',hide?'<i class="st-charge">隱匿</i>':'',iai?'<i class="st-charge">居合</i>':'',adds&&adds.n>0?`<i class="st-add">${adds.nm} ×${adds.n}</i>`:'',K==='langya'&&turn>0?`<i class="st-charge">狂怒 +${Math.round((rage()-1)*100)}%</i>`:'',phase2?`<i class="st-ph2">${{shuangren:'吳鉤鎖喉',wuboss:'以毒養功',langya:'血戰'}[K]}</i>`:''].join('');
