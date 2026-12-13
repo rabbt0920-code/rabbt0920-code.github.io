@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.0 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 測試版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,10 +14,10 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.0 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.1 測試版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
@@ -1199,6 +1199,80 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .46 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   mix-blend-mode:normal}
 #sheet.slotmode .sheetin{position:relative;z-index:1}
+
+/* ===== v1.8.1 測試版：谷內主畫面 ===== */
+:root{--kai:'LXGW WenKai TC','Noto Serif TC',serif}
+/* 書法日期 */
+#hud .date{align-items:baseline}
+#hud .date b{font-family:var(--kai);font-weight:700;font-size:calc(34px * min(var(--fs),1.2));letter-spacing:.12em;position:relative;padding:0 14px 0 4px;color:#f6efe2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+#hud .date b small{font-size:.6em;margin:0 2px;opacity:.8}
+#hud .date b::before{content:'';position:absolute;left:-14px;right:-30px;top:18%;bottom:6%;z-index:-1;opacity:.7;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cpath d='M4 34 C40 18 90 14 150 16 C200 18 250 22 296 30 C260 40 210 48 150 48 C90 48 40 46 4 34Z' fill='%23000' opacity='.55'/%3E%3Cpath d='M20 40 C80 30 160 30 280 36' stroke='%23000' stroke-width='3' opacity='.35' fill='none'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#hud .date span{color:#d9bf86;letter-spacing:.15em}
+/* 行動菱形 */
+.acts2 .al{color:var(--muted);margin-right:4px}
+.acts2 i{width:12px;height:12px;border-radius:0;transform:rotate(45deg);margin-left:8px;border:1.5px solid var(--gold);vertical-align:0}
+.acts2 i.f{background:#e0b96a;box-shadow:0 0 8px rgba(224,185,106,.6)}
+/* 銀兩移到右下 */
+#hud .res:has(#hMoney){display:none}
+#hubMoney{display:none;position:absolute;right:24px;z-index:6;bottom:72px;align-items:baseline;gap:10px;background:rgba(18,14,24,.78);border:1px solid rgba(201,164,92,.55);padding:6px 16px 6px 14px;font-size:calc(15px * min(var(--fs),1.2));color:var(--muted);letter-spacing:.15em}
+#hubMoney b{font-size:calc(22px * min(var(--fs),1.2));color:#f0dcae;font-weight:600;letter-spacing:.04em}
+#stage.mapmode #hubMoney{display:flex}
+/* 谷內：右下拿掉重複的存讀檔 */
+#stage.hub #quick [data-q="save"],#stage.hub #quick [data-q="load"]{display:none}
+/* 地點名牌：平常淡、指到才亮；有事的地點保持明顯 */
+#stage.hub .hot{background:rgba(22,17,28,.62);border-color:rgba(201,164,92,.45);transition:background .2s,border-color .2s,transform .2s}
+#stage.hub .hot.alert,#stage.hub .hot:hover,#stage.hub .hot.on{background:rgba(22,17,28,.88);border-color:var(--gold)}
+#stage.hub .hot:hover,#stage.hub .hot.on{background:rgba(90,64,120,.95)}
+#stage.hub #mapLayer{z-index:auto}
+#stage.hub #hots{z-index:7}
+#stage.hub .hot{z-index:7}
+#stage.hub .hot:hover,#stage.hub .hot.on{z-index:9}
+.mhtag i,.mhtag b{white-space:nowrap}
+/* 主角：底部空白帶的半身像＋稱號＋話（不壓到任何地點名牌） */
+#stage.hub .mapbox{z-index:auto}
+#meHub{position:absolute;left:0;bottom:0;z-index:6;display:flex;align-items:flex-end;gap:clamp(8px,1.2vw,16px);pointer-events:none;--mh:180px;padding-left:clamp(4px,1vw,16px)}
+#meHub.hidden{display:none}
+.mhpt{position:relative;width:calc(var(--mh) * .95);height:var(--mh);overflow:hidden;flex:none;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.mhpt img{position:absolute;height:calc(var(--mh) / .40);left:50%;top:calc(var(--mh) / .40 * -0.03);transform:translateX(-52.5%);filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));animation:mhIn .6s ease-out}
+@keyframes mhIn{from{opacity:0;transform:translateX(-56%)}to{opacity:1;transform:translateX(-52.5%)}}
+.mhtag{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-bottom:clamp(10px,2vh,18px);flex:none}
+.mhtag i{font-style:normal;font-family:var(--kai);font-weight:700;color:#f6efe2;background:#7a2a2a;padding:2px 14px 2px 12px;font-size:calc(16px * min(var(--fs),1.2));letter-spacing:.2em;clip-path:polygon(0 8%,100% 0,96% 50%,100% 100%,0 92%,3% 50%);box-shadow:0 2px 8px rgba(0,0,0,.4);white-space:nowrap}
+.mhtag b{font-family:var(--kai);font-weight:700;color:#fff;font-size:calc(34px * min(var(--fs),1.15));letter-spacing:.12em;text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.85);line-height:1.15;white-space:nowrap}
+.mhbub{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);position:relative;align-self:flex-end;margin-bottom:clamp(14px,3vh,26px);max-width:min(420px,34vw);background:rgba(246,240,228,.72);color:#2b2230;border-radius:16px;padding:9px 16px;font-family:var(--kai);font-size:calc(16px * min(var(--fs),1.2));line-height:1.55;letter-spacing:.05em;box-shadow:0 6px 20px rgba(0,0,0,.45);opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.mhbub::before{content:'';position:absolute;left:-10px;bottom:14px;border:7px solid transparent;border-right:11px solid rgba(246,240,228,.72);border-left:none}
+.mhbub.on{opacity:1;transform:none}
+/* 季節粒子與霧 */
+#season{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;display:none}
+#stage.hub #season{display:block}
+#mist{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:5;pointer-events:none;overflow:hidden;display:none}
+#stage.hub #mist{display:block}
+#mist i{position:absolute;bottom:-10%;left:-50%;width:200%;height:100%;background:radial-gradient(ellipse 30% 45% at 25% 70%,rgba(235,228,245,.22),transparent 70%),radial-gradient(ellipse 26% 40% at 70% 80%,rgba(235,228,245,.18),transparent 70%);animation:mistA 60s linear infinite}
+#mist i+i{animation-duration:90s;animation-direction:reverse;opacity:.7;bottom:-20%}
+@keyframes mistA{from{transform:translateX(0)}to{transform:translateX(25%)}}
+@media (prefers-reduced-motion:reduce){ #mist i{animation:none} }
+/* 地點小卡（指到時）微調 */
+#stage.hub .htip{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:rgba(246,240,228,.72);color:#2b2230;border:1px solid rgba(201,164,92,.8);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#stage.hub .htip b{color:#7a2a2a;font-family:var(--kai);font-size:calc(19px * min(var(--fs),1.2))}
+#stage.hub .htip em{color:#7c6f80}
+/* 邊緣提示（手機） */
+#edgeHints{position:absolute;left:0;right:0;top:50%;z-index:7;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px}
+#edgeHints .ehl,#edgeHints .ehr{display:flex;flex-direction:column;gap:6px}
+#edgeHints .ehr{align-items:flex-end}
+.eh{pointer-events:auto;background:rgba(22,17,28,.8);border:1px solid var(--gold);color:#f3ecdd;font-family:inherit;font-size:14px;padding:4px 7px;border-radius:12px;letter-spacing:.06em;animation:ehP 1.8s ease-in-out infinite}
+.eh i{font-style:normal;color:#fff;background:#c0453a;border-radius:50%;display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;font-size:11px;margin-left:4px}
+@keyframes ehP{50%{transform:translateY(-3px)}}
+@media (max-width:760px),(orientation:portrait){
+  #meHub{gap:6px;right:0;flex-wrap:nowrap}
+  .mhtag i{font-size:12px;padding:1px 9px}
+  .mhtag b{font-size:22px}
+  .mhtag{padding-bottom:8px}
+  .mhbub{position:absolute;left:8px;right:8px;bottom:calc(var(--mh) + 4px);max-width:none;font-size:14.5px;padding:7px 12px;margin:0}
+  .mhbub::before{left:28px;bottom:-10px;border:7px solid transparent;border-top:10px solid rgba(246,240,228,.72);border-bottom:none}
+  #hubMoney{right:8px;bottom:calc(52px + env(safe-area-inset-bottom,0px));padding:4px 12px}
+  #hubMoney b{font-size:18px}
+  #hud .date b{font-size:28px}
+}
 /* ===== v1.7.6 回憶錄 ===== */
 .mmlist{display:flex;flex-direction:column}
 .mmrow .mmbook{font-style:normal;border:1px solid rgba(201,164,92,.6);color:#e8cf95;padding:1px 8px;font-size:calc(13px * min(var(--fs),1.2));letter-spacing:.15em;border-radius:2px;white-space:nowrap}
@@ -1303,7 +1377,7 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.8.0 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.8.1 測試版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnMemoir" class="tlink tmem" title="翻看走完的每一輪入谷手札"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>回憶錄</span><em id="memoirN"></em></button><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1357,6 +1431,10 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <div id="stage">
       <svg class="mount" viewBox="0 0 400 200" preserveAspectRatio="none"><path d="M0 200 L0 120 L40 80 L70 110 L110 50 L150 100 L190 70 L230 120 L270 60 L320 110 L360 85 L400 115 L400 200Z" fill="#100d14"/><path d="M0 200 L0 150 L60 125 L120 150 L180 120 L250 155 L310 130 L400 150 L400 200Z" fill="#0b090e"/><g fill="#8d6bb3" opacity=".25"><circle cx="300" cy="40" r="14"/></g></svg>
       <div id="mapLayer" class="hidden"><div class="mapbox"><img id="mapImg" src="img/map_gu.webp" alt="" onerror="this.style.visibility='hidden'"><div id="hots"></div></div></div>
+      <canvas id="season" aria-hidden="true"></canvas><div id="mist" aria-hidden="true"><i></i><i></i></div>
+      <div id="meHub" class="hidden"><div class="mhpt"><img id="mhImg" alt=""></div><div class="mhtag"><i id="mhTitle"></i><b id="mhName"></b></div><div id="mhBub" class="mhbub"></div></div>
+      <div id="edgeHints"></div>
+      <div id="hubMoney"><em>銀兩</em><b id="hMoney2"></b></div>
       <div id="ptL" class="ptslot"></div><div id="scenebig" class="ptslot"></div>
       <div id="box"><div class="who hide" id="bWho"></div><div class="txt" id="bTxt"></div><div class="more" id="bMore">▼</div></div>
       <header id="hud">
@@ -3638,13 +3716,14 @@ function axisBar(v,left,right){
 function renderHeader(){
   try{ markFateTab(); }catch(e){}
   if(!S) return;
-  $('#hDate').innerHTML=`${YEARS[S.year]} · ${MONTHS[S.month]}${S.half===0?'上':'下'}`;
-  $('#hChap').textContent=CHAPTERS[S.year]+(isAway()?'・'+LOC_NM[curLoc()]:'');
+  $('#hDate').innerHTML=`${MONTHS[S.month]}<small>・</small>${S.half===0?'上':'下'}`;
+  $('#hChap').textContent=YEARS[S.year]+'　'+CHAPTERS[S.year]+(isAway()?'・'+LOC_NM[curLoc()]:'');
+  if($('#hMoney2')) $('#hMoney2').textContent=S.money;
   $('#bHp').style.width=S.hp+'%'; $('#bMood').style.width=S.mood+'%';
   $('#hMoney').textContent=S.money; $('#hContrib').textContent=S.contrib; $('#hFate').textContent=S.fate;
   $('#nHp').textContent=S.hp; $('#nMood').textContent=S.mood;
   const left=2-S.half;
-  $('#hActs').innerHTML=`本月行動<i class="${left>=1?'f':''}"></i><i class="${left>=2?'f':''}"></i>${EXAMS[S.month]?`<span class="ex">月底${EXAMS[S.month]}</span>`:''}`;
+  $('#hActs').innerHTML=`<span class="al">行動</span><i class="${left>=1?'f':''}"></i><i class="${left>=2?'f':''}"></i>${EXAMS[S.month]?`<span class="ex">月底${EXAMS[S.month]}</span>`:''}`;
 }
 let SNAP=null;
 /* ---------- 文字大小（四檔） ---------- */
@@ -6967,7 +7046,7 @@ function renderMap(){
   const show = S && !busy && !S.over;
   ml.classList.toggle('hidden', !show);
   $('#stage').classList.toggle('mapmode', show);
-  if(!show) return;
+  if(!show){ try{ hubUpdate(); }catch(e){} return; }
   const away=isAway();
   const rm = away && REGION_MAP[curLoc()];
   ml.classList.toggle('away', away && !rm);
@@ -6990,6 +7069,178 @@ function renderMap(){
   }).join('');
   $('#hots').querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>{ if(busy) return; selLoc = selLoc===b.dataset.spot?null:b.dataset.spot; subMenu=null; render(); });
   ml.onclick=(e)=>{ if(e.target===ml || e.target.id==='mapImg' || e.target.id==='hots'){ if(selLoc||subMenu){ selLoc=null; subMenu=null; render(); } } };
+  try{ hubUpdate(); }catch(e){ console.warn('hub',e); }
+}
+
+/* =========================================================
+   v1.8.1 測試版：谷內主畫面（主角立繪＋稱號、地點台詞、季節氣氛、邊緣提示）
+   ========================================================= */
+const HUB_LINES={
+  zhaixing:['摘星樓……爬上去，整座谷都在腳下。','谷主就住在最上頭。不知道他每天都在看什麼。','站高一點，心也會寬一點吧。'],
+  cangjing:['書架比人還高。今天讀哪一本好？','藏經閣的墨香，聞久了會上癮。','安安靜靜讀一下午書，也不錯。'],
+  xianji:['岩壁上的古字，到現在還沒人讀得通。','坡上那座小墳，總有人去掃。','這裡的風，吹起來比別處涼。'],
+  sanxing:['三星望月……每次走過，都會想起入谷那天的七試。','三根石針，像在看著底下的人。','廣場上又有人在比劃招式了。'],
+  dizi:['回去躺一下吧，什麼都不想。','灶房好像在燉湯，好香。','幫廚的話，還能順便偷吃兩口。'],
+  lianwu:['紮個馬步，流點汗吧。','內功、點穴、輕功，哪樣都不能偷懶。','木樁上的刻痕，又多了幾道。'],
+  yaofang:['藥圃的草藥該收了，去幫幫忙吧。','藥香撲鼻……聞著就安心。','藥櫃上幾百個小抽屜，到底怎麼記住的？'],
+  luoxing:['湖面像一面鏡子。坐一會兒就好。','聽說這湖裡，真的掉過一顆星星。','湖邊總有個釣魚的身影。'],
+  qingzhou:['花海一眼望不到邊。走一走，煩心事就散了。','風一吹，滿身都是花香。','在花海裡迷路，好像也不壞。'],
+  gukou:['隧道口有行腳商人，看看今天賣什麼。','出了這條隧道，就是外頭的世道了。','谷口的燈，夜裡也一直亮著。'],
+  huashi:['畫室裡掛滿了沒畫完的山水。','竹林的風聲，聽著很靜。','顏料的味道，和藥香不太一樣。'],
+};
+const HUB_LINES_AWAY={
+  changan:{inn:['客舍的床板硬了點，將就著睡吧。','長安城裡，連客舍都比谷裡熱鬧。'],xishi:['西市人擠人，什麼都買得到。','胡商的吆喝聲，一句也聽不懂。'],pingkang:['平康坊的琴聲，從早到晚沒停過。','這裡的燈，比谷裡亮太多了。'],yanta:['大雁塔……站上去，能看見整座長安吧。','塔裡的經卷，聽說是玄奘法師帶回來的。'],taiyi:['太醫署的人，個個板著一張臉。','這裡的藥方，和杏林的不太一樣。']},
+  changbai:{inn:['客棧的炕燒得很暖。','北地的風，吹得人臉都疼了。'],tianchi:['天池的水，冷得像冰。','雪山圍著一池水，靜得聽得見心跳。'],yaogu:['雪底下也長得出藥草。','這裡的藥香，和杏林有點像。']},
+  taibai:{inn:['山腳的客棧，住的都是過路人。','夜裡總覺得，有人在看著這裡。'],niaobugui:['鳥不歸……連鳥都飛不過去的地方。','腳下就是深谷，別往下看。'],yanbing:['厭兵院外，守衛比想像的多。','這裡的人，走路都沒有聲音。']},
+  pingyuan:{inn:['城裡人人臉上都很緊繃。','掌櫃說，最近米價又漲了。'],chengtou:['城頭的風很冷。書聖每天都站在這裡吧。','往北望去什麼也看不見，卻什麼都擔心。'],liangcang:['糧倉守住了，城才守得住。','一袋袋的米，都是城裡人的命。']},
+};
+function hubSpots(){ return spotsHere(); }
+function hubPos(k){ if(!isAway()) return GU_SPOTS[k]; const rm=REGION_MAP[curLoc()]; return (rm&&rm[k])||{x:50,y:50}; }
+const HUB_SEASON={1:'spring',2:'spring',3:'spring',4:'summer',5:'summer',6:'summer',7:'autumn',8:'autumn',9:'autumn',10:'winter',11:'winter',12:'winter'};
+function hubOn(){ return !!(S && !S.over && !busy && $('#stage').classList.contains('mapmode') && (!isAway() || REGION_MAP[curLoc()])); }
+function hubTitle(){ const t=mainTitle(); if(t) return t; return S.school&&SCHOOLS[S.school]?SCHOOLS[S.school].nm+'弟子':'新入谷弟子'; }
+function hubFace(){ return 'me_'+(S.gender==='f'?'f':'m'); }
+function hubPick(arr,k){ const n=(S.year*31+S.month*7+S.half*3+(k||'').length)%arr.length; return arr[n]; }
+function hubAlertAt(k){
+  const ms=matesAt(k).filter(id=>bondReady(id));
+  if(isAway()) return ms.length;
+  const know=toKnow().filter(m=>MATE_SPOT[m]===k);
+  return ms.length || know.length || (k==='sanxing' && EXAMS[S.month]);
+}
+function hubLine(k){
+  if(isAway()) return hubLineAway(k);
+  if(!k) {
+    if(S.hp<30) return '……好累。今天先回弟子居歇一歇吧。';
+    if(S.money<15) return '錢袋快空了，得想辦法掙點銀兩。';
+    if(EXAMS[S.month] && S.half===1) return `月底就是${EXAMS[S.month]}了。`;
+    const r=presentMates().find(id=>bondReady(id));
+    if(r) return `${CH[r].nm}好像有話想說，去${GU_SPOTS[MATE_SPOT[r]].nm}看看吧。`;
+    return '';
+  }
+  const ms=matesAt(k), ready=ms.find(id=>bondReady(id)), know=toKnow().find(m=>MATE_SPOT[m]===k);
+  if(ready) return `${CH[ready].nm}……好像有話想跟我說。`;
+  if(S.hp<30 && k!=='dizi') return '體力快撐不住了……先回弟子居歇一歇吧。';
+  if(k==='dizi' && S.hp<45) return '腳步好沉。回去好好睡一覺吧。';
+  if(k==='sanxing' && EXAMS[S.month]) return `月底就是${EXAMS[S.month]}了，得再準備準備。`;
+  if(know) return `那位是${CH[know].nm}吧……還沒好好說上話呢。`;
+  if(k==='gukou' && S.year===3) return '谷口的防備，得再加強才行。';
+  if(k==='qingzhou' && S.mood<40) return '心裡悶得慌……去花海走走吧。';
+  if(k==='cangjing' && S.school && S.contrib>=30 && (S.half===0)) return '攢下的貢獻，可以去換本秘笈了。';
+  if(S.school && ART_SPOT[S.school]===k && S.half===0) return '本門的功課，今天也別落下。';
+  if(ms.length && S.half===1) return `${CH[ms[0]].nm}在這裡。去打個招呼吧。`;
+  return hubPick(HUB_LINES[k]||['……'],k);
+}
+function hubLineAway(k){
+  const sp=hubSpots(), innNm=(sp.inn||{}).nm||'客棧', loc=curLoc();
+  if(!k){
+    if(S.hp<30) return `……好累。先回${innNm}歇一歇吧。`;
+    if(S.money<15) return '盤纏快見底了，得省著點花。';
+    const r=presentMates().find(id=>bondReady(id));
+    if(r) return `${CH[r].nm}好像有話想說，回${innNm}看看吧。`;
+    return '';
+  }
+  const ms=matesAt(k), ready=ms.find(id=>bondReady(id));
+  if(ready) return `${CH[ready].nm}……好像有話想跟我說。`;
+  if(S.hp<30 && k!=='inn') return `體力快撐不住了……先回${innNm}歇一歇吧。`;
+  if(k==='inn' && S.hp<45) return '腳步好沉。回房好好睡一覺吧。';
+  if(ms.length && S.half===1) return `${CH[ms[0]].nm}也在。去說說話吧。`;
+  const L=(HUB_LINES_AWAY[loc]||{})[k]; return L?hubPick(L,k):'……';
+}
+let HUB_HOVER=null;
+function hubSay(t){
+  const b=$('#mhBub'); if(!b) return;
+  if(!t){ b.classList.remove('on'); return; }
+  if(b.dataset.t!==t){ b.dataset.t=t; b.textContent=t; b.classList.remove('on'); void b.offsetWidth; }
+  b.classList.add('on');
+}
+function hubUpdate(){
+  const on=hubOn(), st=$('#stage');
+  st.classList.toggle('hub', on);
+  $('#meHub').classList.toggle('hidden', !on);
+  if(!on){ seasonStop(); $('#edgeHints').innerHTML=''; return; }
+  const src='img/'+hubFace()+'.webp', im=$('#mhImg');
+  if(im.getAttribute('src')!==src) im.setAttribute('src',src);
+  $('#mhTitle').textContent=hubTitle(); $('#mhName').textContent=S.name||'無名';
+  $('#hots').querySelectorAll('.hot[data-spot]').forEach(h=>{
+    const k=h.dataset.spot;
+    h.classList.toggle('alert', !!hubAlertAt(k));
+    h.onmouseenter=()=>{ HUB_HOVER=k; hubSay(hubLine(k)); };
+    h.onmouseleave=()=>{ HUB_HOVER=null; hubSay(hubLine(selLoc)); };
+  });
+  hubSay(hubLine(HUB_HOVER||selLoc));
+  seasonStart(HUB_SEASON[S.month]);
+  hubEdges();
+  hubLayout();
+}
+/* 依地點名牌與右下按鈕的位置，算出底部空白帶，讓主角不壓到任何字 */
+function hubLayout(){
+  const hub=$('#meHub'), st=$('#stage'); if(!hub||hub.classList.contains('hidden')) return;
+  const sr=st.getBoundingClientRect(); const mob=innerWidth<=760||innerHeight>innerWidth;
+  // 主角佔用的左側寬度範圍
+  const qr=$('#quick')?$('#quick').getBoundingClientRect():null;
+  const zoneR = mob ? (qr&&qr.width? qr.left-6 : sr.left+sr.width*0.55) : sr.left+Math.min(sr.width*0.5, 760);
+  let top = sr.top + sr.height*0.55;   // 最多長到畫面 45%
+  const blockers=[...document.querySelectorAll('#hots .hot')];
+  (mob?['#edgeHints .eh']:['#quick','#hubMoney','#edgeHints .eh']).forEach(q=>document.querySelectorAll(q).forEach(e=>blockers.push(e)));
+  let maxB=0;
+  blockers.forEach(e=>{ const r=e.getBoundingClientRect(); if(!r.width) return; if(r.left<zoneR && r.right>sr.left && r.bottom>top-400){ if(r.bottom<=sr.bottom-2) maxB=Math.max(maxB,r.bottom); } });
+  // 右下按鈕在同一高度時，不算（主角只在左側）；名牌以最低者為界
+  const free = sr.bottom - Math.max(maxB+6, top);
+  const mh = Math.max(mob?80:100, Math.min(mob?120:230, free - (mob?50:0)));
+  hub.style.setProperty('--mh', mh+'px');
+  const ok = free >= (mob?80:100);
+  hub.style.visibility = ok ? '' : 'hidden';
+  // 話泡泡：桌面在名字右邊；手機在頭像上方，空間不夠就不顯示
+  if(mob){ const b=$('#mhBub'); b.style.display = (free - mh) > 46 ? '' : 'none'; }
+}
+addEventListener('resize',()=>{ try{ if($('#stage').classList.contains('hub')) hubLayout(); }catch(e){} });
+/* 手機：有事的地點在畫面外時，邊緣出現提示 */
+function hubEdges(){
+  const box=$('#edgeHints'), ml=$('#mapLayer'); if(!box||!ml) return;
+  if(ml.scrollWidth<=ml.clientWidth+4){ box.innerHTML=''; return; }
+  const draw=()=>{
+    const L=[],R=[]; const vl=ml.scrollLeft, vr=vl+ml.clientWidth, W=ml.scrollWidth;
+    Object.keys(hubSpots()).forEach(k=>{ if(!hubAlertAt(k)) return; const x=hubPos(k).x/100*$('#mapLayer .mapbox').offsetWidth;
+      if(x<vl-30) L.push({k,x}); else if(x>vr+30) R.push({k,x}); });
+    L.sort((a,b)=>b.x-a.x); R.sort((a,b)=>a.x-b.x);
+    const chip=(arr,d)=>arr.length?`<button class="eh ${d}" data-eh="${arr[0].k}" title="${arr.map(o=>hubSpots()[o.k].nm).join('、')}">${d==='l'?'‹ ':''}<i>${arr.length}</i>${d==='r'?' ›':''}</button>`:'';
+    box.innerHTML=`<div class="ehl">${chip(L,'l')}</div><div class="ehr">${chip(R,'r')}</div>`;
+    box.querySelectorAll('[data-eh]').forEach(b=>b.onclick=()=>{ const k=b.dataset.eh, x=hubPos(k).x/100*$('#mapLayer .mapbox').offsetWidth; ml.scrollTo({left:x-ml.clientWidth/2,behavior:'smooth'}); });
+  };
+  draw();
+  if(!ml._ehBound){ ml._ehBound=true; ml.addEventListener('scroll',()=>{ if($('#stage').classList.contains('hub')){ hubEdges(); hubLayout(); } },{passive:true}); }
+}
+/* 季節氣氛：春花瓣、夏光點、秋落葉、冬雪 */
+let SEA={kind:null,raf:0,parts:[],last:0};
+function seasonStop(){ if(SEA.raf){ cancelAnimationFrame(SEA.raf); SEA.raf=0; } const c=$('#season'); if(c){ const x=c.getContext('2d'); x.clearRect(0,0,c.width,c.height); } SEA.kind=null; }
+function seasonStart(kind){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(SEA.kind===kind && SEA.raf) return;
+  seasonStop(); SEA.kind=kind;
+  const c=$('#season'); const fit=()=>{ const r=c.getBoundingClientRect(); c.width=Math.round(r.width*Math.min(2,devicePixelRatio||1)); c.height=Math.round(r.height*Math.min(2,devicePixelRatio||1)); };
+  fit(); if(!c._rz){ c._rz=1; addEventListener('resize',fit); }
+  const N = innerWidth<700 ? 16 : 30;
+  const mk=(init)=>({x:Math.random(), y:init?Math.random():-0.05, s:.6+Math.random()*.8, r:Math.random()*6.28, vr:(Math.random()-.5)*.03, ph:Math.random()*6.28});
+  SEA.parts=Array.from({length:N},()=>mk(true));
+  const step=(t)=>{
+    SEA.raf=requestAnimationFrame(step);
+    if(document.hidden) return;
+    const dt=Math.min(50,t-(SEA.last||t)); SEA.last=t;
+    const x=c.getContext('2d'), W=c.width, H=c.height, k=W/1400;
+    x.clearRect(0,0,W,H);
+    for(const p of SEA.parts){
+      p.ph+=dt*.0012;
+      if(kind==='summer'){ p.y-=dt*.000012*p.s; p.x+=Math.sin(p.ph)*.00025; if(p.y<-0.05){ p.y=1.05; p.x=Math.random(); } }
+      else { const fall= kind==='winter'?.000035:.00005; p.y+=dt*fall*p.s; p.x+=(Math.sin(p.ph)*.0004 + (kind==='winter'?0:.00012))*dt/16; p.r+=p.vr*dt/16; if(p.y>1.05||p.x>1.05){ Object.assign(p,mk(false)); } }
+      const px=p.x*W, py=p.y*H; x.save(); x.translate(px,py);
+      if(kind==='spring'){ x.rotate(p.r); x.fillStyle='rgba(246,196,216,.75)'; x.beginPath(); x.ellipse(0,0,6*k*p.s+2,3*k*p.s+1,0,0,6.28); x.fill(); }
+      else if(kind==='autumn'){ x.rotate(p.r); x.fillStyle=p.s>1?'rgba(214,132,64,.8)':'rgba(190,96,52,.75)'; x.beginPath(); x.ellipse(0,0,7*k*p.s+2,3.4*k*p.s+1,0,0,6.28); x.fill(); x.strokeStyle='rgba(120,60,30,.5)'; x.lineWidth=1; x.beginPath(); x.moveTo(-6*k*p.s,0); x.lineTo(6*k*p.s,0); x.stroke(); }
+      else if(kind==='winter'){ x.fillStyle='rgba(255,255,255,.85)'; x.beginPath(); x.arc(0,0,2.4*k*p.s+1.2,0,6.28); x.fill(); }
+      else { const a=.35+.35*Math.sin(p.ph*2); const g=x.createRadialGradient(0,0,0,0,0,9*k*p.s+4); g.addColorStop(0,`rgba(255,240,170,${a})`); g.addColorStop(1,'rgba(255,240,170,0)'); x.fillStyle=g; x.beginPath(); x.arc(0,0,9*k*p.s+4,0,6.28); x.fill(); }
+      x.restore();
+    }
+  };
+  SEA.raf=requestAnimationFrame(step);
 }
 function mapPanel(){
   const sp=spotsHere();
