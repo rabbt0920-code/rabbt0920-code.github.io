@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.6 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.8.0 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.6 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.8.0 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1082,6 +1082,123 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
 .cr2 #cSum .crmuted{color:#5a4636}
 
 
+
+/* ===== v1.7.7 遊戲內存讀檔頁（沿用回谷樣式） ===== */
+#sheet.slotmode .sheetin{background:none;border:none;box-shadow:none;padding:0;max-width:min(880px,94vw);width:100%;overflow:visible}
+#sheet.slotmode .sheethd{display:none}
+.ldrow .ldgo.dim{color:#8b8297;letter-spacing:.1em;font-size:calc(13px * min(var(--fs),1.2))}
+.ldbak{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px clamp(10px,1.6vw,20px);color:#b5abc0;font-size:calc(14px * min(var(--fs),1.2));letter-spacing:.06em}
+.ldbakb{display:flex;gap:10px;flex:none}
+.ldbakb button{background:rgba(14,11,18,.5);border:1px solid rgba(201,164,92,.45);color:#efe6d3;font-family:inherit;padding:6px 16px 6px 20px;letter-spacing:.3em;cursor:pointer;font-size:calc(14px * min(var(--fs),1.2))}
+.ldbakb button:hover{background:rgba(201,164,92,.15)}
+@media (max-width:640px){ .ldbak{flex-direction:column;align-items:flex-start;gap:8px} }
+@media (max-height:720px){ .slotbox .ldbak{padding:4px 16px} }
+
+/* ===== v1.7.7 結局卡（可捲動、一路讀下去） ===== */
+#overCard.endcard{max-width:min(760px,94vw);max-height:calc(100dvh - 28px);padding:0;overflow-y:auto;overflow-x:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(80,60,100,.35),transparent 55%),linear-gradient(180deg,#1f1629,#140e1b);border:1px solid rgba(201,164,92,.4);border-radius:2px;scrollbar-width:thin;scrollbar-color:rgba(201,164,92,.4) transparent}
+.endcard .ecg{position:relative}
+.endcard .ecg .endcg{margin:0;border:none;border-radius:0;aspect-ratio:16/8}
+.endcard .ecg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(180deg,transparent,#1d1527);pointer-events:none}
+.endcard .ein{padding:clamp(20px,3.4vh,34px) clamp(20px,5vw,56px) clamp(22px,4vh,40px)}
+.endcard .ecg+.ein{margin-top:-56px;position:relative}
+.endcard .ebook{text-align:center;color:var(--gold);letter-spacing:.6em;margin-right:-.6em;font-size:calc(14px * min(var(--fs),1.2))}
+.endcard .ebook.dth{color:#d9a59d}
+.endcard h2.enm{color:#f3ecdd;font-size:clamp(30px,4.4vw,46px);letter-spacing:.35em;margin:10px -.35em 6px 0;font-weight:900;text-align:center;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.endcard .ewhen{text-align:center;color:#cfc5db;letter-spacing:.3em;font-size:calc(14px * min(var(--fs),1.2));display:flex;align-items:center;justify-content:center;gap:14px}
+.endcard .ewhen::before,.endcard .ewhen::after{content:'';width:clamp(26px,6vw,60px);height:1px;background:rgba(201,164,92,.5)}
+.endcard .enew{display:table;margin:12px auto 0;border:1px solid rgba(201,164,92,.6);color:#f0dcae;padding:2px 12px 2px 16px;letter-spacing:.3em;font-size:calc(13px * min(var(--fs),1.2))}
+.endcard .ebattle{text-align:center;margin:16px 0 0;color:#e8cf95;letter-spacing:.15em;font-size:calc(15px * min(var(--fs),1.2))}
+.endcard .ebattle b{display:block;color:#f3ecdd;font-size:calc(21px * min(var(--fs),1.2));letter-spacing:.3em;margin-top:2px}
+.endcard .etext{margin-top:clamp(18px,3vh,28px)}
+.endcard .etext p{font-size:calc(17px * min(var(--fs),1.2));line-height:2;color:#ece4d6;margin:0 0 14px;text-indent:2em;text-align:justify}
+.endcard .eorn{display:flex;align-items:center;gap:14px;margin:clamp(20px,3.4vh,32px) 0 14px;color:var(--gold);letter-spacing:.5em;font-size:calc(14px * min(var(--fs),1.2))}
+.endcard .eorn::before,.endcard .eorn::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.5),transparent)}
+.endcard .erun{border:1px solid rgba(201,164,92,.25);background:rgba(255,255,255,.03);padding:14px 18px;font-size:calc(15px * min(var(--fs),1.2));line-height:1.8;color:#cfc5db}
+.endcard .erun div{display:flex;gap:12px}
+.endcard .erun small{flex:none;width:5.4em;white-space:nowrap;color:var(--gold);letter-spacing:.15em;font-size:inherit}
+.endcard .erun .gold{color:#f0dcae}
+.endcard .enav{display:flex;justify-content:center;margin-top:clamp(20px,3.4vh,30px)}
+.endcard .enav button{background:rgba(14,11,18,.5);border:1px solid rgba(201,164,92,.55);color:#efe6d3;font-family:inherit;letter-spacing:.5em;padding:11px 54px 11px 60px;cursor:pointer;font-size:calc(16px * min(var(--fs),1.2))}
+.endcard .enav button:hover{background:rgba(201,164,92,.15)}
+.endcard .escroll{position:sticky;bottom:0;margin-top:-46px;height:46px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;background:linear-gradient(180deg,transparent,rgba(20,14,27,.95));color:#cfc5db;font-size:13px;letter-spacing:.3em;pointer-events:none;transition:opacity .4s}
+.endcard .escroll span{animation:escr 2.4s ease-in-out infinite}
+.endcard .escroll.off{opacity:0}
+@keyframes escr{0%,100%{opacity:.3;transform:none}50%{opacity:.8;transform:translateY(3px)}}
+@media (max-width:640px){ .endcard .etext p{font-size:16px;line-height:1.9} .endcard .erun{padding:12px 12px} .endcard .erun small{width:4.6em;letter-spacing:.02em} }
+
+/* ===== v1.7.8 遊戲內選單 ===== */
+.ldbox.mnbox{max-width:880px;margin:0 auto;background:#1b1424}
+.mncols{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(18px,3vw,36px)}
+.mnbox .ldsec{margin-top:0}
+.mnrow{display:grid;grid-template-columns:5.2em 1fr;align-items:center;gap:12px;padding:clamp(8px,1.4vh,12px) 4px;border-bottom:1px solid rgba(201,164,92,.12)}
+.mnrow>label{color:var(--gold);letter-spacing:.2em;font-size:calc(14px * min(var(--fs),1.2));white-space:nowrap}
+.mnseg{display:flex;border:1px solid rgba(201,164,92,.45);border-radius:2px;overflow:hidden;width:max-content;max-width:100%}
+.mnseg button{background:rgba(14,11,18,.45);border:none;border-right:1px solid rgba(201,164,92,.3);color:#cfc5db;font-family:inherit;padding:6px clamp(10px,1.4vw,16px);cursor:pointer;font-size:calc(14px * min(var(--fs),1.2));letter-spacing:.1em;white-space:nowrap}
+.mnseg button:last-child{border-right:none}
+.mnseg button:hover{background:rgba(201,164,92,.1);color:#f3ecdd}
+.mnseg button.on{background:rgba(201,164,92,.26);color:#fff3d6}
+.mnaud .audbox{display:flex;flex-direction:column;gap:6px;margin:0}
+.mnaud .audrow{display:grid;grid-template-columns:2.6em 1fr 3em;align-items:center;gap:10px;margin:0;font-size:calc(14px * min(var(--fs),1.2));color:#cfc5db}
+.mnaud .audrow b{color:#e8cf95;font-weight:400;text-align:right}
+.mnaud .audrow input{width:100%}
+.mnsw{display:inline-flex;align-items:center;gap:10px;background:none;border:none;color:#cfc5db;font-family:inherit;cursor:pointer;padding:2px 0;font-size:calc(14px * min(var(--fs),1.2));letter-spacing:.2em}
+.mnsw i{position:relative;width:42px;height:22px;border-radius:11px;background:rgba(255,255,255,.1);border:1px solid rgba(201,164,92,.4);transition:background .2s}
+.mnsw i::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#8b8297;transition:transform .2s,background .2s}
+.mnsw.on i{background:rgba(201,164,92,.35)}
+.mnsw.on i::after{transform:translateX(20px);background:#f0dcae}
+.mnsw.on{color:#f0dcae}
+.mnhint{color:#9d93aa;font-size:calc(13px * min(var(--fs),1.2));line-height:1.7;margin:10px 4px 0;letter-spacing:.04em}
+.mngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mnlow{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(201,164,92,.2)}
+.mnit{display:flex;align-items:center;justify-content:center;text-align:center;gap:12px;text-align:left;background:rgba(14,11,18,.45);border:1px solid rgba(201,164,92,.28);color:#efe6d3;font-family:inherit;padding:clamp(10px,1.6vh,14px) 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.mnit:hover,.mnit:focus-visible{background:rgba(201,164,92,.12);border-color:rgba(201,164,92,.65);outline:none}
+.mnit i{flex:none;width:30px;height:30px;color:#e8cf95}
+.mnit i svg{width:100%;height:100%}
+.mnit span{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.mnit b{font-weight:600;letter-spacing:.15em;font-size:calc(16px * min(var(--fs),1.2));white-space:nowrap}
+.mnit small{color:#a89fb4;font-size:calc(12.5px * min(var(--fs),1.2));letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mnit.dim{background:none}
+.mnit.warn b{color:#e2b0a8}
+.mnit.warn:hover{border-color:rgba(200,120,110,.6);background:rgba(160,70,60,.12)}
+.mnfoot{text-align:center;margin-top:clamp(12px,2vh,18px)}
+.mnbox .ldnav{margin-top:clamp(10px,2vh,18px)}
+@media (max-width:760px){
+  .mncols{grid-template-columns:1fr;gap:12px}
+  .mnbox{padding:16px 14px 14px}
+  .mnbox h2{font-size:26px}
+  .mnbox .ldsub{margin:4px 0 8px}
+  .mnrow{grid-template-columns:4.6em 1fr;padding:7px 2px;gap:8px}
+  .mnrow>label{letter-spacing:.08em}
+  .mnseg button{padding:5px 9px;letter-spacing:.04em}
+  .mnhint{display:none}
+  .mnfoot{display:block;font-size:12px;margin-top:8px}
+  .mngrid{gap:8px;margin-top:8px}
+  .mnlow{margin-top:8px;padding-top:8px}
+  .mnit{padding:8px 10px;gap:8px}
+  .mnit i{width:24px;height:24px}
+  .mnit b{font-size:15px;letter-spacing:.08em}
+  .mnit small{font-size:11.5px}
+  .mnbox .ldback{padding:8px 40px 8px 46px}
+  .mnbox .ldsub{letter-spacing:.15em;white-space:nowrap}
+  .mnfoot{display:none}
+  .mnrow{padding:6px 2px}
+}
+@media (max-height:720px) and (min-width:761px){
+  .mnbox{padding:14px 26px 12px}
+  .mnbox .ldsub{margin:2px 0 8px}
+  .mnrow{padding:6px 4px}
+  .mnit{padding:8px 12px}
+  .mnfoot{margin-top:8px}
+}
+
+/* ===== v1.8.0 選單／存讀檔：背景水墨濾鏡 ===== */
+#sheet.slotmode{background:rgba(96,94,84,.38);-webkit-backdrop-filter:grayscale(1) sepia(.12) contrast(1.12) brightness(.66) blur(2.4px);backdrop-filter:grayscale(1) sepia(.12) contrast(1.12) brightness(.66) blur(2.4px)}
+#sheet.slotmode::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 45%,transparent 45%,rgba(20,18,15,.55) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .52 0 0 0 0 .46 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:normal}
+#sheet.slotmode .sheetin{position:relative;z-index:1}
 /* ===== v1.7.6 回憶錄 ===== */
 .mmlist{display:flex;flex-direction:column}
 .mmrow .mmbook{font-style:normal;border:1px solid rgba(201,164,92,.6);color:#e8cf95;padding:1px 8px;font-size:calc(13px * min(var(--fs),1.2));letter-spacing:.15em;border-radius:2px;white-space:nowrap}
@@ -1186,7 +1303,7 @@ button.ldrow.auto:hover{background:rgba(201,164,92,.12)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.7.6 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.8.0 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnMemoir" class="tlink tmem" title="翻看走完的每一輪入谷手札"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 6v13.5"/></svg><span>回憶錄</span><em id="memoirN"></em></button><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1620,8 +1737,10 @@ function gain(o, silent){
         if(v>0 && !AFF_BOND && MATES.includes(id) && old+v>80){
           if(old>=90){ parts.push(`${CH[id].nm}好感已到 90（之後要靠羈絆事件）`); continue; }
           const under=Math.max(0,80-old); v=Math.min(90-old, under+Math.max(1,Math.round((v-under)/2))); }
+        const cut = v!==o.aff[id];
         S.aff[id]=clamp(old+v,0,100);
-        parts.push(`${CH[id].nm}好感${v>=0?'+':''}${v}`);
+        parts.push(`${CH[id].nm}好感${v>=0?'+':''}${v}${cut?'（80以上減半）':''}`);
+        if(MATES.includes(id) && old<80 && S.aff[id]>=80) setTimeout(()=>showTip('aff80'),400);
       }
     } else if(k==='hp'||k==='mood'){
       let v=o[k];
@@ -2248,6 +2367,7 @@ const RUN_END = {end:true};
    ========================================================= */
 /* ---------- 新手提示（每則只出現一次，記在花名冊裡） ---------- */
 const TIPS={
+  aff80:{t:'好感到 80 了',b:['同門好感到 80 之後，閒聊、隨機事件、主線選項帶來的好感會減半；送禮不再增加好感。','這些方式最多只能把好感推到 90，90 以上只能靠羈絆事件。','羈絆事件不受影響，照常加好感。']},
   basics:{t:'入谷須知',b:['每個月有「上、下」兩次行動，選完兩次就換月。','修習、研讀、打零工、遊歷都會耗體力；體力太低要先休息。休息回復體力 35～55，看睡得好不好，心情太差時比較容易失眠。','七藝（醫書畫棋琴工花）靠研讀與本門修習；內功、點穴、輕功靠修習武學。','同門好感靠拜訪與送禮累積，達到門檻會觸發羈絆事件。','動作預覽會寫出收益與機率，點選項前先看一眼。']},
   dice:{t:'天命骰',b:['重要判定會轉動命運輪盤：骰到「目標」以上就成功。','能力、好感、道具會提高「加成」，成功率隨之上升；心境太低會扣分。','結果不如意時，可以花「逆命點」重擲一次（關鍵判定要花 2 點）。','1～5 是大失敗，96 以上是大成功。']},
   combat:{t:'戰鬥須知',b:['每回合選一招：攻擊、控制、閃避、治療，招式會消耗內力。','敵人「蓄勢」時下一擊特別重，趁機閃避或控制。','花間遊：攻擊累積「墨意」（最多五層），每層加傷害，快雪時晴一次耗盡爆發；開場就有三層；每層墨意也能減少受到的傷害（墨意護體）；被重擊會震散兩層；療傷效果略弱（九成）。','離經易道：調息類招式附帶「生息」持續回血；點穴命中會「截脈」，敵人三回合出手減弱；蓄勢中用厥陰指必定點中；點穴附帶「花毒」，最多疊三層，醫術越高毒性越烈，滿三層再點穴會引爆；但療傷越用越弱（每次 -10%，最低三成）。','招式可在「屬性・武學」切換，同一欄學過的招式都能換上。','可以使用行囊裡的道具；氣血歸零就是落敗。','十回合（決戰十五回合）到時比氣血高低，但對方氣血須先被打到 55% 以下，否則不算勝。','部分戰鬥輸了不會死，但會損失體力與心境。']},
@@ -2301,18 +2421,35 @@ async function endRun(kind, id, extra=''){
   S.over=true; S.ended={kind,id};
   try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
   log(`${book}：${name}`);
+  const base = kind==='death' ? DEATHS[id].d : fmt(id==='pingyuan'&&S.flags.youWent?'你又去了平原。書聖的城牆很高，城頭的風很冷。你在城頭寫下一個「守」字，守了一整個冬天。萬花那頭，大師兄替你守著書墨閣。':ENDINGS[id].d);
+  const tail = String(extra||'').replace(/^\s+/,'');
+  const paras=t=>String(t).split(/\n+/).map(x=>x.trim()).filter(Boolean).map(x=>`<p>${x}</p>`).join('');
+  const cg = kind==='ending'&&CG_SET.has(id) ? `<img class="endcg" src="img/cg_${id}.webp" alt="" onerror="this.closest('.ecg').remove()" onclick="viewCG('${id}')">`
+    : kind==='death'&&DEATHS[id] ? `<img class="endcg ink" src="img/cg_death_${id}.webp" alt="" onerror="this.closest('.ecg').remove()" onclick="viewCG('death_${id}')">` : '';
+  const fin = kind==='ending'&&ENDINGS[id].final&&S.flags.battle;
+  const who=`${S.name}・${S.school?SCHOOLS[S.school].nm+'門下':'未拜師'}${mainTitle()?'・'+mainTitle():''}・${moralName()}・${natureName()}${S.partner?'・與'+CH[S.partner].nm+'相許':''}`;
+  $('#overCard').className='card endcard';
   $('#overCard').innerHTML=`
-    ${kind==='ending'&&CG_SET.has(id)?`<img class="endcg" src="img/cg_${id}.webp" alt="" onerror="this.remove()" onclick="viewCG('${id}')">`:''}
-    ${kind==='death'&&DEATHS[id]?`<img class="endcg ink" src="img/cg_death_${id}.webp" alt="" onerror="this.remove()" onclick="viewCG('death_${id}')">`:''}
-    <h2>${title}</h2><div class="t2">${YEARS[S.year]} · ${MONTHS[S.month]}</div>
-    <p style="text-align:center;font-size:calc(24px * var(--fs));color:var(--paper);letter-spacing:.2em">${kind==='clear'?'':'「'+name+'」'}</p>
-    ${kind==='ending'&&ENDINGS[id].final&&S.flags.battle?`<p style="text-align:center;color:var(--gold);letter-spacing:.15em">萬花谷之戰・${S.flags.battle}｜稱號「${BATTLE_TITLE[S.flags.battle]||''}」${firstBig?'（首次大勝）':''}</p>`:''}
-    <p style="white-space:pre-wrap">${desc}</p>
-    ${isNew?`<p style="color:var(--gold);text-align:center">${kind==='clear'?'首次通關':'新收錄於'+book}</p>`:''}
-    <p style="font-size:calc(16px * var(--fs));color:var(--muted)">${S.name}・${S.school?SCHOOLS[S.school].nm+'門下':'未拜師'}${mainTitle()?'・'+mainTitle():''}・${moralName()}・${natureName()}${S.partner?'・與'+CH[S.partner].nm+'相許':''}</p>
-    <p style="font-size:calc(16px * var(--fs))">周目繼承已${m.runs>=1?'解鎖':'未解鎖'}：下一輪出生特質點數 ${3+legacyPts(m)}，開局逆命點 +1。</p>
-    ${unlocked.length?`<p style="font-size:calc(16px * var(--fs));color:var(--gold)">解鎖新特質：${unlocked.map(t=>t.nm).join('、')}</p>`:''}
-    <div class="stack" style="margin-top:14px"><button class="btn gold" onclick="toTitle()">返回標題</button></div>`;
+    ${cg?`<div class="ecg">${cg}</div>`:''}
+    <div class="ein">
+      <div class="ebook${kind==='death'?' dth':''}">${title.replace(/\s/g,'').split('').join(' ')}</div>
+      <h2 class="enm">${name}</h2>
+      <div class="ewhen">${YEARS[S.year]} · ${MONTHS[S.month]}</div>
+      ${isNew?`<span class="enew">新收錄於${book}</span>`:''}
+      ${fin?`<div class="ebattle">萬花谷之戰・${S.flags.battle}${firstBig?'（首次大勝）':''}<b>「${BATTLE_TITLE[S.flags.battle]||''}」</b></div>`:''}
+      <div class="etext">${paras(base)}</div>
+      ${tail?`<div class="eorn">${kind==='death'?'後 事':'後 來'}</div><div class="etext">${paras(tail)}</div>`:''}
+      <div class="eorn">這 一 輪</div>
+      <div class="erun">
+        <div><small>入谷者</small><span>${who}</span></div>
+        <div><small>周目繼承</small><span>下一輪出生特質點數 ${3+legacyPts(m)}，開局逆命點 +1。</span></div>
+        ${unlocked.length?`<div><small>新特質</small><span class="gold">${unlocked.map(t=>t.nm).join('、')}</span></div>`:''}
+        <div><small>回憶錄</small><span>這一輪的入谷手札，已經收進主選單的「回憶錄」。</span></div>
+      </div>
+      <div class="enav"><button onclick="toTitle()">返 回 標 題</button></div>
+    </div>`;
+  $('#overCard').scrollTop=0;
+  setTimeout(()=>{ const c=$('#overCard'); if(c.scrollHeight>c.clientHeight+40 && !c.querySelector('.escroll')){ const h=document.createElement('div'); h.className='escroll'; h.innerHTML='<span>往 下 讀 ︾</span>'; c.appendChild(h); c.addEventListener('scroll',()=>{ h.classList.toggle('off', c.scrollTop+c.clientHeight>c.scrollHeight-80); }); } },60);
   $('#over').classList.remove('hidden');
   throw RUN_END;
 }
@@ -2465,8 +2602,8 @@ async function monthStart(){
   if(S.year===2 && S.away==='changan' && S.month>=3 && S.month<=8 && S.traits.includes('house')){ gain({money:30,mood:5},true); }
 }
 async function monthEnd(){
-  // 每月開銷：伙食、筆墨（谷外是盤纏）；心境自然消磨
-  { const cost=isAway()?15:10;
+  // 每月開銷：伙食、筆墨（谷外是盤纏）；心境自然消磨。只扣銀兩、不扣貢獻；第一年 5、第二年 8、第三年 10（谷內谷外相同）
+  { const cost=[0,5,8,10][Math.min(3,S.year)]||10;
     if(S.money>=cost){ S.money-=cost; S.mood=clamp(S.mood-3,0,100); log(`本月開銷：銀兩 -${cost}、心境 -3`); toast(`本月${isAway()?'盤纏':'伙食筆墨'}：銀兩 -${cost}　心境 -3`); }
     else { S.money=0; S.mood=clamp(S.mood-8,0,100); log('手頭拮据，心境 -8'); toast('手頭拮据，連筆墨都得省著用：心境 -8'); }
     renderHeader(); }
@@ -3569,12 +3706,13 @@ let logView='log';
 function refreshSheet(){
   if(curTab==='act') return;
   $('#sheetTitle').textContent=SHEET_NM[curTab]||'';
+  $('#sheet').classList.toggle('slotmode', curTab==='save'||curTab==='load'||curTab==='menu');
   const b=$('#sheetBody'); let h='';
   if(curTab==='stat') h=statView();
   if(curTab==='mate') h=mateView();
   if(curTab==='bag') h=bagView();
   if(curTab==='log') h=`<div class="ltabs"><button class="${logView!=='fate'?'on':''}" onclick="logView='log';refreshSheet()">行事紀錄</button><button class="${logView==='fate'?'on':''}" onclick="logView='fate';refreshSheet()">命途</button></div>`+(logView==='fate'?fatePanel():`<div class="logbox big">${S.log.map(l=>{const [m,t]=l.split('｜');return `<div><em>${m}</em>${t}</div>`}).join('')||'尚無紀錄'}</div>`);
-  if(curTab==='menu') h=`<div class="panel" style="text-align:center"><h3>文字大小</h3>${fsRow()}</div><div class="panel" style="text-align:center"><h3>聲音</h3>${audRow()}</div><div class="panel" style="text-align:center"><h3>快進</h3>${skipRow()}</div><div class="stack"><button class="btn" onclick="openSheet('save')">存檔</button><button class="btn" onclick="showCloudDialog()">雲端存檔</button><button class="btn" onclick="openSheet('load')">讀檔</button><button class="btn" onclick="showBook()">花名冊・風雨錄</button><button class="btn" onclick="closeSheet();toTitle()">返回標題</button><button class="btn" onclick="if(confirmReset()){closeSheet();newGameFlow();}">重新入谷</button></div><p class="hint" style="text-align:center">每次行動後自動存檔。劇情中存檔，會存在這段劇情開始之前。</p>`;
+  if(curTab==='menu') h=menuView();
   if(curTab==='backlog') h=`<div class="backlog">${BACKLOG.slice().reverse().map(([w,t])=>`<div>${w?`<b>${w}</b>`:''}<span class="${w?'':'n'}">${t}</span></div>`).join('')||'<p class="hint">尚無對話。</p>'}</div>`;
   if(curTab==='save'||curTab==='load') h=slotView(curTab);
   b.innerHTML=h; bindPanel(b);
@@ -3589,16 +3727,71 @@ function refreshSheet(){
   b.querySelectorAll('[data-sk]').forEach(x=>x.onclick=()=>{ const [sl,k]=x.dataset.sk.split('|'); setSk(sl,k); }); bindFs(b,()=>{ refreshSheet(); if(S&&!busy) render(); }); bindAud(b);
   b.querySelectorAll('[data-slot]').forEach(x=>x.onclick=()=>slotAct(curTab,x.dataset.slot));
 }
+
+/* ---------- v1.7.8 遊戲內選單 ---------- */
+const MI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const MENU_IC={
+  save:MI('<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>'),
+  load:MI('<path d="M4 7.5C6.5 6 9.5 6 12 8c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5z"/><path d="M12 8v11.5"/>'),
+  cloud:MI('<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M12 15v-5M9.8 12.2 12 10l2.2 2.2"/>'),
+  book:MI('<path d="M6 3h11v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M4 17a2 2 0 0 1 2-2h11M9 7h5"/>'),
+  title:MI('<path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5M10 20v-5h4v5"/>'),
+  reset:MI('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>')};
+function menuView(){
+  const C=window.CloudSave, cst = !C||!C.ready?'未設定':!C.user?'未登入':C.conflict?'有較新的進度':'已登入';
+  const a=skipAll();
+  const it=(ic,nm,sub,act,cls)=>`<button class="mnit${cls?' '+cls:''}" onclick="${act}"><span><b>${nm}</b><small>${sub}</small></span></button>`;
+  return `<div class="ldbox mnbox"><i class="ldc tl"></i><i class="ldc tr"></i><i class="ldc bl"></i><i class="ldc br"></i>
+    <h2>選 單</h2><div class="ldsub">${S?`${S.name||'無名'}・${YEARS[S.year]||''}${MONTHS[S.month]||''}${S.half?'下':'上'}`:'設定'}</div>
+    <div class="mncols">
+      <section class="mnset">
+        <div class="ldsec">設定</div>
+        <div class="mnrow"><label>文字大小</label><div class="mnseg">${FS_LV.map(([n,v])=>`<button class="${getFs()===v?'on':''}" data-fs="${v}">${n}</button>`).join('')}</div></div>
+        <div class="mnrow mnaud"><label>聲音</label>${audRow()}</div>
+        <div class="mnrow"><label>快進</label><div class="mnseg"><button class="${a?'':'on'}" data-skipall="0">只快進已讀</button><button class="${a?'on':''}" data-skipall="1">全部快進</button></div></div>
+        ${S?`<div class="mnrow"><label>自動快轉</label><button class="mnsw${S.autoRead?' on':''}" data-autoread2="1" aria-pressed="${!!S.autoRead}"><i></i><span>${S.autoRead?'開':'關'}</span></button></div>`:''}
+        <p class="mnhint">讀過的句子會變成<span style="color:#b48ee0">紫色</span>；開了自動快轉，讀過的劇情會直接跳過。</p>
+      </section>
+      <section class="mnact">
+        <div class="ldsec">行事</div>
+        <div class="mngrid">
+          ${it('save','存檔','存下目前的進度',"openSheet('save')")}
+          ${it('load','讀檔','回到之前的存檔',"openSheet('load')")}
+          ${it('cloud','雲端存檔',cst,"showCloudDialog()")}
+          ${it('book','花名冊・風雨錄','看看走過的路',"showBook()")}
+        </div>
+        <div class="mngrid mnlow">
+          ${it('title','返回標題','進度已自動存檔',"closeSheet();toTitle()",'dim')}
+          ${it('reset','重新入谷','放下這一輪，從頭來過',"if(confirmReset()){closeSheet();newGameFlow();}",'warn')}
+        </div>
+      </section>
+    </div>
+    <p class="mnhint mnfoot">每次行動後自動存檔；劇情中存檔，會存在這段劇情開始之前。</p>
+    <div class="ldnav"><button class="ldback" onclick="closeSheet()">返 回 遊 戲</button></div></div>`;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-autoread2]'); if(!b||!S) return; S.autoRead=!S.autoRead; b.classList.toggle('on',S.autoRead); b.setAttribute('aria-pressed',S.autoRead); b.querySelector('span').textContent=S.autoRead?'開':'關'; try{ save(); }catch(er){} });
 /* ---------- 存讀檔欄位 ---------- */
 const SLOT_KEY=k=>k==='auto'?SAVE_KEY:SAVE_KEY+'_s'+k;
 function slotInfo(k){ try{ const t=localStorage.getItem(SLOT_KEY(k)); if(!t) return null; const o=JSON.parse(t); return o; }catch(e){ return null; } }
 function slotView(mode){
-  const row=(k,nm)=>{ const o=slotInfo(k); const d=o?`${o.name}・${YEARS[o.year]} ${MONTHS[o.month]}${o.half?'下':'上'}・${o.school?SCHOOLS[o.school].nm:'待拜師'}`:'（空）';
+  const tsFmt=t=>{ const d=new Date(t); return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const row=(k,nm,auto)=>{ const o=slotInfo(k);
     const can = mode==='save' ? k!=='auto' : !!o;
-    return `<div class="slot"><div>${nm}<small>${d}${o&&o._at?'・'+new Date(o._at).toLocaleString('zh-TW',{hour12:false}):''}</small></div><button class="back" data-slot="${k}" ${can?'':'disabled'}>${mode==='save'?'存入':'讀取'}</button></div>`; };
-  return `<div class="slots">${row('auto','自動存檔')}${row(1,'存檔一')}${row(2,'存檔二')}${row(3,'存檔三')}${row(4,'存檔四')}</div>
-    <div class="slot" style="margin-top:10px"><div>備份<small>匯出成檔案，換瀏覽器或清除資料前請先備份</small></div><span style="display:flex;gap:8px"><button class="back" onclick="exportSave()">匯出</button><button class="back" onclick="importSave()">匯入</button></span></div>
-    <p class="hint">${busy&&mode==='save'?'目前在劇情中：會存下這段劇情開始前的狀態，讀檔後從那裡重新來過。':'自動存檔在每次行動後更新。'}</p>`;
+    const lab=`<span class="ldlab">${auto?'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg>':''}${nm}</span>`;
+    const main = o ? `<span class="ldmain"><b>${o.name||'無名'}</b><span class="ldwhen">${YEARS[o.year]||''}・${MONTHS[o.month]||''}${o.half?'下':'上'}<i class="ldsch">${o.school&&SCHOOLS[o.school]?SCHOOLS[o.school].nm:'待拜師'}</i></span></span>`
+      : `<span class="ldmain"><span class="ldnone">${mode==='save'&&!auto?'空 位':'尚 無 存 檔'}</span></span>`;
+    const go = auto&&mode==='save' ? '<span class="ldgo dim">每次行動後自動更新</span>' : can ? `<span class="ldgo">${mode==='save'?(o?'覆蓋 ›':'存入 ›'):'讀取 ›'}</span>` : '<span class="ldgo"></span>';
+    const inner=`${lab}${main}<span class="ldts">${o&&o._at?tsFmt(o._at):''}</span>${go}`;
+    return can ? `<button class="ldrow${auto?' auto':''}" data-slot="${k}">${inner}</button>` : `<div class="ldrow empty${auto?' auto':''}">${inner}</div>`; };
+  const note = busy&&mode==='save' ? '目前在劇情中：會存下這段劇情開始前的狀態，讀檔後從那裡重新來過。' : mode==='save' ? '選一格存下目前的進度。' : '選擇要讀取的存檔';
+  return `<div class="ldbox slotbox"><i class="ldc tl"></i><i class="ldc tr"></i><i class="ldc bl"></i><i class="ldc br"></i>
+    <h2>${mode==='save'?'存 檔':'讀 檔'}</h2><div class="ldsub">${note}</div>
+    ${row('auto','自動存檔',true)}
+    <div class="ldsec">手動存檔</div>
+    ${row(1,'存檔一')}${row(2,'存檔二')}${row(3,'存檔三')}${row(4,'存檔四')}
+    <div class="ldsec">備份</div>
+    <div class="ldbak"><span>匯出成檔案；換瀏覽器或清除資料前，請先備份。</span><span class="ldbakb"><button onclick="exportSave()">匯 出</button><button onclick="importSave()">匯 入</button></span></div>
+    <div class="ldnav"><button class="ldback" onclick="closeSheet()">返 回</button></div></div>`;
 }
 /* ---------- 存檔匯出／匯入（備份用） ---------- */
 function exportSave(){
@@ -3644,7 +3837,7 @@ function slotAct(mode,k){
 }
 function abortRun(){
   ME_LEFT=false; if(typeof endSceneClear==='function') endSceneClear(); GEN++; busy=false; AUTO=SKIP=false; clearTimeout(autoT); subMenu=null; selLoc=null;
-  $('#dice').classList.add('hidden'); $('#over').classList.add('hidden'); $('#monthCard').classList.add('hidden');
+  $('#dice').classList.add('hidden'); $('#over').classList.add('hidden'); $('#overCard').className='card'; $('#monthCard').classList.add('hidden');
   document.querySelectorAll('#stage .combat,#stage .cfx').forEach(e=>e.remove()); $('#stage').classList.remove('fighting');
   $('#box').style.display=''; $('#box').onclick=null; $('#choices').innerHTML=''; resetPair();
 }
@@ -4002,7 +4195,7 @@ function mateView0(gbar){
   return gbar+`<div class="mates">${ms.map(id=>`<div class="mate" data-mate="${id}" role="button" tabindex="0" title="查看${CH[id].nm}的資料" style="cursor:pointer;${pm.includes(id)?'':'opacity:.55'}">${portrait(id)}<div class="info"><b>${CH[id].nm}${loreNew(id)?'<small class="newtag">新故事</small>':''}</b><span class="r">　${CH[id].t}・${CH[id].role}${pm.includes(id)?'':'・不在身邊'}</span>${S.partner===id?'<span class="heart">♥ 相許</span>':canRom(id)?'<span class="heart">♡ 可攻略</span>':''}
     <div style="margin-top:4px">${stageOf(id)}　${S.aff[id]}/100</div><div class="affbar"><div style="width:${S.aff[id]}%"></div></div></div></div>`).join('')||'<p class="hint">尚未結識同門。</p>'}</div>
     ${(toKnow().length||toKnowAway().length)?`<div class="panel"><h3>見過面，還沒說上話</h3>${toKnow().map(id=>`<div style="margin:4px 0">${CH[id].nm}<small style="color:var(--muted)">　常在${GU_SPOTS[MATE_SPOT[id]].nm}，去那裡可以結識</small></div>`).join('')}${toKnowAway().map(id=>`<div style="margin:4px 0;opacity:.6">${CH[id].nm}<small style="color:var(--muted)">　目前不在谷中</small></div>`).join('')}</div>`:''}
-    <p class="hint">點同門的立繪或名字，可以看個人資料與小故事。好感到 20、40、60（第二年起還有 80）時，訪友會觸發羈絆事件。好感 80 時可以告白。多人心悅於你時，冷落其中一人可能會讓對方吃醋。</p>`;
+    <p class="hint">點同門的立繪或名字，可以看個人資料與小故事。好感到 20、40、60（第二年起還有 80）時，訪友會觸發羈絆事件。好感 80 時可以告白。多人心悅於你時，冷落其中一人可能會讓對方吃醋。${MATES.some(x=>(S.aff[x]||0)>=80)?'<br>好感 80 以上：羈絆事件以外的好感減半、送禮不再加好感；90 以上只能靠羈絆事件。':''}</p>`;
 }
 
 /* =========================================================
@@ -4040,7 +4233,7 @@ function migrate(s){
   return s;
 }
 function confirmReset(){ return window.confirm('確定要捨棄目前進度，重新入谷嗎？'); }
-function toTitle(){ $('#over').classList.add('hidden'); if(typeof endSceneClear==='function') endSceneClear(); showScreen('title'); refreshTitle(); }
+function toTitle(){ $('#over').classList.add('hidden'); $('#overCard').className='card'; if(typeof endSceneClear==='function') endSceneClear(); showScreen('title'); refreshTitle(); }
 function refreshTitle(){
   $('#btnContinue').style.display=load()?'':'none';
   $('#btnLoad').style.display=['auto',1,2,3,4].some(k=>slotInfo(k))?'':'none';
