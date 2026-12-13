@@ -6,7 +6,7 @@
 <title>萬花奇聞錄：最後一個太平春</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="萬花奇聞錄">
-<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.6.1 正式版">
+<meta property="og:title" content="萬花奇聞錄：最後一個太平春 v1.7.1 正式版">
 <meta property="og:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <meta property="og:url" content="https://rabbt0920-code.github.io/001/萬花奇聞錄.html">
 <meta property="og:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://rabbt0920-code.github.io/001/img/cover.jpg">
-<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.6.1 正式版">
+<meta name="twitter:title" content="萬花奇聞錄：最後一個太平春 v1.7.1 正式版">
 <meta name="twitter:description" content="天寶十二載，拜入萬花谷。三年修行、五位同門、多重的揪葛與秘密——劍網三同人文字冒險。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -1096,7 +1096,7 @@ img.ink{filter:grayscale(1);border:1px solid rgba(255,255,255,.25)}
     <button class="btn" id="btnSet">設定</button>
   </div>
   </div>
-  <div class="ver tver"><span id="verNo">v1.6.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
+  <div class="ver tver"><span id="verNo">v1.7.1 正式版</span> · 天寶十二載 · 劍網三同人</div>
   <div class="tcorner"><button id="btnCloud" class="tlink" title="登入帳號，把存檔備份到雲端"><i class="cdot"></i><span id="cloudStatus">雲端存檔：未登入</span></button><button id="btnImport" class="tlink" title="從備份檔匯入存檔">匯入存檔</button></div>
 </section>
 
@@ -1216,7 +1216,7 @@ try {
 
 function buildPack() {
   const pack = { app: 'wanhua', ver: 1, at: Date.now(), slots: {}, meta: null, fs: null };
-  SLOT_KEYS.forEach(k => { try { const t = localStorage.getItem(k === 'auto' ? SAVE_KEY : SAVE_KEY + '_s' + k); if (t) pack.slots[k] = JSON.parse(t); } catch (e) {} });
+  SLOT_KEYS.forEach(k => { try { const t = localStorage.getItem(k === 'auto' ? SAVE_KEY : SAVE_KEY + '_s' + k); if (t) pack.slots[k] = JSON.parse(t); } catch (e) { console.warn('[萬花] 存檔格式錯誤', e); } });
   try { pack.meta = JSON.parse(localStorage.getItem(META_KEY) || 'null'); } catch (e) {}
   try { pack.fs = JSON.parse(localStorage.getItem(FS_KEY) || 'null'); } catch (e) {}
   try { if (typeof S !== 'undefined' && S && typeof busy !== 'undefined' && !busy) pack.slots.auto = JSON.parse(JSON.stringify(S)); } catch (e) {}
@@ -1273,7 +1273,7 @@ const CloudSave = {
   },
   conflict: null,
   seenAt() { try { return Number(localStorage.getItem('wanhua_cloud_seen_' + this.user.uid) || 0); } catch (e) { return 0; } },
-  setSeen(t) { try { localStorage.setItem('wanhua_cloud_seen_' + this.user.uid, String(t || 0)); } catch (e) {} },
+  setSeen(t) { try { localStorage.setItem('wanhua_cloud_seen_' + this.user.uid, String(t || 0)); } catch (e) { console.warn('[萬花] 雲端同步標記失敗', e); } },
   async uploadNow(silent, force) {
     if (!this.ready || !this.user) { if (!silent && window.toast) toast('請先登入雲端帳號'); return false; }
     try {
@@ -1303,7 +1303,7 @@ const CloudSave = {
       const snap = await getDoc(doc(db, 'saves', this.user.uid));
       if (!snap.exists()) { if (window.toast) toast('雲端還沒有存檔'); return false; }
       const p = snap.data();
-      try { localStorage.setItem(BACKUP_KEY, JSON.stringify(Object.assign(buildPack(), { backupAt: Date.now() }))); } catch (e) {}   // 下載前先備份本機，下載錯了可以還原
+      try { localStorage.setItem(BACKUP_KEY, JSON.stringify(Object.assign(buildPack(), { backupAt: Date.now() }))); } catch (e) { console.warn('[萬花] 雲端備份寫入本機失敗', e); }   // 下載前先備份本機，下載錯了可以還原
       const n = applyPack(p);
       this.lastSync = Date.now(); this.setSeen(p.at || Date.now()); this.conflict = null;
       if (window.refreshTitle) refreshTitle();
@@ -1341,7 +1341,7 @@ const CloudSave = {
     try { await signInWithPopup(auth, new GoogleAuthProvider()); return { ok: true }; }
     catch (e) { return { ok: false, msg: errMsg(e) }; }
   },
-  async signOut() { try { await signOut(auth); } catch (e) {} }
+  async signOut() { try { await signOut(auth); } catch (e) { console.warn('[萬花] 登出失敗', e); } }
 };
 window.CloudSave = CloudSave;
 if (auth) onAuthStateChanged(auth, (u) => {
@@ -1517,6 +1517,7 @@ const ART_T={med:'sun',pai:'lin',cal:'yan',go:'wang',qin:'su',mec:'yixing',flo:'
 function myMasterT(){ if(!S.school) return null; const mk=SCHOOLS[S.school].mk; return mk==='shen'?'yan':mk; }
 function tAff(id,v){ if(!S.taff) S.taff={}; S.taff[id]=clamp((S.taff[id]||0)+v,0,100); }
 let AFF_BOND=false;
+const STAT_SOFT=20, FUND_COST=60;
 function gain(o, silent){
   const parts=[];
   for(const k in o){
@@ -1533,7 +1534,9 @@ function gain(o, silent){
         parts.push(`${CH[id].nm}好感${v>=0?'+':''}${v}`);
       }
     } else if(k==='hp'||k==='mood'){
-      S[k]=clamp(S[k]+o[k],0,100); parts.push(`${L[k]}${o[k]>=0?'+':''}${o[k]}`);
+      let v=o[k];
+      if(k==='mood' && v>0 && S.mood+v>80){ const under=Math.max(0,80-S.mood); v=under+Math.max(1,Math.round((v-under)/2)); }
+      S[k]=clamp(S[k]+v,0,100); parts.push(`${L[k]}${v>=0?'+':''}${v}${k==='mood'&&v!==o[k]?'（80以上減半）':''}`);
     } else if(k==='money'||k==='contrib'){
       S[k]=Math.max(0,S[k]+o[k]); parts.push(`${L[k]}${o[k]>=0?'+':''}${o[k]}`);
       if(k==='contrib' && o[k]>0) tAff('df', Math.ceil(o[k]/6));
@@ -1544,7 +1547,16 @@ function gain(o, silent){
     } else if(k==='fate'){
       S.fate=clamp(S.fate+o[k],0,FATE_MAX); parts.push(`逆命點${o[k]>=0?'+':''}${o[k]}`);
     } else if(S.st[k]!==undefined){
-      S.st[k]=Math.max(0,S.st[k]+o[k]); parts.push(`${L[k]}${o[k]>=0?'+':''}${o[k]}`);
+      let v=o[k];
+      if(v>0 && S.st[k]+v>STAT_SOFT){
+        /* 數值 20 以上：超過的每一點，各有 50% 機率真的長進 */
+        const under=Math.max(0,STAT_SOFT-S.st[k]); let got=0;
+        for(let i=under;i<v;i++) if(Math.random()<0.5) got++;
+        const miss=v-under-got; v=under+got;
+        S.st[k]+=v; parts.push(v>0?`${L[k]}+${v}${miss?'（20以上，部分沒有長進）':''}`:`${L[k]}這次沒有長進（20以上，成長看機緣）`);
+      } else {
+        S.st[k]=Math.max(0,S.st[k]+v); parts.push(`${L[k]}${v>=0?'+':''}${v}`);
+      }
 
     }
   }
@@ -1955,7 +1967,7 @@ const READ_KEY='wanhua_read', SKIPALL_KEY='wanhua_skipall';
 const READ=new Set((()=>{ try{ return (localStorage.getItem(READ_KEY)||'').split(',').filter(Boolean); }catch(e){ return []; } })());
 let readT=null;
 function readKey(who,txt){ const str=String(who).split(':')[0]+'|'+String(txt); let h=0x811c9dc5; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
-function readSave(){ clearTimeout(readT); readT=setTimeout(()=>{ try{ localStorage.setItem(READ_KEY,[...READ].join(',')); }catch(e){} },1200); }
+function readSave(){ clearTimeout(readT); readT=setTimeout(()=>{ try{ localStorage.setItem(READ_KEY,[...READ].join(',')); }catch(e){ console.warn('[萬花] 已讀紀錄存檔失敗',e); } },1200); }
 function readMerge(arr){ if(!arr) return; String(arr).split(',').filter(Boolean).forEach(k=>READ.add(k)); readSave(); }
 const skipAll=()=>{ try{ return localStorage.getItem(SKIPALL_KEY)==='1'; }catch(e){ return false; } };
 function showLine(who, txt){
@@ -2163,7 +2175,7 @@ function loadMeta(){
   const d={runs:0,endings:{},deaths:{},clear:0,tips:{}};
   try{ return Object.assign(d, JSON.parse(localStorage.getItem(META_KEY)||'{}')); }catch(e){ return d; }
 }
-function saveMeta(m){ try{ localStorage.setItem(META_KEY,JSON.stringify(m)); }catch(e){} }
+function saveMeta(m){ try{ localStorage.setItem(META_KEY,JSON.stringify(m)); }catch(e){ saveFailed(e); } }
 function legacyPts(m){
   if(m.runs<1) return 0;
   return Math.min(6, Object.keys(m.endings).length + Object.keys(m.deaths).length);
@@ -2354,6 +2366,11 @@ async function monthStart(){
   if(S.year===2 && S.away==='changan' && S.month>=3 && S.month<=8 && S.traits.includes('house')){ gain({money:30,mood:5},true); }
 }
 async function monthEnd(){
+  // 每月開銷：伙食、筆墨（谷外是盤纏）；心境自然消磨
+  { const cost=isAway()?15:10;
+    if(S.money>=cost){ S.money-=cost; S.mood=clamp(S.mood-3,0,100); log(`本月開銷：銀兩 -${cost}、心境 -3`); toast(`本月${isAway()?'盤纏':'伙食筆墨'}：銀兩 -${cost}　心境 -3`); }
+    else { S.money=0; S.mood=clamp(S.mood-8,0,100); log('手頭拮据，心境 -8'); toast('手頭拮据，連筆墨都得省著用：心境 -8'); }
+    renderHeader(); }
   // 體力
   if(S.hp<10){
     setBg('dizi');
@@ -2496,11 +2513,16 @@ function actStudy(art){
 }
 function actWork(kind){
   return doAction(async()=>{
-    actBg({herb:'yaofang',copy:'cangjing',kitchen:'zaofang',guard:'gukou'}[kind]);
+    actBg({herb:'yaofang',copy:'cangjing',kitchen:'zaofang',guard:'gukou',fund:'gukou'}[kind]);
     if(S.hp<12){ await line('n','你累得抬不起手，還是先歇息吧。'); return false; }
     if(isAway() && !inChangan()){
       await line('n',pick(['你替當地人跑腿送信，換了些盤纏。','你在客棧幫忙劈柴挑水。','你替人寫家書，一封十文。']));
       gain({hp:-10,money:rnd(25,40)}); return;
+    }
+    if(kind==='fund'){
+      if(S.money<FUND_COST){ await line('n','銀兩不夠。'); return false; }
+      await line('n',pick(['你把攢下的銀兩交給一行大師，換了一批新的機括和鐵蒺藜。','你出錢請山下的石匠，把谷口那段塌了的石牆補好。','你買了一車桐油和火把，堆進隧道口的石室。']));
+      S.money-=FUND_COST; S.defense=(S.defense||0)+1; toast(`銀兩 -${FUND_COST}　萬花守備+1`); gain({contrib:3,hp:-4}); return;
     }
     if(kind==='guard'){
       await line('n',pick(['你跟著一行大師在谷口佈置機關，搬了一整天的石頭。','你和同門輪班守夜，盯著隧道口的火光。','你把杏林的藥材分裝成小包，以備不時之需。']));
@@ -2677,11 +2699,11 @@ async function travelBody(p){
     }
 }
 const CHAT = {
-  shen:[['今日功課如何？有不懂的，隨時來問。','師兄，我想問一句：「為什麼非得學這些？」','……能。不過答案，要你自己找。'],['谷主今早又去摘星樓了，聽說在等一封信。','誰的信？','不知道。但谷主等信的時候，從不喝茶。'],['{jr}，記得按時吃飯。這是大師兄交代的。','那師兄自己呢？','……大師兄是例外。']],
-  wen:[['來得正好，幫我磨墨。','磨多濃？','要磨得夠濃，濃到能把夜色畫出來才行。'],['你今天眼神不錯嘛，師姐有點想把你畫下來。','我平常眼神不好嗎？','平常嘛，倒像隻還沒睡醒的貓。'],['谷裡的日子……真安靜啊。','師姐不喜歡安靜？','喜歡呀。也正因為喜歡，才怕這樣的日子不長久。']],
-  wei:[['……嗯。','你就不能多說一個字？','……嗯嗯。'],['棋盤上，猶豫就輸了。','那棋盤外呢？','棋盤外……也一樣。'],['你來做什麼。……坐吧。','你嘴上趕人，手倒是先倒了茶。','……茶多了而已。']],
-  bai:[['{sr}！我新配了蜜丸，這回是甜的，快嚐嚐！','上次妳也這麼說，結果我苦了一整天。','上次只是失手啦！這次保證甜……大概。'],['孫爺爺說，我這雙手比他年輕時還靈巧呢！嘿嘿。','孫爺爺年輕時，手藝也這麼生疏嗎？','不准偷換意思！'],['你知道嗎？晴晝海的花呀，幾乎每一種都能入藥喔！','那妳頭上那朵呢？','這朵……是拿來好看的！']],
-  jiang:[['隨緣、隨緣。','師兄的緣分，怎麼好像全釣進湖裡了？','那湖裡肯定很熱鬧。'],['會下棋嗎？不會也沒關係，陪我坐會兒就好。','坐著做什麼？','什麼都不做啊。這可是門學問，難得很。'],['人嘛，太認真是會累壞的。','師兄是累過，才這麼說的吧。','……你這人，眼睛太利。']],
+  shen:[['今日功課如何？有不懂的，隨時來問。','師兄，我想問一句：「為什麼非得學這些？」','……能。不過答案，要你自己找。'],['谷主今早又去摘星樓了，聽說在等一封信。','誰的信？','不知道。但谷主等信的時候，從不喝茶。'],['{jr}，記得按時吃飯。這是大師兄交代的。','那師兄自己呢？','……大師兄是例外。'],['書墨閣的硯台又被誰拿去當鎮紙了。','該不會是二師兄吧？','……八成是。他說壓魚線剛好。']],
+  wen:[['來得正好，幫我磨墨。','磨多濃？','要磨得夠濃，濃到能把夜色畫出來才行。'],['你今天眼神不錯嘛，師姐有點想把你畫下來。','我平常眼神不好嗎？','平常嘛，倒像隻還沒睡醒的貓。'],['谷裡的日子……真安靜啊。','師姐不喜歡安靜？','喜歡呀。也正因為喜歡，才怕這樣的日子不長久。'],['晴晝海今天的光很好，可惜我手邊只有淡墨。','淡墨不能畫嗎？','能呀。只是畫出來的花，看起來都像在想事情。']],
+  wei:[['……嗯。','你就不能多說一個字？','……嗯嗯。'],['棋盤上，猶豫就輸了。','那棋盤外呢？','棋盤外……也一樣。'],['你來做什麼。……坐吧。','你嘴上趕人，手倒是先倒了茶。','……茶多了而已。'],['……你的握筆姿勢錯了。','你什麼時候看見的？','剛剛。……手腕放低一點。']],
+  bai:[['{sr}！我新配了蜜丸，這回是甜的，快嚐嚐！','上次妳也這麼說，結果我苦了一整天。','上次只是失手啦！這次保證甜……大概。'],['孫爺爺說，我這雙手比他年輕時還靈巧呢！嘿嘿。','孫爺爺年輕時，手藝也這麼生疏嗎？','不准偷換意思！'],['你知道嗎？晴晝海的花呀，幾乎每一種都能入藥喔！','那妳頭上那朵呢？','這朵……是拿來好看的！'],['{sr}你看，這是我自己曬的陳皮！','好香。拿來做什麼？','泡茶、入藥，還有……偷偷加進孫爺爺的粥裡。']],
+  jiang:[['隨緣、隨緣。','師兄的緣分，怎麼好像全釣進湖裡了？','那湖裡肯定很熱鬧。'],['會下棋嗎？不會也沒關係，陪我坐會兒就好。','坐著做什麼？','什麼都不做啊。這可是門學問，難得很。'],['人嘛，太認真是會累壞的。','師兄是累過，才這麼說的吧。','……你這人，眼睛太利。'],['今天的魚不咬鉤。','那師兄還坐在這裡？','魚不咬鉤，又不是不讓人坐。']],
 };
 function actVisit(id, gift){
   return doAction(async()=>{
@@ -2693,7 +2715,7 @@ function actVisit(id, gift){
     // 羈絆事件
     const th=(S.year>=2?[20,40,60,80]:[20,40,60]).find(t=>S.aff[id]>=t && !S.bonds[id+t] && BONDS[id][t] && bondGate(id,t));
     if(th){ S.bonds[id+th]=1; AFF_BOND=true; try{ await BONDS[id][th](); } finally { AFF_BOND=false; } }
-    else { const ln=pick(CHAT[id].concat(S.year>=2&&CHAT2[id]?CHAT2[id]:[])); await say(Array.isArray(ln)?[[id,ln[0]],['me',ln[1]],[id,ln[2]]]:[[id,ln]]); }
+    else { const ln=pickChat(id); await say(Array.isArray(ln)?[[id,ln[0]],['me',ln[1]],[id,ln[2]]]:[[id,ln]]); }
     let v=rnd(3,5)+(S.st.xin>=9?1:0)+(gift?4:0);
     gain(gift?{aff:{[id]:v},mood:3,hp:-4,money:-30}:{aff:{[id]:v},mood:3,hp:-4});
   });
@@ -3478,7 +3500,7 @@ function slotView(mode){
 /* ---------- 存檔匯出／匯入（備份用） ---------- */
 function exportSave(){
   const pack={app:'wanhua',ver:1,at:Date.now(),slots:{},meta:null,fs:null};
-  ['auto',1,2,3,4].forEach(k=>{ try{ const t=localStorage.getItem(SLOT_KEY(k)); if(t) pack.slots[k]=JSON.parse(t); }catch(e){} });
+  ['auto',1,2,3,4].forEach(k=>{ try{ const t=localStorage.getItem(SLOT_KEY(k)); if(t) pack.slots[k]=JSON.parse(t); }catch(e){ console.warn('[萬花] 存檔格式錯誤',e); } });
   if(S && !busy){ pack.slots.auto=JSON.parse(JSON.stringify(S)); }
   try{ pack.meta=JSON.parse(localStorage.getItem(META_KEY)||'null'); }catch(e){}
   if(!Object.keys(pack.slots).length && !pack.meta){ toast('沒有可匯出的存檔'); return; }
@@ -3595,7 +3617,8 @@ const SUBS = {
     `<button class="act" data-x="work:herb">${inChangan()?'賣字畫':'採藥'}<small>${inChangan()?'書畫越好賺越多':'銀兩・醫'}</small></button>`,
     `<button class="act" data-x="work:copy">抄書<small>銀兩・書</small></button>`,
     `<button class="act" data-x="work:kitchen">${inChangan()?'酒樓幫工':'幫廚'}<small>${inChangan()?'銀兩・朝堂閒話':'銀兩・心境'}</small></button>`,
-    S.year===3&&!isAway()?`<button class="act" data-x="work:guard">佈防<small>萬花守備+1・工</small></button>`:'']),
+    S.year===3&&!isAway()?`<button class="act" data-x="work:guard">佈防<small>萬花守備+1・工</small></button>`:'',
+    S.year>=2&&!isAway()?`<button class="act" data-x="work:fund" ${S.money<FUND_COST?'disabled':''}>出資修繕谷防<small>銀兩 -${FUND_COST}・萬花守備+1</small></button>`:'']),
   travel:()=>sub('遊歷',Object.entries(PLACES_BY()[curLoc()]).map(([k,p])=>`<button class="act" data-x="travel:${k}">${p.nm}<small>${p.d}</small></button>`)),
   visit:()=>{
     const ms=presentMates();
@@ -3882,7 +3905,9 @@ function mateView0(gbar){
 /* =========================================================
    存讀檔
    ========================================================= */
-function save(){ try{ if(S){ S._at=Date.now(); localStorage.setItem(SAVE_KEY,JSON.stringify(S)); } }catch(e){} if(window.CloudSave) CloudSave.queueUpload(); }
+let SAVE_FAIL_T=0;
+function saveFailed(e){ try{ console.warn('[萬花] 存檔失敗',e); }catch(_){} if(Date.now()-SAVE_FAIL_T>60000){ SAVE_FAIL_T=Date.now(); try{ toast('存檔失敗：瀏覽器儲存空間不足或被封鎖。建議到設定「匯出存檔」備份。'); }catch(_){} } }
+function save(){ try{ if(S){ S._at=Date.now(); localStorage.setItem(SAVE_KEY,JSON.stringify(S)); } }catch(e){ saveFailed(e); } if(window.CloudSave) CloudSave.queueUpload(); }
 function load(){ try{ const t=localStorage.getItem(SAVE_KEY); return t?migrate(JSON.parse(t)):null; }catch(e){ return null; } }
 function cleanName(n){ return String(n||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,6); }
 function migrate(s){
@@ -4826,12 +4851,44 @@ function combat0(foe, carry){
 const XINFA = {huajian:'花間遊', lijing:'離經易道'};
 NPC.wu = '武氏刺客'; NPC.official = '秘書省官員'; NPC.clerk = '長安老吏'; NPC.stranger = '黑衣人';
 
+/* 第三年的閒聊，以及依好感高低換說法（好感 <20 生疏、≥60 親近） */
+const CHAT3 = {
+  shen:[['書聖來信，說平原的城牆又加高了一丈。','師兄擔心嗎？','城牆越高，就代表越多人覺得需要它。'],['{jr}，你如今的字，已經不用我看了。','師兄這是要趕我走？','是要你往後，替我看別人的字。'],['藏經閣的書，我最近一本一本重新編了目。','怎麼突然想到要編？','萬一哪天要搬，總得知道先搬哪一本。'],['你入谷那天，手抖得連拜師茶都灑了。','師兄怎麼還記得！','大師兄的工作，就是記得每個人剛來的樣子。']],
+  wen:[['最近夜裡起風，畫紙老是被吹亂。','我幫師姐找塊鎮紙？','好呀。……要重一點的，壓得住心事那種。'],['你說，一幅畫要畫到什麼時候才算完？','師姐覺得呢？','以前覺得是落款的時候。現在覺得……是畫裡的人都還在的時候。'],['陪我去晴晝海走走吧。今天不畫畫。','不畫畫，師姐要做什麼？','就看。……記在心裡，比畫在紙上牢靠。'],['你今天話很少。','在想事情。','嗯，我也是。……那就一起安靜一會兒吧。']],
+  wei:[['……刀磨好了。','又不是要打架，磨那麼利做什麼？','有備無患。'],['你今天練了幾個時辰？','兩個。','……不夠。明天跟我一起，四個。'],['那隻黑貓最近胖了。','你餵的吧？','……牠自己胖的。'],['以前我只想報仇。','現在呢？','……現在想的事，多了一點。']],
+  bai:[['杏林最近多備了好多金創藥，孫爺爺讓我天天搓藥丸。','手不痠嗎？','痠呀！可是多搓一顆，說不定就多救一個人嘛。'],['{sr}，你最近是不是沒睡好？眼睛底下都青了。','有那麼明顯？','有！來，伸手，我給你把脈。……不准跑！'],['我把娘教我的藥方，抄了一份放在你那裡喔。','為什麼放我這？','因為{sr}最不會弄丟東西啦。……放著就對了。'],['晴晝海的芍藥，今年開得特別好。','妳種的？','嗯！等開滿了，我要摘一朵送你。不准說不要！']],
+  jiang:[['最近谷口的人多了，釣魚都不清靜。','那師兄換個地方釣？','換什麼，魚都認得我了。'],['陪我下一盤吧。這回，我不讓子。','師兄以前都讓我？','讓了三年。……你也該出師了。'],['人這一輩子，總有幾盤棋是下不完的。','那怎麼辦？','擺著。哪天想通了，再回來下。'],['小鬼，你說人要是不想再躲了，該從哪裡開始？','從今天開始？','……你這答案，跟我想的一樣。']],
+};
+const CHAT_LO = {
+  shen:[['有事嗎？若是功課的事，直說無妨。','只是來看看師兄。','……嗯。那坐吧，別擋著光。'],['你是哪個閣的？……啊，是新來的那位。','師兄還記不住我？','記住了。下回不會再問。']],
+  wen:[['喲，稀客。找師姐有什麼事？','沒事，路過。','路過還進門，那就是有事囉。'],['我正在畫畫，你在旁邊看可以，別出聲。','……','嗯，很乖。']],
+  wei:[['……有事？','沒事。','那……隨便。'],['別擋著，我在練刀。','我站遠一點。','……嗯。']],
+  bai:[['啊，你是……新來的{sr}對吧？有哪裡受傷嗎？','沒有，只是來看看。','那、那要不要喝杯藥茶？不苦的！'],['孫爺爺在裡面看診，你要找他嗎？','我是來找妳的。','咦？找、找我做什麼呀？']],
+  jiang:[['噓，魚要上鉤了。','……','……跑了。你賠我一條魚。'],['你是誰家的小鬼？','我是谷裡新來的弟子。','喔。那你隨意，我睡一會兒。']],
+};
+const CHAT_HI = {
+  shen:[['{jr}，你來了。茶剛泡好。','師兄知道我會來？','每到這個時辰，就多泡一杯。'],['有你在谷裡，我比以前睡得安穩。','師兄以前睡不好？','以前總覺得，什麼都得一個人扛。']],
+  wen:[['你來啦。我剛好畫到你。','畫我？','嗯。……這次，眼睛也畫了一點點。'],['今天哪兒也不去，就在這裡陪你。','師姐不忙嗎？','忙。可是有些事，比忙重要。']],
+  wei:[['……你來了。','嗯，我來了。','（他往旁邊挪了挪，讓出半張長凳。）'],['明天的早課，我等你一起去。','你不是向來一個人？','……以前是。']],
+  bai:[['{sr}！我等你好久了！','等我做什麼？','沒做什麼！就……想等你嘛。'],['你手上的傷，我看看。……還好，沒留疤。','這麼小的傷妳都記得？','{sr}身上每一道傷，我都記得。']],
+  jiang:[['來啦。棋盤擺好了，你執黑。','今天這麼有精神？','你來了，就有精神。'],['跟你在一起，日子好像過得特別快。','這是好事吧？','……是好事。就是有點捨不得。']],
+};
+function pickChat(id){
+  const yr = S.year>=3?CHAT3[id]:S.year===2?CHAT2[id]:CHAT[id];
+  const a = S.aff[id]||0;
+  const pool = (yr||CHAT[id]).concat(a<20?CHAT_LO[id]:a>=60?CHAT_HI[id]:[]);
+  S.flags.chatSeen=S.flags.chatSeen||{}; const seen=S.flags.chatSeen[id]||[];
+  let cand=pool.filter(l=>!seen.includes(l[0])); if(!cand.length) cand=pool;
+  const ln=pick(cand);
+  S.flags.chatSeen[id]=seen.concat(ln[0]).slice(-Math.max(1,pool.length-1));
+  return ln;
+}
 const CHAT2 = {
-  shen:[['長安的事，我總放心不下。','師兄放不下的，是長安，還是書聖？','……都是。'],['書聖的信越來越短了。','信變短了，是師兄太忙，還是不想讓人擔心？','是不敢多寫。'],['你又長進了。……我很高興。','那師兄請我吃鸞鳳酥。','……就一個。']],
-  wen:[['山水怎麼畫也畫不完，路嘛，也永遠走不完。','師姐想走去哪裡？','走到一個……不用再畫地圖的地方。'],['你有沒有想過，有一天離開萬花？','想過。可這裡有人在。','……是啊。有人在。'],['今天先別問我去了哪裡，好不好？','好，那我只問一句——師姐今天平安嗎？','……嗯。平安。']],
-  wei:[['我最近，睡得比較好了。','那很好。','……因為不做夢了。'],['你下棋，比去年狠了。','跟你學的。','……我沒教你這個。'],['……謝謝你，一直都在。','你今天怎麼了？','沒怎麼。就是想說。']],
-  bai:[['{sr}，我最近學了一道新方子！等我配好了，第一個拿給你看！','這次會苦嗎？','……會甜的！大概！'],['孫爺爺最近老嘆氣。','因為妳又打翻了藥櫃？','才不是！……是因為北邊的事。'],['我有點想家……可是萬花谷也早就是我的家了。','那就兩個都算家。','嘿嘿，那我比別人多一個家。']],
-  jiang:[['今年的魚，比較好釣。','魚變笨了，還是師兄放餌了？','……我放了。'],['知道嗎？我最近又把醫書翻出來看了。','師兄又開始認真了？','一點點。別說出去。'],['隨緣嘛……嗯，有些事還真不能只靠隨緣。','師兄改口了。','人總會變的嘛。']],
+  shen:[['長安的事，我總放心不下。','師兄放不下的，是長安，還是書聖？','……都是。'],['書聖的信越來越短了。','信變短了，是師兄太忙，還是不想讓人擔心？','是不敢多寫。'],['你又長進了。……我很高興。','那師兄請我吃鸞鳳酥。','……就一個。'],['長安回來以後，你寫的字多了幾分骨氣。','是好事嗎？','是。……也是壞事。看過的東西，就忘不掉了。']],
+  wen:[['山水怎麼畫也畫不完，路嘛，也永遠走不完。','師姐想走去哪裡？','走到一個……不用再畫地圖的地方。'],['你有沒有想過，有一天離開萬花？','想過。可這裡有人在。','……是啊。有人在。'],['今天先別問我去了哪裡，好不好？','好，那我只問一句——師姐今天平安嗎？','……嗯。平安。'],['我最近在畫長安的城門。','畫得出來嗎？那麼大。','畫得出來。難的是畫城門底下，那些等著進城的人。']],
+  wei:[['我最近，睡得比較好了。','那很好。','……因為不做夢了。'],['你下棋，比去年狠了。','跟你學的。','……我沒教你這個。'],['……謝謝你，一直都在。','你今天怎麼了？','沒怎麼。就是想說。'],['……長安的梨花，今年應該也開了。','你想回去看嗎？','不想。……想也沒用。']],
+  bai:[['{sr}，我最近學了一道新方子！等我配好了，第一個拿給你看！','這次會苦嗎？','……會甜的！大概！'],['孫爺爺最近老嘆氣。','因為妳又打翻了藥櫃？','才不是！……是因為北邊的事。'],['我有點想家……可是萬花谷也早就是我的家了。','那就兩個都算家。','嘿嘿，那我比別人多一個家。'],['孫爺爺說，最近山下來求醫的人變多了。','是生病的人變多了嗎？','是沒錢看病的人變多了。……我不太喜歡這種「多」。']],
+  jiang:[['今年的魚，比較好釣。','魚變笨了，還是師兄放餌了？','……我放了。'],['知道嗎？我最近又把醫書翻出來看了。','師兄又開始認真了？','一點點。別說出去。'],['隨緣嘛……嗯，有些事還真不能只靠隨緣。','師兄改口了。','人總會變的嘛。'],['外頭亂，谷裡倒是越來越安靜了。','師兄不喜歡？','喜歡。只是太安靜的時候，總覺得有什麼要來。']],
 };
 
 /* ---------- 好感 80：羈絆終章（可攻略者在冬天之後可以告白） ---------- */
@@ -5538,7 +5595,8 @@ async function wanhuaBattle(){
   const weiHelp = pIn('wei') || (S.met.includes('wei') && S.aff.wei>40 && S.flags.triangle!=='wen');
   const farToken = P && pAway ? P : null;
   const ruinRisk0 = ruinRisk();
-  const atkMul = S.flags.youWent?0.85:1;
+  const defPen = Math.max(0,5-def);   /* 守備不足 5：敵方攻擊每少 1 點 +5%；守備 2 以下，首領多一名幫手 */
+  const atkMul = (S.flags.youWent?0.85:1)*(1+defPen*0.05);
   const carry0Allies=()=>[jiangHelp,weiHelp,wenHelp,shenHelp,baiHelp].filter(Boolean).length;
   const artGo=master('go'), artQin=master('qin'), artMec=master('mec'), artFlo=master('flo');   // 精通（≥20）才有決戰支援
   const boss = bossKeyOf()==='shuangren' ? {id:'npc',nm:'霜刃（凌雪閣吳鉤使）',hp:360,atk:27,key:'shuangren'}
@@ -5550,10 +5608,11 @@ async function wanhuaBattle(){
     shuangren:{nm:'凌雪暗樁',verb:'從暗處射出袖箭',dmg:5,n:2-(wenHelp?2:0)-(S.flags.jiangGuard?1:0)-(weiHelp?1:0)},
     wuboss:{nm:'武府死士',guard:1,n:2-(weiHelp?1:0)-(shenHelp?1:0)},
     langya:{nm:'狼牙弓手',verb:'放出一輪箭雨',dmg:3,n:Math.max(1,3-(S.flags.jiangGuard?2:jiangHelp?1:0)-(artMec?1:0)-(weiHelp?1:0)-(shenHelp?1:0))},
-  }[boss.key]; BADDS.n=Math.max(0,BADDS.n); boss.adds=BADDS;
+  }[boss.key]; BADDS.n=Math.max(0,BADDS.n)+(def<=2?1:0); boss.adds=BADDS;
   await battleBanner('萬花谷之戰','天寶十四載・臘月');
   await say([['n','天寶十四載，臘月。洛陽陷落的消息傳來的那一夜，萬花谷口亮起了火把。'],
-    ['df','來了。'],['me',V({kind:'……身後的人，一個都不能少。',shrewd:'來得正好。省得我等。',escort:'走鏢有句老話：貨在，人就在。……萬花還在，我就不走。',def:'……來吧。'})],['n',`你清點身邊的人。萬花守備：${def}（每點減少敵方 6% 氣血）。`]]);
+    ['df','來了。'],['me',V({kind:'……身後的人，一個都不能少。',shrewd:'來得正好。省得我等。',escort:'走鏢有句老話：貨在，人就在。……萬花還在，我就不走。',def:'……來吧。'})],['n',`你清點身邊的人。萬花守備：${def}（每點減少敵方 6% 氣血）。`],
+    ...(defPen?[['n',def<=2?`谷口的機關只佈了一半，石牆還塌著一角。敵人的攻勢會更猛（攻擊 +${defPen*5}%），首領身邊也多了一個幫手。`:`谷防還有缺口。敵人的攻勢會更猛一些（攻擊 +${defPen*5}%）。`]]:[])]);
   const allies=[];
   if(jiangHelp) allies.push(S.flags.jiangGuard?'江閒守在谷口那一路。他沒帶魚竿，懷裡揣著落星湖邊那罐棋子':'江閒的棋子，會在第一波與最後一波替你開路');
   if(weiHelp) allies.push('韋遠守在你左手邊');
@@ -6475,7 +6534,7 @@ function spotActs(id){
     case 'cangjing': add('研讀','七藝・讀行囊裡的書','a:study'); if(S.school) add('兌換秘笈',`貢獻 ${S.contrib}・不耗行動`,'a:lib'); add('抄書','銀兩・書','x:work:copy'); break;
     case 'yaofang': add('採藥','銀兩・醫','x:work:herb'); break;
     case 'dizi': add('休息','體力・心境','a:rest'); add('幫廚','銀兩・心境','x:work:kitchen'); break;
-    case 'gukou': if(S.school) add('行腳商人',SHOP_POOL[shopLoc()].nm+'・不耗行動','a:shop'); if(y3) add('佈防','萬花守備+1・工','x:work:guard'); break;
+    case 'gukou': if(S.school) add('行腳商人',SHOP_POOL[shopLoc()].nm+'・不耗行動','a:shop'); if(y3) add('佈防','萬花守備+1・工','x:work:guard'); if(S.year>=2 && S.money>=FUND_COST) add('出資修繕谷防',`銀兩 -${FUND_COST}・萬花守備+1`,'x:work:fund'); break;
     case 'qingzhou': case 'luoxing': case 'sanxing': case 'xianji': add('遊歷',PLACES[id].d+artMark(id),'x:travel:'+id); break;
     case 'zhaixing': add('登樓遠眺','心境・悟性・輕功／書／工'+artMark(id),'x:travel:zhaixing'); break;
     case 'huashi': add('觀畫','畫・心境'+artMark(id),'x:travel:huashi'); break;
