@@ -3499,16 +3499,17 @@ const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const V = {
   s: null, mode: '', fig: [], stage: null, cam: { x: 0, y: -210, z: 1.1 }, hpL: [1000, 1000], mvn: [null, null], names: ['', ''], rb: null, ai: [null, null], paused: false, acc: 0, lt: 0, tr: null, comboT: [0, 0], comboN: [0, 0], comboD: [0, 0], done: false,
   clone: [null, null], setClone(i) { const s = figSprite(this.fig[i], `rgb(${this.fig[i].L.aura})`), c = this.clone[i] || (this.clone[i] = document.createElement('canvas')); c.width = 380; c.height = 340; c.getContext('2d').drawImage(s, 0, 0); },
-  live() { return this.s && this.mode !== 'demo' && !this.paused && !UI.blocking(); },
+  live() { return this.s && !this.paused && !UI.blocking(); },
   isLocal(i) { return this.mode === 'local' || (this.mode === 'online' ? this.rb && this.rb.me === i : i === 0); },
   setStage(i) { if (!this.stage || this.stage.i !== i) { this.stage = null; this.stage = new Stage(i); } this.stage.cheer = 0; SND.track = i; },
   start(o) {
     // o: {mode, cfg, pal, stage, names, ai, rb}
     this.mode = o.mode; this.setStage(o.stage); FX.clear(); this.pal = o.pal; this.names = o.names || ['', '']; this.s = o.rb ? o.rb.s : newState(o.cfg); this.rb = o.rb || null; this.ai = o.ai || [null, null]; this.tr = o.tr || null;
-    this.fig = [0, 1].map(i => { const f = new Figure(o.cfg.ch[i], o.pal[i]); f.wind = this.stage.S.wind; return f; }); this.hpL = [1000, 1000]; this.mvn = [null, null]; this.paused = false; this.acc = 0; this.lt = 0; this.done = false; this.comboT = [0, 0]; this.cam = { x: 0, y: -240, z: 1.35 }; this.lastEnd = 0; this.face = [0, 1].map(i => { const c = document.createElement('canvas'); RO.face(c, o.cfg.ch[i], o.pal[i] ? 1 : 0); return c; }); this.vsb = o.mode === 'demo' || o.cfg.train ? null : [0, 1].map(i => glowBust(o.cfg.ch[i], o.pal[i] ? 1 : 0)); inkWarm(o.cfg.ch, o.pal); DOWN.clear(); TAP.clear();
-    SND.mode = o.mode === 'demo' ? 'menu' : 'fight'; FX.amt = OPT.shake; FX.numbers = OPT.num; document.body.classList.toggle('infight', o.mode !== 'demo'); UI.touch();
+    this.fig = [0, 1].map(i => { const f = new Figure(o.cfg.ch[i], o.pal[i]); f.wind = this.stage.S.wind; return f; }); this.hpL = [1000, 1000]; this.mvn = [null, null]; this.paused = false; this.acc = 0; this.lt = 0; this.done = false; this.comboT = [0, 0]; this.cam = { x: 0, y: -240, z: 1.35 }; this.lastEnd = 0; this.face = [0, 1].map(i => { const c = document.createElement('canvas'); RO.face(c, o.cfg.ch[i], o.pal[i] ? 1 : 0); return c; }); this.vsb = o.cfg.train ? null : [0, 1].map(i => glowBust(o.cfg.ch[i], o.pal[i] ? 1 : 0)); inkWarm(o.cfg.ch, o.pal); DOWN.clear(); TAP.clear();
+    SND.mode = 'fight'; FX.amt = OPT.shake; FX.numbers = OPT.num; document.body.classList.add('infight'); UI.touch();
   },
-  stop() { this.mode = ''; this.s = null; this.rb = null; document.body.classList.remove('infight'); },
+  // 離開對戰：選單後面不跑任何東西，也不發出打鬥聲
+  stop() { this.mode = ''; this.s = null; this.rb = null; this.ai = [null, null]; this.tr = null; SND.mode = 'menu'; FX.clear(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); document.body.classList.remove('infight'); UI.touch(); },
 };
 
 function loop(t) {
@@ -3517,7 +3518,7 @@ function loop(t) {
 function frame(t) {
   if (!V.lt) V.lt = t; let dt = t - V.lt; V.lt = t; if (Math.abs(dt - 16.667) < 3) dt = 16.667; V.acc = Math.min(V.acc + dt, 16.667 * (V.mode === 'online' ? 6 : 4));
   if (NET.link) NET.link.tick();
-  if (!V.s || V.mode === 'demo' && UI.covered()) { V.acc = 0; return; } // 主選單與選角整個蓋住畫面，後面的示範對戰不用跑
+  if (!V.s) { V.acc = 0; return; } // 選單畫面沒有對戰在跑
   let n = 0; while (V.acc >= 16.6) { V.acc -= 16.667; if (!V.paused) tickOnce(); n++; }
   if (n && !document.hidden) { render(); if (dt > 21) slowN += dt > 40 ? 2 : 1; else slowN = Math.max(0, slowN - .5); if (slowN > 70 && QK > .5) { QK *= .82; slowN = 0; resize(); } }
 }
@@ -3535,7 +3536,7 @@ function tickOnce(bg) {
   if (s.ph === 'intro' && s.pt === 92) UI.touch(); for (const e of E) playEvent(e, V); if (TUT.live()) TUT.tick(E, s);
   s.f.forEach((f, i) => { const F = V.fig[i]; F.update(f, f.x, f.y, 1); if (F.ghostT > 0 || f.mv === 'po_ult') { F.ghostT = (F.ghostT || 0) - 1; if (s.fr % 6 === 0 && f.hs <= 0 && OPT.trail > 0) FX.ghosts.push({ c: figSprite(F, `rgb(${F.L.aura})`), x: f.x, y: f.y, a: .4 * OPT.trail }); } status(s, f, F); if (V.hpL[i] > f.hp) { if (s.f[i].cb === 0 || f.hp <= 0) V.hpL[i] = Math.max(f.hp, V.hpL[i] - 9); } else V.hpL[i] = f.hp; const o = s.f[1 - i]; if (o.cb > 1) { V.comboN[i] = o.cb; V.comboD[i] = Math.round(o.dmgT); V.comboT[i] = 50; } else if (V.comboT[i] > 0) V.comboT[i]--; if (V.mvn[i] && ++V.mvn[i].t > 60) V.mvn[i] = null; });
   FX.darkT = s.fz > 0 ? .62 : s.f.some(f => f.st === 'mv' && MV[f.mv].cine && MV[f.mv].lv === 9 && f.mv.endsWith('ult2')) ? .45 : 0; V.stage.cheer *= .985; FX.step(1); camera(s);
-  if (s.ph === 'end' && !V.done && (V.mode !== 'online' || V.rb.confirmedEnd)) { V.done = true; if (V.mode === 'demo') UI.demo(); else setTimeout(() => UI.result(s), 500); }
+  if (s.ph === 'end' && !V.done && (V.mode !== 'online' || V.rb.confirmedEnd)) { V.done = true; setTimeout(() => UI.result(s), 500); }
 }
 function dummy(s) { const f = s.f[1], T = V.tr; if (!T) return 0; if (T.tut) return TUT.foe(s); if (T.act === 'cpu') { T.ai = T.ai || newAI(1); return aiInput(s, 1, T.ai); } if (T.act === 'guard') return BTN.GD; if (T.act === 'parry') return s.fr % 24 < 10 ? BTN.GD : 0; if (T.act === 'jump') return s.fr % 50 < 6 ? BTN.U : 0; if (T.act === 'crouch') return BTN.D; return 0; }
 
@@ -3566,7 +3567,7 @@ function resize() { const w = innerWidth, h = innerHeight, d = Math.min(devicePi
 addEventListener('resize', resize);
 
 function render(noHud) {
-  const g = ctx, s = V.s, c = V.cam, B = brawl(s), sh = FX.shake * FX.amt; if (!V.stage) return;
+  if (!V.s || !V.stage) return; const g = ctx, s = V.s, c = V.cam, B = brawl(s), sh = FX.shake * FX.amt; if (!V.stage) return;
   g.setTransform(SC, 0, 0, SC, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   const cam = { x: c.x + (Math.random() - .5) * sh, y: c.y + (Math.random() - .5) * sh, z: c.z * (OPT.camfix ? 1 : 1 + FX.punch * FX.amt) };
   V.stage.drawBack(g, cam, 1, B); V.stage.drawGround(g, cam, B);
@@ -3584,7 +3585,7 @@ function render(noHud) {
   FX.draw(g); if (OPT.box && V.mode === 'train') boxes(g, s); FX.drawText(g); g.restore();
   V.stage.drawFront(g, cam, 1, B);
   if (FX.flash > 0) { g.fillStyle = `rgba(${FX.flashC},${FX.flash * .6 * (FX.amt ? 1 : .35)})`; g.fillRect(0, 0, 1280, 720); }
-  if (V.mode !== 'demo' && !noHud) hud(g, s); if (FX.sup && V.mode !== 'demo') supText(g, FX.sup); if (FX.banner && V.mode !== 'demo') banner(g, FX.banner); if (s.ph === 'intro' && s.rd === 1 && s.pt < 92 && V.mode !== 'demo' && !s.cfg.train) versus(g, s);
+  if (!noHud) hud(g, s); if (FX.sup) supText(g, FX.sup); if (FX.banner) banner(g, FX.banner); if (s.ph === 'intro' && s.rd === 1 && s.pt < 92 && !s.cfg.train) versus(g, s);
   if (V.rb && V.rb.stall > 20) { g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(490, 330, 300, 60); g.fillStyle = '#fff'; g.font = `700 22px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('等待對手連線…', 640, 361); }
 }
 function under(g, f, F, s) {
@@ -3608,7 +3609,7 @@ function overlay(g, f, F, s) {
   if (f.st === 'mv' && MV[f.mv].souls && f.lk) { const o = s.f[1 - f.i], u = f.t; for (let i = 0; i < 4; i++) { const t0 = 14 + i * 18, q = u - t0; if (q < 0 || q > 40) continue; const d = i % 2 ? -1 : 1; soulSprite(g, o.x - d * (150 + (i >> 1) * 30), f.y, d, q < 10 ? 0 : 1, Math.min(1, q / 8, (40 - q) / 12) * .85, q + 4); } }
   if (f.ch === 'sl' && f.st === 'mv') { const m = MV[f.mv], o = s.f[1 - f.i], wv = .2 + Math.sin(T * .55) * .75; if (m.hawkl && f.lk) hawkSprite(g, o.x - f.fc * 4, o.y - 196 + Math.sin(T * .3) * 4, f.fc, 2, wv, F.L, 0, -.1); else if (m.hawkf && f.t > 6) { const u = clamp((f.t - 6) / 14, 0, 1); hawkSprite(g, f.x + f.fc * lerp(-20, 330, u), f.y - lerp(230, 110, u), f.fc, 1.7, .1 + Math.sin(T * .6) * .5, F.L, 0, .35); } else if (f.mv === 'fi_sk' && f.t > 3 && f.t < 28) hawkSprite(g, (F.J.hA.x + F.J.hB.x) / 2 - f.fc * 2, Math.min(F.J.hA.y, F.J.hB.y) - 22, f.fc, 1.7, wv, F.L, 0, .05); }
   if (f.mark > 0) { g.save(); g.translate(f.x, y + Math.sin(T * .1) * 3); g.fillStyle = '#b3201c'; g.strokeStyle = '#1a0807'; g.lineWidth = 3; g.beginPath(); g.moveTo(-13, -17); g.lineTo(13, -17); g.lineTo(13, 12); g.lineTo(0, 20); g.lineTo(-13, 12); g.closePath(); g.stroke(); g.fill(); g.fillStyle = '#ffe9c2'; g.font = `900 18px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('仇', 0, -2); g.restore(); }
-  if (f.brk > 0) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const a = T * .09 + i * 1.57; g.fillStyle = `rgba(255,${120 + Math.sin(a) * 50 | 0},90,.9)`; g.beginPath(); g.arc(f.x + Math.cos(a) * 34, y + 22 + Math.sin(a) * 9, 4.4, 0, 7); g.fill(); } g.restore(); const o = s.f[1 - f.i]; if (V.isLocal(o.i) && Math.abs(o.x - f.x) < 220 && f.gr && s.ph === 'fight' && V.mode !== 'demo') { g.save(); g.font = `900 24px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#1a0807'; const t = `重擊：處決`; g.strokeText(t, f.x, y - 14); g.fillStyle = T % 20 < 10 ? '#fff' : '#ff7a5a'; g.fillText(t, f.x, y - 14); g.restore(); } }
+  if (f.brk > 0) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const a = T * .09 + i * 1.57; g.fillStyle = `rgba(255,${120 + Math.sin(a) * 50 | 0},90,.9)`; g.beginPath(); g.arc(f.x + Math.cos(a) * 34, y + 22 + Math.sin(a) * 9, 4.4, 0, 7); g.fill(); } g.restore(); const o = s.f[1 - f.i]; if (V.isLocal(o.i) && Math.abs(o.x - f.x) < 220 && f.gr && s.ph === 'fight') { g.save(); g.font = `900 24px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#1a0807'; const t = `重擊：處決`; g.strokeText(t, f.x, y - 14); g.fillStyle = T % 20 < 10 ? '#fff' : '#ff7a5a'; g.fillText(t, f.x, y - 14); g.restore(); } }
   if (f.st === 'froz') { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,220,130,.85)'; g.lineWidth = 3; for (const r of [50, 39]) { g.beginPath(); g.ellipse(f.x, f.y + 2, r, r * .26, 0, 0, 7); g.stroke(); } g.lineWidth = 2; for (let i = 0; i < 8; i++) { const a = i * .785 + T * .03; g.beginPath(); g.moveTo(f.x + Math.cos(a) * 39, f.y + 2 + Math.sin(a) * 10); g.lineTo(f.x + Math.cos(a) * 50, f.y + 2 + Math.sin(a) * 13); g.stroke(); } const q = g.createRadialGradient(f.x, f.y - 84, 6, f.x, f.y - 84, 66); q.addColorStop(0, 'rgba(255,215,120,.24)'); q.addColorStop(1, 'rgba(255,215,120,0)'); g.fillStyle = q; g.fillRect(f.x - 66, f.y - 150, 132, 132); g.restore(); }
 }
 function boxes(g, s) { for (const f of s.f) { const h = hurt(f); g.lineWidth = 2; g.strokeStyle = hittable(f) && !dodging(f) ? 'rgba(90,255,150,.9)' : 'rgba(150,150,255,.9)'; for (const r of h) g.strokeRect(f.fc > 0 ? f.x + r[0] : f.x - r[1], f.y - r[3], r[1] - r[0], r[3] - r[2]); if (f.st === 'mv') (MV[f.mv].h || []).forEach((q, qi) => { if (f.t < q.a || f.t > q.b || MV[f.mv].cine) return; g.strokeStyle = '#ff3b30'; g.fillStyle = 'rgba(255,60,48,.25)'; if (!q.box) { g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,60,48,.3)'; for (const e of segsOf(MV[f.mv], qi, f.t)) { g.lineWidth = e[4] * 2; g.beginPath(); g.moveTo(f.x + e[0] * f.fc, f.y - e[1]); g.lineTo(f.x + e[2] * f.fc + .1, f.y - e[3]); g.stroke(); } g.restore(); return; } const x = f.fc > 0 ? f.x + q.x[0] : f.x - q.x[1]; g.fillRect(x, f.y - q.y[1], q.x[1] - q.x[0], q.y[1] - q.y[0]); g.strokeRect(x, f.y - q.y[1], q.x[1] - q.x[0], q.y[1] - q.y[0]); }); } }
@@ -3721,10 +3722,9 @@ const UI = {
   toast(t) { const e = $('#toast'); e.textContent = t; e.className = 'on'; clearTimeout(this.tt); this.tt = setTimeout(() => e.className = '', 3200); },
   esc() { if (this.cur === '' && V.s) return this.pause(); if (this.cur === 'pause') return this.resume(); if (this.cur === 'guide' || this.cur === 'settings') return this.leave(); if (this.cur === 'select' || this.cur === 'first') return this.show('title'); if (this.cur === 'online') NET.quit(); },
   leave() { if (this.back === 'pause') this.show('pause'); else this.show(this.back === 'online' ? 'online' : 'title'); },
-  touch() { document.body.classList.toggle('vs', !!(V.s && V.s.ph === 'intro' && V.s.rd === 1 && V.s.pt < 92 && !V.s.cfg.train && V.mode !== 'demo')); const t = $('#touch'); t.classList.toggle('move', OPT.stick === 'move'); t.hidden = !(TOUCH.on && this.cur === '' && V.s && V.mode !== 'demo'); $('#pbtn').hidden = !(this.cur === '' && V.s && V.mode !== 'demo'); },
+  touch() { document.body.classList.toggle('vs', !!(V.s && V.s.ph === 'intro' && V.s.rd === 1 && V.s.pt < 92 && !V.s.cfg.train)); const t = $('#touch'); t.classList.toggle('move', OPT.stick === 'move'); t.hidden = !(TOUCH.on && this.cur === '' && V.s); $('#pbtn').hidden = !(this.cur === '' && V.s); },
   pause() { if (V.mode !== 'online') V.paused = true; this.show('pause'); }, resume() { V.paused = false; V.lt = 0; this.show(''); },
-  home() { V.stop(); this.show('title'); this.demo(); },
-  demo() { const q = CHAR_IDS.slice().sort(() => Math.random() - .5), c = [q[0], q[1]], st = V.stage ? V.stage.i : 0; V.start({ mode: 'demo', stage: st, pal: [0, 0], cfg: { ch: c, mode: 'duel', time: 60, seed: Math.random() * 1e9 | 0, need: 1 }, ai: [newAI(1), newAI(1)] }); V.s.ph = 'fight'; },
+  home() { V.stop(); this.show('title'); },
 
   // ---------- 選角 ----------
   begin() { const m = SEL.mode; if (SEL.ch[0] === SEL.ch[1] && SEL.pal[0] === SEL.pal[1]) SEL.pal[1] = 1 - SEL.pal[0]; SND.play('ok', .7); this.show(''); V.start({ mode: m, stage: SEL.stage, pal: SEL.pal.slice(), names: m === 'local' ? ['玩家一', '玩家二'] : [OPT.name || '你', m === 'cpu' ? '電腦·' + AI_LV[SEL.lv].nm : '木人'], cfg: { ch: SEL.ch.slice(), mode: SEL.rule, time: SEL.rule === 'brawl' ? 240 : 99, seed: Math.random() * 1e9 | 0, need: 2, train: m === 'train' ? { res: 1 } : null }, ai: m === 'cpu' ? [null, newAI(SEL.lv)] : null, tr: m === 'train' ? { act: 'stand' } : null }); this.touch(); if (m === 'cpu' || m === 'train') { try { if (!localStorage.getItem('pzmj-seen')) { localStorage.setItem('pzmj-seen', '1'); } } catch (e) { } } },
@@ -3742,7 +3742,7 @@ const UI = {
 
   // ---------- 暫停與結算 ----------
   b_pause(r) { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; SND.play('ui', .4); if ('r' in d) this.resume(); if ('g' in d) { this.back = 'pause'; this.show('guide', { ch: V.s.cfg.ch[V.mode === 'online' ? V.rb.me : 0] }); } if ('s' in d) { this.back = 'pause'; this.show('settings'); } if ('q' in d) { if (V.mode === 'online') NET.quit(); else this.home(); } if (d.act) { V.tr.act = d.act; V.tr.ai = null; this.show('pause'); } if ('rp' in d) { resetRound(V.s); V.s.ph = 'fight'; V.s.rd = 1; this.resume(); } }; const bx = $('#bx', r), rs = $('#rs', r); if (bx) bx.onchange = () => { OPT.box = bx.checked; saveOpt(); }; if (rs) rs.onchange = () => { V.s.cfg.train.res = rs.checked ? 1 : 0; }; },
-  b_result(r) { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; SND.play('ok', .5); if ('again' in d) this.begin(); if ('sel' in d) { V.stop(); this.demo(); this.show('select'); } if ('q' in d) { if (V.mode === 'online') NET.quit(); else this.home(); } if ('lobby' in d) NET.lobby(); }; },
+  b_result(r) { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; SND.play('ok', .5); if ('again' in d) this.begin(); if ('sel' in d) { V.stop(); this.show('select'); } if ('q' in d) { if (V.mode === 'online') NET.quit(); else this.home(); } if ('lobby' in d) NET.lobby(); }; },
 };
 
 // ---------------- 線上房間流程 ----------------
@@ -3753,7 +3753,7 @@ const NET = {
   async connect(role, code) {
     this.reset(); this.role = role; this.code = code; this.st = 'conn'; this.my = { nm: OPT.name, ch: SEL.ch[0], pal: SEL.pal[0], rdy: false, v: NET_VER }; this.cfg = { stage: SEL.stage, rule: SEL.rule }; UI.show('online');
     let L; if (window.TEST_LINK) L = new window.TEST_LINK(role); else if (inClaude()) { const r = await Promise.race([roomReady, new Promise(o => setTimeout(() => o(null), 12000))]); if (this.st !== 'conn' || this.code !== code) return; if (!r) { this.st = 'err'; this.msg = '這個頁面目前無法連線。請確認已登入 Claude，或改用放在網站上的版本。'; return UI.show('online'); } L = new RoomLink(role); } else L = new PeerLink(role);
-    this.link = L; L.onState = (s, m) => { if (this.link !== L) return; if (s === 'waiting') { this.st = 'wait'; UI.show('online'); } if (s === 'open') { this.st = 'room'; this.push(); SND.play('gong', .5); UI.show('online'); } if (s === 'closed') { const was = V.mode === 'online'; this.link = null; this.st = 'err'; this.msg = m || '連線中斷'; this.op = null; if (was) { V.stop(); UI.demo(); } UI.show('online'); } };
+    this.link = L; L.onState = (s, m) => { if (this.link !== L) return; if (s === 'waiting') { this.st = 'wait'; UI.show('online'); } if (s === 'open') { this.st = 'room'; this.push(); SND.play('gong', .5); UI.show('online'); } if (s === 'closed') { const was = V.mode === 'online'; this.link = null; this.st = 'err'; this.msg = m || '連線中斷'; this.op = null; if (was) { V.stop(); } UI.show('online'); } };
     L.onObj = o => this.recv(o); try { await L.start(code); } catch (e) { L.fail(e.message || '連線失敗'); }
   },
   push(x = {}) { this.my.cfg = this.role === 'h' ? { ...this.cfg } : undefined; this.link && this.link.pub({ L: JSON.parse(JSON.stringify({ ...this.my, ...x })) }); },
@@ -3772,9 +3772,9 @@ const NET = {
     if (!Array.isArray(go.ch) || !go.ch.every(c => CHARS[c])) return; this.mid = go.mid; const me = this.role === 'h' ? 0 : 1, cfg = { ch: go.ch.slice(0, 2), mode: go.rule === 'brawl' ? 'brawl' : 'duel', time: go.rule === 'brawl' ? 240 : 99, seed: go.seed | 0, need: 2, train: null };
     this.my.rdy = false; const rb = new Rollback(newState(cfg), me, clamp(go.delay | 0, 1, 6), clamp(go.rb | 0, 6, 24), this.link, go.mid); UI.show(''); V.start({ mode: 'online', stage: STAGES[go.stage] ? go.stage : 0, pal: go.pal.map(p => p ? 1 : 0), names: go.nm.map(n => String(n).slice(0, 8)), cfg, rb }); UI.touch(); if (this.role === 'g') this.push(); else setTimeout(() => { if (this.link && this.go === go) this.push({ go }); }, 300);
   },
-  lobby() { V.stop(); this.my.rdy = false; if (this.op) this.op.rdy = false; this.push(this.go && this.role === 'h' ? { go: this.go } : {}); UI.demo(); UI.show('online'); },
-  desync() { V.stop(); UI.demo(); this.my.rdy = false; this.push(); UI.show('online'); UI.toast('雙方畫面不同步，這場不算，請重新準備'); },
-  quit() { const was = V.mode === 'online'; this.reset(); if (was) { V.stop(); UI.demo(); } UI.show('online'); },
+  lobby() { V.stop(); this.my.rdy = false; if (this.op) this.op.rdy = false; this.push(this.go && this.role === 'h' ? { go: this.go } : {}); UI.show('online'); },
+  desync() { V.stop(); this.my.rdy = false; this.push(); UI.show('online'); UI.toast('雙方畫面不同步，這場不算，請重新準備'); },
+  quit() { const was = V.mode === 'online'; this.reset(); if (was) { V.stop(); } UI.show('online'); },
 };
 setInterval(() => { const p = $('#ui .ping'); if (p && NET.link && NET.link.rtt) p.textContent = `延遲 ${Math.round(NET.link.rtt)} ms`; }, 700);
 
@@ -3797,7 +3797,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && V.l
 // ---------------- 啟動 ----------------
 artReady.then(() => {
   { const l = $('#load'); LP(100); setTimeout(() => { l.classList.add('off'); setTimeout(() => l.remove(), 400); }, 60); }
-  SND.vs = OPT.vs; SND.vm = OPT.vm; resize(); V.setStage(SEL.stage); UI.demo(); UI.show('title'); requestAnimationFrame(loop); requestAnimationFrame(pvLoop);
+  SND.vs = OPT.vs; SND.vm = OPT.vm; resize(); V.setStage(SEL.stage); UI.show('title'); requestAnimationFrame(loop); requestAnimationFrame(pvLoop);
   const joinHash = () => { const m = /^#room-([A-Za-z0-9]{5})$/.exec(location.hash); if (m && !NET.link) { NET.enter(); NET.pre = m[1].toUpperCase(); UI.show('online'); } }; joinHash(); addEventListener('hashchange', joinHash); });
 
 // ============================================================
@@ -3836,7 +3836,7 @@ const RO = {
     const a = this.acts()[0]; if (this.sd[a].ph === 'pal') { this.sd[a].ph = 'ch'; return this.sync(); } if (!this.net && this.sd[0].ph === 'ok') { this.sd[0].ph = 'ch'; return this.sync(); } if (this.net) NET.quit(); else UI.show('title');
   },
   move(i, d) { const s = this.sd[i]; SND.play('ui', .3); if (s.ph === 'pal') return this.pal(i, 1 - this.side(i).pal); const k = ORDER.indexOf(s.rnd ? '?' : this.side(i).ch); this.set(i, ORDER[(k + d + ORDER.length) % ORDER.length]); },
-  stage(k) { if (this.net) { NET.cfg.stage = k; NET.set({}); } else { SEL.stage = k; saveSel(); this.sync(); if (V.mode === 'demo' && V.stage && V.stage.i !== k) setTimeout(() => { if (UI.cur === 'select' && V.mode === 'demo') V.setStage(SEL.stage); }, 30); } },
+  stage(k) { if (this.net) { NET.cfg.stage = k; NET.set({}); } else { SEL.stage = k; saveSel(); this.sync(); } },
   rule(k) { if (this.net) { NET.cfg.rule = k; NET.set({}); } else { SEL.rule = k; saveSel(); this.sync(); } },
 
   html() {
@@ -3908,7 +3908,7 @@ addEventListener('resize', () => { if (RO.live()) { clearTimeout(RO.rt); RO.rt =
 // ============================================================
 // 11c 主選單：左側三大功能區、右側交戰主視覺、底部資訊列與製作聲明
 // ============================================================
-const GAME_VER = '0.8.4';
+const GAME_VER = '0.8.5';
 const TT = {
   rows: [['cpu', 'local', 'online'], ['train', 'guide'], ['settings'], ['about']], last: 'cpu', leaf: null,
   html() {
@@ -3944,7 +3944,7 @@ const TT = {
     }; requestAnimationFrame(draw);
   },
 };
-UI.covered = () => UI.cur === 'title' || UI.cur === 'select' || !!RO.live(); UI.v_title = () => TT.html(); UI.b_title = r => TT.bind(r);
+UI.v_title = () => TT.html(); UI.b_title = r => TT.bind(r);
 { const show0 = UI.show, esc0 = UI.esc; UI.show = function (n, o) { if (n !== 'title') { const r = $('#ui'); r.onpointerover = r.onfocusin = null; } return show0.call(this, n, o); }; UI.esc = function () { if (TT.live()) { if (!$('.abt', TT.r).hidden) TT.about(false); return; } return esc0.call(this); }; }
 addEventListener('keydown', e => { if (!TT.live() || e.defaultPrevented || keyCapture || e.ctrlKey || e.metaKey || e.altKey) return; for (const i of [0, 1]) for (const [a, k] of [['L', 'L'], ['R', 'R'], ['U', 'U'], ['D', 'D'], ['LT', 'ok'], ['HV', 'back']]) if (OPT.keys[i][a] === e.code) { e.preventDefault(); if (!(e.repeat && k === 'ok')) TT.act(k); return; } });
 { let was = {}; setInterval(() => { let p = null; try { p = [...navigator.getGamepads()].filter(Boolean)[0]; } catch (e) { } if (!p) { was = {}; return; } const b = k => p.buttons[k] && p.buttons[k].pressed, x = p.axes[0] || 0, y = p.axes[1] || 0, st = { L: x < -.5 || b(14), R: x > .5 || b(15), U: y < -.6 || b(12), D: y > .6 || b(13), ok: b(0) || b(2) || b(9), back: b(1) || b(3) }, w = was; was = st; for (const k in st) if (st[k] && !w[k] && TT.live()) { TT.act(k); break; } }, 40); for (const n of ['gamepadconnected', 'gamepaddisconnected']) addEventListener(n, () => { if (TT.live()) TT.hint(); }); }
@@ -4018,7 +4018,7 @@ const NAV = {
   act(k) { if (k === 'ok') { const a = document.activeElement; if (a && a.closest('#ui') && a.click) a.click(); else { const f = $('#ui [data-focus]'); f && f.click(); } } else if (k === 'back') UI.esc(); else this.go(k); },
 };
 addEventListener('keydown', e => { if (!NAV.on() || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return; UI.usePad = false; const t = e.target, txt = t && t.tagName === 'INPUT' && t.type !== 'range' && t.type !== 'checkbox'; if (txt) return; if (t && t.type === 'range' && /ArrowLeft|ArrowRight/.test(e.code)) return; for (const i of [0, 1]) for (const [a, k] of [['L', 'L'], ['R', 'R'], ['U', 'U'], ['D', 'D'], ['LT', 'ok'], ['HV', 'back']]) if (OPT.keys[i][a] === e.code) { e.preventDefault(); if (e.repeat && (k === 'ok' || k === 'back')) return; return NAV.act(k); } });
-{ let was = {}, mute = 0, cur = ''; setInterval(() => { let p = null; try { p = [...navigator.getGamepads()].filter(Boolean)[0]; } catch (e) { } if (!p) return; const b = k => p.buttons[k] && p.buttons[k].pressed, x = p.axes[0] || 0, y = p.axes[1] || 0, st = { L: x < -.5 || b(14), R: x > .5 || b(15), U: y < -.6 || b(12), D: y > .6 || b(13), ok: b(0) || b(2), back: b(1) || b(3), menu: b(9) }, w = was; was = st; if (UI.cur !== cur) { cur = UI.cur; mute = performance.now() + 220; } if (performance.now() < mute) return; for (const k in st) if (st[k] && !w[k]) { UI.usePad = true; if (k === 'menu') { if (UI.cur === '' && V.s && V.mode !== 'demo') UI.pause(); else if (UI.cur === 'pause') UI.resume(); } else if (NAV.on()) NAV.act(k); break; } }, 40); }
+{ let was = {}, mute = 0, cur = ''; setInterval(() => { let p = null; try { p = [...navigator.getGamepads()].filter(Boolean)[0]; } catch (e) { } if (!p) return; const b = k => p.buttons[k] && p.buttons[k].pressed, x = p.axes[0] || 0, y = p.axes[1] || 0, st = { L: x < -.5 || b(14), R: x > .5 || b(15), U: y < -.6 || b(12), D: y > .6 || b(13), ok: b(0) || b(2), back: b(1) || b(3), menu: b(9) }, w = was; was = st; if (UI.cur !== cur) { cur = UI.cur; mute = performance.now() + 220; } if (performance.now() < mute) return; for (const k in st) if (st[k] && !w[k]) { UI.usePad = true; if (k === 'menu') { if (UI.cur === '' && V.s) UI.pause(); else if (UI.cur === 'pause') UI.resume(); } else if (NAV.on()) NAV.act(k); break; } }, 40); }
 
 // ============================================================
 // 13 入門教學：在練習場裡一步一步帶，每一步都要真的做到才過關
@@ -4060,7 +4060,7 @@ const TUT = {
   },
 };
 { const show0 = UI.show; UI.show = function (n, o) { const r = show0.call(this, n, o), e = $('#tut'); if (e) e.hidden = !(n === '' && V.mode === 'train' && (TUT.live() || e.className === 'fin' && V.tr && V.tr.tut === 0)); return r; }; }
-document.addEventListener('click', e => { const b = e.target.closest('#tut button'); if (!b) return; const d = b.dataset; b.blur(); if ('skip' in d) { SND.play('ui', .4); if (TUT.ok) return; TUT.next(); } if ('free' in d) { V.tr = { act: 'stand' }; TUT.hide(); } if ('fight' in d) { TUT.hide(); V.stop(); UI.demo(); SEL.mode = 'cpu'; SEL.lv = 0; UI.show('select'); } });
+document.addEventListener('click', e => { const b = e.target.closest('#tut button'); if (!b) return; const d = b.dataset; b.blur(); if ('skip' in d) { SND.play('ui', .4); if (TUT.ok) return; TUT.next(); } if ('free' in d) { V.tr = { act: 'stand' }; TUT.hide(); } if ('fight' in d) { TUT.hide(); V.stop(); SEL.mode = 'cpu'; SEL.lv = 0; UI.show('select'); } });
 // 第一次玩：先問要不要學基本操作
 UI.v_first = () => SCR.wrap('ctr', `<div class="dlg" role="dialog" aria-modal="true" aria-label="第一次玩"><h1><span>第一次來？</span></h1><p>十四個小步驟，兩三分鐘學會格擋、卸勢、處決和絕技。</p><div class="dc"><div class="dm"><button class="gb pri" data-t data-focus>先學基本操作</button><button class="gb" data-n>直接對戰</button><button class="gb" data-back>返回</button></div></div></div>`);
 UI.b_first = r => { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('back' in b.dataset) { SND.play('ui', .4); return UI.show('title'); } SND.play('ok', .5); try { localStorage.setItem('pzmj-seen', '1'); } catch (x) { } if ('t' in b.dataset) { SEL.mode = 'train'; TUT.begin(); } else { SEL.mode = 'cpu'; UI.show('select'); } }; };
