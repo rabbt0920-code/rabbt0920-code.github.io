@@ -455,7 +455,7 @@ Object.assign(WEAPON_NAME, { fa: '扇', um: '傘', mo: '陌刀', bf: '重槍' })
 Object.assign(ART_NAME, { fa: '青山執筆', um: '九重春色', mo: '嗟夫刀法', bf: '八方風雷槍' });
 Object.assign(CHARS, {
   yu: { id: 'yu', name: '柳扶青', school: '牽絲·玉', weps: ['fa', 'um'], ult: 'yu_ult', ex: 'yu_ex', ultName: '萬縷牽心', uw: 'fa', walk: 4.3, run: 6.9, jump: 15.6, tag: '遠程浮空', desc: '扇起旋風把人吹上天，再追進空中連段；傘可拋到半空自動射花。拉開距離就是主場。' },
-  we: { id: 'we', name: '霍鎮山', school: '裂石·威', weps: ['mo', 'bf'], ult: 'we_ult', ex: 'we_ex', ultName: '開山裂石', uw: 'mo', walk: 3.8, run: 6.0, jump: 14.8, tag: '霸體重擊', desc: '出手慢，但一刀頂別人三刀。靠護盾與霸體硬吃攻擊，用戰意換大招。' },
+  we: { id: 'we', name: '霍鎮山', school: '裂石·威', weps: ['mo', 'bf'], ult: 'we_ult', ex: 'we_ex', ultName: '開山裂石', uw: 'mo', walk: 4.0, run: 6.3, jump: 14.8, tag: '霸體重擊', desc: '出手慢，但一刀頂別人三刀。靠護盾與霸體硬吃攻擊，用戰意換大招。' },
 });
 CHARS.po.uw = 'tb'; CHARS.mi.uw = 'sw';
 CHAR_IDS.push('yu', 'we');
@@ -536,10 +536,10 @@ Object.assign(MV, {
     an: [[0, { op: 0, ax: -20, ay: -10, wa: 180 }], [6, { op: 0 }], [11, { hx: 10, hy: 74, ax: 54, ay: -6, wa: 0, op: 1, ln: 14, fx: 46, gx: -34 }, 'o'], [27, 0]] },
 
   // ================= 陌刀・嗟夫刀法 =================
-  mo_l1: { nm: '輕擊一', d: 33, lv: 1, n: 'mo_l2', ng: 19, hl: 'mo_wh', v: [[6, 12, 4]], h: [{ a: 10, b: 14, dm: 36, q: 9, st: 23, k: [4, 0], hs: 8 }], big: 1,
-    an: [[0, 0], [9, { ax: -4, ay: 40, wa: 140, ln: -8, hx: -8 }], [14, { hx: 14, ax: 46, ay: -28, wa: -26, ln: 26, fx: 56, gx: -44, hy: 60 }, 'o'], [21, {}], [33, 0]] },
-  mo_l2: { nm: '輕擊二', d: 34, lv: 1, n: 'mo_l3', ng: 20, v: [[5, 12, 4]], h: [{ a: 10, b: 14, dm: 36, q: 9, st: 23, k: [4, 0], hs: 8 }], big: 1,
-    an: [[0, { ax: 20, ay: -40, wa: -60, ln: 24 }], [9, { ax: 0, ay: -40, wa: -120, ln: 18, hx: -4 }], [14, { hx: 14, ax: 44, ay: 10, wa: 44, ln: 6, fx: 52, gx: -40 }, 'o'], [21, {}], [34, 0]] },
+  mo_l1: { nm: '輕擊一', d: 31, lv: 1, n: 'mo_l2', ng: 19, hl: 'mo_wh', v: [[6, 12, 4]], h: [{ a: 10, b: 14, dm: 38, q: 9, st: 23, k: [4, 0], hs: 8 }], big: 1,
+    an: [[0, 0], [9, { ax: -4, ay: 40, wa: 140, ln: -8, hx: -8 }], [14, { hx: 14, ax: 46, ay: -28, wa: -26, ln: 26, fx: 56, gx: -44, hy: 60 }, 'o'], [21, {}], [31, 0]] },
+  mo_l2: { nm: '輕擊二', d: 32, lv: 1, n: 'mo_l3', ng: 20, v: [[5, 12, 4]], h: [{ a: 10, b: 14, dm: 38, q: 9, st: 23, k: [4, 0], hs: 8 }], big: 1,
+    an: [[0, { ax: 20, ay: -40, wa: -60, ln: 24 }], [9, { ax: 0, ay: -40, wa: -120, ln: 18, hx: -4 }], [14, { hx: 14, ax: 44, ay: 10, wa: 44, ln: 6, fx: 52, gx: -40 }, 'o'], [21, {}], [32, 0]] },
   mo_l3: { nm: '輕擊三', d: 48, lv: 1.5, v: [[6, 18, 5]], h: [{ a: 14, b: 20, dm: 58, q: 14, st: 28, k: [10, -6], hs: 12, lc: 1 }], big: 1,
     an: [[0, { ax: 10, ay: 0, wa: 140, spin: 0 }], [13, { spin: 170, ax: 34, ay: -14, wa: 4, ln: 0 }, 'l'], [19, { spin: 360, hx: 16, ax: 50, ay: -14, wa: 0, ln: 20, fx: 60, gx: -46, hy: 58 }, 'o'], [28, {}], [48, { ..._M, spin: 360 }]] },
   mo_wh: { nm: '風捲殘雲', d: 62, lv: 2.5, arm: [4, 32], v: [[8, 40, 4.5]], h: [{ a: 10, b: 36, dm: 20, q: 6, st: 22, k: [3, 0], hs: 4, rh: 9 }, { a: 38, b: 44, dm: 48, q: 14, st: 28, k: [10, -7], hs: 12, lc: 1 }], big: 2,
@@ -570,10 +570,10 @@ Object.assign(MV, {
     an: [[0, { ax: 0, ay: 20, wa: 160 }], [9, { ax: -8, ay: 40, wa: 164, ln: -10, hx: -6 }], [14, { hx: 16, ax: 48, ay: -20, wa: -16, ln: 24, fx: 58, gx: -44, hy: 58 }, 'o'], [34, 0]] },
 
   // ================= 槍・八方風雷槍 =================
-  bf_l1: { nm: '輕擊一', d: 27, lv: 1, n: 'bf_l2', ng: 15, v: [[4, 9, 4]], h: [{ a: 8, b: 12, dm: 30, q: 7, st: 21, k: [3.4, 0], hs: 6 }],
-    an: [[0, 0], [7, { ax: 4, ay: 30, wa: 100, ln: -4, hx: -6 }], [11, { hx: 12, ax: 46, ay: -30, wa: -20, ln: 24, fx: 52, gx: -40, hy: 62 }, 'o'], [16, {}], [27, 0]] },
-  bf_l2: { nm: '輕擊二', d: 26, lv: 1, n: 'bf_l3', ng: 14, v: [[3, 8, 4]], h: [{ a: 8, b: 11, dm: 29, q: 7, st: 20, k: [3.4, 0], hs: 6 }],
-    an: [[0, { ax: 10, ay: -30, wa: -10 }], [7, { ax: -14, ay: -28, wa: 2, ln: -2, hx: -12 }], [10, { hx: 16, ax: 56, ay: -16, wa: 3, ln: 24, fx: 56, gx: -42, hy: 60 }, 'o'], [15, {}], [26, 0]] },
+  bf_l1: { nm: '輕擊一', d: 25, lv: 1, n: 'bf_l2', ng: 15, v: [[4, 9, 4]], h: [{ a: 8, b: 12, dm: 32, q: 7, st: 21, k: [3.4, 0], hs: 6 }],
+    an: [[0, 0], [7, { ax: 4, ay: 30, wa: 100, ln: -4, hx: -6 }], [11, { hx: 12, ax: 46, ay: -30, wa: -20, ln: 24, fx: 52, gx: -40, hy: 62 }, 'o'], [16, {}], [25, 0]] },
+  bf_l2: { nm: '輕擊二', d: 24, lv: 1, n: 'bf_l3', ng: 14, v: [[3, 8, 4]], h: [{ a: 8, b: 11, dm: 31, q: 7, st: 20, k: [3.4, 0], hs: 6 }],
+    an: [[0, { ax: 10, ay: -30, wa: -10 }], [7, { ax: -14, ay: -28, wa: 2, ln: -2, hx: -12 }], [10, { hx: 16, ax: 56, ay: -16, wa: 3, ln: 24, fx: 56, gx: -42, hy: 60 }, 'o'], [15, {}], [24, 0]] },
   bf_l3: { nm: '輕擊三', d: 30, lv: 1, n: 'bf_l4', ng: 17, v: [[3, 11, 4]], h: [{ a: 9, b: 14, dm: 34, q: 8, st: 23, k: [3.4, 0], hs: 7 }],
     an: [[0, { ax: 20, ay: -10, wa: 0, spin: 0 }], [8, { spin: 180, ax: 30, ay: -10, wa: -6 }, 'l'], [13, { spin: 360, hx: 14, ax: 48, ay: -12, wa: 6, ln: 16, fx: 54, gx: -40, hy: 60 }, 'o'], [19, {}], [30, { ..._B, spin: 360 }]] },
   bf_l4: { nm: '輕擊四', d: 44, lv: 1.5, v: [[5, 14, 6]], h: [{ a: 15, b: 19, dm: 56, q: 13, st: 27, k: [9, -7], hs: 12, lc: 1 }], big: 1,
@@ -604,11 +604,11 @@ Object.assign(MV, {
     an: [[0, { ax: 10, ay: 0, wa: 160, spin: 0 }], [8, { spin: 170, ax: 30, wa: 0 }, 'l'], [13, { spin: 360, hx: 14, ax: 50, ay: -14, wa: -4, ln: 20, fx: 54, gx: -42, hy: 60 }, 'o'], [31, { ..._B, spin: 360 }]] },
 
   // ================= 絕技與處決 =================
-  yu_ult: { nm: '萬縷牽心', d: 56, lv: 6, inv: [1, 16], h: [{ a: 15, b: 21, box: 1, x: [0, 560], y: [20, 150], dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'yu_ult2', big: 2,
+  yu_ult: { nm: '萬縷牽心', d: 56, lv: 6, inv: [1, 16], h: [{ a: 15, b: 21, box: 1, x: [0, 560], y: [20, 150], gw: [390, 60], dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'yu_ult2', big: 2,
     an: [[0, { ax: 10, ay: 40, wa: 90, bx: -20, by: 30, spin: 0 }], [13, { spin: 360, ax: -20, ay: 20, wa: 150, ln: -12, bx: 0, by: 20 }, 'l'], [18, { spin: 360, hx: 16, ax: 56, ay: 4, wa: 6, bx: 54, by: 10, ln: 14, fx: 46, gx: -36, hy: 68 }, 'o'], [38, {}], [56, { ..._F, spin: 360 }]] },
   yu_ult2: { nm: '萬縷牽心', d: 120, lv: 9, inv: [0, 120], cine: 1, petals: 1, lift: [[0, 0], [16, 110], [92, 130], [104, 0]], scr: [[20, 17], [28, 17], [36, 17], [44, 17], [52, 17], [60, 17], [68, 17], [76, 17], [84, 17], [101, 118, 11, -9]],
     an: [[0, { ax: 40, ay: 20, wa: 40, bx: 40, by: 10 }], [16, { ax: 30, ay: 48, wa: 80, bx: 40, by: 30, hy: 84 }], [40, { ax: 48, ay: 30, wa: 40, bx: 20, by: 48 }], [60, { ax: 24, ay: 52, wa: 100, bx: 48, by: 24 }], [82, { ax: 48, ay: 30, wa: 40, bx: 20, by: 48 }], [96, { ax: -20, ay: 48, wa: 150, bx: -30, by: 20, ln: -14 }], [102, { hx: 14, ax: 54, ay: -24, wa: -30, ln: 26, fx: 52, gx: -40, hy: 62 }, 'o'], [120, 0]] },
-  we_ult: { nm: '開山裂石', d: 62, lv: 6, inv: [1, 20], arm: [1, 26], v: [[4, 14, 8]], h: [{ a: 19, b: 25, box: 1, x: [-60, 430], y: [0, 150], dm: 48, q: 24, st: 30, k: [6, 0], hs: 10, tag: 'ult' }], to: 'we_ult2', big: 2, crack: 1,
+  we_ult: { nm: '開山裂石', d: 62, lv: 6, inv: [1, 20], arm: [1, 26], v: [[4, 14, 8]], h: [{ a: 19, b: 25, box: 1, x: [-40, 375], y: [0, 115], gw: [235, 35], dm: 48, q: 24, st: 30, k: [6, 0], hs: 10, tag: 'ult' }], to: 'we_ult2', big: 2, crack: 1,
     an: [[0, { ax: 10, ay: 20, wa: 90 }], [16, { ax: -6, ay: 56, wa: 150, ln: -20, hy: 96, fy: 30, gy: 24 }], [20, { hx: 20, ax: 40, ay: -44, wa: -40, ln: 42, fx: 66, gx: -54, fy: 0, gy: 0, hy: 46 }, 'o'], [44, {}], [62, 0]] },
   we_ult2: { nm: '開山裂石', d: 124, lv: 9, inv: [0, 124], cine: 1, rocks: 1, lift: [[0, 0], [20, 30], [44, 10], [68, 50], [90, 110], [106, 0]], scr: [[20, 48], [44, 48], [68, 48], [104, 126, 11, -10]],
     an: [[0, { ax: 10, ay: 0, wa: 160, ln: -6 }], [14, { ax: -6, ay: 20, wa: 176 }], [20, { hx: 14, ax: 50, ay: -10, wa: 0, ln: 22, fx: 56, gx: -44 }, 'o'], [38, { ax: 0, ay: -46, wa: -120, ln: 26 }], [44, { ax: 44, ay: 20, wa: 50, ln: 0 }, 'o'], [62, { ax: 10, ay: -46, wa: -100, ln: 30, hy: 50 }], [68, { hy: 86, ax: 30, ay: 42, wa: 84, ln: -12 }, 'o'], [94, { ax: -6, ay: 56, wa: 154, ln: -22, hy: 98, fy: 34, gy: 26 }], [104, { hx: 20, ax: 40, ay: -44, wa: -42, ln: 42, fx: 66, gx: -54, fy: 0, gy: 0, hy: 46 }, 'o'], [124, 0]] },
@@ -661,7 +661,7 @@ Object.assign(GUIDE, {
         ['重擊 ×3', 'HV', '第三段帶霸體與地面震波。'],
         ['山崩地裂（長按重擊）', 'HV', '蓄力後上挑再重砸，重砸落下前都有霸體；砸完再按重擊，耗 1 戰意接翻身下砸。'],
         ['逐日追風（特殊技）', 'SP', '耗 2 戰意：插地把對手吸過來，接兩段橫掃；霸體只到第一段橫掃為止。'],
-        ['鷹揚虎視（武學技）', 'SK', '獲得 150 點護盾 7 秒與 2 格戰意；有摧鼓時多一道震波。'],
+        ['鷹揚虎視（武學技）', 'SK', '獲得 170 點護盾 7 秒與 2 格戰意；有摧鼓時多一道震波。'],
       ] },
       { wp: 'bf', rows: [
         ['輕擊 ×4', 'LT', '劈、刺、掃、砸，距離長。'],
@@ -846,13 +846,13 @@ Object.assign(MV, {
     an: [[0, { dx: 20, dy: 80, ax: 10, ay: 0, hy: 64 }], [7, { dx: -40, dy: 120, ax: -12, ay: 14, ln: -14, fx: 34, fy: 8 }], [13, { dx: 262, dy: 94, ax: 58, ay: 2, ln: 14, fx: 44, fy: 0, gx: -38, hy: 64, bx: -8, by: -42 }, 'o'], [19, { dx: 180, dy: 70 }], [31, 0]] },
 
   // ================= 絕技與處決 =================
-  xi_ult: { nm: '九九歸一', d: 50, lv: 6, inv: [1, 14], v: [[5, 16, 21]], h: [{ a: 6, b: 18, box: 1, x: [0, 130], y: [0, 170], dm: 38, q: 20, st: 26, k: [6, 0], hs: 8, tag: 'ult' }], to: 'xi_ult2', big: 2,
+  xi_ult: { nm: '九九歸一', d: 50, lv: 6, inv: [1, 14], v: [[5, 16, 19]], h: [{ a: 6, b: 18, box: 1, x: [0, 205], y: [10, 145], gw: [110, 19], dm: 38, q: 20, st: 26, k: [6, 0], hs: 8, tag: 'ult' }], to: 'xi_ult2', big: 2,
     an: [[0, { hy: 54, ln: 30, hx: -10, ax: -18, ay: -44, wa: -160 }], [6, { hy: 50, ln: 36 }], [12, { hx: 22, ax: 58, ay: 2, wa: 2, ln: 40, fx: 62, gx: -60, gy: 14, hy: 50, bx: -48, by: -4 }, 'o'], [28, {}], [50, 0]] },
   xi_ult2: { nm: '九九歸一', d: 122, lv: 9, inv: [0, 122], cine: 1, shades: 1, deta: 1, lift: [[0, 0], [14, 40], [92, 70], [104, 0]], scr: [[18, 15], [27, 15], [36, 15], [45, 15], [54, 15], [63, 15], [72, 15], [81, 15], [101, 98, 11, -9]],
     an: [[0, { ax: 10, ay: -40, wa: -120, ln: 10, hy: 64 }], [14, { ax: 8, ay: 50, wa: 92, bx: 22, by: 20, hy: 82, ln: -4, fx: 14, gx: -16 }], [84, { hy: 85, wa: 88 }], [95, { ax: -16, ay: -46, wa: 200, ln: 22, hy: 54, hx: -12, fx: 40, gx: -40 }], [101, { hx: 26, ax: 57, ay: 6, wa: 14, ln: 32, fx: 66, gx: -56, hy: 52, bx: -46, by: -8 }, 'o'], [122, { ..._J, wa: 222 }]] },
   xi_ex: { nm: '處決', d: 80, lv: 9, inv: [0, 80], cine: 1, lift: [[0, 0], [80, 0]], scr: [[14, 28], [28, 28], [56, 98, 9, -7]],
     an: [[0, { ax: -14, ay: -40, wa: -30, hx: -8 }], [14, { hx: 20, ax: 58, ay: -2, wa: 0, ln: 24, fx: 56, gx: -44, hy: 60 }, 'o'], [22, { ax: 0, ay: -30, wa: -20 }], [28, { ax: 57, ay: 10, wa: 12 }, 'o'], [48, { spin: 0, ax: -14, ay: -46, wa: -160, hy: 54, ln: 24, hx: -8 }], [57, { spin: 360, hx: 24, ax: 52, ay: 26, wa: 40, ln: 8, fx: 58, gx: -46, hy: 66 }, 'o'], [80, { ..._J, spin: 360 }]] },
-  sl_ult: { nm: '天志無疆', d: 54, lv: 6, inv: [1, 14], hawkf: 1, h: [{ a: 14, b: 22, box: 1, x: [0, 380], y: [0, 170], dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'sl_ult2', big: 2,
+  sl_ult: { nm: '天志無疆', d: 54, lv: 6, inv: [1, 14], hawkf: 1, h: [{ a: 14, b: 22, box: 1, x: [0, 390], y: [20, 155], gw: [155, 29.375], tw: 150, dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'sl_ult2', big: 2,
     an: [[0, { ax: 20, ay: 30, bx: 10, by: -20 }], [10, { ax: 6, ay: 57, bx: -10, by: -40, hy: 80, ln: -8 }], [15, { hx: 16, ax: 58, ay: 6, bx: -16, by: -38, ln: 20, fx: 50, gx: -40, hy: 62 }, 'o'], [34, {}], [54, 0]] },
   sl_ult2: { nm: '天志無疆', d: 122, lv: 9, inv: [0, 122], cine: 1, hawkl: 1, lift: [[0, 0], [14, 25], [40, 92], [84, 112], [94, 108], [101, 0]], scr: [[20, 18], [30, 18], [40, 18], [50, 18], [60, 18], [70, 18], [101, 118, 10, -11]],
     an: [[0, { ax: 40, ay: 20, bx: 10, by: -20 }], [14, { ax: 20, ay: 54, bx: -10, by: -36, hy: 80, ln: -8 }], [60, { ax: 26, ay: 52 }], [80, { hy: 50, ln: 26, ax: 4, ay: -44, bx: 24, by: -10 }], [92, { hy: 104, ln: -16, ax: 0, ay: 57, bx: 24, by: 20, fx: 24, fy: 44, gx: -14, gy: 40 }], [101, { hx: 26, hy: 44, ln: 44, ax: 44, ay: -40, bx: -20, by: -34, fx: 58, fy: 0, gx: -50, gy: 0 }, 'o'], [112, {}], [122, 0]] },
@@ -1080,13 +1080,13 @@ Object.assign(MV, {
     an: [[0, { ax: 0, ay: 40, wa: 160 }], [8, { hy: 98, fy: 24, gy: 26, ax: 4, ay: 52, wa: 130, ln: -10 }], [13, { hx: 18, ax: 44, ay: -30, wa: -24, ln: 32, fx: 58, fy: 0, gx: -44, gy: 0, hy: 56 }, 'o'], [22, {}], [38, { ..._P, wa: -154 }]] },
 
   // ================= 絕技與處決 =================
-  du_ult: { nm: '一夢紅塵', d: 52, lv: 6, inv: [1, 14], h: [{ a: 12, b: 20, box: 1, x: [0, 340], y: [0, 170], dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'du_ult2', big: 2, kitef: 1,
+  du_ult: { nm: '一夢紅塵', d: 52, lv: 6, inv: [1, 14], h: [{ a: 12, b: 21, box: 1, x: [0, 385], y: [20, 150], gw: [124, 29], tw: 135, dm: 36, q: 20, st: 28, k: [6, 0], hs: 8, tag: 'ult' }], to: 'du_ult2', big: 2, kitef: 1,
     an: [[0, { op: 0, ax: -20, ay: 20, wa: 130, ln: -10 }], [9, {}], [13, { hx: 16, ax: 57, ay: 6, wa: 0, op: 1, ln: 18, fx: 50, gx: -40, hy: 66 }, 'o'], [30, {}], [52, 0]] },
   du_ult2: { nm: '一夢紅塵', d: 124, lv: 9, inv: [0, 124], cine: 1, umbs: 1, lift: [[0, 0], [16, 56], [92, 84], [104, 0]], scr: [[20, 16], [28, 16], [36, 16], [44, 16], [52, 16], [60, 16], [68, 16], [76, 16], [102, 124, 10, -10]],
     an: [[0, { op: 0, ax: 30, ay: 10, wa: 90 }], [14, { op: 1, wa: 126, ax: 14, ay: -12, ln: -8, bx: -18, by: -36 }], [84, {}], [94, { bx: 28, by: 38, ln: -10, hd: 10 }], [101, { bx: 34, by: 28 }, 'o'], [112, {}], [124, 0]] },
   du_ex: { nm: '處決', d: 80, lv: 9, inv: [0, 80], cine: 1, lift: [[0, 0], [80, 0]], scr: [[14, 28], [28, 28], [56, 96, 9, -8]],
     an: [[0, { op: 0, ax: 4, ay: 30, wa: 120 }], [14, { hx: 16, ax: 54, ay: -6, wa: -10, ln: 16, fx: 46, hy: 70, op: 0 }, 'o'], [22, { ax: 6, ay: -40, wa: -70 }], [28, { ax: 50, ay: 20, wa: 26 }, 'o'], [46, { op: 0, ax: -8, ay: -26, wa: 4, ln: -8, hx: -8 }], [57, { hx: 22, ax: 56, ay: 0, wa: 2, op: 1, ln: 20, fx: 56, gx: -44, hy: 64 }, 'o'], [80, 0]] },
-  pe_ult: { nm: '蕩八荒', d: 52, lv: 6, inv: [1, 14], v: [[5, 17, 22]], h: [{ a: 6, b: 19, box: 1, x: [0, 150], y: [0, 170], dm: 38, q: 20, st: 26, k: [6, 0], hs: 8, tag: 'ult' }], to: 'pe_ult2', big: 2,
+  pe_ult: { nm: '蕩八荒', d: 52, lv: 6, inv: [1, 14], v: [[5, 17, 18]], h: [{ a: 6, b: 19, box: 1, x: [0, 235], y: [0, 155], gw: [110, 21], dm: 38, q: 20, st: 26, k: [6, 0], hs: 8, tag: 'ult' }], to: 'pe_ult2', big: 2,
     an: [[0, { hy: 58, ln: 32, ax: -8, ay: -46, wa: 196 }], [6, { hy: 54, ln: 38 }], [13, { hx: 22, ax: 46, ay: -4, wa: 10, ln: 28, fx: 62, gx: -54, hy: 54 }, 'o'], [28, {}], [52, 0]] },
   pe_ult2: { nm: '蕩八荒', d: 126, lv: 9, inv: [0, 126], cine: 1, souls: 1, gsh: 1, lift: [[0, 0], [14, 24], [90, 60], [104, 0]], scr: [[24, 22], [38, 22], [52, 22], [66, 22], [80, 22], [103, 126, 11, -10]],
     an: [[0, { ax: 10, ay: 0, wa: 120 }], [14, { ax: 18, ay: 52, wa: 92, hy: 84, ln: -4, fx: 18, gx: -18 }], [84, {}], [95, { ax: 0, ay: 50, wa: 156, ln: -16, hx: -12, hy: 82, fx: 40, gx: -36 }], [103, { hx: 26, ax: 42, ay: -40, wa: -26, ln: 42, fx: 66, gx: -52, hy: 48 }, 'o'], [126, { ..._P, wa: -154 }]] },
@@ -1110,8 +1110,8 @@ Object.assign(GUIDE, {
         ['重擊 ×2', 'HV', '撐傘旋掃；第二段在原地留下幻影傘 5 秒。'],
         ['旋傘牽引（長按重擊）', 'HV', '把附近的對手捲過來，連打後彈飛。'],
         ['移形換影（特殊技）', 'SP', '和幻影傘互換位置，前段無敵；場上沒有幻影傘時先放一把。'],
-        ['紅綃香斷（武學技）', 'SK', '耗 2 格殘紅丟出迴旋傘，去回各打一次。'],
-        ['完美接傘', 'SK', '傘飛回來發光時再按一次：不耗殘紅立刻再丟、傷害 +15%，最多連 5 次。沒接到傘會落地。'],
+        ['紅綃香斷（武學技）', 'SK', '耗 2 格殘紅丟出迴旋傘，去回各打一次。被格擋、卸勢或彈開也會飛回來。'],
+        ['完美接傘', 'SK', '傘飛回來發光時再按一次：不耗殘紅立刻再丟、傷害 +15%，最多連接 5 次。沒按到傘會落地。'],
       ] },
       { wp: 'yx', rows: [
         ['輕擊 ×3', 'LT', '大弧度橫掃，第三段疊 1 層失魂。'],
@@ -1477,7 +1477,7 @@ function move(s, f, o, inp) {
   if (m.tag === 'wall' && t === 8) { f.gbf = 300; spawn(s, f, 'wall', f.x + 76 * f.fc, f.y, {}); }
   if (m.tag === 'wall' && t >= 13 && t <= 26) { f.vx = -8 * f.fc; }
   if (m.tag === 'umfly' && t === 12) { f.umf = 1; f.umT = 0; f.wp = 0; f.csw = Math.max(f.csw, 30); ev('umup', 'uu' + f.ser + f.i, { i: f.i, x: f.x, y: f.y }); }
-  if (m.tag === 'hshield' && t === 10) { f.shp = 150; f.shT = 420; f.zy = Math.min(5, f.zy + 2); f.cgu = 0; if (f.cg > 0) { f.cgu = 1; f.cg = 0; ev('perfect', 'pc' + f.ser + f.i, { i: f.i, x: f.x, y: f.y - 100, nm: '摧鼓' }); } ev('shield', 'sh' + f.ser + f.i, { i: f.i, x: f.x, y: f.y }); }
+  if (m.tag === 'hshield' && t === 10) { f.shp = WEI.shp; f.shT = 420; f.zy = Math.min(5, f.zy + 2); f.cgu = 0; if (f.cg > 0) { f.cgu = 1; f.cg = 0; ev('perfect', 'pc' + f.ser + f.i, { i: f.i, x: f.x, y: f.y - 100, nm: '摧鼓' }); } ev('shield', 'sh' + f.ser + f.i, { i: f.i, x: f.x, y: f.y }); }
   if (m.tag === 'roar' && t === 13) { f.dr = 960; ev('roar', 'ro' + f.ser + f.i, { i: f.i, x: f.x, y: f.y }); }
   if (m.tag === 'cuigu' && t === 42) { f.cg = 360; ev('buff', 'cg' + f.ser + f.i, { i: f.i, x: f.x, y: f.y, nm: '摧鼓' }); }
   if (m.waves === 1 && t === 5) {
@@ -1582,7 +1582,7 @@ function tick(s, f, o, inp) {
       }
     }
   }
-  if (f.ch === 'we' && f.zy < 5 && ++f.zyT >= 215) { f.zyT = 0; f.zy = Math.min(5, f.zy + 1); }
+  if (f.ch === 'we' && f.zy < 5 && ++f.zyT >= WEI.zy) { f.zyT = 0; f.zy = Math.min(5, f.zy + 1); }
   const T = s.cfg.train;
   if (T) {
     if (T.res) { f.cnh = 6; if (f.ch === 'pe' && isFree(f)) f.dsh = 3; f.zy = 5; if (f.ch === 'sl' && isFree(f)) f.tz = 4; if (!f.umf) f.blo = 100; f.sta = 100; f.ug = 100; f.c0p = f.c0k = f.c1p = f.c1k = 0; f.tok = 3; f.chn = 3; if (f.flame <= 0) f.karma = 100; }
@@ -1662,6 +1662,8 @@ function hittable(d) { return d.st !== 'down' && d.st !== 'getup' && d.st !== 't
 function invMove(d) { if (d.st !== 'mv') return false; const v = MV[d.mv].inv; return v && d.t >= v[0] && d.t <= v[1]; }
 function dodging(d) { return (d.st === 'dodge' && d.t >= 1 && d.t <= 12) || (d.st === 'adodge' && d.t >= 1 && d.t <= 13); }
 
+// 大範圍招式的方框前後緣：gw＝[起始前緣, 每格往前推多少]，範圍跟著畫面上的特效推進；tw＝只留最前面這一段（傘、鷹飛過去之後就沒有判定）
+function boxX(h, t) { const r = h.gw ? Math.min(h.x[1], h.gw[0] + h.gw[1] * (t - h.a)) : h.x[1]; return [h.tw ? Math.max(h.x[0], r - h.tw) : h.x[0], r]; }
 function findHit(s, a, d) {
   if (a.st !== 'mv' || a.hs > 0) return null;
   const m = MV[a.mv]; if (!m.h || m.cine) return null;
@@ -1671,7 +1673,7 @@ function findHit(s, a, d) {
     if (h.cg && !a.cgu) continue;
     const hb = hurt(d);
     if (h.box) {
-      const l = a.fc > 0 ? a.x + h.x[0] : a.x - h.x[1], r = a.fc > 0 ? a.x + h.x[1] : a.x - h.x[0];
+      const X = boxX(h, a.t), l = a.fc > 0 ? a.x + X[0] : a.x - X[1], r = a.fc > 0 ? a.x + X[1] : a.x - X[0];
       for (const q of hb) { const q0 = d.fc > 0 ? d.x + q[0] : d.x - q[1], q1 = d.fc > 0 ? d.x + q[1] : d.x - q[0]; if (over(l, r, q0, q1) && over(a.y - h.y[1], a.y - h.y[0], d.y - q[3], d.y - q[2])) return { h, key, m, cx: d.x - (d.x > a.x ? 16 : -16), cy: d.y - 84 }; }
       continue;
     }
@@ -1697,6 +1699,8 @@ function launch(s, d, vx, vy, sn) {
   const wasG = d.gr; setSt(d, 'ahit'); d.gr = 0; if (wasG) d.y -= 1; d.vx = vx; d.vy = vy; d.sn = sn; d.by = 0; d.jg++;
 }
 // 連段保護：同一套連段打掉 320 之後，追加傷害遞減，避免一套帶走（所有角色共用）
+// 裂石威的本錢：受傷倍率、鷹揚虎視的護盾、每幾格回 1 戰意
+const WEI = { dr: .93, shp: 170, zy: 185 };
 const capK = d => d.dmgT > 440 ? 0.35 : d.dmgT > 320 ? 0.62 : 1;
 function dealDamage(s, a, d, dm, ug) {
   if (d.shp > 0 && s.ph === 'fight') { const u = Math.min(d.shp, dm); d.shp -= u; dm -= u; a.ug = Math.min(100, a.ug + u * ug); d.dmgT += u; if (d.shp <= 0) { d.shT = 0; ev('shbreak', 'sx' + s.fr + d.i, { i: d.i, x: d.x, y: d.y - 90 }); } if (dm <= 0) return; }
@@ -1750,7 +1754,7 @@ function applyHit(s, a, d, h, mul, src, mvn, cx, cy) {
   if (d.st === 'mv' && d.t < MV[d.mv].act && !MV[d.mv].cine) { ctr = 1; dm *= 1.12; }
   if (d.st === 'chg') { ctr = 1; dm *= 1.12; }
   if (d.brk > 0) dm *= 1.2;
-  if (d.shd > 0) dm *= 0.6; if (d.ch === 'we') dm *= 0.97;
+  if (d.shd > 0) dm *= 0.6; if (d.ch === 'we') dm *= WEI.dr;
   if (a.weak > 0) dm *= 0.8; if (d.vul > 0) dm *= 1.1; if (d.dr > 0) dm *= 0.8;
   if (a.cg > 0 && !pj && MV[mvn].chg) dm *= 1.15;
   if (!pj && h.tz4) dm *= 1 + a.tzU * 0.15; if (!pj && MV[mvn].tzc && a.tzP) dm *= 1.3;
@@ -1807,11 +1811,14 @@ function drainQi(s, d, q, a) {
   if (d.qi <= 0) { d.qi = 0; d.brk = 165; ev('break', 'bk' + s.fr + d.i, { i: d.i, x: d.x, y: d.y - 90 }); }
 }
 
+// 迴旋傘被卸勢、舞槍或風牆擋下：不會掉，改成彈回主人手上（這趟回程不再傷人），主人仍可接傘再丟
+const kiteLive = p => p.k === 'kite' && p.hk < 1;
+function kiteBack(p) { p.ret = 1; p.hk = 1; p.t = Math.max(p.t, 26); p.hs = 5; }
 function projectiles(s) {
   for (const p of s.pj) {
     if (p.hs > 0) { p.hs--; continue; }
     const P = PJ[p.k]; p.t++; p.x += p.vx; p.y += p.vy;
-    if (P.wall) { if (p.t > P.life) { p.dead = 1; continue; } for (const q of s.pj) if (q.o !== p.o && !q.dead && q.k !== 'rat' && !PJ[q.k].wall && Math.abs(q.x - p.x) < 40 && q.y > p.y - P.h && q.y < p.y + 20) { q.dead = 1; ev('deflect', 'dw' + q.id, { i: p.o, x: q.x, y: q.y }); } continue; }
+    if (P.wall) { if (p.t > P.life) { p.dead = 1; continue; } for (const q of s.pj) if (q.o !== p.o && !q.dead && q.k !== 'rat' && !PJ[q.k].wall && Math.abs(q.x - p.x) < 40 && q.y > p.y - P.h && q.y < p.y + 20) { if (q.k === 'kite') { if (!kiteLive(q)) continue; kiteBack(q); } else q.dead = 1; ev('deflect', 'dw' + q.id, { i: p.o, x: q.x, y: q.y }); } continue; }
     if (p.k === 'blade') { p.vx *= 0.94; }
     if (p.k === 'kite') { // 迴旋傘：先減速飛出，再飛回主人手上
       const w = s.f[p.o]; if (!p.ret) { p.vx *= 0.955; if (p.t >= 26 || Math.abs(p.x) > STAGE_W + 200) { p.ret = 1; } }
@@ -1821,7 +1828,7 @@ function projectiles(s) {
     if (p.t > P.life) { p.dead = 1; continue; }
     const a = s.f[p.o], d = s.f[1 - p.o];
     // 舞槍與卸勢擋飛行道具
-    if (d.st === 'mv' && MV[d.mv].absorb && p.k !== 'rat' && Math.abs(p.x - d.x) < 120 && Math.abs(p.y - d.y + 80) < 130) { p.dead = 1; d.ug = Math.min(100, d.ug + 2); ev('deflect', 'df' + p.id, { i: d.i, x: p.x, y: p.y }); continue; }
+    if (d.st === 'mv' && MV[d.mv].absorb && p.k !== 'rat' && Math.abs(p.x - d.x) < 120 && Math.abs(p.y - d.y + 80) < 130 && (p.k !== 'kite' || kiteLive(p))) { if (p.k === 'kite') kiteBack(p); else p.dead = 1; d.ug = Math.min(100, d.ug + 2); ev('deflect', 'df' + p.id, { i: d.i, x: p.x, y: p.y }); continue; }
     if (P.from && (p.t < P.from || p.t > P.to)) continue;
     const key = p.k === 'kite' ? (p.ret ? 1 : 0) : P.rh ? Math.floor(p.t / P.rh) : 0; if (key <= p.hk) continue;
     const w = P.w * p.sc, hh = P.h * p.sc;
@@ -1829,7 +1836,7 @@ function projectiles(s) {
     let touch = 0; for (const q of hurt(d)) { const q0 = d.fc > 0 ? d.x + q[0] : d.x - q[1], q1 = d.fc > 0 ? d.x + q[1] : d.x - q[0]; if (over(p.x - w / 2, p.x + w / 2, q0, q1) && over(y0, y1, d.y - q[3], d.y - q[2])) touch = 1; }
     if (touch) {
       p.hk = key; const r = applyHit(s, a, d, P, p.m, p, p.k);
-      if (r === 'parry') { p.dead = 1; continue; }
+      if (r === 'parry') { if (p.k === 'kite') kiteBack(p); else p.dead = 1; continue; }
       if (r !== 'miss') { if (!P.multi && p.k !== 'rat') { p.dead = 1; } if (a.st === 'mv' && p.k !== 'rat') a.ct = a.ct || 1; }
       else if (p.k !== 'rat' && !P.multi) p.hk = -1;
     }
@@ -1917,6 +1924,7 @@ const AI_LV = [
   { nm: '見習', react: 26, block: 0.12, parry: 0.0, combo: 0.35, agg: 0.35, idle: 34, ult: 0.2 },
   { nm: '江湖', react: 15, block: 0.38, parry: 0.08, combo: 0.75, agg: 0.6, idle: 14, ult: 0.6 },
   { nm: '宗師', react: 8, block: 0.6, parry: 0.17, combo: 0.97, agg: 0.85, idle: 4, ult: 1 },
+  { nm: '江湖傳說', react: 8, block: 0, parry: 0, combo: 1, agg: 0.85, idle: 2, ult: 0 }, // 攻防由 03b 決定，這裡只管走位與養資源
 ];
 const AI_COMBO = {
   zs: [['LT', 'LT', 'LT', 'LT'], ['LT', 'LT', 'HV', 'HV'], ['LT', 'LT', 'LT', 'SK'], ['LT', 'LT', 'D+HV', 'J', 'LT', 'LT', 'HV'], ['HV', 'HV', 'SK'], ['LT', 'LT', 'SP', 'SK']],
@@ -1938,7 +1946,8 @@ const AI_COMBO = {
 };
 const LONG = { rd: 1, um: 1, jq: 1, qs: 1, yx: 1, pm: 1, bf: 1, mo: 1, sp: 1 };
 function newAI(lv) { return { lv, q: [], wait: 20, combo: null, ci: 0, last: 0, gd: 0, hold: 0, holdN: 0, dir: 0, dirN: 0, wp: 0, wt: 0, wl: 420 }; }
-function aiInput(s, me, m) {
+const aiInput = (s, me, m) => m.lv >= 3 ? legend(s, me, m) : aiBase(s, me, m);
+function aiBase(s, me, m) {
   const f = s.f[me], o = s.f[1 - me], P = AI_LV[m.lv], R = Math.random;
   if (s.ph !== 'fight') { m.q.length = 0; return 0; }
   if (m.wp !== f.wp) { m.wp = f.wp; m.wt = 0; m.wl = 330 + Math.floor(R() * 420); } else m.wt++; // 同一把武器拿多久了
@@ -1973,7 +1982,7 @@ function aiInput(s, me, m) {
   if (f.mv === 'sp_spin') { if (m.holdN-- > 0 && dist < 220) return BTN.HV; return 0; }
   // 防守
   const threat = (o.st === 'mv' && MV[o.mv].h && o.t < MV[o.mv].act && dist < MV[o.mv].reach + 60) || s.pj.some(p => p.o !== me && Math.abs(p.x - f.x) < 190 && p.k !== 'rat' && p.k !== 'wall');
-  if (threat && m.gd <= 0 && f.brk <= 0) {
+  if (threat && m.lv < 3 && m.gd <= 0 && f.brk <= 0) {
     m.gd = P.react; const r = R(); if (isFree(f) && f.gr && wepOf(f) === 'hd' && f.c0k <= 0 && dist < 190 && R() < 0.12 + 0.12 * m.lv) return press(BTN.SK);
     if (r < P.parry) { m.q.push(0, 0); for (let i = 0; i < 9; i++) m.q.push(BTN.GD); return 0; }
     if (r < P.block) { for (let i = 0; i < 16 + R() * 12; i++) m.q.push(BTN.GD); return BTN.GD; }
@@ -1988,7 +1997,7 @@ function aiInput(s, me, m) {
   const sw = () => m.wt < 200 ? tow : press(BTN.SW);
   if (m.wt > m.wl && f.csw <= 0 && f.gr && dist > 100 && dist < 460 && !(f.flame > 0 || f.uo || f.umf || f.zhT > 0 && f.wp === 1 || f.ch === 'xi' && f.wp === 0 && o.bl >= 3 || f.ch === 'sl' && f.wp === 0 && f.tz >= 3)) { m.wt = 0; return press(BTN.SW); }
   const W = wepOf(f), far = dist > 330, mid = dist > 150, atk = R() < P.agg;
-  if (f.ug >= 100 && f.gr && o.gr && R() < 0.12 * P.ult && dist < { mi: 480, yu: 430, we: 330, po: 220, xi: 260, sl: 320, du: 290, pe: 280 }[f.ch] && (o.st === 'mv' || o.st === 'land' || R() < 0.15)) return press(BTN.UL);
+  if (f.ug >= 100 && f.gr && o.gr && R() < 0.12 * P.ult && dist < { mi: 480, yu: 430, we: 330, po: 220, xi: 260, sl: 320, du: 330, pe: 280 }[f.ch] && (o.st === 'mv' || o.st === 'land' || R() < 0.15)) return press(BTN.UL);
   const set = () => { m.wait = Math.floor(R() * P.idle); };
   const start = () => { const L = AI_COMBO[W]; m.combo = L[Math.floor(R() * L.length)]; m.ci = 1; const k = m.combo[0]; set(); return press(key(k), 2); };
   if (dy > 130 && dist < 200 && f.gr && atk) return R() < 0.5 ? press(BTN.D | BTN.HV) : press(BTN.U | tow, 4);
@@ -2087,6 +2096,178 @@ function aiInput(s, me, m) {
   }
   m.dir = R() < 0.6 ? tow : away; m.dirN = 14; m.wait = 6 + Math.floor(R() * P.idle);
   return m.dir;
+}
+
+// ============================================================
+// 03b 江湖傳說：會先在腦中演練再出手的電腦
+// 用遊戲同一套規則（cloneState + step）試打幾種打法，挑最划算的。
+// 公平性：不加血、不加攻擊、不讀按鍵；看對手只看得到 LEG.see 格以前的畫面，再自己推估現在。
+// ============================================================
+const LEG = { see: 7, bud: 190, cap: 250, parry: .4, slip: .06 };
+const LEG_KEYS = ['LT', 'LT', 'LT', 'HV', 'HV', 'SP', 'SK', 'D+HV', 'SW', 'D+LT'];
+const LEGCLK = typeof performance !== 'undefined' && performance.now ? performance : null;
+const DIRS = BTN.L | BTN.R | BTN.U | BTN.D;
+const newScript = k => ({ k, i: 0, q: [], ser: -1, w: 0, done: 0 });
+
+// 依腳本出招：真正對打和腦內演練走同一段程式，所以演練的結果就是實際會發生的事
+function drive(M, s, me) {
+  if (M.q.length) return M.q.shift();
+  const f = s.f[me], o = s.f[1 - me], tow = o.x > f.x ? BTN.R : BTN.L, away = tow ^ (BTN.L | BTN.R), dist = Math.abs(o.x - f.x), dy = f.y - o.y;
+  if (M.ser >= 0) { // 上一個按鍵還沒變成招式
+    if (f.ser === M.ser && f.st !== 'air' && f.st !== 'idle') { if (++M.w > 26) M.done = 1; else return M.dn && M.w < 14 ? BTN.D : 0; }
+    else { M.ser = -1; M.w = 0; M.dn = 0; }
+  }
+  if (M.i >= M.k.length) { M.done = 1; return 0; }
+  if (M.done) return 0;
+  const k = M.k[M.i], c = k.indexOf(':'), a = c > 0 ? k.slice(0, c) : k, n = c > 0 ? +k.slice(c + 1) || 0 : 0, free = isFree(f);
+  const fill = (b, t) => { M.i++; for (let i = 1; i < t; i++) M.q.push(b); return b; };
+  if (a === 'G') return fill(BTN.GD, n);
+  if (a === 'P') { M.i++; for (let i = 0; i < 10; i++) M.q.push(BTN.GD); return 0; }
+  if (a === 'T' || a === 'A' || a === 'W') { if (!free) { if (++M.w > 30) M.done = 1; return 0; } return fill(a === 'T' ? tow : a === 'A' ? away : 0, n); }
+  if (a === 'DT' || a === 'DA') { M.i++; for (let i = 0; i < 12; i++) M.q.push(0); M.q.unshift(BTN.DG | (a === 'DT' ? tow : away)); return 0; }
+  if (a === 'C') { if (!free) { if (++M.w > 20) M.done = 1; return 0; } M.i++; for (let i = 0; i < n; i++) M.q.push(BTN.HV); return 0; }
+  if (a === 'JI') { // 跳入
+    if (!M.up) { if (!f.gr) { M.done = 1; return 0; } M.up = 1; M.q.push(BTN.U | tow, BTN.U | tow, tow); return 0; }
+    if (f.gr && M.w > 4 || ++M.w > 60 || !free) { M.done = 1; return 0; }
+    if (f.vy > 0 && dy < 120 && dist < 135) { M.i++; const b = BTN[k.slice(3)]; M.q.push(b | tow, tow); return b | tow; } return tow;
+  }
+  let b = k === 'J' ? BTN.U | tow : k.startsWith('D+') ? BTN.D | BTN[k.slice(2)] : BTN[k];
+  const go = () => { M.i++; M.ser = f.ser; M.w = 0; M.dn = k[0] === 'D' ? 1 : 0; const e = f.pi & b & ~(DIRS ^ BTN.U); M.q.push(b); if (e) { M.q.push(b); return b & ~e; } return b; };
+  if (f.st === 'mv') { if (f.ct) return go(); if (M.i === 0 || ++M.w > 40) M.done = 1; return 0; }
+  if (f.st === 'air') { if (M.i > 0 && (k === 'LT' || k === 'HV')) { if (Math.abs(dy) < 130 && dist < 170) return go(); if (++M.w > 30) M.done = 1; return tow; } M.done = 1; return 0; }
+  if (free) { if (M.i === 0 || M.k[M.i - 1][0] === 'D' && M.k[M.i - 1].length === 2) return go(); M.done = 1; return 0; }
+  if ((f.st === 'guard' || f.st === 'land' || f.st === 'dodge' || f.st === 'gstun') && ++M.w < 26) return 0;
+  M.done = 1; return 0;
+}
+// 對手的幾種可能反應
+function foeAct(p, s, you, n, held) {
+  const f = s.f[you], o = s.f[1 - you];
+  if (p === 'g') return isFree(f) || f.st === 'guard' || f.st === 'gstun' ? BTN.GD : 0;
+  if (p === 'm') return n % 6 < 2 ? BTN.LT : Math.abs(o.x - f.x) > 130 ? (o.x > f.x ? BTN.R : BTN.L) : 0;
+  return held;
+}
+// 還要多久才能動
+function lockLeft(f) {
+  switch (f.st) {
+    case 'mv': return Math.max(0, MV[f.mv].d < 200 ? MV[f.mv].d - f.t : 20) + f.hs; case 'hit': case 'gstun': case 'land': case 'froz': case 'pull': return Math.max(0, f.sn) + f.hs;
+    case 'ahit': return 18 + Math.max(0, f.sn) * .4; case 'down': return 30; case 'getup': case 'tech': return Math.max(0, 18 - f.t); case 'dodge': case 'adodge': return Math.max(0, 20 - f.t); case 'chg': return 10; default: return 0;
+  }
+}
+const cineDm = m => (m.scr || []).reduce((n, x) => n + x[1], 0);
+// 演練一次，回傳划算程度（打掉對方的減掉自己被打的，再加上先手、真氣）
+function rehearse(b0, me, k, foe, H, m, q) {
+  const s = cloneState(b0), you = 1 - me, f = s.f[me], o = s.f[you], br = brawl(s), HP = q => br ? -q.pct / .15 + q.shp * .4 : q.hp + q.shp * .4, /* 護盾會過期，只算四成 */ M = newScript(k); if (q) M.q = q.slice(); s.fz = 0;
+  const hp0 = HP(f), oh0 = HP(o), q0 = f.qi, oq0 = o.qi, ug0 = f.ug, sta0 = f.sta, kb0 = f.brk, ob0 = o.brk, d0 = Math.abs(f.x - o.x), held = o.pi & (BTN.L | BTN.R | BTN.D | BTN.GD), stk = f.stk, ok = o.stk; let x = 0, n = 0, tail = 0, hurtAt = -1;
+  for (; n < H; n++) {
+    const a = drive(M, s, me), b = foeAct(foe, s, you, n, held); step(s, me ? b : a, me ? a : b); s.fz = 0; s.slow = 0;
+    if (hurtAt < 0 && (f.st === 'hit' || f.st === 'ahit' || f.st === 'gstun' || f.st === 'lock')) hurtAt = n;
+    if (f.st === 'mv' && MV[f.mv].cine) { x += cineDm(MV[f.mv]) * (/_ult2$/.test(f.mv) ? .85 * Math.max(.5, 1 - Math.max(0, o.cb - 3) * .05) * capK(o) : .9); break; }
+    if (o.st === 'mv' && MV[o.mv].cine) { x -= cineDm(MV[o.mv]) * .9; break; }
+    if (s.ph !== 'fight') break;
+    if (M.done && isFree(f) && ++tail > 3) break;
+  }
+  if (m) m.bud -= n + 6;
+  const lost = hp0 - HP(f), deal = oh0 - HP(o);
+  x += deal - lost * 1.05 + (oq0 - o.qi) * .8 - (q0 - f.qi) * .8 + (f.ug - ug0) * (f.ug < ug0 ? .75 : .2) + Math.min(0, f.sta - sta0) * .12;
+  if (o.brk > 0 && !ob0) x += 110; if (f.brk > 0 && !kb0) x -= 120; if (!br && o.hp <= 0) x += 300; if (!br && f.hp <= 0) x -= 300; if (br) x += (ok - o.stk) * 400 - (stk - f.stk) * 400;
+  x += clamp(lockLeft(o) - lockLeft(f), -26, 26) * .7; x += clamp(d0 - Math.abs(f.x - o.x), -80, 80) * (d0 > 190 ? .05 : .01);
+  return { x, deal, lost, hurtAt, n };
+}
+// 這一格想太久了：先停，下一格再接著想（只在瀏覽器裡計時）
+const late = m => LEGCLK !== null && LEGCLK.now() - m.t0 > 3.5;
+// 直接用現在的畫面時，對手剛按下、還來不及看到的招式要當作沒看到
+function blind(s, me) { const r = cloneState(s), o = r.f[1 - me]; if (o.st === 'mv' && o.t < LEG.see && !MV[o.mv].cine) { o.st = o.gr ? 'idle' : 'air'; o.mv = ''; o.t = 0; } return r; }
+// 推估現在：從幾格前看到的畫面往後補（自己按了什麼自己知道，對手假設維持原樣）
+function foresee(s, me, m) {
+  const h = m.h, p = h[0].s; if (h.length < 2 || p.ph !== 'fight' || p.rd !== s.rd) return blind(s, me); const r = cloneState(p), held = p.f[1 - me].pi & (BTN.L | BTN.R | BTN.D | BTN.GD);
+  for (let i = 0; i < h.length - 1; i++) step(r, me ? held : h[i].a, me ? h[i].a : held); m.bud -= h.length;
+  const a = r.f[me], b = s.f[me]; if (r.ph !== 'fight' || a.st !== b.st || a.mv !== b.mv || Math.abs(a.x - b.x) > 60) return blind(s, me); return r;
+}
+
+function legend(s, me, m) {
+  if (!m.h) { m.h = []; m.bud = 0; m.hb = { g: 2, m: 1.4, h: 1 }; m.cs = -1; }
+  if (s.ph !== 'fight' || m.rd !== s.rd) { m.rd = s.rd; m.h.length = 0; m.q.length = 0; m.combo = null; m.M = m.c = m.cb = null; m.cs = -1; if (s.ph !== 'fight') return 0; }
+  m.h.push({ s: cloneState(s), a: 0 }); if (m.h.length > LEG.see + 1) m.h.shift();
+  m.bud = Math.min(LEG.cap, m.bud + LEG.bud * (m.k || 1)); const keep = EV, t0 = m.t0 = LEGCLK ? LEGCLK.now() : 0, a = legThink(s, me, m); EV = keep; if (t0) { m.ms = (m.ms || 1) * .97 + (LEGCLK.now() - t0) * .03; m.k = clamp((m.k || 1) * (m.ms > 2.6 ? .985 : 1.004), .45, 1); } // 裝置慢就少想一點，不拖累畫面
+  m.h[m.h.length - 1].a = a; return a;
+}
+function legThink(s, me, m) {
+  const R = Math.random, f = s.f[me], o = s.f[1 - me], dist = Math.abs(o.x - f.x), tow = o.x > f.x ? BTN.R : BTN.L, away = tow ^ (BTN.L | BTN.R), W = wepOf(f), run = k => { m.M = newScript(k); m.c = null; return drive(m.M, s, me); };
+  // 記住對手的習慣：看到攻擊時常擋、常搶還是常走位
+  if (f.st === 'mv' && MV[f.mv].h && f.t === MV[f.mv].h[0].a && dist < 260 && m.hs !== f.ser) { m.hs = f.ser; for (const k in m.hb) m.hb[k] *= .93; m.hb[o.st === 'guard' || o.st === 'gstun' ? 'g' : o.st === 'mv' || o.st === 'chg' ? 'm' : 'h'] += 1; }
+  if (brawl(s) && f.st !== 'ahit' && !f.gr && (Math.abs(f.x) > 650 || f.y > 20)) { m.M = m.c = null; return aiBase(s, me, m); }
+  if (f.st === 'hit' || f.st === 'ahit' || f.st === 'froz' || f.st === 'pull' || f.st === 'lock' || f.st === 'down' || f.st === 'getup') {
+    if (m.up !== undefined && f.cb === 1 && m.hs !== m.up && (f.st === 'hit' || f.st === 'ahit')) { m.hb.m += 1.2; m.hs = m.up; } // 出招前就被搶先：記得對手愛搶
+    m.M = m.c = m.cb = m.combo = null; if (m.q.length) return m.q.shift();
+    if (f.st !== 'lock' && f.ug >= 50 && f.cb >= 3 && (f.dmgT > 120 || f.hp < 260) && dist < 260 && R() < .07) { m.q.push(BTN.UL, BTN.UL, 0); return 0; }
+    if (f.st === 'ahit' && f.vy > 7 && R() < .3) { m.q.push(BTN.DG | (R() < .6 ? away : tow), 0); return 0; }
+    return f.st === 'down' && f.t > 13 && R() < .2 ? BTN.DG : f.st === 'getup' && f.t > 9 ? BTN.GD : 0;
+  }
+  if (f.st === 'mv') m.up = f.ser;
+  // 打中或被擋住：趁停頓的幾格找最好的下一手
+  if (f.st === 'mv' && f.ct && f.ser !== m.cs && !MV[f.mv].cine) {
+    if (!m.cb || m.cb.ser !== f.ser) m.cb = { ser: f.ser, n: 0, t: 0, best: [], x: rehearse(s, me, [], 'g', 60, m).x, seed: m.M && !m.M.done ? m.M.k.slice(m.M.i) : m.combo ? m.combo.slice(m.ci) : null };
+    m.M = m.combo = null; m.q.length = 0; const c = m.cb, hit = o.st !== 'gstun' && o.st !== 'guard', L = AI_COMBO[W]; c.t++;
+    const val = k => { if (hit) return rehearse(s, me, k, 'g', 120, m).x; const w = m.hb; return (rehearse(s, me, k, 'g', 60, m).x * w.g + rehearse(s, me, k, 'm', 60, m).x * w.m) / (w.g + w.m); };
+    while (m.bud > 0 && !late(m)) {
+      let k; if (c.seed && c.seed.length) { k = c.seed; c.seed = null; } else if (!hit && c.n === 0) k = ['G:14'];
+      else if (R() < .35) { const l = L[Math.floor(R() * L.length)]; k = l.slice(Math.floor(R() * l.length)); }
+      else { k = c.best.length && R() < .5 ? c.best.slice(0, Math.floor(R() * c.best.length) + 1) : []; const len = k.length + 1 + Math.floor(R() * (hit ? 4 : 2)); while (k.length < len) { const q = LEG_KEYS[Math.floor(R() * LEG_KEYS.length)]; k.push(q); if (q === 'D+HV' && R() < .6) k.push('J', 'LT', R() < .5 ? 'LT' : 'HV'); } }
+      if (f.ug >= 100 && f.gr && hit && k[k.length - 1] !== 'UL' && R() < .3) k = k.slice(0, 1 + Math.floor(R() * k.length)).concat('UL');
+      const x = val(k); c.n++; if (x > c.x + .5) { c.x = x; c.best = k; }
+    }
+    if (f.hs > 1 && c.t < 14 || c.t < 3) return 0; m.cs = f.ser; m.cb = null; return c.best.length ? run(c.best) : 0;
+  }
+  if (m.M) { const walk = isFree(f) && /^[TAW]/.test(m.M.k[Math.max(0, m.M.i - 1)]); if (m.M.done && !m.M.q.length) m.M = null; else if (!walk) { const a = drive(m.M, s, me); if (!m.M.done) return a; m.M = null; } }
+  if (m.q.length && !(isFree(f) && m.q.length > 6)) return m.q.shift();
+  if (f.st === 'chg' || f.mv === 'sp_spin') return aiBase(s, me, m);
+  if (f.st === 'mv' || f.st === 'dodge' || f.st === 'adodge' || f.st === 'land' || f.st === 'tech') return 0;
+  const now = foresee(s, me, m), stand = isFree(f), guard = f.st === 'guard' || f.st === 'gstun', near = Math.abs(now.f[1 - me].x - f.x) < 420 || s.pj.some(p => p.o !== me && Math.abs(p.x - f.x) < 420);
+  // 對手的攻擊快到了：擋、卸勢、閃、搶招，選演練結果最好的
+  if (near && f.brk <= 0) {
+    const t = rehearse(now, me, guard ? ['W:1'] : [], 'h', 24, m);
+    if (t.hurtAt >= 0) {
+      const id = now.f[1 - me].ser + '_' + s.pj.length; if (!m.rs || m.rs.id !== id) m.rs = { id, p: R() < LEG.parry, miss: R() < LEG.slip };
+      if (!m.rs.miss) {
+        m.c = null; if (m.rs.p && t.hurtAt >= 1 && t.hurtAt <= 7 && f.gr && f.gcd <= 0) return run(['P']);
+        if (guard) return t.hurtAt < 16 || f.st === 'gstun' ? BTN.GD : 0;
+        const wait = m.rs.p && t.hurtAt > 7, L = f.gr ? [['G:14']].concat([['DA'], ['DT'], ['LT', 'LT'], ['D+LT'], ['SP'], ['SK'], ['D+HV']].sort(() => R() - .5)) : [['LT'], ['HV'], ['W:4']]; if (f.ug >= 100 && f.gr) L.push(['UL']);
+        let b = null, bx = -1e9; for (const k of L) { const x = rehearse(now, me, k, 'h', 34, m).x + R() * 7; if (x > bx) { bx = x; b = k; } if (m.bud < -90 || late(m)) break; }
+        if (b[0] === 'G:14' && (wait || t.hurtAt > 11)) return 0; m.M = null; m.q.length = 0; m.combo = null; return run(b);
+      }
+    }
+  }
+  if (f.st === 'gstun') return BTN.GD;
+  if (!stand && !(guard && m.c)) return 0;
+  if (m.M) { const a = drive(m.M, s, me); if (!m.M.done) { if (!m.c && m.M.q.length > 3) return a; } else m.M = null; }
+  if (m.q.length) return m.q.shift();
+  if (f.brk > 0) return away;
+  if (!f.gr) { const b = aiBase(s, me, m); return b; }
+  // 對手揮空或還在收招：立刻懲罰
+  const oo = now.f[1 - me];
+  if (lockLeft(oo) >= 9 && oo.inv <= 0 && !/^(down|getup|tech|lock|dead)$/.test(oo.st) && near && s.fr >= (m.pn || 0)) {
+    const L = AI_COMBO[W].filter(k => k[0] !== 'SP' && k[0] !== 'SK').map(k => k.slice(0, 2)).concat([['SP'], ['SK'], ['D+HV'], ['D+LT'], ['DT', 'LT', 'LT'], ['HV', 'HV']]); if (f.ug >= 100) L.push(['UL']); if (f.csw <= 0) L.push(['SW']);
+    let b = null, bx = 12; const seen = {}; L.sort(() => R() - .5); for (const k of L) { if (m.bud < -90 && (b || seen.n > 5) || late(m)) break; if (seen[k.join()]) continue; seen.n = (seen.n || 0) + 1; seen[k.join()] = 1; const r = rehearse(now, me, k, 'g', 44, m); if (r.deal > 8 && r.x + R() * 5 > bx) { bx = r.x; b = k; } } m.pn = s.fr + 2;
+    if (b) { m.c = null; return run(b); }
+  }
+  // 沒有立即威脅：一輪想幾格，把可行的打法都試過
+  if (!m.c) {
+    const r1 = MV[W + '_l1'].reach, L = [['T:9'], ['A:9'], ['G:10'], ['SP'], ['SK'], ['C:12'], ['JI:HV'], ['JI:LT']]; if (dist < r1 + 150) { for (const k of AI_COMBO[W]) if (k[0] !== 'SP' && k[0] !== 'SK') L.push(k); L.push(['D+LT', 'D+HV'], ['DT', 'LT', 'LT']); } if (f.ug >= 100) L.push(['UL']); if (dist > 180) L.push(['C:34']); if (f.csw <= 0) L.push(['SW', 'LT', 'LT']);
+    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)), q = L[i]; L[i] = L[j]; L[j] = q; } m.c = { L, i: 0, b: null, x: -1e9, t: 0 };
+  }
+  const c = m.c, w = m.hb, ws = w.g + w.m + w.h; c.t++;
+  while (m.bud > 0 && c.i < c.L.length && !late(m)) {
+    const k = c.L[c.i++], ul = k[0] === 'UL', mv = /^[TAWG]:/.test(k[0]); let x = ul ? rehearse(now, me, k, 'g', 40, m).x : (rehearse(now, me, k, 'g', 46, m).x * w.g + rehearse(now, me, k, 'm', 46, m).x * w.m + rehearse(now, me, k, 'h', 46, m).x * w.h) / ws;
+    x += R() * 8 - (k[0] === 'G:10' ? 5 : k[0] === 'A:9' ? 4 : 0); if (k[0] === m.lk) x -= 6; if (!mv) x += 5; if (x > c.x) { c.x = x; c.b = k; }
+  }
+  const danger = dist < MV[wepOf(oo) + '_l1'].reach + 40 && isFree(oo); if (c.i < c.L.length && c.t < 12) return danger ? BTN.GD : m.go && c.t < 8 ? (m.go === 1 ? tow : away) : 0;
+  m.c = null; m.go = 0; const k = c.b; if (!k) return 0;
+  if (/^[TA]:/.test(k[0]) || c.x < 8) { // 沒有好機會：照各流派原本的打法走位、養資源；提議的攻擊先演練，明顯吃虧就不出
+    m.wait = 0; const a = aiBase(s, me, m), at = m.q.some(b => b & (BTN.LT | BTN.HV | BTN.SK | BTN.SP | BTN.SW));
+    if (at) { const cb = m.combo ? m.combo.slice(m.ci) : [], v = (rehearse(now, me, cb, 'g', 46, m, m.q).x * w.g + rehearse(now, me, cb, 'm', 46, m, m.q).x * w.m) / (w.g + w.m); if (v < -5) { m.q.length = 0; m.combo = null; m.holdN = 0; m.go = k[0][0] === 'A' ? 2 : 0; return run(k); } return a; }
+    if (k[0][0] === 'A') { m.go = 2; return away; } m.go = a & tow ? 1 : a & away ? 2 : 0; return a;
+  }
+  m.lk = k[0]; return run(k);
 }
 
 // ============================================================
@@ -2432,7 +2613,7 @@ class Figure {
   }
   // 武器上的光：出招時亮在刀刃、槍尖、拳頭或踢出的腳上；蓄力與換武器也亮在武器上
   edge(g) {
-    const f = this.f, J = this.J; if (!f || !J || f.st === 'dead' || f.st === 'lock') return; const m = f.st === 'mv' ? MV[f.mv] : null, W = this.vw; let k = 0;
+    const f = this.f, J = this.J; if (!f || !J || f.st === 'dead' || f.st === 'lock') return; const m = f.st === 'mv' ? MV[f.mv] : null, W = this.vw; let k = 0; if (m && m.kitef && f.t > 11 && f.t < 40) return; // 傘已經丟出去，手上沒有武器可以發光
     if (m && m.h) for (const h of m.h) if (f.t >= h.a - 3 && f.t <= h.b + 5) k = Math.max(k, f.t < h.a ? .45 + (f.t - h.a + 3) * .15 : f.t <= h.b ? 1 : 1 - (f.t - h.b) / 6);
     if (f.hs > 0 && k > 0) k = 1.25; if (m && m.cine) k = Math.max(k, .8); if (f.st === 'chg') k = Math.max(k, .5 + f.cl * .22 + Math.sin(this.T * .5) * .08); if (this.wg > 0) { k = Math.max(k, this.wg / 14); this.wg--; } if (k <= 0) return;
     const hot = f.flame > 0 && W === 'tb', full = f.st === 'chg' && f.cl === 3, col = hot ? '255,90,36' : full ? '255,214,120' : this.L.aura, tp = this.tipsNow(J, W), big = m && m.big ? 1.15 : 1; g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
@@ -2795,16 +2976,34 @@ function hairTail(g, P, s, base, hi, ink) {
     const Q = L.concat(R), n = Q.length; g.beginPath(); g.moveTo(Q[0][0], Q[0][1]); for (let i = 1; i < n; i++) { const p = Q[i], q = Q[(i + 1) % n]; g.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); } g.closePath(); if (line) { g.strokeStyle = ink; g.lineWidth = 2.2; g.stroke(); } g.fillStyle = col; g.fill(); };
   lock(-7, 5, 8, base, 1, .86); lock(7, -3, 8, base, 1, .92); lock(0, 0, 14, base, 1); lock(4.5, 0, 2.2, hi, 0, .9); lock(-3.5, 2, 1.8, hi, 0, .84); lock(0, 0, 1.5, hi, 0, .95);
 }
+// 上衣原圖上的兩個肩膀：[近側袖孔中心, 遠側肩（胸口那側，藏在身體後面）]
+const SHO = { po: [[182, 366], [268, 372]], mi: [[186, 350], [268, 356]], yu: [[182, 352], [268, 360]], we: [[142, 366], [292, 372]], xi: [[116, 382], [252, 392]], sl: [[102, 420], [262, 404]], du: [[118, 402], [258, 408]], pe: [[114, 418], [256, 420]] };
 Object.assign(Figure.prototype, {
+  // 畫面用的手臂：近側手接在袖孔，另一手接在胸口那側並從身體後面伸出；雙手長兵由近側手握後端、遠側手握前端。
+  // 手與武器的位置完全沿用判定骨架，只重算肩和肘
+  arms(two) {
+    const J = this.J, K = SKIN[this.ch], s = J.fc, tw = Math.max(.35, Math.abs(J.sfl)), [p0, p1, w] = K.bod, dx = J.hip.x - J.sh.x, dy = J.hip.y - J.sh.y, l = Math.hypot(dx, dy) || 1, px = p1[0] - p0[0], py = p1[1] - p0[1], pl = Math.hypot(px, py), k = l / pl, at = q => { const rx = q[0] - p0[0], ry = q[1] - p0[1], a = (rx * px + ry * py) / pl * k, b = (-rx * py + ry * px) / pl * w * tw * s; return { x: J.sh.x + dx / l * a - dy / l * b, y: J.sh.y + dy / l * a + dx / l * b }; };
+    const sw = two && this.vw !== 'hd', f = this.f, tp = f.fc, M = this.am || (this.am = { T: -99, sw, h: [null, null], o: [[0, 0], [0, 0]], b: [null, null] }), n = clamp(Math.round(this.T - M.T), 0, 9), cut = n > 8 || M.vw !== this.vw; M.T = this.T; M.vw = this.vw;
+    // 平滑：手肘翻面時分幾格轉過去；單手、雙手互換時手沿著桿子滑過去（都只影響畫面）
+    const solve = (i, S, H, slide, hard) => {
+      const L = { x: (H.x - J.sh.x) * tp, y: H.y - J.sh.y }, o = M.o[i]; if (cut) o[0] = o[1] = 0; else if (M.sw !== sw && M.h[i]) { o[0] += M.h[i].x - L.x; o[1] += M.h[i].y - L.y; } M.h[i] = L; const dk = Math.pow(.62, n); if (n) { o[0] *= dk; o[1] *= dk; } if (Math.abs(o[0]) + Math.abs(o[1]) > .5) H = { x: H.x + o[0] * tp, y: H.y + o[1] };
+      let ex = H.x - S.x, ey = H.y - S.y, d = Math.hypot(ex, ey) || 1; if (d > 55) { const m = Math.min(slide, d - 55); S = { x: S.x + ex / d * m, y: S.y + ey / d * m }; ex = H.x - S.x; ey = H.y - S.y; d = Math.hypot(ex, ey) || 1; }
+      // fold：手收在肩膀旁邊時，手肘自然垂下，不要翹到頭旁邊
+      const q = Math.max(1, d / 58), j = arm2(J, S, S.x + ex / q, S.y + ey / q, hard).j, up = Math.min(S.y, H.y) - (S.y + (j.y - S.y) * q), fold = up > 8 && ex * tp < 8 && Math.abs(ey) < 20, E = fold ? { x: (S.x + H.x) / 2, y: (S.y + H.y) / 2 + 21 - d * .2 } : { x: S.x + (j.x - S.x) * q, y: S.y + (j.y - S.y) * q }, e = { x: (E.x - J.sh.x) * tp, y: E.y - J.sh.y }, h = { x: (H.x - J.sh.x) * tp, y: H.y - J.sh.y }, B = M.b[i];
+      if (B && !cut) { const x = e.x - B.x, y = e.y - B.y, l = Math.hypot(x, y), mx = Math.hypot(h.x - B.hx, h.y - B.hy) + 9 * n; if (l > mx) { e.x = B.x + x / l * mx; e.y = B.y + y / l * mx; for (const [c, r] of [[h, 36 * q], [{ x: (S.x - J.sh.x) * tp, y: S.y - J.sh.y }, 36 * q]]) { const u = e.x - c.x, v = e.y - c.y, w = Math.hypot(u, v); if (w > r) { e.x = c.x + u / w * r; e.y = c.y + v / w * r; } } } }
+      M.b[i] = { x: e.x, y: e.y, hx: h.x, hy: h.y }; return { s: S, e: { x: J.sh.x + e.x * tp, y: J.sh.y + e.y }, h: H, q };
+    };
+    const near = solve(0, at(SHO[this.ch][0]), sw ? J.hB : J.hA, 7, 0), far = solve(1, at(SHO[this.ch][1]), sw ? J.hA : J.hB, 8, 0); M.sw = sw; return { near, far, sw };
+  },
   hasSkin() { const i = SKIN[this.ch] && artImg[this.ch + '_head0']; return !!i && i.width > 0; },
   skinArm(g, S, E, H, front) {
     const n = this.pal, s = this.J.fc, dk = !front, K = SKIN[this.ch], id = this.ch + '_'; if (K.slv) texBone(g, id + 'fore' + n, K.slv[0], K.slv[1], { x: lerp(S.x, E.x, .4), y: lerp(S.y, E.y, .4) }, { x: lerp(E.x, H.x, .3), y: lerp(E.y, H.y, .3) }, K.slv[2], s, dk); texBone(g, id + 'up' + n, ...K.up.slice(0, 2), S, E, K.up[2], s, dk);
     if (!K.fore) return;
     // 廣袖：垂墜方向隨手臂角度變化
-    const dx = H.x - E.x, dy = H.y - E.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, sway = Math.sin(this.T * .07 + (front ? 0 : 1)) * 1.6, al = 6 + 13 * uy + sway, h = 21 - 3 * Math.abs(uy);
+    const dx = H.x - E.x, dy = H.y - E.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, sway = Math.sin(this.T * .07 + (front ? 0 : 1)) * 1.6, al = 6 + 13 * uy + sway, h = (21 - 3 * Math.abs(uy)) * clamp((ux * s + .5) / .22, -1, 1); // 前臂往回折時，袖口仍往下垂
     const D = { x: H.x + ux * al - uy * s * h, y: H.y + uy * al + ux * s * h }; tex3(g, id + 'fore' + n, K.fore, [E, H, D], dk);
   },
-  skinHand(g, E, H, front) { const dx = H.x - E.x, dy = H.y - E.y, l = Math.hypot(dx, dy) || 1, K = SKIN[this.ch].hand, o = K[3] || 9, W = { x: H.x - dx / l * o, y: H.y - dy / l * o }; texBone(g, this.ch + '_hand' + this.pal, K[0], K[1], W, H, K[2], this.J.fc, !front); },
+  skinHand(g, E, H, front, q = 1) { const dx = H.x - E.x, dy = H.y - E.y, l = Math.hypot(dx, dy) || 1, K = SKIN[this.ch].hand, o = K[3] ? K[3] * q : 9, W = { x: H.x - dx / l * o, y: H.y - dy / l * o }; texBone(g, this.ch + '_hand' + this.pal, K[0], K[1], W, H, K[2], this.J.fc, !front); },
   skinLeg(g, h, k, e, dk) {
     const n = this.pal, s = this.J.fc, K = SKIN[this.ch], id = this.ch + '_';
     let a = Math.atan2(e.y - k.y, e.x - k.x) - Math.PI / 2; const up = clamp((this.y - e.y - 8) / 22, 0, 1); if (this.f.gr && this.f.st !== 'down') { if (Math.abs(a) > 1 && up < .5) e = { x: e.x, y: e.y - 14 }; else { a = lerp(clamp(a * .8, -.8, .8), a, up); e = { x: e.x, y: e.y - Math.max(0, Math.sin(a) * s) * 13 * (1 - up) }; } } // 跪姿：腳尖點地
@@ -2838,17 +3037,17 @@ Object.assign(Figure.prototype, {
       const ho = K.hairAt, hp = ho ? onH(c.hair.p, ho[0] * s, ho[1]) : c.hair.p; if (K.tail) texTail(g, id + 'tail' + n, K.tail[0], hp, K.tail[1] * hz, s); else if (K.hair) hairTail(g, hp, s, K.hair[n], K.hi[n], L.ink); if (K.band) { const [bx, by, m, w] = K.band, r0 = c.rib1.p[0], q = P => onH(P.slice(0, m), bx * s, by).map((v, i) => ({ x: v.x + s * i * i * .28 + Math.sin(this.T * .11 - i * .9) * i * .7, y: v.y + i * i * 1.15 + Math.cos(this.T * .09 - i * .8) * i * .9 })); ribbon(g, q(c.rib2.p), w * .55, w * .3, K.r2[n], L.ink, .7); ribbon(g, q(c.rib1.p), w * .8, w * .35, K.r1[n], L.ink, .7); } else if (K.ribAt) { const q = (P, m) => P.slice(0, m).map(v => ({ x: v.x + K.ribAt[0] * s, y: v.y + K.ribAt[1] })); ribbon(g, q(c.rib2.p, 5), 4, 8, K.r2[n], L.ink, .9); ribbon(g, q(c.rib1.p, 6), 4, 9, K.r1[n], L.ink, .9); } else if (K.scarf) { scarfTail(g, c.rib2.p, 8, 14, K.r2[n], 'rgba(20,0,10,.3)', L.ink); scarfTail(g, c.rib1.p, 9, 17, K.r1[n], 'rgba(20,0,10,.26)', L.ink); } else if (K.r1) { ribbon(g, c.rib2.p, 4, 5, K.r2[n], L.ink, .8); ribbon(g, c.rib1.p, 4, 6, K.r1[n], L.ink, .8); }
     }
     if (K.cord && !only) { const C = ART.cord, r = Math.sin(this.T * .08) * .1 - (this.f.vx || 0) * s * .03; g.save(); g.translate(HC.x + K.cord[0] * s * hz, HC.y + K.cord[1] * hz); g.scale(s * hz, hz); g.rotate(clamp(-r, -.9, .9)); g.scale(.118, .118); this.cordD = () => g.drawImage(artImg.cord, C.x - 1452, C.y - 78, C.w, C.h); this.cordD(); g.restore(); }
-    const back = () => { this.skinArm(g, J.sB, J.eB, J.hB, 0); if (W === 'tb') this.blade(g, J.hB, J.wb, this.f); this.skinHand(g, J.eB, J.hB, 0); if (W === 'fi') gauntlet(g, J.eB, J.hB, s, L, 1, this.f.tz || 0); }; const umbB = this.vw === 'zs' && !only && (!this.f.uo || this.f.st === 'lock') && -J.wa.x * s > .25 && J.wa.y < -.3 && this.p.op > .4; if (umbB) this.duUmb(g, J.hA, J.wa, this.p.op); // 扛在肩上時傘面在頭後方
-    if (!two) back();
+    const { near: N, far: Z } = this.arms(two), back = () => { this.skinArm(g, Z.s, Z.e, Z.h, 0); if (W === 'tb') this.blade(g, J.hB, J.wb, this.f); this.skinHand(g, Z.e, Z.h, 0, Z.q); if (W === 'fi') gauntlet(g, Z.e, Z.h, s, L, 1, this.f.tz || 0); }; const umbB = this.vw === 'zs' && !only && (!this.f.uo || this.f.st === 'lock') && -J.wa.x * s > .25 && J.wa.y < -.3 && this.p.op > .4; if (umbB) this.duUmb(g, J.hA, J.wa, this.p.op); // 扛在肩上時傘面在頭後方
+    back();
     const kn = k => this.f.gr && this.f.st !== 'down' && k.y > this.y - 7 ? { x: k.x, y: this.y - 7 } : k; // 膝蓋不陷進地面
     this.skinLeg(g, J.hb, kn(J.kB), J.fB, 1); this.skinLeg(g, J.hf, kn(J.kF), J.fF, 0);
     this.skinSkirt(g); const tw = Math.max(.35, Math.abs(J.sfl)); bodSkin(g, id + 'bod' + n, K.bod[0], K.bod[1], J.sh, J.hip, K.bod[2] * tw, s, Math.max(.42, Math.min(1, this.hm ? (this.hm[0] + this.hm[1]) / 2 * 1.06 : 1)));
     const a = (J.r + J.hn) * (this.f.fc > 0 ? 1 : -1), H = HC, up = { x: Math.sin(a), y: -Math.cos(a) }; texBone(g, id + 'head' + n, K.head[0], K.head[1], { x: H.x + up.x * K.head[2] * 80, y: H.y + up.y * K.head[2] * 80 }, { x: H.x - up.x * K.head[2] * 80, y: H.y - up.y * K.head[2] * 80 }, K.head[2], s);
     if (K.gourd && !only) { const C = ART.gourd, w = J.W(K.gourd[0], K.gourd[1]); g.save(); g.translate(w.x, w.y); g.scale(s, 1); g.rotate(Math.sin(this.T * .1) * .07 + clamp((this.f.vx || 0) * s * .035, -.7, .7)); g.scale(.135, .135); g.drawImage(artImg.gourd, C.x - 1412, C.y - 322, C.w, C.h); g.restore(); }
     if (this.ch === 'sl' && !only && !this.hawkOff && this.f.st !== 'down' && this.f.st !== 'ahit' && this.f.mv !== 'fi_sk' && !this.f.lk) hawkSprite(g, J.sh.x - s * 23, J.sh.y - 1 + Math.sin(this.T * .08) * .6, s, 1, 0, L, 1);
-    if (two) back();
     if (this.vw === 'zs') { if (!umbB && (!this.f.uo || this.f.st === 'lock')) this.duUmb(g, J.hA, J.wa, this.p.op); } else if (W === 'tb') this.blade(g, J.hA, J.wa, this.f); else if (W === 'sw') this.sword(g, J.hA, J.wa); else if (W === 'mo') this.modao(g, J.hA, J.wa); else if (W === 'sp' || W === 'bf') this.spear(g, J.hA, J.wa); else if (W === 'fa') this.fan(g, J.hA, J.wa, this.p.op); else if (W === 'um') this.umbrella(g, J.hA, J.wa, this.p.op);
-    this.skinArm(g, J.sA, J.eA, J.hA, 1); this.skinHand(g, J.eA, J.hA, 1); if (W === 'fi') gauntlet(g, J.eA, J.hA, s, L, 0, this.f.tz || 0); if (W === 'rd') this.rope(g, J, this.f); g.restore();
+    if (two) { g.save(); g.beginPath(); g.arc(Z.h.x, Z.h.y, 8.5, 0, 7); g.clip(); this.skinHand(g, Z.e, Z.h, 0, Z.q); g.restore(); } // 遠側手的手指蓋在桿上
+    this.skinArm(g, N.s, N.e, N.h, 1); this.skinHand(g, N.e, N.h, 1, N.q); if (W === 'fi') gauntlet(g, N.e, N.h, s, L, 0, this.f.tz || 0); if (W === 'rd') this.rope(g, Object.assign(Object.create(J), { eA: N.e }), this.f); g.restore();
   },
 });
 { // 扇與傘改用貼圖；圖還沒載入時沿用向量版
@@ -2866,6 +3065,7 @@ Object.assign(Figure.prototype, {
   const sw0 = Figure.prototype.sword, sp0 = Figure.prototype.spear, tass = function (F, g, k, x, y, ax, ay, z) { g.save(); g.translate(x, y); g.rotate(Math.sin(F.T * .09) * .16 - (F.f.vx || 0) * .04); g.scale(z, z); g.drawImage(artImg[k], ART[k].x - ax, ART[k].y - ay, ART[k].w, ART[k].h); g.restore(); };
   const bar = (g, k, h, d, ox, oy, z, zy, min) => { const sc = Math.max(min, Math.hypot(d.x, d.y)); g.translate(h.x, h.y); g.rotate(Math.atan2(d.y, d.x)); g.scale(z * sc, (d.x < 0 ? -1 : 1) * zy); g.imageSmoothingQuality = 'high'; g.drawImage(artImg[k], ART[k].x - ox, ART[k].y - oy, ART[k].w, ART[k].h); };
   Figure.prototype.duUmb = function (g, h, d, op) { // 杜遊塵的傘：收起、撐開兩張圖
+    if (this.f.st === 'mv' && MV[this.f.mv].kitef && this.f.t > 11 && this.f.t < 40) return; // 絕技把傘丟出去時，手上不再畫一把
     if (!artImg.du1 || !artImg.du1.width) return this.umbrella(g, h, d, op); const sc = Math.max(.3, Math.hypot(d.x, d.y)); tass(this, g, 'dut', h.x - d.x * 7, h.y - d.y * 7, 68, 366, .1); g.save(); g.translate(h.x, h.y); g.rotate(Math.atan2(d.y, d.x)); g.scale(sc, d.x < 0 ? -1 : 1); g.imageSmoothingQuality = 'high';
     if (op < .35) { g.scale(.105, .12); g.drawImage(artImg.du0, ART.du0.x - 142, ART.du0.y - 342, ART.du0.w, ART.du0.h); } else { const z = .128 + (this.f.st !== 'mv' && this.f.st !== 'guard' ? .022 : 0); g.scale(z, z * (.3 + .7 * Math.min(1, op))); g.drawImage(artImg.du1, ART.du1.x - 930, ART.du1.y - 342, ART.du1.w, ART.du1.h); } g.restore();
   };
@@ -3125,10 +3325,10 @@ const FX = {
       else if (o.k === 5) { g.globalCompositeOperation = 'source-over'; const e = 1 - Math.pow(1 - Math.min(1, u * 2.2), 3), t = inkTex('s5', o.c); if (t) { const L = o.L * 2, h = o.w * 2.6 * (1 - u * .5), r = Math.min(1, e + .2); g.save(); g.translate(o.x, o.y); g.rotate(o.a); g.globalAlpha = Math.min(1, a * 1.7); g.drawImage(t, 0, 0, t.width * r, t.height, -L / 2, -h / 2, L * r, h); g.restore(); g.globalAlpha = 1; } }
       else if (o.k === 6) { ratSprite(g, o.x, o.y, o.fc, o.t, 1, o.c, o.z); }
       else if (o.k === 7) { g.globalCompositeOperation = 'lighter'; const al = Math.min(1, a * 2); flySword(g, o.x, o.y, Math.atan2(o.vy, o.vx), o.z, o.c, al); }
-      else if (o.k === 9) { g.globalCompositeOperation = 'lighter'; g.lineWidth = 2.4 * a + .4; for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(${i % 3 ? o.c : '255,255,255'},${a * .8})`; const e = 1 - Math.pow(1 - Math.min(1, u * 3), 3), L = o.L * e, y = (i - 4) * 13; g.beginPath(); g.moveTo(o.x, o.y); g.bezierCurveTo(o.x + o.dir * L * .3, o.y + y * 2 + Math.sin(o.t * .6 + i) * 14, o.x + o.dir * L * .7, o.y + y - Math.cos(o.t * .5 + i) * 16, o.x + o.dir * L, o.y + y); g.stroke(); } }
+      else if (o.k === 9) { g.globalCompositeOperation = 'lighter'; g.lineWidth = 2.4 * a + .4; for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(${i % 3 ? o.c : '255,255,255'},${a * .8})`; const e = 1 - Math.pow(1 - Math.min(1, u * 5), 3), L = o.L * e, y = (i - 4) * 13; g.beginPath(); g.moveTo(o.x, o.y); g.bezierCurveTo(o.x + o.dir * L * .3, o.y + y * 2 + Math.sin(o.t * .6 + i) * 14, o.x + o.dir * L * .7, o.y + y - Math.cos(o.t * .5 + i) * 16, o.x + o.dir * L, o.y + y); g.stroke(); } }
       else if (o.k === 10) { g.globalCompositeOperation = 'source-over'; petal(g, o.x, o.y, o.t * .2 + o.a, o.z, o.c, Math.min(1, a * 2)); }
-      else if (o.k === 11) { g.globalCompositeOperation = 'source-over'; const e = 1 - Math.pow(1 - Math.min(1, u * 5), 3), al = Math.min(1, a * 2.4); g.save(); g.translate(o.x, o.y); g.scale(o.dir, 1); g.globalAlpha = al; inkPut(g, inkTex('w4', '96,84,74', 'flat'), 20 + o.L * .5, -16 * o.z, o.L * 1.25 * (.8 + u * .3), 0, .8); for (let i = 0; i < o.n; i++) { const x = 30 + i * o.L / o.n, h = (30 + 62 * Math.sin((i + 1) / o.n * 2.6) + (i * 37 % 19)) * e * o.z; inkSpike(g, o.c, x, 0, (38 + (i * 13 % 14)) * (.7 + o.z * .6), h * 1.3, .18 + (i % 3) * .06); } g.restore(); g.globalAlpha = 1; }
-      else if (o.k === 8) { const h = o.h * Math.pow(a, .5) * 1.5, t = inkTex('s2', o.c), r = Math.min(1, u * 6 + .3); if (t) { g.save(); g.translate(o.x, o.y); g.scale(o.dir, 1); g.globalAlpha = Math.min(1, a * 2); g.drawImage(t, 0, 0, t.width * r, t.height, -10, -h, o.L * r, h * 2); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${o.c},${a * .55})`; g.fillRect(0, -h * .2, o.L * r * .9, h * .4); g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(0, -h * .08, o.L * r * .92, h * .16); g.restore(); g.globalAlpha = 1; inkPut(g, inkTex('d5', o.c), o.x, o.y, h * 2.2, 0, a * 1.6); } }
+      else if (o.k === 11) { g.globalCompositeOperation = 'source-over'; const al = Math.min(1, a * 2.4); g.save(); g.translate(o.x, o.y); g.scale(o.dir, 1); g.globalAlpha = al; inkPut(g, inkTex('w4', '96,84,74', 'flat'), 20 + o.L * .5, -16 * o.z, o.L * 1.25 * (.8 + u * .3), 0, .8); for (let i = 0; i < o.n; i++) { const e = 1 - Math.pow(1 - clamp((o.t - (o.dl || 0) * i) * 5 / o.l, 0, 1), 3); if (e < .02) continue; const x = 30 + i * o.L / o.n, h = (30 + 62 * Math.sin((i + 1) / o.n * 2.6) + (i * 37 % 19)) * e * o.z; inkSpike(g, o.c, x, 0, (38 + (i * 13 % 14)) * (.7 + o.z * .6), h * 1.3, .18 + (i % 3) * .06); } g.restore(); g.globalAlpha = 1; }
+      else if (o.k === 8) { const h = o.h * Math.pow(a, .5) * 1.5, t = inkTex('s2', o.c), r = Math.min(1, u * 6 + .5); if (t) { g.save(); g.translate(o.x, o.y); g.scale(o.dir, 1); g.globalAlpha = Math.min(1, a * 2); g.drawImage(t, 0, 0, t.width * r, t.height, -10, -h, o.L * r, h * 2); g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${o.c},${a * .55})`; g.fillRect(0, -h * .2, o.L * r * .9, h * .4); g.fillStyle = `rgba(255,255,255,${a})`; g.fillRect(0, -h * .08, o.L * r * .92, h * .16); g.restore(); g.globalAlpha = 1; inkPut(g, inkTex('d5', o.c), o.x, o.y, h * 2.2, 0, a * 1.6); } }
     }
     g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
   },
@@ -3198,7 +3398,7 @@ function playEvent(e, V) {
     case 'umup': FX.ring(e.x, e.y - 200, 10, 90, 18, c, 6); S.play('draw', .7, pan); S.play('ding', .5, pan); break;
     case 'umback': FX.ring(e.x, e.y - 200, 60, 8, 14, c, 5); S.play('draw', .4, pan); break;
     case 'roar': for (let k = 0; k < 3; k++) FX.ring(e.x, e.y - 90, 20 + k * 30, 260 - k * 20, 20 + k * 7, k ? c : '255,240,200', 10); FX.shake = 12; FX.dust(e.x, e.y, 16, dustC, 7); S.play('gong', .9, pan); S.play('quake', .8, pan); break;
-    case 'crack': FX.add({ k: 11, x: e.x + fA.fc * (e.big ? 40 : 90), y: e.y, vx: 0, vy: 0, g: 0, l: e.big ? 34 : 24, L: e.big ? 260 : 130, n: e.big ? 7 : 4, z: e.big ? .62 : .46, dir: fA.fc, c }); FX.dust(e.x + fA.fc * 120, e.y, 16, dustC, 6); FX.shake = e.big ? 11 : 7; if (e.big) S.or('rift', 'quake', 1, pan); S.play('quake', e.big ? .5 : 1, pan); break;
+    case 'crack': { const U = e.big && fA.mv === 'we_ult'; FX.add({ k: 11, x: e.x + fA.fc * (e.big ? 40 : 90), y: e.y, vx: 0, vy: 0, g: 0, l: e.big ? 34 : 24, L: U ? 340 : e.big ? 260 : 130, n: U ? 9 : e.big ? 7 : 4, z: U ? .8 : e.big ? .62 : .46, dl: U ? .35 : 0, dir: fA.fc, c }); } FX.dust(e.x + fA.fc * 120, e.y, 16, dustC, 6); FX.shake = e.big ? 11 : 7; if (e.big) S.or('rift', 'quake', 1, pan); S.play('quake', e.big ? .5 : 1, pan); break;
     case 'petalfx': for (let i = 0; i < 2; i++) { const a = Math.random() * 6.28, D = 190; FX.add({ k: 10, x: e.x + Math.cos(a) * D, y: e.y + Math.sin(a) * D, vx: -Math.cos(a) * 15, vy: -Math.sin(a) * 15, g: 0, l: 14, z: 1.7, a, c: i ? L.trim : '#ffeef4' }); } if (e.n % 12 < 3) FX.add({ k: 9, x: e.fx, y: e.fy, vx: 0, vy: 0, g: 0, l: 12, L: Math.abs(e.x - e.fx), dir: fA.fc, c }); break;
     case 'shihun': FX.sparks(e.x, e.y, 4 + e.n, '200,120,255', 6, -1.57, 5, .4); break;
     case 'luopo': FX.spr('w3', e.x, e.y, { c: '196,104,246', m: 'tone', s0: 60, s1: 170, sp: .1, l: 30 }); FX.text(e.x, e.y - 84, '失魂落魄', '#e6b2ff', 28, 54); S.play('ding', .6, pan); break;
@@ -3351,7 +3551,7 @@ const SND = {
 // 兩邊都只傳「按鍵」，各自跑同一份確定性模擬；對手按鍵晚到就先預測，
 // 收到後若猜錯，回到那一格重算。
 // ============================================================
-const NET_VER = 'v7-' + BAKE_HASH.toString(36), PEER_PREFIX = 'guwu-daluandou-v2-'; // 版本含判定表雜湊，招式資料不同就不能對連
+const NET_VER = 'v9-' + BAKE_HASH.toString(36), PEER_PREFIX = 'guwu-daluandou-v2-'; // 版本含判定表雜湊，招式資料不同就不能對連
 const PEER_CDN = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'];
 const PEER_OPT = window.PEER_OPT || {}; // 想用自架的 PeerServer，可在這裡填 {host, port, path, secure}
 const mkCode = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; const r = new Uint8Array(5); crypto.getRandomValues(r); for (const v of r) s += A[v % A.length]; return s; };
@@ -3580,7 +3780,7 @@ function render(noHud) {
   s.f.forEach((f, i) => { if (f.cT > 0 && V.clone[i]) { g.globalAlpha = Math.min(.42, f.cT / 60) * (.8 + .2 * Math.sin(s.fr * .15)); g.drawImage(V.clone[i], f.cx - 190, f.cy - 250); g.globalAlpha = 1; } });
   for (const q of FX.ghosts) { g.globalAlpha = q.a; g.drawImage(q.c, q.x - 190, q.y - 250); } g.globalAlpha = 1;
   const ord = s.f[0].st === 'mv' && s.f[1].st !== 'mv' ? [1, 0] : s.f[0].st === 'lock' ? [0, 1] : [1, 0].sort((a, b) => (s.f[a].st === 'mv' ? 1 : 0) - (s.f[b].st === 'mv' ? 1 : 0));
-  for (const i of ord) { const f = s.f[i], F = V.fig[i]; if (f.st === 'dead' || !F.J) continue; under(g, f, F, s); if (f.ch === 'sl') F.hawkOff = f.st === 'mv' && (MV[f.mv].hawkl || MV[f.mv].hawkf && f.t > 6) || s.pj.some(p => p.o === i && p.k.startsWith('hawk')); if (f.inv > 30 && f.st !== 'mv' && s.fr % 6 < 3) g.globalAlpha = .45; F.draw(g); g.globalAlpha = 1; if (F.flash > 0) { g.globalAlpha = .7; g.drawImage(figSprite(F, '#fff'), F.x - 190, F.y - 250); g.globalAlpha = 1; } F.drawTrails(g); F.edge(g); overlay(g, f, F, s); }
+  for (const i of ord) { const f = s.f[i], F = V.fig[i]; if (f.st === 'dead' || !F.J) continue; under(g, f, F, s); if (f.ch === 'sl') F.hawkOff = f.st === 'mv' && (MV[f.mv].hawkl || MV[f.mv].hawkf && f.t > 4) || s.pj.some(p => p.o === i && p.k.startsWith('hawk')); if (f.inv > 30 && f.st !== 'mv' && s.fr % 6 < 3) g.globalAlpha = .45; F.draw(g); g.globalAlpha = 1; if (F.flash > 0) { g.globalAlpha = .7; g.drawImage(figSprite(F, '#fff'), F.x - 190, F.y - 250); g.globalAlpha = 1; } F.drawTrails(g); F.edge(g); overlay(g, f, F, s); }
   for (const p of s.pj) drawPj(g, p, V.fig[p.o].L, s.fr);
   FX.draw(g); if (OPT.box && V.mode === 'train') boxes(g, s); FX.drawText(g); g.restore();
   V.stage.drawFront(g, cam, 1, B);
@@ -3596,7 +3796,7 @@ function under(g, f, F, s) {
 function overlay(g, f, F, s) {
   const T = s.fr, y = f.y - 206;
   if (f.shd > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(170,235,255,${Math.min(.8, f.shd / 40)})`; g.lineWidth = 3; g.fillStyle = 'rgba(120,215,255,.10)'; g.beginPath(); g.ellipse(f.x, f.y - 80, 62, 98, 0, 0, 7); g.fill(); g.stroke(); g.restore(); }
-  if (f.shp > 0) { g.save(); g.globalCompositeOperation = 'lighter'; const q = .35 + .5 * f.shp / 150; g.strokeStyle = `rgba(255,205,110,${q})`; g.lineWidth = 4; g.fillStyle = `rgba(255,190,90,${q * .12})`; g.beginPath(); for (let i = 0; i <= 6; i++) { const a = i * 1.047 + .52; g.lineTo(f.x + Math.cos(a) * 74, f.y - 82 + Math.sin(a) * 104); } g.closePath(); g.fill(); g.stroke(); g.restore(); }
+  if (f.shp > 0) { g.save(); g.globalCompositeOperation = 'lighter'; const q = .35 + .5 * Math.min(1, f.shp / 150); g.strokeStyle = `rgba(255,205,110,${q})`; g.lineWidth = 4; g.fillStyle = `rgba(255,190,90,${q * .12})`; g.beginPath(); for (let i = 0; i <= 6; i++) { const a = i * 1.047 + .52; g.lineTo(f.x + Math.cos(a) * 74, f.y - 82 + Math.sin(a) * 104); } g.closePath(); g.fill(); g.stroke(); g.restore(); }
   if (f.umf) { const L = F.L; g.save(); g.translate(f.x - f.fc * 34, f.y - 200 + Math.sin(T * .07) * 5); g.rotate(-1.5708 + Math.sin(T * .05) * .1); g.scale(.92, .92 * (.82 + .18 * Math.cos(T * .2))); g.translate(-40, 0); drawUmb(g, L, 1, T * 6); g.restore(); }
   if (f.st === 'guard' && f.pw > 0) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,224,140,.85)'; g.lineWidth = 3; g.beginPath(); g.arc(f.x + f.fc * 8, f.y - 86, 52, f.fc > 0 ? -1.1 : 2.04, f.fc > 0 ? 1.1 : 4.24); g.stroke(); g.restore(); }
   { const tg = []; if (f.vul > 0) tg.push(['易', '#a03a1c']); if (f.weak > 0) tg.push(['懾', '#4a4a7a']); if (f.cg > 0) tg.push(['鼓', '#b9791c']); if (f.dr > 0) tg.push(['禦', '#4d6b3a']); tg.forEach(([t, c], i) => { const x = f.x + (i - (tg.length - 1) / 2) * 25, yy = y - 30; g.fillStyle = c; g.strokeStyle = '#120c0a'; g.lineWidth = 2.5; g.beginPath(); g.arc(x, yy, 11, 0, 7); g.stroke(); g.fill(); g.fillStyle = '#fff6e0'; g.font = `900 14px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, x, yy + 1); }); }
@@ -3605,14 +3805,14 @@ function overlay(g, f, F, s) {
   if (f.shn > 0) { const yy = f.y - 216 + (f.st === 'down' ? 70 : 0), hot = f.lpo > 0; if (hot) { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = `rgba(210,130,255,${.4 + .3 * Math.sin(T * .3)})`; g.lineWidth = 3; g.beginPath(); g.ellipse(f.x, f.y - 92, 46 + Math.sin(T * .2) * 4, 86, 0, 0, 7); g.stroke(); g.restore(); } for (let i = 0; i < 7; i++) { const x = f.x + (i - 3) * 13, on = i < f.shn; g.beginPath(); g.arc(x, yy + Math.abs(i - 3) * 2.2, 4.6, 0, 7); g.fillStyle = on ? (hot && T % 14 < 7 ? '#ffe6ff' : '#c46bff') : 'rgba(26,14,30,.65)'; g.fill(); g.strokeStyle = '#180a1e'; g.lineWidth = 2; g.stroke(); } }
   if (f.zhT > 0 && f.st !== 'lock' && f.st !== 'dead') for (let i = 0; i < f.zhN; i++) soulSprite(g, f.x - f.fc * (56 + i * 34), f.y - 2 + Math.sin(T * .06 + i) * 3, f.fc, 0, .3 - i * .06);
   if (f.st === 'mv' && MV[f.mv].umbs && f.lk) { const o = s.f[1 - f.i], u = f.t; if (u > 8 && u < 104 && artImg.du2 && artImg.du2.width) for (let i = 0; i < 5; i++) { const a = i * 1.257 + u * .09, r = u > 92 ? 130 * (104 - u) / 12 : Math.min(130, (u - 8) * 9), x = o.x + Math.cos(a) * r, y = o.y - 86 + Math.sin(a) * r * .62, A = ART.du2; g.save(); g.translate(x, y); g.scale(1, .82); g.rotate(T * .4); g.scale(.1, .1); g.drawImage(artImg.du2, A.x - 1808, A.y - 340, A.w, A.h); g.restore(); } }
-  if (f.st === 'mv' && MV[f.mv].kitef && f.t > 11 && artImg.du2 && artImg.du2.width) { const u = clamp((f.t - 11) / 10, 0, 1), A = ART.du2; g.save(); g.translate(f.x + f.fc * (50 + 290 * u), f.y - 92); g.scale(1, .8); g.rotate(T * .5); g.scale(.15, .15); g.drawImage(artImg.du2, A.x - 1808, A.y - 340, A.w, A.h); g.restore(); }
+  if (f.st === 'mv' && MV[f.mv].kitef && f.t > 11 && f.t < 40 && artImg.du2 && artImg.du2.width) { const u = f.t < 24 ? clamp((f.t - 11) / 10, 0, 1) : 1 - Math.pow((f.t - 24) / 16, 1.6), A = ART.du2; g.save(); g.translate(f.x + f.fc * (50 + 290 * u), f.y - 92); g.scale(1, .8); g.rotate(T * .5); g.scale(.15, .15); g.drawImage(artImg.du2, A.x - 1808, A.y - 340, A.w, A.h); g.restore(); }
   if (f.st === 'mv' && MV[f.mv].souls && f.lk) { const o = s.f[1 - f.i], u = f.t; for (let i = 0; i < 4; i++) { const t0 = 14 + i * 18, q = u - t0; if (q < 0 || q > 40) continue; const d = i % 2 ? -1 : 1; soulSprite(g, o.x - d * (150 + (i >> 1) * 30), f.y, d, q < 10 ? 0 : 1, Math.min(1, q / 8, (40 - q) / 12) * .85, q + 4); } }
-  if (f.ch === 'sl' && f.st === 'mv') { const m = MV[f.mv], o = s.f[1 - f.i], wv = .2 + Math.sin(T * .55) * .75; if (m.hawkl && f.lk) hawkSprite(g, o.x - f.fc * 4, o.y - 196 + Math.sin(T * .3) * 4, f.fc, 2, wv, F.L, 0, -.1); else if (m.hawkf && f.t > 6) { const u = clamp((f.t - 6) / 14, 0, 1); hawkSprite(g, f.x + f.fc * lerp(-20, 330, u), f.y - lerp(230, 110, u), f.fc, 1.7, .1 + Math.sin(T * .6) * .5, F.L, 0, .35); } else if (f.mv === 'fi_sk' && f.t > 3 && f.t < 28) hawkSprite(g, (F.J.hA.x + F.J.hB.x) / 2 - f.fc * 2, Math.min(F.J.hA.y, F.J.hB.y) - 22, f.fc, 1.7, wv, F.L, 0, .05); }
+  if (f.ch === 'sl' && f.st === 'mv') { const m = MV[f.mv], o = s.f[1 - f.i], wv = .2 + Math.sin(T * .55) * .75; if (m.hawkl && f.lk) hawkSprite(g, o.x - f.fc * 4, o.y - 196 + Math.sin(T * .3) * 4, f.fc, 2, wv, F.L, 0, -.1); else if (m.hawkf && f.t > 4) { const t = f.t, a = clamp((t - 4) / 7, 0, 1), b = clamp((t - 11) / 3, 0, 1), k = clamp((t - 14) / 8, 0, 1), q = clamp((t - 23) / (m.d - 25), 0, 1), x = lerp(lerp(lerp(-22, 20, a), 110, b), 345, k) - 367 * q * q, y = lerp(lerp(lerp(145, 232, EASE.o(a)), 118, b), 92, k) + Math.sin(q * 3.14) * 130; hawkSprite(g, f.x + f.fc * x, f.y - y, q > .25 ? -f.fc : f.fc, 1.7, t > 11 && t < 23 ? -.5 : .1 + Math.sin(T * .6) * .5, F.L, 0, t > 11 && t < 23 ? .3 : 0); } /* 竄起 → 俯衝（判定跟著鷹走）→ 飛回肩上 */ else if (f.mv === 'fi_sk' && f.t > 3 && f.t < 28) hawkSprite(g, (F.J.hA.x + F.J.hB.x) / 2 - f.fc * 2, Math.min(F.J.hA.y, F.J.hB.y) - 22, f.fc, 1.7, wv, F.L, 0, .05); }
   if (f.mark > 0) { g.save(); g.translate(f.x, y + Math.sin(T * .1) * 3); g.fillStyle = '#b3201c'; g.strokeStyle = '#1a0807'; g.lineWidth = 3; g.beginPath(); g.moveTo(-13, -17); g.lineTo(13, -17); g.lineTo(13, 12); g.lineTo(0, 20); g.lineTo(-13, 12); g.closePath(); g.stroke(); g.fill(); g.fillStyle = '#ffe9c2'; g.font = `900 18px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('仇', 0, -2); g.restore(); }
   if (f.brk > 0) { g.save(); g.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const a = T * .09 + i * 1.57; g.fillStyle = `rgba(255,${120 + Math.sin(a) * 50 | 0},90,.9)`; g.beginPath(); g.arc(f.x + Math.cos(a) * 34, y + 22 + Math.sin(a) * 9, 4.4, 0, 7); g.fill(); } g.restore(); const o = s.f[1 - f.i]; if (V.isLocal(o.i) && Math.abs(o.x - f.x) < 220 && f.gr && s.ph === 'fight') { g.save(); g.font = `900 24px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = '#1a0807'; const t = `重擊：處決`; g.strokeText(t, f.x, y - 14); g.fillStyle = T % 20 < 10 ? '#fff' : '#ff7a5a'; g.fillText(t, f.x, y - 14); g.restore(); } }
   if (f.st === 'froz') { g.save(); g.globalCompositeOperation = 'lighter'; g.strokeStyle = 'rgba(255,220,130,.85)'; g.lineWidth = 3; for (const r of [50, 39]) { g.beginPath(); g.ellipse(f.x, f.y + 2, r, r * .26, 0, 0, 7); g.stroke(); } g.lineWidth = 2; for (let i = 0; i < 8; i++) { const a = i * .785 + T * .03; g.beginPath(); g.moveTo(f.x + Math.cos(a) * 39, f.y + 2 + Math.sin(a) * 10); g.lineTo(f.x + Math.cos(a) * 50, f.y + 2 + Math.sin(a) * 13); g.stroke(); } const q = g.createRadialGradient(f.x, f.y - 84, 6, f.x, f.y - 84, 66); q.addColorStop(0, 'rgba(255,215,120,.24)'); q.addColorStop(1, 'rgba(255,215,120,0)'); g.fillStyle = q; g.fillRect(f.x - 66, f.y - 150, 132, 132); g.restore(); }
 }
-function boxes(g, s) { for (const f of s.f) { const h = hurt(f); g.lineWidth = 2; g.strokeStyle = hittable(f) && !dodging(f) ? 'rgba(90,255,150,.9)' : 'rgba(150,150,255,.9)'; for (const r of h) g.strokeRect(f.fc > 0 ? f.x + r[0] : f.x - r[1], f.y - r[3], r[1] - r[0], r[3] - r[2]); if (f.st === 'mv') (MV[f.mv].h || []).forEach((q, qi) => { if (f.t < q.a || f.t > q.b || MV[f.mv].cine) return; g.strokeStyle = '#ff3b30'; g.fillStyle = 'rgba(255,60,48,.25)'; if (!q.box) { g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,60,48,.3)'; for (const e of segsOf(MV[f.mv], qi, f.t)) { g.lineWidth = e[4] * 2; g.beginPath(); g.moveTo(f.x + e[0] * f.fc, f.y - e[1]); g.lineTo(f.x + e[2] * f.fc + .1, f.y - e[3]); g.stroke(); } g.restore(); return; } const x = f.fc > 0 ? f.x + q.x[0] : f.x - q.x[1]; g.fillRect(x, f.y - q.y[1], q.x[1] - q.x[0], q.y[1] - q.y[0]); g.strokeRect(x, f.y - q.y[1], q.x[1] - q.x[0], q.y[1] - q.y[0]); }); } }
+function boxes(g, s) { for (const f of s.f) { const h = hurt(f); g.lineWidth = 2; g.strokeStyle = hittable(f) && !dodging(f) ? 'rgba(90,255,150,.9)' : 'rgba(150,150,255,.9)'; for (const r of h) g.strokeRect(f.fc > 0 ? f.x + r[0] : f.x - r[1], f.y - r[3], r[1] - r[0], r[3] - r[2]); if (f.st === 'mv') (MV[f.mv].h || []).forEach((q, qi) => { if (f.t < q.a || f.t > q.b || MV[f.mv].cine) return; g.strokeStyle = '#ff3b30'; g.fillStyle = 'rgba(255,60,48,.25)'; if (!q.box) { g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(255,60,48,.3)'; for (const e of segsOf(MV[f.mv], qi, f.t)) { g.lineWidth = e[4] * 2; g.beginPath(); g.moveTo(f.x + e[0] * f.fc, f.y - e[1]); g.lineTo(f.x + e[2] * f.fc + .1, f.y - e[3]); g.stroke(); } g.restore(); return; } const X = boxX(q, f.t), x = f.fc > 0 ? f.x + X[0] : f.x - X[1]; g.fillRect(x, f.y - q.y[1], X[1] - X[0], q.y[1] - q.y[0]); g.strokeRect(x, f.y - q.y[1], X[1] - X[0], q.y[1] - q.y[0]); }); } }
 function speedLines(g, S) { g.save(); g.translate(640, 330); g.fillStyle = `rgba(${S.L.aura},.28)`; const R = mkRand(3 + (S.t | 0)); for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = 240 + R() * 200, w = .006 + R() * .02; g.beginPath(); g.moveTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a - w) * 900, Math.sin(a - w) * 900); g.lineTo(Math.cos(a + w) * 900, Math.sin(a + w) * 900); g.fill(); } g.restore(); }
 // 筆刷底：用真正的毛筆紋理上色（同色只算一次）
 const INK = new Map();
@@ -3908,7 +4108,7 @@ addEventListener('resize', () => { if (RO.live()) { clearTimeout(RO.rt); RO.rt =
 // ============================================================
 // 11c 主選單：左側三大功能區、右側交戰主視覺、底部資訊列與製作聲明
 // ============================================================
-const GAME_VER = '0.8.5';
+const GAME_VER = '0.8.7';
 const TT = {
   rows: [['cpu', 'local', 'online'], ['train', 'guide'], ['settings'], ['about']], last: 'cpu', leaf: null,
   html() {
