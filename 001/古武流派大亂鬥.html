@@ -1137,7 +1137,7 @@ Object.assign(GUIDE, {
         ['重擊 ×3', 'HV', '三段斬；有刀勢時第一段變成「撥雪尋春」，耗 1 格。'],
         ['飛鴻踏雪（長按重擊）', 'HV', '突刺穿過對手，收刀入鞘後刀光才在原地炸開。'],
         ['白刃殺將（特殊技）', 'SP', '滑鏟突進，前段無敵；再按一次接橫斬。'],
-        ['卸勢架式（武學技）', 'SK', '約 0.35 秒內被打到就自動反斬並得 2 格刀勢；擺空會有破綻，擋不住絕技和牽引。'],
+        ['卸勢架式（武學技）', 'SK', '約 0.35 秒內被打到就自動反斬並得 2 格刀勢，雙方都會耗真氣；擺空會有破綻，擋不住絕技和牽引。'],
         ['上撩', 'D+HV', '對空挑飛，命中後可跳躍追擊。'],
       ] },
       { wp: 'pm', rows: [
@@ -1995,17 +1995,17 @@ function applyHit(s, a, d, h, mul, src, mvn, cx, cy) {
   }
   if (!hittable(d)) return 'miss';
   if (d.st === 'mv' && MV[d.mv].catch && d.t >= MV[d.mv].catch[0] && d.t <= MV[d.mv].catch[1] && !h.tag && d.gr) { // 卸勢架式
-    d.dsh = Math.min(3, d.dsh + 2); d.ug = Math.min(100, d.ug + 9); d.qi = Math.min(100, d.qi + 12); d.fc = -dir;
-    if (!pj) { a.hs = 14; if (a.gr) { setSt(a, 'hit'); a.sn = 30; a.vx = -dir * 1.5; } else launch(s, a, -dir * 3, -6, 30); drainQi(s, a, 20, d); }
+    d.dsh = Math.min(3, d.dsh + 2); d.ug = Math.min(100, d.ug + 9); parryQi(d); d.fc = -dir;
+    if (!pj) { a.hs = 14; if (a.gr) { setSt(a, 'hit'); a.sn = 30; a.vx = -dir * 1.5; } else launch(s, a, -dir * 3, -6, 30); drainQi(s, a, 20, d); } else drainQi(s, a, PARRY_PJ, d);
     startMove(s, d, a, 'hd_ct', 0); d.hs = 8; ev('parry', id, { i: d.i, x: d.x - dir * 34, y: d.y - 92, dir }); return 'parry';
   }
   const guarding = (d.st === 'guard' || d.st === 'gstun') && d.gr;
   const tz4 = h.tz4 && !pj && a.tzU >= 4, gb = tz4 || h.gb && (h.gb === 1 || a.cl >= h.gb);
   if (guarding) {
     if (d.pw > 0) { // 卸勢
-      d.pw = 0; d.gcd = 0; d.hs = 8; d.sta = Math.min(100, d.sta + 22); d.ug = Math.min(100, d.ug + 9); d.qi = Math.min(100, d.qi + 14); setSt(d, 'idle');
+      d.pw = 0; d.gcd = 0; d.hs = 8; d.sta = Math.min(100, d.sta + 22); d.ug = Math.min(100, d.ug + 9); parryQi(d); setSt(d, 'idle');
       if (d.ch === 'we') d.zy = Math.min(5, d.zy + 1); if (d.ch === 'pe') d.dsh = Math.min(3, d.dsh + 2);
-      if (!pj) { a.hs = 12; if (a.gr) { setSt(a, 'hit'); a.sn = a.ch === 'we' ? 21 : 27; a.vx = -dir * 6; } else { launch(s, a, -dir * 4, -5, 26); } drainQi(s, a, 24, d); }
+      if (!pj) { a.hs = 12; if (a.gr) { setSt(a, 'hit'); a.sn = a.ch === 'we' ? 21 : 27; a.vx = -dir * 6; } else { launch(s, a, -dir * 4, -5, 26); } drainQi(s, a, 24, d); } else drainQi(s, a, PARRY_PJ, d);
       ev('parry', id, { i: d.i, x: d.x - dir * 34, y: d.y - 92, dir });
       return 'parry';
     }
@@ -2085,6 +2085,9 @@ function applyHit(s, a, d, h, mul, src, mvn, cx, cy) {
   d.fc = -dir;
   return 'hit';
 }
+// 卸勢成功：雙方都耗真氣。攻擊方被大削（近身 24／架式 20，飛行道具 9），卸勢的人少量消耗，但不會因此氣竭
+const PARRY_QI = 8, PARRY_PJ = 9;
+function parryQi(d) { if (d.brk > 0) return; d.qi = Math.max(Math.min(d.qi, 1), d.qi - PARRY_QI); d.qw = Math.max(d.qw, 45); }
 function drainQi(s, d, q, a) {
   if (d.brk > 0 || s.ph !== 'fight') return;
   d.qi -= q * 0.88 * (d.lpo > 0 ? 1.35 : 1); d.qw = 90;
@@ -4007,7 +4010,7 @@ const SND = {
 // 兩邊都只傳「按鍵」，各自跑同一份確定性模擬；對手按鍵晚到就先預測，
 // 收到後若猜錯，回到那一格重算。
 // ============================================================
-const NET_VER = 'v14-' + BAKE_HASH.toString(36), PEER_PREFIX = 'guwu-daluandou-v2-'; // 版本含判定表雜湊，招式資料不同就不能對連
+const NET_VER = 'v15-' + BAKE_HASH.toString(36), PEER_PREFIX = 'guwu-daluandou-v2-'; // 版本含判定表雜湊，招式資料不同就不能對連
 const PEER_CDN = ['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js', 'https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'];
 const PEER_OPT = window.PEER_OPT || {}; // 想用自架的 PeerServer，可在這裡填 {host, port, path, secure}
 const mkCode = () => { const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let s = ''; const r = new Uint8Array(5); crypto.getRandomValues(r); for (const v of r) s += A[v % A.length]; return s; };
@@ -4663,7 +4666,7 @@ addEventListener('resize', () => { if (RO.live()) { clearTimeout(RO.rt); RO.rt =
 // ============================================================
 // 11c 主選單：左側筆刷選單與展開的子選單、右側交戰主視覺、底部資訊列與製作聲明
 // ============================================================
-const GAME_VER = '0.12.2';
+const GAME_VER = '0.12.3';
 const TT = {
   // 主項目 → 子選單；選到哪一項，哪一項就換成朱紅筆刷並展開
   main: ['fight', 'learn', 'settings', 'quit', 'about'], sub: { fight: ['cpu', 'local', 'online'], learn: ['train', 'guide'] }, last: 'cpu',
@@ -4722,7 +4725,7 @@ const TKEY = { LT: '輕', HV: '重', SP: '特', SK: '武', SW: '換', UL: '絕',
 // 依目前使用的裝置顯示按鍵名稱：觸控顯示按鈕字、手把顯示手把鍵、其餘顯示鍵盤
 const actKey = (a, i = 0) => TOUCH.on ? TKEY[a] : padCount() > 0 && i === 0 && UI.usePad ? PKEY[a] : keyName(OPT.keys[i][a]);
 const kbd = s => s.split('+').map(x => `<kbd>${actKey(x)}</kbd>`).join('<i>＋</i>');
-const COMMON = [['LT', '輕擊', '起手快，可以一路接下去。空中也能用。'], ['HV', '重擊', '傷害高、出手慢；長按蓄力。'], ['GD', '格擋／卸勢', '按住格擋，會慢慢消耗真氣。在被打中前一瞬間按下就是「卸勢」：反震對手並大削真氣。'], ['DG', '閃避', '搭配方向前後閃，空中可往八個方向。招式打完後可用來取消收招，消耗耐力。'], ['SW', '易武', '換武器並順勢攻擊。命中後可從任何招式接易武，延長連段。'], ['UL', '絕技／解控', '氣勢全滿放絕技；被打時氣勢過半，可震開對手脫身。'], ['HV', '處決', '真氣歸零會「氣竭」，這時靠近按重擊，打出高傷害處決。'], ['', '連段保護', '同一套連段打掉約三成血之後，後續傷害會遞減。']];
+const COMMON = [['LT', '輕擊', '起手快，可以一路接下去。空中也能用。'], ['HV', '重擊', '傷害高、出手慢；長按蓄力。'], ['GD', '格擋／卸勢', '按住格擋，會慢慢消耗真氣。在被打中前一瞬間按下就是「卸勢」：反震對手並大削對方真氣，自己也會耗掉少量真氣，但不會因此氣竭。'], ['DG', '閃避', '搭配方向前後閃，空中可往八個方向。招式打完後可用來取消收招，消耗耐力。'], ['SW', '易武', '換武器並順勢攻擊。命中後可從任何招式接易武，延長連段。'], ['UL', '絕技／解控', '氣勢全滿放絕技；被打時氣勢過半，可震開對手脫身。'], ['HV', '處決', '真氣歸零會「氣竭」，這時靠近按重擊，打出高傷害處決。'], ['', '連段保護', '同一套連段打掉約三成血之後，後續傷害會遞減。']];
 const SCR = {
   head(t, right = '', back = 'data-back', bl = '返回') { return `<header class="sh"><button class="bk" ${back}>${bl}</button><h1><span>${t}</span></h1>${right}</header>`; },
   wrap(c, inner) { return `<div class="scr ${c}${UI.back === 'pause' && V.s ? ' over' : ''}" style="--brm:url(${ART.t_br.src})"><div class="kbg" style="background-image:url(${ART.t_key.src})"></div>${inner}</div>`; },
@@ -4800,7 +4803,7 @@ const TUT = {
     { h: '蓄力', d: () => `長按 ${kbd('HV')} 蓄力，放開打中木人。`, ev: (e, s) => e.t === 'hit' && e.i === 0 && MV[e.mv] && MV[e.mv].chg || e.t === 'hit' && e.i === 0 && /_(spin2?|ch2?)$/.test(e.mv || '') || e.t === 'pj' && 0, on: (s, T) => { const f = s.f[0]; if (f.st === 'chg' && f.cl >= 1) T.a = 1; return T.a && f.st === 'mv' && f.t > 12; } },
     { h: '挑空追擊', d: () => `按住 ${kbd('D')} 再按 ${kbd('HV')} 把木人挑上天，接著 ${kbd('U')} 跳起來補 ${kbd('LT')}。`, on: s => s.f[1].cb >= 2 && !s.f[0].gr && s.f[0].st === 'mv' && s.f[0].ct === 1 },
     { h: '格擋', d: () => `木人要出手了。按住 ${kbd('GD')} 擋下兩次。`, q: 2, ev: e => e.t === 'block' && e.i === 0 || e.t === 'parry' && e.i === 0, foe: 'hit' },
-    { h: '卸勢', d: () => `被打中前一瞬間再按 ${kbd('GD')}，會反震對手並大削真氣。不要一直按著，看到出手才按。`, ev: e => e.t === 'parry' && e.i === 0, foe: 'hit', slow: 1 },
+    { h: '卸勢', d: () => `被打中前一瞬間再按 ${kbd('GD')}，會反震對手並大削對方真氣，自己也會耗一點真氣。不要一直按著，看到出手才按。`, ev: e => e.t === 'parry' && e.i === 0, foe: 'hit', slow: 1 },
     { h: '閃避', d: () => `木人出手時按 ${kbd('DG')} 閃開。抓得準就是「極限閃避」，會回耐力。`, ev: e => e.t === 'pdodge' && e.i === 0, on: (s, T) => { const f = s.f[0]; if (f.st === 'dodge' && f.t === 2) T.a = (T.a || 0) + 1; return (T.a || 0) >= 3; }, foe: 'hit', slow: 1 },
     { h: '特殊技與武學技', d: () => `各用一次：${kbd('SP')} 特殊技、${kbd('SK')} 武學技。每把武器都不一樣，用完要等調息。`, on: (s, T) => { const f = s.f[0], W = wepOf(f); if (f.st === 'mv') { if (MV[f.mv].lv >= 3 && MV[f.mv].lv < 4 || f.mv === 'wl_sp') T.a = 1; else if (MV[f.mv].lv >= 4 && MV[f.mv].lv < 6) T.b = 1; } return T.a && T.b; } },
     { h: '易武', d: () => `按 ${kbd('SW')} 換成另一把武器，換的同時會順勢攻擊。命中後接易武，連段可以更長。`, on: (s, T) => { if (T.a === undefined) T.a = s.f[0].wp; return s.f[0].wp !== T.a; } },
