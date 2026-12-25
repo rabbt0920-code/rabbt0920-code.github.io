@@ -46,7 +46,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:34px;margin:0;b
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--paper);color:var(--ink);padding:10px 20px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:calc(var(--vw)*92);z-index:9}#toast.on{transform:translate(-50%,0);opacity:1}
 #pbtn{position:fixed;top:calc(calc(var(--vh)*50) - var(--up,0px) - var(--u,12px)*28 + var(--u,12px)*9.5);left:50%;transform:translateX(-50%);z-index:4;width:52px;height:30px;border:1px solid rgba(255,255,255,.5);background:rgba(8,10,14,.55);font-size:13px;padding:0}
 #touch{position:fixed;inset:0;pointer-events:none;z-index:3;user-select:none;-webkit-user-select:none}#stick{position:absolute;left:calc(14px + env(safe-area-inset-left));bottom:calc(var(--pb,62px) + 8px);width:min(calc(var(--vh)*38),170px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,transparent 62%,rgba(12,10,14,.42) 63% 68.5%,transparent 69.5%),radial-gradient(circle,rgba(16,14,20,.34) 69%,transparent 70%);box-shadow:inset 0 0 0 2px #b9945a,inset 0 0 0 4px rgba(16,12,14,.7);pointer-events:auto;touch-action:none}#stick i{position:absolute;inset:28%;border-radius:50%;background:var(--u-cg) center/100% 100%;opacity:.9;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}#zone{position:absolute;left:0;top:20%;bottom:0;width:46%;display:none}#touch.move #zone{display:block;pointer-events:auto}#touch.move #stick{pointer-events:none;opacity:.35;transition:opacity .15s}#touch.move #stick.act{opacity:1}
-#pads{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:var(--pb,62px);width:min(calc(var(--vh)*66),300px);aspect-ratio:1.12}#pads button{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;border:0;--bc:rgba(58,52,66,.5);background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.24),transparent 46%),radial-gradient(circle,var(--bc) 60%,transparent 62%),var(--u-sk) center/100% 100%;color:#fff0d2;text-shadow:0 1px 3px #000;opacity:.84;pointer-events:auto;touch-action:none;font:900 clamp(15px,calc(var(--vh)*4),20px)/1 var(--serif);padding:0}#pads button.on{--bc:#ffe9b8;color:#3a1410;text-shadow:none;opacity:1!important}#pads button{transition:opacity .18s}#pads.dim button{opacity:.38}#pads [data-b=LT]{width:31%;right:0;bottom:0;--bc:rgba(178,38,28,.86)}#pads [data-b=HV]{right:33%;bottom:0}#pads [data-b=DG]{right:59%;bottom:0}#pads [data-b=GD]{right:84%;bottom:0;width:22%}#pads [data-b=SP]{right:0;bottom:37%}#pads [data-b=SK]{right:26%;bottom:30%}#pads [data-b=SW]{right:52%;bottom:30%}#pads [data-b=UL]{right:0;bottom:66%;--bc:rgba(190,128,34,.84)}#pads [data-b=TH]{right:28%;bottom:60%;width:21%}
+#pads{position:absolute;right:calc(10px + env(safe-area-inset-right));bottom:var(--pb,62px);width:min(calc(var(--vh)*66),300px);aspect-ratio:1.12}#pads button{position:absolute;width:23%;aspect-ratio:1;border-radius:50%;border:0;--bc:rgba(58,52,66,.5);background:radial-gradient(circle at 50% 24%,rgba(255,255,255,.24),transparent 46%),radial-gradient(circle,var(--bc) 60%,transparent 62%),var(--u-sk) center/100% 100%;color:#fff0d2;text-shadow:0 1px 3px #000;opacity:var(--po,.84);pointer-events:auto;touch-action:none;font:900 clamp(15px,calc(var(--vh)*4),20px)/1 var(--serif);padding:0}#pads button.on{--bc:#ffe9b8;color:#3a1410;text-shadow:none;opacity:1!important}#pads button{transition:opacity .18s}#pads.dim button{opacity:var(--pq,.38)}#touch.cus #pads{inset:0;width:auto;aspect-ratio:auto}#touch.fl #zone{left:auto;right:0}#touch.edit{z-index:6}#touch.edit #pads button,#touch.edit #stick{cursor:move;opacity:max(.45,var(--po,.84))}#touch.edit .sl{outline:3px solid #ffd98a;outline-offset:3px}#touch.edit .ov{outline:3px solid #ff6a4d;outline-offset:2px}#pded{position:fixed;left:43%;top:max(calc(var(--vh)*14.5),50px);transform:translate(calc(-50% + var(--dx,0px)),var(--dy,0px));z-index:7;width:min(380px,calc(var(--vw)*37));transition:opacity .15s;display:grid;gap:clamp(6px,calc(var(--vh)*1.8),12px);padding:12px 16px;background:rgba(13,17,25,.94);border:1px solid #a98a57;color:#ece5d4}#pded[hidden]{display:none}#pded.gh{opacity:.14;pointer-events:none}#pded .pdm{margin:-4px -8px 0;padding:4px 8px;font-size:14px;color:#d9cba9;cursor:move;touch-action:none}#pded .pdm::before{content:"";display:block;width:44px;height:4px;margin:0 auto 6px;border-radius:2px;background:#a98a57}#pded .pdm.w{color:#ff9a7a;font-weight:700}#pded>div{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.pdg{position:absolute!important;margin:0;left:3%;right:3%;display:grid;place-items:center;border:1px dashed rgba(217,185,121,.55);color:rgba(217,203,169,.75);font-size:13px}.pdg.a{top:2%;height:11%}.pdg.b{bottom:2%;height:12%}@media(max-height:480px){#pded{padding:6px 12px 8px;gap:3px}#pded .pdm{font-size:12.5px}#pded .rg{font-size:13px;min-height:32px;grid-template-columns:6.2em minmax(0,1fr) 3em}#pded>div{gap:5px;flex-wrap:nowrap}#pded .chip,#pded .go{padding:4px 8px;font-size:13px;min-height:36px;min-width:0;flex:1;white-space:nowrap}}@media(orientation:portrait){#pded{left:50%;width:calc(var(--vw)*88)}}#pads [data-b=LT]{width:31%;right:0;bottom:0;--bc:rgba(178,38,28,.86)}#pads [data-b=HV]{right:33%;bottom:0}#pads [data-b=DG]{right:59%;bottom:0}#pads [data-b=GD]{right:84%;bottom:0;width:22%}#pads [data-b=SP]{right:0;bottom:37%}#pads [data-b=SK]{right:26%;bottom:30%}#pads [data-b=SW]{right:52%;bottom:30%}#pads [data-b=UL]{right:0;bottom:66%;--bc:rgba(190,128,34,.84)}#pads [data-b=TH]{right:28%;bottom:60%;width:21%}
 #rot{display:none}
 .mst{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
 @media(orientation:portrait) and (max-width:760px){.infight:not(.uion) #rot{display:block;position:fixed;left:0;right:0;top:calc(var(--vh)*8);text-align:center;padding:12px;background:rgba(9,20,23,.9);z-index:5}#stick,#pads{bottom:26px}#stick{width:calc(var(--vw)*36)}#pads{width:calc(var(--vw)*56)}}
@@ -113,7 +113,7 @@ input[type=range]{-webkit-appearance:none;appearance:none;height:34px;margin:0;b
 /* 結算 */
 #ui[data-s=result]{background:linear-gradient(90deg,rgba(8,11,17,.35),rgba(8,11,17,.9) 46%)}#ui[data-s=pause]{background:rgba(8,11,17,.6)}.rsx{position:absolute;inset:0;overflow:hidden}.rsx::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 26% 50%,rgba(var(--au),.42),transparent 70%)}.rb{position:absolute;left:clamp(-30px,calc(var(--vw)*1),40px);top:calc(var(--vh)*3);height:calc(var(--vh)*112);width:auto;filter:drop-shadow(0 0 14px rgba(255,248,226,.6));animation:slin .4s cubic-bezier(.2,.9,.3,1)}.rp{position:absolute;right:clamp(14px,calc(var(--vw)*5),96px);top:50%;transform:translateY(-50%);width:min(600px,calc(var(--vw)*54));display:grid;gap:clamp(5px,calc(var(--vh)*1.5),14px);justify-items:center;text-align:center}.rp h1{font-size:clamp(46px,calc(var(--vh)*17),132px)!important;padding:0 .75em .06em .55em;line-height:1!important}.rp h1.ls::before{background:linear-gradient(90deg,#1c2433,#3b4b68)}.rp h1.wn span{color:#ffe6a6}.rw{margin:0;font-weight:700}.stt{width:100%;border-collapse:collapse;background:var(--pn);border:1px solid var(--ln);font-size:clamp(13.5px,calc(var(--vh)*2.2),17px)}.stt th,.stt td{padding:clamp(2px,calc(var(--vh)*.95),9px) 12px;width:33.3%;border-bottom:1px solid rgba(169,138,87,.24)}.stt thead th{color:#ffe9c0;font-family:var(--serif)}.stt tbody th{font-weight:400;color:#b9b4a4}.stt td{font-weight:700;color:#d6d1c2}.stt tr:last-child>*{border-bottom:0}.stt .hi{color:#ffcf6e}.rbn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 /* 教學提示 */
-#tut{position:fixed;z-index:4;left:50%;top:calc(calc(var(--vh)*50) - var(--up,0px) - var(--u,12px)*28 + var(--u,12px)*12.3);transform:translateX(-50%);width:min(720px,calc(var(--vw)*64));display:flex;align-items:center;gap:16px;padding:10px 16px;background:rgba(10,13,20,.88);border:1px solid #a98a57;box-shadow:inset 0 0 0 4px rgba(13,17,25,.6),inset 0 0 0 5px rgba(169,138,87,.25)}#tut[hidden]{display:none}#tut>b{font:900 19px/1 var(--serif);color:var(--gold);white-space:nowrap}#tut>div{flex:1}#tut h3{margin:0;font:900 clamp(17px,calc(var(--vh)*2.8),21px)/1.2 var(--serif);color:#ffe9c0}#tut h3 small{margin-left:.7em;color:var(--gold)}#tut p{margin:3px 0 0;font-size:clamp(13.5px,calc(var(--vh)*2.1),16px);line-height:1.5}#tut button{min-height:38px;padding:4px 14px;border:1px solid #a98a57;background:rgba(0,0,0,.35);white-space:nowrap}#tut button:first-of-type{border-color:#ffb55a}#tut.ok{border-color:#ffd27a;background:rgba(74,46,14,.92)}#tut.ok p{color:#ffe39c;font-weight:700}
+#tut{position:fixed;z-index:4;left:50%;top:calc(calc(var(--vh)*50) - var(--up,0px) - var(--u,12px)*28 + var(--u,12px)*12.3);transform:translateX(-50%);width:min(720px,calc(var(--vw)*64));display:flex;align-items:center;gap:16px;padding:10px 16px;background:rgba(10,13,20,.88);border:1px solid #a98a57;box-shadow:inset 0 0 0 4px rgba(13,17,25,.6),inset 0 0 0 5px rgba(169,138,87,.25)}#tut[hidden]{display:none}#tut>b{font:900 19px/1 var(--serif);color:var(--gold);white-space:nowrap}#tut>div{flex:1}#tut h3{margin:0;font:900 clamp(17px,calc(var(--vh)*2.8),21px)/1.2 var(--serif);color:#ffe9c0}#tut h3 small{margin-left:.7em;color:var(--gold)}#tut p{margin:3px 0 0;font-size:clamp(13.5px,calc(var(--vh)*2.1),16px);line-height:1.5}#tut button{min-height:38px;padding:4px 14px;border:1px solid #a98a57;background:rgba(0,0,0,.35);white-space:nowrap}#tut button:first-of-type{border-color:#ffb55a}#tut.ms{border-color:#d9793f}#tut.ms p{color:#ffc79a;font-weight:700}.crb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,calc(var(--vw)*1.4),18px);padding:clamp(10px,calc(var(--vh)*3),34px) clamp(12px,calc(var(--vw)*3),44px);align-content:center;min-height:0;overflow:auto}.crc{position:relative;display:grid;grid-template-rows:auto auto minmax(3.2em,auto) auto;gap:clamp(6px,calc(var(--vh)*1.6),14px);justify-items:center;text-align:center;padding:clamp(14px,calc(var(--vh)*4),36px) 10px clamp(12px,calc(var(--vh)*3),26px);background:rgba(13,17,25,.9);border:1px solid #a98a57;color:var(--paper);min-height:clamp(200px,calc(var(--vh)*48),380px)}.crc:hover,.crc:focus-visible{background:linear-gradient(rgba(122,28,22,.92),rgba(60,14,14,.92));border-color:#ffd98a}.crc i{font-style:normal;font-size:13px;color:#d9b979}.crc b{font:900 clamp(20px,calc(var(--vh)*3.6),30px)/1.2 var(--serif);color:#ffe9c0}.crc span{font-size:clamp(13px,calc(var(--vh)*2.1),16px);line-height:1.5}.crc small{align-self:end;color:#cbbf9f;font-size:13px}.crc em{position:absolute;right:8px;top:8px;width:34px;height:34px;display:grid;place-items:center;background:var(--u-stp) center/100% 100%;color:#ffe9c8;font:900 17px/1 var(--serif);transform:rotate(-8deg)}@media(max-aspect-ratio:1/1){.crb{grid-template-columns:1fr;align-content:start}.crc{min-height:0;grid-template-rows:none;padding:12px}.crc small{display:none}#tut{top:calc(var(--vh)*15)!important}}.sta{margin:0;min-height:0;font-size:15px}.sta small{display:inline;margin-left:.7em;color:var(--dim)}@media(max-height:480px){.sta{font-size:13px}.sta small{font-size:12px}.sta+.note{font-size:12.5px;line-height:1.35}}#tut.ok{border-color:#ffd27a;background:rgba(74,46,14,.92)}#tut.ok p{color:#ffe39c;font-weight:700}
 /* 載入 */
 #load{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(90% 90% at 70% 40%,#26304a,#10141d 70%);color:#f3e6cb;transition:opacity .35s}#load.off{opacity:0;pointer-events:none}#load b{font:900 clamp(30px,calc(var(--vw)*7),64px)/1.1 var(--serif);letter-spacing:.08em}#load i{display:block;width:min(420px,calc(var(--vw)*70));height:6px;background:rgba(255,255,255,.12);overflow:hidden}#load u{display:block;height:100%;width:4%;background:linear-gradient(90deg,#a8201a,#ffb55a);transition:width .25s}#load p{margin:0;font-size:15px;color:#c9c3b2}
 body.vs #touch,body.vs #pbtn{opacity:0;pointer-events:none}#touch,#pbtn{transition:opacity .2s}#pbtn{border-color:#a98a57!important;color:#f0d9a8}
@@ -4510,7 +4510,7 @@ const DEF_KEYS = [
   { U: 'KeyW', D: 'KeyS', L: 'KeyA', R: 'KeyD', LT: 'KeyJ', HV: 'KeyK', SP: 'KeyL', SK: 'KeyU', SW: 'KeyI', UL: 'KeyO', GD: 'KeyE', DG: 'Space', TH: 'KeyH' },
   { U: 'ArrowUp', D: 'ArrowDown', L: 'ArrowLeft', R: 'ArrowRight', LT: 'Numpad1', HV: 'Numpad2', SP: 'Numpad3', SK: 'Numpad4', SW: 'Numpad5', UL: 'Numpad6', GD: 'NumpadDecimal', DG: 'Numpad0', TH: 'Numpad7' },
 ];
-const OPT = { keys: JSON.parse(JSON.stringify(DEF_KEYS)), vs: .5, vm: .1, vdef: 1, shake: 1, num: true, vib: true, name: '', box: false, fd: true, trail: .5, stick: 'fix', camfix: false };
+const OPT = { keys: JSON.parse(JSON.stringify(DEF_KEYS)), vs: .5, vm: .1, vdef: 1, shake: 1, num: true, vib: true, name: '', box: false, fd: true, trail: .5, stick: 'fix', camfix: false, pad: {}, stat: true };
 try { const o = JSON.parse(localStorage.getItem('pzmj-opt') || '{}'); if (!o.vdef) { if (o.vs === .8) delete o.vs; if (o.vm === .5) delete o.vm; } /* 還停在舊預設音量的，改用新預設 */ for (const k in o) if (k in OPT && typeof o[k] === typeof OPT[k]) OPT[k] = o[k]; if (!OPT.keys[0] || !OPT.keys[1]) OPT.keys = JSON.parse(JSON.stringify(DEF_KEYS)); OPT.keys.forEach((k, i) => { for (const a in DEF_KEYS[i]) if (!k[a]) k[a] = Object.values(k).includes(DEF_KEYS[i][a]) ? '' : DEF_KEYS[i][a]; }); } catch (e) { }
 const saveOpt = () => { try { localStorage.setItem('pzmj-opt', JSON.stringify(OPT)); } catch (e) { } };
 const keyName = c => ({ Space: '空白', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', NumpadDecimal: '數字 .', NumpadEnter: '數字 Enter', ShiftLeft: '左 Shift', ShiftRight: '右 Shift', ControlLeft: '左 Ctrl', Semicolon: ';', Comma: ',', Period: '.', Slash: '/', Quote: "'", BracketLeft: '[', BracketRight: ']' }[c] || c.replace(/^Key|^Digit/, '').replace(/^Numpad/, '數字 '));
@@ -4585,7 +4585,7 @@ function frame(t) {
   if (!V.lt) V.lt = t; let dt = t - V.lt; V.lt = t; if (Math.abs(dt - 16.667) < 3) dt = 16.667; V.acc = Math.min(V.acc + dt * (V.spd || 1), 16.667 * (V.mode === 'online' ? 6 : 4 * Math.max(1, V.spd || 1)));
   if (NET.link) NET.link.tick();
   if (!V.s) { V.acc = 0; return; } // 選單畫面沒有對戰在跑
-  let n = 0; while (V.acc >= 16.6) { V.acc -= 16.667; if (!V.paused) tickOnce(); n++; }
+  let n = 0; while (V.s && V.acc >= 16.6) { /* 算到一半可能因為斷線而結束對戰 */ V.acc -= 16.667; if (!V.paused) tickOnce(); n++; }
   if (n && !document.hidden) { render(); if (dt > 21) slowN += dt > 40 ? 2 : 1; else slowN = Math.max(0, slowN - .5); if (slowN > 70 && QK > .5) { QK *= .82; slowN = 0; resize(); } }
 }
 // 分頁在背景時仍維持線上對戰同步
@@ -4593,7 +4593,7 @@ setInterval(() => { if (document.hidden) { if (V.mode === 'online' && V.s) { V.a
 
 function tickOnce(bg) {
   const s0 = V.s; let E;
-  if (V.mode === 'online') { const i = bg ? 0 : V.live() ? readKeys(0, true) : 0; E = V.rb.tick(i); V.s = V.rb.s; if (V.rb.desync) { NET.desync(); return; } }
+  if (V.mode === 'online') { const i = bg ? 0 : V.live() ? readKeys(0, true) : 0; E = V.rb.tick(i); if (!V.rb) return; V.s = V.rb.s; if (V.rb.desync) { NET.desync(); return; } }
   else if (V.mode === 'replay') { const p = REP.next(); if (!p) return; E = step(s0, p[0], p[1]); }
   else {
     const solo = V.mode !== 'local', i0 = LAB.rec ? 0 : LAB.tri && LAB.tri.demo ? LAB.triIn(s0) : V.ai[0] ? aiInput(s0, 0, V.ai[0]) : V.live() ? readKeys(0, solo) : 0, i1 = V.ai[1] ? aiInput(s0, 1, V.ai[1]) : V.mode === 'train' ? dummy(s0) : V.live() ? readKeys(1, false) : 0;
@@ -4616,7 +4616,7 @@ function status(s, f, F) {
   if (f.rbuf > 0 && R() < .15) FX.sparks(f.x + (R() - .5) * 60, f.y, 1, '255,210,80', 3, -1.57, .5, -.05);
 }
 // 手機右邊有一整排按鈕：畫面重心往左讓一點
-const padShift = () => TOUCH.on && PADW && V.mode !== 'replay' && V.mode !== '' ? 58 : 0;
+const padShift = () => TOUCH.on && PADW && V.mode !== 'replay' && V.mode !== '' ? OPT.pad.fl ? -58 : 58 : 0;
 function camera(s) {
   const [a, b] = s.f, B = brawl(s), c = V.cam; let x, y, z, k = .1;
   const cap = f => f.st === 'dead' ? null : f; const A = cap(a), Bf = cap(b), L = [A, Bf].filter(Boolean); if (!L.length) return;
@@ -4635,14 +4635,15 @@ function figSprite(F, col) { let c = SPR[sprI % 20]; if (!c) { c = document.crea
 
 let SC = 1, QK = 1, slowN = 0; // QK：跑不滿 60 格時自動降低解析度
 // HX：兩側血條往外推多少（避開瀏海）；HF：小螢幕時把小字放大，實際至少 11 點左右
-let HX = 0, HF = 1, PADW = 0, PADC = 54, PADN = 0, padDim = false; /* PADW：按鈕蓋住畫面右側多寬，沒蓋到是 0。PADC、PADN：右側的連擊數和招式名要往左讓多少，才不會被按鈕壓住 */ const sf = n => Math.round(n * HF);
+let HX = 0, HF = 1, PB = 62, PADW = 0, PADR = [], PADC = [54, 54], PADN = [0, 0], padDim = false; /* PADW：按鈕蓋住畫面多寬，沒蓋到是 0。PADR：每顆按鈕在畫布上的範圍。PADC、PADN：兩側的連擊數和招式名要往內讓多少，才不會被按鈕壓住 */ const sf = n => Math.round(n * HF);
 function resize() {
   const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2), k = Math.min(w / 1280, h / 720), R = document.documentElement, S = getComputedStyle(R), inset = Math.max(parseFloat(S.getPropertyValue('--sal')) || 0, parseFloat(S.getPropertyValue('--sar')) || 0);
   OX = clamp(w / k, 1280, 1656) / 2 - 640; const vw = 1280 + OX * 2; HX = Math.max(0, OX - inset / k); HF = clamp(11.4 / (13 * k), 1, 1.6);
   cv.style.width = Math.round(vw * k) + 'px'; cv.style.height = Math.round(720 * k) + 'px'; SC = Math.max(640, Math.min(1920, 1280 * k * d) * QK) / 1280; cv.width = Math.round(vw * SC); cv.height = Math.round(720 * SC);
   const z = clamp(Math.min(w / 1280, h / 720), 1, 2.6); R.style.setProperty('--u0', k * 12.8 + 'px'); R.style.setProperty('--z', z.toFixed(4));
   // 觸控按鈕的高度：手機疊在畫面上、避開下方資源列；4:3 平板把畫面往上靠，按鈕放在下方空白處
-  const fr = Math.max(0, h - 720 * k), ph = Math.min(h * .66, 300) / 1.12, up = TOUCH.on && w > h && fr / 2 < ph && fr >= ph * .72; PADW = w > h && !up && fr / 2 < ph ? (Math.min(h * .66, 300) + 10) / k : 0; const pb = Math.round(fr / 2 >= ph ? 62 : up ? Math.max(10, (fr - ph) / 2) : Math.max(62, fr / 2 + 88 * k)), pw = Math.min(h * .66, 300), py = PADW ? (h - pb - ph * .92 - fr / 2) / k : 999; PADC = py < 238 ? (10 + .23 * pw) / k + 14 : 54; PADN = py < 318 ? (10 + .49 * pw) / k - 8 : 0; R.style.setProperty('--pb', pb + 'px'); R.style.setProperty('--up0', (up ? fr / 2 : 0) + 'px'); $('#wrap').style.alignItems = up ? 'start' : '';
+  const fr = Math.max(0, h - 720 * k), ph = Math.min(h * .66, 300) / 1.12, up = TOUCH.on && w > h && fr / 2 < ph && fr >= ph * .72; PADW = w > h && !up && fr / 2 < ph ? (Math.min(h * .66, 300) + 10) / k : 0; const pb = PB = Math.round(fr / 2 >= ph ? 62 : up ? Math.max(10, (fr - ph) / 2) : Math.max(62, fr / 2 + 88 * k)); R.style.setProperty('--pb', pb + 'px'); R.style.setProperty('--up0', (up ? fr / 2 : 0) + 'px'); $('#wrap').style.alignItems = up ? 'start' : '';
+  PADR = TOUCH.on ? PAD.list(k, up ? 0 : fr / 2) : []; for (const i of [0, 1]) { PADC[i] = PAD.free(PADR, i, 160, 236, 190, 54); PADN[i] = PAD.free(PADR, i, 266, 304, 236, 14) - 14; } PAD.apply();
 }
 addEventListener('resize', resize);
 
@@ -4666,7 +4667,7 @@ function render(noHud) {
   V.stage.drawFront(g, cam, 1, B);
   if (FX.flash > 0) { g.fillStyle = `rgba(${FX.flashC},${FX.flash * .6 * (FX.amt ? 1 : .35)})`; g.fillRect(-OX, 0, 1280 + OX * 2, 720); }
   if (!noHud) hud(g, s); if (FX.sup) supText(g, FX.sup); if (FX.banner) banner(g, FX.banner); if (s.ph === 'intro' && s.rd === 1 && s.pt < 92 && !s.cfg.train) versus(g, s);
-  if (TOUCH.on) { const hit = PADW > 0 && s.f.some(f => { const x = 640 + (f.x - cam.x) * cam.z, y = 360 + (f.y - 70 - cam.y) * cam.z; return x > 1280 + OX - PADW - 34 && y > 250 && f.st !== 'dead'; }); if (hit !== padDim) { padDim = hit; $('#pads').classList.toggle('dim', hit); } } // 有人站在按鈕後面時，按鈕變淡
+  if (TOUCH.on) { const hit = PADW > 0 && s.f.some(f => { const x = 640 + (f.x - cam.x) * cam.z, y = 360 + (f.y - 70 - cam.y) * cam.z; return f.st !== 'dead' && PADR.some(r => r.n !== 'ST' && x > r.x0 - 40 && x < r.x1 + 40 && y > r.y0 - 70 && y < r.y1 + 70); }); if (hit !== padDim) { padDim = hit; $('#pads').classList.toggle('dim', hit); } } // 有人站在按鈕後面時，按鈕變淡
   if (V.rb && V.rb.stall > 20) { brush(g, 420, 318, 440, 84, 'rgba(10,9,13,.88)', 2); g.fillStyle = '#ffe9c0'; g.font = `700 22px ${SANS}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('等待對手連線…', 640, 361); }
 }
 function under(g, f, F, s) {
@@ -4759,8 +4760,8 @@ function hud(g, s) {
     else if (f.ch === 'xi') { const o = s.f[1 - i]; g.textAlign = al; g.font = `700 ${sf(13)}px ${SANS}`; g.fillStyle = '#e4ecff'; g.fillText(`對手流血 ${o.bl}／5　驚神 ${o.jn}／3`, X(42), y0 + 29); }
     else if (f.tri > 0) { g.textAlign = al; g.font = `700 ${sf(13)}px ${SANS}`; g.fillStyle = L.glow2; g.fillText(`三劍氣備妥 ${Math.ceil(f.tri / 60)} 秒`, X(42), y0 + 28); }
     // 連段
-    if (V.comboT[i] > 0) { const a = Math.min(1, V.comboT[i] / 12), y = 214, c0 = i && TOUCH.on && V.mode !== 'replay' ? PADC : 54; g.globalAlpha = a; g.textAlign = al; g.font = `900 62px ${SERIF}`; g.lineWidth = 9; g.strokeStyle = 'rgba(8,8,12,.8)'; g.strokeText(V.comboN[i], X(c0), y); g.fillStyle = L.glow2; g.fillText(V.comboN[i], X(c0), y); const cw = c0 - 54 + g.measureText(V.comboN[i]).width; g.font = `900 24px ${SERIF}`; g.lineWidth = 5; g.strokeText('連擊', X(62 + cw), y - 10); g.fillStyle = '#fff'; g.fillText('連擊', X(62 + cw), y - 10); g.font = `700 17px ${SANS}`; g.strokeText(V.comboD[i], X(64 + cw), y + 16); g.fillText(V.comboD[i], X(64 + cw), y + 16); g.globalAlpha = 1; }
-    if (V.mvn[i]) { const m = V.mvn[i], a = m.t > 46 ? (60 - m.t) / 14 : 1, e = EASE.o(Math.min(1, m.t / 7)), n0 = i && TOUCH.on && V.mode !== 'replay' ? PADN : 0; g.globalAlpha = a; g.save(); g.globalAlpha = a * .8; brush(g, X(14 + n0, 236), 266, 236 * e, 50, L.ink, i); g.restore(); g.globalAlpha = a; g.textAlign = al; g.font = `900 25px ${SERIF}`; g.fillStyle = L.glow2; g.fillText(m.s, X(48 + n0), 292); g.globalAlpha = 1; }
+    if (V.comboT[i] > 0) { const a = Math.min(1, V.comboT[i] / 12), y = 214, c0 = TOUCH.on && V.mode !== 'replay' ? PADC[i] : 54; g.globalAlpha = a; g.textAlign = al; g.font = `900 62px ${SERIF}`; g.lineWidth = 9; g.strokeStyle = 'rgba(8,8,12,.8)'; g.strokeText(V.comboN[i], X(c0), y); g.fillStyle = L.glow2; g.fillText(V.comboN[i], X(c0), y); const cw = c0 - 54 + g.measureText(V.comboN[i]).width; g.font = `900 24px ${SERIF}`; g.lineWidth = 5; g.strokeText('連擊', X(62 + cw), y - 10); g.fillStyle = '#fff'; g.fillText('連擊', X(62 + cw), y - 10); g.font = `700 17px ${SANS}`; g.strokeText(V.comboD[i], X(64 + cw), y + 16); g.fillText(V.comboD[i], X(64 + cw), y + 16); g.globalAlpha = 1; }
+    if (V.mvn[i]) { const m = V.mvn[i], a = m.t > 46 ? (60 - m.t) / 14 : 1, e = EASE.o(Math.min(1, m.t / 7)), n0 = TOUCH.on && V.mode !== 'replay' ? PADN[i] : 0; g.globalAlpha = a; g.save(); g.globalAlpha = a * .8; brush(g, X(14 + n0, 236), 266, 236 * e, 50, L.ink, i); g.restore(); g.globalAlpha = a; g.textAlign = al; g.font = `900 25px ${SERIF}`; g.fillStyle = L.glow2; g.fillText(m.s, X(48 + n0), 292); g.globalAlpha = 1; }
     g.restore();
   });
   // 時間
@@ -4931,7 +4932,7 @@ const NET = {
   recv(o) {
     if (o.G && V.mode === 'online' && V.rb) V.rb.recv(o.G); const L = o.L; if (!L || typeof L !== 'object') return; if (L.v !== NET_VER) { this.link.fail('雙方的遊戲版本不同，請都重新整理頁面'); return; }
     const go = this.role === 'g' && L.go && typeof L.go === 'object' && Number.isInteger(L.go.mid) && L.go.mid > this.mid ? L.go : null, k = JSON.stringify(L); if (k === this.lk && !go) return; this.lk = k;
-    const n = { nm: this.quick ? '' : clean(L.nm), ch: CHAR_IDS.includes(L.ch) ? L.ch : 'po', pal: L.pal ? 1 : 0, rdy: !!L.rdy, ru: L.ru, team: Array.isArray(L.team) ? L.team.slice(0, 3).filter(c => CHAR_IDS.includes(c)) : [] }; if (L.cfg && typeof L.cfg === 'object') n.cfg = { stage: okStage(L.cfg.stage) ? L.cfg.stage : 0, rule: okRule(L.cfg.rule) ? L.cfg.rule : 'duel' }; this.op = n; if (this.role === 'g' && n.cfg && V.mode !== 'online') this.ruled(n.cfg.rule);
+    const n = { nm: this.quick ? '' : clean(L.nm), ch: CHAR_IDS.includes(L.ch) ? L.ch : 'po', pal: L.pal ? 1 : 0, rdy: !!L.rdy, ns: L.ns ? 1 : 0, ru: L.ru, team: Array.isArray(L.team) ? L.team.slice(0, 3).filter(c => CHAR_IDS.includes(c)) : [] }; if (L.cfg && typeof L.cfg === 'object') n.cfg = { stage: okStage(L.cfg.stage) ? L.cfg.stage : 0, rule: okRule(L.cfg.rule) ? L.cfg.rule : 'duel' }; this.op = n; if (this.role === 'g' && n.cfg && V.mode !== 'online') this.ruled(n.cfg.rule);
     if (go && V.mode !== 'online') { this.launch(go); return; } this.check(); if (V.mode !== 'online') UI.show('online'); else $('#ui .ping') && 0;
   },
   check() { // 房主在雙方都準備後開打
@@ -4954,8 +4955,8 @@ setInterval(() => { const p = $('#ui .ping'); if (p && NET.link && NET.link.rtt)
 (() => {
   // 搖桿：fix = 固定在左下；move = 左半邊按哪裡就出現在哪裡，手指拉遠時底座跟著走
   const T = $('#touch'), st = $('#stick'), nub = $('#stick i'), zone = $('#zone'); let id = null, cx = 0, cy = 0, R = 60;
-  const put = () => { const q = T.getBoundingClientRect(); st.style.left = cx - q.left - R + 'px'; st.style.top = cy - q.top - R + 'px'; st.style.bottom = 'auto'; };
-  const home = () => { st.style.left = st.style.top = st.style.bottom = ''; };
+  const put = () => { const q = T.getBoundingClientRect(); st.style.left = cx - q.left - R + 'px'; st.style.top = cy - q.top - R + 'px'; st.style.bottom = st.style.right = 'auto'; };
+  const home = () => { st.style.left = st.style.top = st.style.bottom = st.style.right = ''; PAD.apply(); };
   const mv = t => { let x = t.clientX - cx, y = t.clientY - cy, d = Math.hypot(x, y); if (OPT.stick === 'move' && d > R) { const k = (d - R) / d; cx += x * k; cy += y * k; put(); x = t.clientX - cx; y = t.clientY - cy; d = R; } const k = d > R ? R / d : 1; nub.style.transform = `translate(${x * k * .62}px,${y * k * .62}px)`; x /= R; y /= R; let b = 0; if (x < -.28) b |= BTN.L; if (x > .28) b |= BTN.R; if (y > .5) b |= BTN.D; if (y < -.55) b |= BTN.U; TOUCH.bits = TOUCH.bits & ~15 | b; TOUCH.tap |= b; };
   const down = (el, float) => e => { e.preventDefault(); if (id !== null) return; id = e.pointerId; try { el.setPointerCapture(id); } catch (x) { } const r = st.getBoundingClientRect(); R = r.width / 2; if (float) { cx = Math.max(R * .55, e.clientX); cy = Math.min(innerHeight - R * .55, e.clientY); put(); } else { cx = r.left + R; cy = r.top + R; } st.classList.add('act'); mv(e); };
   const up = e => { if (e.pointerId !== id) return; id = null; TOUCH.bits &= ~15; nub.style.transform = ''; st.classList.remove('act'); home(); };
@@ -5030,12 +5031,12 @@ const RO = {
     return `<div class="rost"><div class="rbg" data-st=""></div>${hero(0)}${hero(1)}<div class="scrim"></div><div class="top"><button class="bk" data-back>返回</button><h1><span></span></h1><span class="ping"></span><span class="seg rls" role="group" aria-label="規則">${this.rules().map(k => `<button data-rule="${k}">${RULES[k][0]}</button>`).join('')}</span></div><div class="sco" hidden></div>
 <div class="mid"><p class="pr" role="status"></p><b class="vs" aria-hidden="true">對</b><button class="go" data-main data-focus></button><p class="inf"></p></div>
 <div class="cells">${ORDER.map(id => id !== '?' && !UNL.open(id) ? `<button class="cell lk" data-c="${id}" aria-label="未解鎖的隱藏流派，單人對戰擊敗宗師解鎖"><span class="fr"><canvas></canvas><em>擊敗宗師<br>解鎖</em></span><span class="lb">？？？</span><i class="t0"></i><i class="t1"></i></button>` : `<button class="cell${id === '?' ? ' rnd' : ''}" data-c="${id}" aria-label="${id === '?' ? '隨機' : CHARS[id].name + '，' + CHARS[id].school}"><span class="fr">${id === '?' ? '<b></b>' : '<canvas></canvas>'}</span><span class="lb">${id === '?' ? '隨機' : CHARS[id].school}</span><i class="t0"></i><i class="t1"></i></button>`).join('')}</div>
-<div class="pg2"><h2 class="ma"></h2><div class="stages">${STAGES.map((s, i) => `<button class="stg s${i}" data-stage="${i}"><b>${s.name}</b><span>${s.sub}</span></button>`).join('')}</div><p class="rlt"></p><div class="row"><span class="seg lvs">${AI_LV.map((l, i) => `<button data-lv="${i}">${l.nm}</button>`).join('')}</span><button class="gb" data-tut hidden>入門教學</button><button class="go" data-main2></button></div></div></div>`;
+<div class="pg2"><h2 class="ma"></h2><div class="stages">${STAGES.map((s, i) => `<button class="stg s${i}" data-stage="${i}"><b>${s.name}</b><span>${s.sub}</span></button>`).join('')}</div><p class="rlt"></p><div class="row"><span class="seg lvs">${AI_LV.map((l, i) => `<button data-lv="${i}">${l.nm}</button>`).join('')}</span><button class="gb" data-tut hidden>武學課程</button><button class="go" data-main2></button></div></div></div>`;
   },
   bind(r) {
     this.r = r;
     for (const c of $$('.cell', r)) { const id = c.dataset.c; if (id === '?') continue; const v = $('canvas', c); this.face(v, id); if (!UNL.open(id)) { const g = v.getContext('2d'); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#05090a'; g.fillRect(0, 0, v.width, v.height); } }
-    r.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if ('back' in d) return this.back(); if ('main' in d || 'main2' in d) return this.main(); if ('tut' in d) { SND.play('ok', .5); return TUT.begin(); }
+    r.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if ('back' in d) return this.back(); if ('main' in d || 'main2' in d) return this.main(); if ('tut' in d) { SND.play('ok', .5); return UI.show('course'); }
       if (d.c) { const i = this.acts()[0]; if (i === undefined) return; if (this.sd[i].ph === 'pal') this.again(i); SND.play('ui', .4); const now = this.sd[i].rnd ? '?' : this.side(i).ch; if (now === d.c && !this.sd[i].fresh) return this.ok(i); this.sd[i].fresh = 0; return this.set(i, d.c); }
       SND.play('ui', .4); if (d.pal) return this.pal(+b.closest('.hero').dataset.side, +d.pal); if (d.stage) return this.stage(+d.stage); if (d.rule) return this.rule(d.rule); if (d.lv) { SEL.lv = +d.lv; saveSel(); this.sync(); } };
     this.sync();
@@ -5096,7 +5097,7 @@ addEventListener('resize', () => { if (RO.live()) { clearTimeout(RO.rt); RO.rt =
 // ============================================================
 // 11c 主選單：左側筆刷選單與展開的子選單、右側交戰主視覺、底部資訊列與製作聲明
 // ============================================================
-const GAME_VER = '0.18.1';
+const GAME_VER = '0.19.0';
 const TT = {
   // 主項目 → 子選單；選到哪一項，哪一項就換成朱紅筆刷並展開。rank、acc 是右下角的兩枚令章
   main: ['fight', 'learn', 'settings', 'quit', 'rank', 'acc', 'about'], sub: { fight: ['cpu', 'arc', 'local', 'online'], learn: ['train', 'trial', 'guide', 'log'] }, last: 'cpu',
@@ -5287,6 +5288,68 @@ const CI = {
 }
 
 // ============================================================
+// 12c 觸控按鈕自訂：位置、大小、透明度、左右對調
+// 位置以「離預設位置多遠」存在 OPT.pad，單位是按鈕區的寬度，換手機或轉向時會跟著縮放；左右對調時自動鏡射
+// ============================================================
+const PAD = {
+  // 預設版面：離外側幾 %、離底幾 %、寬幾 %（要和 head.html 的 #pads 一致，test/pads.py 會核對）
+  D: { LT: [0, 0, 31], HV: [33, 0, 23], DG: [59, 0, 23], GD: [84, 0, 22], SP: [0, 37, 23], SK: [26, 30, 23], SW: [52, 30, 23], UL: [0, 66, 23], TH: [28, 60, 21] },
+  N: { LT: '輕擊', HV: '重擊', DG: '閃避', GD: '格擋', SP: '特殊技', SK: '武學技', SW: '易武', UL: '絕技', TH: '投技', ST: '搖桿' }, sel: '', dr: null,
+  el(k) { return k === 'ST' ? $('#stick') : $(`#pads [data-b=${k}]`); },
+  norm() {
+    const o = OPT.pad, z = (v, a, b, d) => Number.isFinite(v) ? clamp(v, a, b) : d, B = {}; for (const k in this.N) { const q = o && o.b && o.b[k]; if (Array.isArray(q)) { const r = [z(q[0], -4, 4, 0), z(q[1], -4, 4, 0), z(q[2], .6, 1.8, 1)]; if (r[0] || r[1] || r[2] !== 1) B[k] = r; } }
+    return OPT.pad = { s: z(o && o.s, .7, 1.4, 1), o: z(o && o.o, .25, 1, .84), fl: o && o.fl ? 1 : 0, b: B };
+  },
+  std() { const p = OPT.pad; return p.s === 1 && !p.fl && !Object.keys(p.b).length; },
+  // 各按鈕的中心與寬度（螢幕座標），超出畫面的會推回來
+  box() {
+    const w = innerWidth, h = innerHeight, po = h > w && w <= 760, S = getComputedStyle(document.documentElement), v = n => parseFloat(S.getPropertyValue(n)) || 0, p = OPT.pad, u = po ? w * .56 : Math.min(h * .66, 300), pb = po ? 26 : PB, U = u * p.s, out = {}, si = p.fl ? v('--sal') : v('--sar'), sj = p.fl ? v('--sar') : v('--sal');
+    const put = (k, ix, iy, d) => { const q = p.b[k] || [0, 0, 1], r = d * q[2] / 2, x = clamp(ix + q[0] * u, si + r + 4, w - sj - r - 4), y = clamp(iy + q[1] * u, r + 4, h - r - 4); out[k] = { x: p.fl ? x : w - x, y: h - y, d: d * q[2] }; };
+    for (const k in this.D) { const [r, b, c] = this.D[k], d = U * c / 100; put(k, 10 + si + U * r / 100 + d / 2, pb + U / 1.12 * b / 100 + d / 2, d); }
+    const d = (po ? w * .36 : Math.min(h * .38, 170)) * p.s; put('ST', w - (14 + sj + d / 2), po ? 26 + d / 2 : pb + 8 + d / 2, d); this.u = u; return out;
+  },
+  apply() {
+    const T = $('#touch'), P = $('#pads'), p = OPT.pad, std = this.std(), B = this.box(); T.classList.toggle('fl', !!p.fl); T.classList.toggle('cus', !std); P.style.setProperty('--po', p.o); P.style.setProperty('--pq', +(p.o * .45).toFixed(3)); this.B = B;
+    for (const k in this.N) { const e = this.el(k), s = e.style, b = B[k]; if (std) { s.left = s.top = s.right = s.bottom = s.width = s.fontSize = ''; continue; } s.right = s.bottom = 'auto'; s.left = b.x - b.d / 2 + 'px'; s.top = b.y - b.d / 2 + 'px'; s.width = b.d + 'px'; if (k !== 'ST') s.fontSize = Math.max(12, b.d * .3) + 'px'; }
+  },
+  // 給對戰畫面用：各按鈕在畫布上的範圍
+  list(k, top) { const B = this.box(), L = []; for (const n in B) { if (n === 'ST' && OPT.stick === 'move') continue; const b = B[n], r = b.d / 2; L.push({ n, x0: (b.x - r - innerWidth / 2) / k + 640, x1: (b.x + r - innerWidth / 2) / k + 640, y0: (b.y - r - top) / k, y1: (b.y + r - top) / k }); } return L; },
+  // 從螢幕邊緣往內找第一段沒被按鈕蓋住的位置
+  free(L, i, y0, y1, wd, base) { const R = L.filter(r => r.y1 > y0 && r.y0 < y1).map(r => i ? [1280 + HX - r.x1, 1280 + HX - r.x0] : [r.x0 + HX, r.x1 + HX]).sort((a, b) => a[0] - b[0]); let d = base; for (const [a, b] of R) if (b > d && a < d + wd) d = b + 14; return d > 560 ? base : d; },
+  // ---------- 調整畫面 ----------
+  bad() { const K = Object.keys(this.B), S = new Set(); for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const a = this.B[K[i]], b = this.B[K[j]]; if (Math.hypot(a.x - b.x, a.y - b.y) < (a.d + b.d) / 2 * .86) { S.add(K[i]); S.add(K[j]); } } return S; },
+  paint() {
+    this.apply(); const S = this.bad(), e = $('#pded'), p = OPT.pad, k = this.sel, v = k ? (p.b[k] || [0, 0, 1])[2] : p.s; for (const n in this.N) { const c = this.el(n).classList; c.toggle('sl', n === k); c.toggle('ov', S.has(n)); }
+    $('.pdn', e).textContent = k ? `${this.N[k]}的大小` : '全部大小'; const r = $('#pdz', e); r.min = k ? .6 : .7; r.max = k ? 1.8 : 1.4; r.value = v; r.style.setProperty('--p', (v - r.min) / (r.max - r.min) * 100 + '%'); $('.pdv', e).textContent = Math.round(v * 100) + '%';
+    const o = $('#pdo', e); o.value = p.o; o.style.setProperty('--p', (p.o - .25) / .75 * 100 + '%'); $('.pdw', e).textContent = Math.round(p.o * 100) + '%'; const m = $('.pdm', e); m.textContent = S.size ? '有按鈕疊在一起，可能會按錯' : k ? '再點一下空白處，就能調全部' : '拖曳移動，點一下可單獨改大小'; m.classList.toggle('w', !!S.size);
+  },
+  open() { this.sel = ''; this.norm(); UI.show('pads'); },
+  close() { saveOpt(); this.dr = null; UI.stab = 'touch'; for (const n in this.N) this.el(n).classList.remove('sl', 'ov'); UI.show('settings'); resize(); },
+};
+OPT.pad = PAD.norm();
+UI.v_pads = () => SCR.wrap('pdx', '<p class="pdg a">血條與時間</p><p class="pdg b">招式與資源</p>');
+UI.b_pads = () => PAD.paint();
+{
+  const t0 = UI.touch, e0 = UI.esc, v0 = UI.v_settings, b0 = UI.b_settings, T = $('#touch'), ed = document.createElement('div'); ed.id = 'pded'; ed.hidden = true; ed.setAttribute('aria-modal', 'false'); ed.setAttribute('role', 'dialog'); ed.setAttribute('aria-label', '調整觸控按鈕');
+  ed.innerHTML = '<p class="pdm" role="status"></p><label class="rg"><span class="pdn"></span><input type="range" id="pdz" step=".05"><output class="pdv"></output></label><label class="rg"><span>不透明度</span><input type="range" id="pdo" min=".25" max="1" step=".05"><output class="pdw"></output></label><div><button class="chip" data-fl>對調</button><button class="chip" data-df>預設</button><button class="go" data-ok>完成</button></div>'; T.after(ed);
+  UI.touch = function () { t0.call(this); const on = this.cur === 'pads'; ed.hidden = !on; T.classList.toggle('edit', on); if (on) { T.hidden = false; T.classList.remove('move'); $('#pads').classList.remove('dim'); } };
+  UI.esc = function () { return this.cur === 'pads' ? PAD.close() : e0.call(this); };
+  UI.v_settings = function () { const h = v0.call(this); return this.stab === 'touch' ? h.replace('<label class="ck">', '<div class="mst"><span>按鈕位置與大小</span><button class="chip" data-pad>調整</button></div><label class="ck">') : h; };
+  UI.b_settings = function (r) { b0.call(this, r); const f = r.onclick; r.onclick = e => { const b = e.target.closest('button'); if (b && 'pad' in b.dataset) { SND.play('ok', .5); return PAD.open(); } f(e); }; };
+  $('#pdz').oninput = e => { const v = +e.target.value, k = PAD.sel; if (k) { const q = PAD.B && OPT.pad.b[k] || [0, 0, 1]; OPT.pad.b[k] = [q[0], q[1], v]; } else OPT.pad.s = v; PAD.paint(); }; $('#pdo').oninput = e => { OPT.pad.o = +e.target.value; PAD.paint(); };
+  ed.onclick = e => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset; b.blur(); SND.play('ok' in d ? 'ok' : 'ui', .45); if ('ok' in d) return PAD.close(); if ('fl' in d) OPT.pad.fl ^= 1; if ('df' in d) { OPT.pad = { s: 1, o: .84, fl: 0, b: {} }; PAD.sel = ''; } PAD.paint(); };
+  $('#ui').addEventListener('pointerdown', () => { if (UI.cur === 'pads' && PAD.sel) { PAD.sel = ''; PAD.paint(); } });
+  // 調整時攔下按鈕原本的動作，改成拖曳
+  T.addEventListener('pointerdown', e => { if (UI.cur !== 'pads') return; e.preventDefault(); e.stopImmediatePropagation(); const b = e.target.closest('#pads button,#stick'); if (!b || PAD.dr) return; const k = b.id === 'stick' ? 'ST' : b.dataset.b, c = PAD.B[k]; PAD.dr = { id: e.pointerId, k, ox: c.x - e.clientX, oy: c.y - e.clientY, sx: e.clientX, sy: e.clientY, mv: 0 }; PAD.sel = k; ed.classList.add('gh'); PAD.paint(); }, true);
+  addEventListener('pointermove', e => {
+    const D = PAD.dr; if (!D || e.pointerId !== D.id) return; if (!D.mv && Math.hypot(e.clientX - D.sx, e.clientY - D.sy) < 6) return; D.mv = 1; const p = OPT.pad, q = p.b[D.k] || [0, 0, 1]; p.b[D.k] = [0, 0, q[2]]; const z = PAD.box()[D.k], w = innerWidth, h = innerHeight, r = z.d / 2 + 4, x = clamp(e.clientX + D.ox, r, w - r), y = clamp(e.clientY + D.oy, r, h - r), s = p.fl ? 1 : -1;
+    p.b[D.k] = [+((x - z.x) * s / PAD.u).toFixed(3), +((z.y - y) / PAD.u).toFixed(3), q[2]]; PAD.paint(); }, true);
+  for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (PAD.dr && e.pointerId === PAD.dr.id) { PAD.dr = null; ed.classList.remove('gh'); } }, true);
+  // 視窗本身也能拖開，免得蓋住底下的按鈕
+  { const m = $('.pdm', ed); let d = null, X = 0, Y = 0; m.addEventListener('pointerdown', e => { d = [e.clientX - X, e.clientY - Y]; m.setPointerCapture(e.pointerId); }); m.addEventListener('pointermove', e => { if (!d) return; X = clamp(e.clientX - d[0], -innerWidth * .4, innerWidth * .4); Y = clamp(e.clientY - d[1], -innerHeight * .15, innerHeight * .7); ed.style.setProperty('--dx', X + 'px'); ed.style.setProperty('--dy', Y + 'px'); }); for (const n of ['pointerup', 'pointercancel']) m.addEventListener(n, () => { d = null; }); }
+}
+
+// ============================================================
 // 13 入門教學：在練習場裡一步一步帶，每一步都要真的做到才過關
 // ============================================================
 const TUT = {
@@ -5310,28 +5373,85 @@ const TUT = {
     { h: '絕技', d: () => `氣勢已經全滿。靠近木人，按 ${kbd('UL')} 放絕技。`, pre: s => { s.f[0].ug = 100; }, on: s => { if (s.f[0].ug < 100 && s.f[0].st !== 'mv' && s.f[1].st !== 'lock') s.f[0].ug = 100; return 0; }, ev: e => e.t === 'hit' && e.i === 0 && /_ult2$/.test(e.mv || '') },
     { h: '解控', d: () => `被連打時，只要氣勢過半，按 ${kbd('UL')} 就能震開對手脫身。被閃開或擋下的話，自己會露出破綻。`, pre: s => { s.f[0].ug = 70; }, on: s => { if (s.f[0].ug < 50) s.f[0].ug = 70; if (s.f[0].ug > 90) s.f[0].ug = 90; return 0; }, ev: e => e.t === 'burst' && e.i === 0, foe: 'combo' },
   ],
-  begin() { UI.show(''); V.start({ mode: 'train', stage: SEL.stage, pal: SEL.pal.slice(), names: [OPT.name || '你', '木人'], cfg: { ch: SEL.ch.slice(), mode: 'duel', time: 99, seed: 7, need: 2, train: { res: 0 } }, ai: null, tr: { act: 'stand', tut: 1 } }); this.n = 0; this.enter(); UI.touch(); try { localStorage.setItem('pzmj-seen', '1'); } catch (e) { } },
+  begin() { this.sk = 0; this.set = this.nx || null; this.nx = null; this.msg = ''; UI.show(''); V.start({ mode: 'train', stage: SEL.stage, pal: this.set && SEL.ch[0] === this.set.foe ? [SEL.pal[0], 1 - SEL.pal[0]] : SEL.pal.slice(), names: [OPT.name || '你', '木人'], cfg: { ch: this.set ? [SEL.ch[0], this.set.foe] : SEL.ch.slice(), mode: 'duel', time: 99, seed: 7, need: 2, train: { res: 0 } }, ai: null, tr: { act: 'stand', tut: 1 } }); this.n = 0; this.enter(); UI.touch(); try { localStorage.setItem('pzmj-seen', '1'); } catch (e) { } },
   free() { V.tr = { act: 'stand' }; V.s.cfg.train.res = 1; this.hide(); UI.resume(); },
   live() { return V.mode === 'train' && V.tr && V.tr.tut && V.s; },
-  cur() { return this.steps[this.n]; },
-  enter() { this.k = 0; this.t = 0; this.ok = 0; this.T = {}; this.prep = 1; this.q = []; this.draw(); },
+  list() { return this.set ? this.set.steps : this.steps; }, cur() { return this.list()[this.n]; },
+  enter() { this.k = 0; this.t = 0; this.ok = 0; this.msg = ''; this.T = {}; this.prep = 1; this.q = []; this.draw(); },
   hide() { $('#tut').hidden = true; },
-  draw() { const e = $('#tut'), S = this.cur(); if (!S) return this.done(); e.hidden = false; e.className = this.ok ? 'ok' : ''; e.innerHTML = `<b>${this.n + 1}／${this.steps.length}</b><div><h3>${S.h}${S.q ? `<small>${Math.min(this.k, S.q)}／${S.q}</small>` : ''}</h3><p>${this.ok ? '做得好！' : S.d()}</p></div><button data-skip>${this.n === this.steps.length - 1 ? '結束' : '跳過'}</button>`; },
-  done() { const e = $('#tut'); e.hidden = false; e.className = 'fin'; e.innerHTML = `<b>成</b><div><h3>可以出師了</h3><p>基本功都會了。到招式表看看這名角色的專屬打法，或直接找對手過招。</p></div><button data-fight>找電腦過招</button><button data-free>繼續練習</button>`; V.tr = { act: 'stand', tut: 0 }; V.s.cfg.train.res = 1; SND.play('gong', .6); },
-  next() { this.n++; if (this.n >= this.steps.length) return this.done(); this.enter(); },
+  draw() { const e = $('#tut'), S = this.cur(); if (!S) return this.done(); e.hidden = false; e.className = this.ok ? 'ok' : this.msg ? 'ms' : ''; e.innerHTML = `<b>${this.n + 1}／${this.list().length}</b><div><h3>${S.h}${S.q ? `<small>${Math.min(this.k, S.q)}／${S.q}</small>` : ''}</h3><p>${this.ok ? '做得好！' : this.msg || S.d()}</p></div><button data-skip>${this.n === this.list().length - 1 ? '結束' : '跳過'}</button>`; },
+  done() { const e = $('#tut'), L = this.set; if (!this.one && !this.sk) this.learn(); this.sk = 0; e.hidden = false; e.className = 'fin'; e.innerHTML = L ? `<b>成</b><div><h3>${L.h}這課結束了</h3><p>${TAC[this.li + 1] ? `下一課是「${TAC[this.li + 1].h}」：${TAC[this.li + 1].s}。` : '四課都上完了，找人過招試試。'}</p></div>${TAC[this.li + 1] ? '<button data-nl>下一課</button><button data-crs>回課表</button>' : '<button data-fight>找電腦過招</button><button data-crs>回課表</button>'}` : `<b>成</b><div><h3>可以出師了</h3><p>基本功都會了。接著上戰術課，學會什麼時候該擋、該閃、該還手。</p></div><button data-crs>戰術課</button><button data-fight>找電腦過招</button><button data-free>繼續練習</button>`; V.tr = { act: 'stand', tut: 0 }; V.s.cfg.train.res = 1; SND.play('gong', .6); },
+  next() { this.n++; if (this.n >= this.list().length) return this.done(); this.enter(); },
   foe(s) { // 木人行為：固定節奏出手，距離太遠先走近
-    const S = this.cur(), f = s.f[1], o = s.f[0]; if (this.q.length) return this.q.shift(); if (S && S.foe === 'guard' && !this.ok && s.ph === 'fight') return BTN.GD; if (!S || !S.foe || this.ok || s.ph !== 'fight' || !isFree(f)) return 0; const d = Math.abs(f.x - o.x), tow = o.x > f.x ? BTN.R : BTN.L; if (d > (S.foe === 'throw' ? 78 : 105)) return tow; this.w = (this.w || 0) + 1; if (S.foe === 'throw') { if (this.w > 70 && o.gr && o.tpr <= 0) { this.w = 0; this.q = [0, BTN.TH, BTN.TH, 0]; } return 0; } if (S.foe === 'combo') { if (o.st === 'hit' || this.w > 40) { this.w = 0; this.q = [0, BTN.LT, BTN.LT, 0]; } return 0; } if (this.w > (S.slow ? 88 : 62) && o.st !== 'hit' && o.st !== 'ahit' && o.st !== 'down') { this.w = 0; this.q = S.slow ? [0, BTN.HV, BTN.HV, 0] : [0, BTN.LT, BTN.LT, 0]; } return 0;
+    const S = this.cur(), f = s.f[1], o = s.f[0]; if (this.q.length) return this.q.shift(); if (S && S.ai) return this.ok || s.ph !== 'fight' ? 0 : S.ai(s) || 0; if (S && S.foe === 'guard' && !this.ok && s.ph === 'fight') return BTN.GD; if (!S || !S.foe || this.ok || s.ph !== 'fight' || !isFree(f)) return 0; const d = Math.abs(f.x - o.x), tow = o.x > f.x ? BTN.R : BTN.L; if (d > (S.foe === 'throw' ? 78 : 105)) return tow; this.w = (this.w || 0) + 1; if (S.foe === 'throw') { if (this.w > 70 && o.gr && o.tpr <= 0) { this.w = 0; this.q = [0, BTN.TH, BTN.TH, 0]; } return 0; } if (S.foe === 'combo') { if (o.st === 'hit' || this.w > 40) { this.w = 0; this.q = [0, BTN.LT, BTN.LT, 0]; } return 0; } if (this.w > (S.slow ? 88 : 62) && o.st !== 'hit' && o.st !== 'ahit' && o.st !== 'down') { this.w = 0; this.q = S.slow ? [0, BTN.HV, BTN.HV, 0] : [0, BTN.LT, BTN.LT, 0]; } return 0;
   },
   tick(E, s) {
     const S = this.cur(); if (!S || s.ph !== 'fight') return; if (this.prep) { this.prep = 0; if (S.pre) S.pre(s); s.f[0].hp = 1000; if (S.h !== '絕技') s.f[0].ug = Math.min(s.f[0].ug, 40); if (S.pre) S.pre(s); }
-    this.t++; if (this.ok) { if (++this.ok > 64) this.next(); return; } s.f[0].hp = Math.max(s.f[0].hp, 400); let hit = S.on && S.on(s, this.T) ? 99 : 0; if (S.ev) for (const e of E) if (S.ev(e, s)) hit++; if (hit) { this.k += hit; if (this.k >= (S.q || 1)) { this.ok = 1; SND.play('ding', .7); SND.play('ok', .5); } this.draw(); }
+    this.t++; if (this.ok) { if (++this.ok > 64) this.next(); return; } s.f[0].hp = Math.max(s.f[0].hp, 400); if (this.mt > 0 && --this.mt === 0 && this.msg) { this.msg = ''; this.draw(); } let hit = S.on && S.on(s, this.T) ? 99 : 0; if (S.ev) for (const e of E) if (S.ev(e, s)) hit++; if (S.ck) { const c = S.ck(E, s); if (c === 1) { hit++; this.msg = ''; } else if (c) { this.say(c); SND.play('ui', .5); } } if (hit) { this.k += hit; if (this.k >= (S.q || 1)) { this.ok = 1; SND.play('ding', .7); SND.play('ok', .5); } this.draw(); }
   },
 };
 { const show0 = UI.show; UI.show = function (n, o) { const r = show0.call(this, n, o), e = $('#tut'); if (e) e.hidden = !(n === '' && V.mode === 'train' && (TUT.live() || e.className === 'fin' && V.tr && V.tr.tut === 0)); return r; }; }
-document.addEventListener('click', e => { const b = e.target.closest('#tut button'); if (!b) return; const d = b.dataset; b.blur(); if ('skip' in d) { SND.play('ui', .4); if (TUT.ok) return; TUT.next(); } if ('free' in d) { V.tr = { act: 'stand' }; TUT.hide(); } if ('fight' in d) { TUT.hide(); V.stop(); SEL.mode = 'cpu'; SEL.lv = 0; UI.show('select'); } });
+document.addEventListener('click', e => { const b = e.target.closest('#tut button'); if (!b) return; const d = b.dataset; b.blur(); if ('skip' in d) { SND.play('ui', .4); if (TUT.ok) return; TUT.sk = 1; TUT.next(); } if ('crs' in d || 'nl' in d) { SND.play('ok', .5); TUT.hide(); if ('nl' in d) return TUT.lesson(TUT.li + 1); V.stop(); return UI.show('course'); } if ('free' in d) { V.tr = { act: 'stand' }; TUT.hide(); } if ('fight' in d) { TUT.hide(); V.stop(); SEL.mode = 'cpu'; SEL.lv = 0; UI.show('select'); } });
 // 第一次玩：先問要不要學基本操作
 UI.v_first = () => SCR.wrap('ctr', `<div class="dlg" role="dialog" aria-modal="true" aria-label="第一次玩"><h1><span>第一次來？</span></h1><p>十六個小步驟，兩三分鐘學會格擋、卸勢、投技、處決和絕技。</p><div class="dc"><div class="dm"><button class="gb pri" data-t data-focus>先學基本操作</button><button class="gb" data-n>直接對戰</button><button class="gb" data-back>返回</button></div></div></div>`);
 UI.b_first = r => { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('back' in b.dataset) { SND.play('ui', .4); return UI.show('title'); } SND.play('ok', .5); try { localStorage.setItem('pzmj-seen', '1'); } catch (x) { } if ('t' in b.dataset) { SEL.mode = 'train'; TUT.begin(); } else { SEL.mode = 'cpu'; UI.show('select'); } }; };
+
+// ============================================================
+// 13b 戰術教學：基本功教「怎麼按」，這裡教「什麼時候按」。四課，木人會照課程內容出手，做錯會說明原因
+// 每一步可用欄位和基本功相同，另有 ai(s, T) 木人行為；TUT.say() 顯示一句提醒
+// ============================================================
+const TAC = (() => {
+  const W = BTN, HU = f => f.st === 'hit' || f.st === 'ahit' || f.st === 'down' || f.st === 'getup' || f.st === 'gstun' || f.st === 'lock', toward = s => s.f[0].x > s.f[1].x ? W.R : W.L, away = s => s.f[0].x > s.f[1].x ? W.L : W.R, gap = s => Math.abs(s.f[0].x - s.f[1].x), T = () => TUT.T, face = s => s.f[1].fc === (s.f[0].x > s.f[1].x ? 1 : -1) ? 0 : toward(s);
+  const near = (s, d) => gap(s) > d ? toward(s) : 0, seq = L => { TUT.q = L.slice(); return TUT.q.shift(); }, wait = (n, k = 0) => Array(n).fill(k), LTS = n => { const L = [0]; for (let i = 0; i < n; i++) L.push(W.LT, W.LT, ...wait(9)); return L; }, idle = s => isFree(s.f[1]) && !HU(s.f[0]);
+  const rec = s => { const f = s.f[1]; return f.st === 'mv' && f.t > MV[f.mv].act; };
+  // 防守選擇：每一輪出一種，結束時判定應對得對不對
+  const KD = { l: ['輕擊', '按住格擋，或抓準時機卸勢'], h: ['蓄力重招', '閃避或卸勢，硬擋會掉很多真氣'], t: ['投技', '跳開，被抓到就馬上按投掙脫'], g: ['縮著不動', '走過去抓它'] };
+  const pick = hint => s => {
+    const t = T(), f = s.f[1], me = s.f[0]; if (!t.k) { if (!isFree(f) || HU(me) || !me.gr || (t.w = (t.w || 0) + 1) < 46) return 0; const L = 'lhtg'.split('').filter(k => k !== t.pv); t.k = t.pv = L[Math.random() * L.length | 0]; t.w = 0; t.a = 0; t.r = 0; if (hint) TUT.say(`${KD[t.k][0]}：${KD[t.k][1]}`, 1); }
+    t.a++; if (t.k === 'g') { if (gap(s) < 70 && t.a < 30) return away(s); return W.GD; }
+    if (t.go) return 0; const d = t.k === 't' ? 74 : t.k === 'h' ? 130 : 96; if (gap(s) > d || !isFree(f)) return isFree(f) ? toward(s) : 0; if (t.k === 't' && (!me.gr || me.tpr > 0)) return 0; if (t.a < 24) return face(s);
+    t.go = t.a; return seq(t.k === 'l' ? LTS(2) : t.k === 'h' ? [0, ...wait(38, W.HV), 0] : [0, W.TH, W.TH, 0]);
+  };
+  const judge = (E, s) => { // 1 過關、0 還沒結束、字串＝做錯的說明
+    const t = T(), k = t.k, f = s.f[1], me = s.f[0]; if (!k) return 0; const has = (n, i) => E.some(e => e.t === n && e.i === i), done = r => { t.k = ''; t.go = 0; t.w = 0; return r; };
+    if (k === 'g') { if (E.some(e => e.t === 'hit' && e.i === 0 && /th$/.test(e.mv || ''))) return done(1); return t.a > 300 ? done('它會一直縮著。走到貼身按投技，格擋擋不住') : 0; }
+    if (k === 't') { if (has('thtech', 0) || has('thtech', 1)) return done(1); if (E.some(e => e.t === 'hit' && e.i === 1)) return done('被抓住摔出去了。投技擋不住，要跳開或馬上按投掙脫'); if (E.some(e => e.t === 'hit' && e.i === 0)) return done('搶在它出手前打中也可以，但這課先練跳開和掙脫'); if (t.go && t.a > t.go + 8 && isFree(f)) return done(1); return t.go && t.a > t.go + 150 ? done('') : 0; }
+    if (E.some(e => e.t === 'hit' && e.i === 1)) return done(k === 'h' ? '被重招打中了。它蓄力時動作很大，看到出手再閃' : '被打中了。看到它走近就先按住格擋'); if (E.some(e => e.t === 'hit' && e.i === 0)) return done('先出手也是辦法，但這課先練防守'); if (has('parry', 0) || has('pdodge', 0)) t.r = 2; else if (has('block', 0)) t.r = Math.max(t.r, 1);
+    if (!t.go || t.a < t.go + 14 || !isFree(f)) return t.a > 420 ? done('') : 0; return done(k === 'h' && t.r === 1 ? '擋是擋住了，但真氣掉很多。這種大動作用閃避或卸勢' : 1);
+  };
+  const pj = (h, q, hint) => ({ h, q, pre: s => { s.f[0].x = -120; s.f[1].x = 160; }, d: () => hint ? '木人會換著出招。先照提示應對，記住每種該怎麼防。' : '這次不提示。看它的動作決定要擋、要閃、要跳，還是去抓。', ai: pick(hint), ck: judge });
+  return [
+    { h: '距離', s: '等對手揮空再打', foe: 'we', steps: [
+      { h: '抓揮空', q: 3, pre: s => { s.f[0].x = -260; s.f[1].x = 140; }, d: () => '木人會一直揮大刀。站在刀搆不到的地方，等它揮空，再衝上去打。', ai: s => { const t = T(); if (!idle(s)) { t.w = 0; return 0; } if (gap(s) < 120 && (t.w || 0) < 34) { t.w = (t.w || 0) + 1; return away(s); } if (gap(s) > 330) return toward(s); t.w = (t.w || 0) + 1; if (t.w < 56) return face(s); t.w = 0; return seq([0, W.HV, W.HV, 0]); },
+        ck: (E, s) => { const t = T(); let r = 0; for (const e of E) if (e.t === 'hit') { if (e.i === 1) r = '被刀掃到了。再退遠一點，等刀揮完再上'; else if (t.rc > 0 && s.f[1].cb <= 1) r = 1; else if (s.f[1].cb <= 1) r = '這下是硬碰硬。等它揮完、收刀的時候再打'; } t.rc = rec(s) ? 16 : Math.max(0, (t.rc || 0) - 1); return r; } },
+      { h: '擋完再還手', q: 2, d: () => `木人貼身連打時別硬搶。先按住 ${kbd('GD')} 擋完，它停手的瞬間再還擊。`, ai: s => { const t = T(); if (!idle(s)) { t.w = 0; return 0; } if (gap(s) > 100) return toward(s); t.w = (t.w || 0) + 1; if (t.w < 50) return face(s); t.w = 0; return seq(LTS(2)); },
+        ck: (E, s) => { const t = T(); t.bl = Math.max(0, (t.bl || 0) - 1); let r = 0; for (const e of E) { if ((e.t === 'block' || e.t === 'parry') && e.i === 0) t.bl = 70; if (e.t === 'hit' && e.i === 1) { r = '還沒輪到你。先擋住，等它停手'; t.bl = 0; } if (e.t === 'hit' && e.i === 0 && s.f[1].cb <= 1) { r = t.bl > 0 ? 1 : '先擋下它的攻擊，再還手'; t.bl = 0; } } return r; } },
+    ] },
+    { h: '防守選擇', s: '擋、閃、跳、抓各有用處', foe: 'mi', steps: [pj('看提示應對', 4, 1), pj('自己判斷', 4, 0)] },
+    { h: '解控時機', s: '別把氣勢浪費掉', foe: 'mi', steps: [
+      { h: '它還在打才解', q: 2, pre: s => { s.f[0].ug = 70; }, d: () => `被連打時按 ${kbd('UL')} 解控。它有時打兩下就停手等你，看到還在出招再按。`, ai: s => { const t = T(), f = s.f[1], me = s.f[0]; if (me.ug < 50) me.ug = 70; if (me.ug > 90) me.ug = 90; if (t.hold > 0) { t.hold--; return W.GD; } if (me.st === 'hit' && me.cb >= 2 && t.fk && isFree(f)) { t.hold = 64; t.fk = 0; return W.GD; } if (!isFree(f) && f.st !== 'mv') return 0; if (HU(me) && !t.on) return 0; if (gap(s) > 104 && isFree(f)) return toward(s); t.w = (t.w || 0) + 1; if (t.w < 44 && !t.on) return face(s); if (!t.on) { t.on = 1; t.n = (t.n || 0) + 1; t.fk = t.n % 3 === 0 ? 1 : 0; t.w = 0; return seq(t.fk ? LTS(2) : [...LTS(4), W.HV, W.HV, ...wait(12)]); } t.on = 0; t.w = 0; return 0; },
+        ck: E => { for (const e of E) if (e.t === 'burst' && e.i === 0) return e.miss ? '它已經停手，解控撲空了。看到它還在出招再按' : 1; return 0; } },
+      { h: '騙對手解控', q: 1, d: () => `換你進攻。用輕擊連打木人，它會突然解控。打幾下就按 ${kbd('DG')} 閃開，讓它落空。`, ai: s => dummyBurst(s), ck: E => E.some(e => e.t === 'burst' && e.i === 1 && e.miss) ? 1 : E.some(e => e.t === 'burst' && e.i === 1) ? '被震開了。再早一點停手閃開' : 0 },
+    ] },
+    { h: '資源取捨', s: '真氣見底要拉開，絕技要接在命中後', foe: 'mi', steps: [
+      { h: '真氣快空了', q: 1, pre: s => { s.f[0].qi = 22; s.f[0].x = -60; s.f[1].x = 90; }, d: () => '你的真氣快見底，再硬擋就會氣竭。閃開、拉遠距離，不格擋時真氣會自己回來。撐到七成。', on: s => s.f[0].qi >= 70 && s.f[0].brk <= 0, ai: s => { const t = T(); if (!idle(s) || s.f[0].brk > 0) return 0; if (gap(s) > 104) return s.fr % 5 < 3 ? toward(s) : 0; t.w = (t.w || 0) + 1; if (t.w < 40) return face(s); t.w = 0; return seq(LTS(3)); },
+        ck: (E, s) => { for (const e of E) if (e.t === 'break' && e.i === 0) { s.f[0].qi = 24; s.f[0].brk = Math.min(s.f[0].brk, 50); return '氣竭了，這時會被處決。真氣少就別再擋，先閃開'; } return 0; } },
+      { h: '打中再放絕技', q: 1, pre: s => { s.f[0].ug = 100; }, d: () => `直接放絕技很容易被擋。先用 ${kbd('LT')} 或 ${kbd('HV')} 打中，再馬上接 ${kbd('UL')}。`, ai: s => { const o = s.f[0]; if (o.ug < 100 && o.st !== 'mv' && s.f[1].st !== 'lock') o.ug = 100; return o.st === 'mv' && /_ult/.test(o.mv) && !HU(s.f[1]) ? W.GD : 0; },
+        ck: (E, s) => { const t = T(), o = s.f[0]; if (o.st === 'mv' && /_ult$/.test(o.mv) && o.t <= 2) t.c = s.f[1].cb > 0; let r = 0; for (const e of E) { if (e.t === 'hit' && e.i === 0 && /_ult2$/.test(e.mv || '')) r = t.c ? 1 : '這次有中，但沒有先打中就放。先用連段命中再接'; if ((e.t === 'block' || e.t === 'parry') && e.i === 1 && o.st === 'mv' && /_ult/.test(o.mv)) r = '被擋下了。先打中，趁它還在挨打時接絕技'; } return r; } },
+    ] },
+  ];
+})();
+Object.assign(TUT, {
+  mk: 0, msg: '', mt: 0, set: null, nx: null, li: 0,
+  lesson(i) { this.li = i; this.nx = TAC[i]; this.begin(); },
+  say(t, stay) { this.msg = t; this.mt = stay ? 300 : 170; this.draw(); },
+  learn() { this.mk |= 1 << (this.set ? this.li + 1 : 0); try { localStorage.setItem('pzmj-tac', String(this.mk)); } catch (e) { } },
+});
+try { TUT.mk = (+localStorage.getItem('pzmj-tac') || 0) & 31; } catch (e) { }
+// ---------- 課表 ----------
+UI.v_course = () => SCR.wrap('crx', SCR.head('武學課程') + `<div class="crb">${[['基本功', '移動、連段、格擋、卸勢、投技、處決、絕技', `${TUT.steps.length} 步`], ...TAC.map(l => [l.h, l.s, `${l.steps.length} 步`])].map(([h, s, n], i) => `<button class="crc" data-l="${i}"${i === (TUT.mk & 1 ? Math.max(1, [1, 2, 3, 4].find(k => !(TUT.mk >> k & 1)) || 1) : 0) ? ' data-focus' : ''}><i>${i ? '戰術' : '入門'}</i><b>${h}</b><span>${s}</span><small>${n}</small>${TUT.mk >> i & 1 ? '<em aria-label="已學會">會</em>' : ''}</button>`).join('')}</div>`);
+UI.b_course = r => { r.onclick = e => { const b = e.target.closest('button'); if (!b) return; if ('back' in b.dataset) { SND.play('ui', .4); SEL.mode = 'train'; return UI.show('select'); } SND.play('ok', .5); SEL.mode = 'train'; const i = +b.dataset.l; i ? TUT.lesson(i - 1) : TUT.begin(); }; };
+{ const e0 = UI.esc; UI.esc = function () { if (this.cur === 'course') { SEL.mode = 'train'; return this.show('select'); } return e0.call(this); }; }
 
 // ============================================================
 // 14 練習場工具：招式快慢數據、木人錄製、連段挑戰
@@ -5642,7 +5762,7 @@ const TIP = {
 TUT.extra = [{ h: '躲解控', d: () => `用輕擊連打木人，它會突然解控。打幾下就按 ${kbd('DG')} 閃開，讓它落空。`, ev: e => e.t === 'burst' && e.i === 1 && e.miss, foe: 'burst' }];
 { const b0 = TUT.begin, c0 = TUT.cur, n0 = TUT.next, d0 = TUT.draw, f0 = TUT.foe, x0 = TUT.done;
   TUT.begin = function (h) { this.one = null; b0.call(this); if (typeof h !== 'string') return; this.one = this.steps.find(q => q.h === h) || this.extra.find(q => q.h === h) || null; if (this.one) this.enter(); };
-  TUT.cur = function () { return this.one || c0.call(this); }; TUT.next = function () { return this.one ? this.done() : n0.call(this); };
+  TUT.cur = function () { return this.one || c0.call(this); }; TUT.next = function () { return this.one ? (this.sk = 0, this.done()) : n0.call(this); };
   TUT.draw = function () { d0.call(this); if (!this.one || !this.cur()) return; const e = $('#tut'); $('b', e).textContent = '練習'; const k = $('[data-skip]', e); if (k) k.textContent = '結束'; };
   TUT.foe = function (s) { return this.one && this.one.foe === 'burst' && !this.ok ? dummyBurst(s) : f0.call(this, s); };
   TUT.done = function () { const one = this.one; x0.call(this); if (!one) return; this.one = null; const e = $('#tut'); e.innerHTML = `<b>成</b><div><h3>${one.h}學會了</h3><p>再找剛才的對手試一次。</p></div><button data-again>再戰一場</button><button data-free>繼續練習</button>`; }; }
@@ -5961,6 +6081,30 @@ UI.b_rkrep = function (r, o) { r.onclick = async e => { const b = e.target.close
   UI.v_arc = function (o) { const h = v1.call(this, o), c = ARC.pk[0]; return h.replace(/<p class="ark">[\s\S]*?<\/p>/, () => `<p class="ark">${ARC.line(c)}</p>`).replace(/<\/div><\/section><\/div>/, '<button class="gb" data-rk>排行榜</button></div></section></div>'); };
   UI.b_arc = function (r, o) { b1.call(this, r, o); const f = r.onclick; r.onclick = e => { const b = e.target.closest('button'); if (b && 'rk' in b.dataset) { SND.play('ok', .5); LB.from = { ch: ARC.pk[0], pal: ARC.pk[1] }; return this.show('rank', { lv: ARC.lv, ck: 'x' }); } f(e); if (b && b.dataset.lv) { const e = $('.ark', r); if (e) e.innerHTML = ARC.line(ARC.pk[0]); } }; };
   UI.esc = function () { const b = this.cur === 'rank' ? $('#ui [data-back]') : this.cur === 'rkask' || this.cur === 'rkrep' ? $('#ui [data-n]') : null; if (b) return b.click(); return x0.call(this); };
+}
+
+// ============================================================
+// 21c 匿名對戰統計：線上打完一場，由房主把「角色組合、誰贏、打多久、延遲區間」加進總數
+// 只累加計數，不存名號、帳號、IP 或單場紀錄；雙方任何一人關掉就不記。mst/帳號代號 的時間戳只用來限制送出頻率
+// 路徑 ms/版本/duel|brawl/甲-乙 = { n 場數, w 甲勝場, t 總秒數 }；ms/版本/ping/0～4 = 各延遲區間的場數（角色代號照字母排，甲在前）
+// ============================================================
+const STAT = {
+  t0: 0, ok(s) { const n = NET; return CLOUD.ok() && OPT.stat && n.role === 'h' && n.op && !n.op.ns && !wheel(s) && s.win >= 0 && s.fr > 600; },
+  pack(s, rtt) {
+    const v = GAME_VER.split('.').slice(0, 2).join('_'), [a, b] = s.cfg.ch, sw = a > b, k = sw ? b + '-' + a : a + '-' + b, w = s.win === (sw ? 1 : 0) ? 1 : 0, z = rtt < 40 ? 0 : rtt < 80 ? 1 : rtt < 120 ? 2 : rtt < 180 ? 3 : 4, i = x => ({ '.sv': { increment: x } }), U = {}, p = `ms/${v}/${s.cfg.mode}/${k}/`, q = `ms/${v}/ping/${z}/`;
+    U[p + 'n'] = i(1); U[p + 'w'] = i(w); U[p + 't'] = i(clamp(Math.round(s.fr / 60), 1, 1200)); U[q + 'n'] = i(1); U[q + 'w'] = i(0); U[q + 't'] = i(0); return U;
+  },
+  async add(s) {
+    if (!this.ok(s) || now() - this.t0 < 31000 && this.t0) return; this.t0 = now(); const U = this.pack(s, NET.link && NET.link.rtt || 0); let up = 0;
+    try { const u = await CLOUD.sign(), F = CLOUD.F; CLOUD.up(); up = 1; U['mst/' + u] = F.serverTimestamp(); await F.update(F.ref(CLOUD.db), U); } catch (e) { } if (up) CLOUD.down(); // 送不出去就算了，不打擾玩家
+  },
+};
+{
+  const r0 = UI.result, v0 = UI.v_net, b0 = UI.b_online, p0 = NET.push;
+  UI.result = function (s) { const on = V.mode === 'online' && s && V.s === s && !V.rb.sent; if (on) V.rb.sent = 1; const r = r0.call(this, s); if (on) setTimeout(() => STAT.add(s), 1200); return r; };
+  NET.push = function (x) { if (this.my) this.my.ns = OPT.stat ? 0 : 1; return p0.call(this, x); };
+  UI.v_net = function () { const h = v0.call(this); return CLOUD.ok() && (NET.st === 'idle' || NET.st === 'err') ? h.replace(/<\/div>$/, '').replace(/(<p class="note">[^]*<\/p><\/div>)/, `<label class="ck sta"><input type="checkbox" id="stat" ${OPT.stat ? 'checked' : ''}><span>協助平衡角色<small>匿名累計出場角色、勝負、時間和延遲，不記名號</small></span></label>$1</div>`) : h; };
+  UI.b_online = function (r) { b0.call(this, r); const e = $('#stat', r); if (e) e.onchange = () => { OPT.stat = e.checked; saveOpt(); SND.play('ui', .4); }; };
 }
 
 // ============================================================
