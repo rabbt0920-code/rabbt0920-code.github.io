@@ -1,0 +1,10 @@
+Noto Sans TC（思源黑體）
+Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+Chakra Petch
+Copyright 2018 The Chakra Petch Project Authors (https://github.com/cadsondemak/Chakra-Petch)
+
+以上字型以 SIL Open Font License 1.1 授權，全文：https://openfontlicense.org
+本資料夾內的檔案已裁切成遊戲用到的字。
+
+PeerJS (js/peerjs.min.js)
+Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com — MIT License
