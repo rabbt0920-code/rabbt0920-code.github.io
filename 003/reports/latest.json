@@ -6,7 +6,7 @@
     "price": 38162.0,
     "last_verified_price": 38162.0,
     "quote_status": "fresh",
-    "retrieved_at_taipei": "2026-12-25 11:02:36",
+    "retrieved_at_taipei": "2026-12-26 10:57:20",
     "weekday_age": 1,
     "latest_status_note": "官方夜盤資料交易日期 2026-12-24；距台灣今日已過 1 個平日。資料日期通過新鮮度檢查。",
     "change_pct": 2.14,
@@ -1612,12 +1612,12 @@
         {
           "time": "2026-12-23T09:30:00-05:00",
           "close": 52.13,
-          "volume": 18125
+          "volume": 18193
         },
         {
           "time": "2026-12-23T09:35:00-05:00",
           "close": 52.03,
-          "volume": 4109
+          "volume": 4041
         },
         {
           "time": "2026-12-23T09:40:00-05:00",
@@ -1657,12 +1657,12 @@
         {
           "time": "2026-12-23T10:15:00-05:00",
           "close": 51.83,
-          "volume": 401
+          "volume": 404
         },
         {
           "time": "2026-12-23T10:20:00-05:00",
           "close": 51.95,
-          "volume": 5330
+          "volume": 5327
         },
         {
           "time": "2026-12-23T10:25:00-05:00",
@@ -1687,12 +1687,12 @@
         {
           "time": "2026-12-23T10:45:00-05:00",
           "close": 51.93,
-          "volume": 3303
+          "volume": 3293
         },
         {
           "time": "2026-12-23T10:50:00-05:00",
           "close": 51.95,
-          "volume": 419
+          "volume": 429
         },
         {
           "time": "2026-12-23T10:55:00-05:00",
@@ -1772,12 +1772,12 @@
         {
           "time": "2026-12-23T12:35:00-05:00",
           "close": 52.25,
-          "volume": 1230
+          "volume": 1194
         },
         {
           "time": "2026-12-23T12:40:00-05:00",
           "close": 52.22,
-          "volume": 1355
+          "volume": 1391
         },
         {
           "time": "2026-12-23T12:50:00-05:00",
@@ -1792,12 +1792,12 @@
         {
           "time": "2026-12-23T13:05:00-05:00",
           "close": 52.17,
-          "volume": 1564
+          "volume": 1565
         },
         {
           "time": "2026-12-23T13:10:00-05:00",
           "close": 52.21,
-          "volume": 442
+          "volume": 441
         },
         {
           "time": "2026-12-23T13:15:00-05:00",
@@ -1992,12 +1992,12 @@
         {
           "time": "2026-12-24T10:15:00-05:00",
           "close": 52.15,
-          "volume": 4768
+          "volume": 4957
         },
         {
           "time": "2026-12-24T10:20:00-05:00",
           "close": 52.15,
-          "volume": 2501
+          "volume": 2312
         },
         {
           "time": "2026-12-24T10:30:00-05:00",
@@ -2027,12 +2027,12 @@
         {
           "time": "2026-12-24T10:55:00-05:00",
           "close": 52.19,
-          "volume": 2166
+          "volume": 2176
         },
         {
           "time": "2026-12-24T11:00:00-05:00",
           "close": 52.23,
-          "volume": 3207
+          "volume": 3197
         },
         {
           "time": "2026-12-24T11:05:00-05:00",
@@ -2082,12 +2082,12 @@
         {
           "time": "2026-12-24T11:55:00-05:00",
           "close": 52.18,
-          "volume": 6689
+          "volume": 6688
         },
         {
           "time": "2026-12-24T12:00:00-05:00",
           "close": 52.17,
-          "volume": 1572
+          "volume": 1573
         },
         {
           "time": "2026-12-24T12:05:00-05:00",
@@ -2117,12 +2117,12 @@
         {
           "time": "2026-12-24T12:30:00-05:00",
           "close": 52.13,
-          "volume": 2220
+          "volume": 2227
         },
         {
           "time": "2026-12-24T12:35:00-05:00",
           "close": 52.16,
-          "volume": 2222
+          "volume": 2215
         },
         {
           "time": "2026-12-24T12:40:00-05:00",
@@ -3818,17 +3818,17 @@
         {
           "time": "2026-12-24T09:35:00-05:00",
           "close": 352.0,
-          "volume": 139613
+          "volume": 139625
         },
         {
           "time": "2026-12-24T09:40:00-05:00",
           "close": 351.52,
-          "volume": 99346
+          "volume": 99271
         },
         {
           "time": "2026-12-24T09:45:00-05:00",
           "close": 351.82,
-          "volume": 55205
+          "volume": 55268
         },
         {
           "time": "2026-12-24T09:50:00-05:00",
@@ -3868,22 +3868,22 @@
         {
           "time": "2026-12-24T10:25:00-05:00",
           "close": 351.2,
-          "volume": 48428
+          "volume": 48523
         },
         {
           "time": "2026-12-24T10:30:00-05:00",
           "close": 351.34,
-          "volume": 74542
+          "volume": 74460
         },
         {
           "time": "2026-12-24T10:35:00-05:00",
           "close": 350.6,
-          "volume": 0
+          "volume": 88378
         },
         {
           "time": "2026-12-24T10:40:00-05:00",
           "close": 350.63,
-          "volume": 1515141
+          "volume": 54310
         },
         {
           "time": "2026-12-24T10:45:00-05:00",
@@ -3898,12 +3898,12 @@
         {
           "time": "2026-12-24T10:55:00-05:00",
           "close": 350.31,
-          "volume": 50546
+          "volume": 50551
         },
         {
           "time": "2026-12-24T11:00:00-05:00",
           "close": 350.43,
-          "volume": 73674
+          "volume": 73669
         },
         {
           "time": "2026-12-24T11:05:00-05:00",
@@ -3998,17 +3998,17 @@
         {
           "time": "2026-12-24T12:35:00-05:00",
           "close": 349.57,
-          "volume": 0
+          "volume": 47713
         },
         {
           "time": "2026-12-24T12:40:00-05:00",
           "close": 348.8,
-          "volume": 3065320
+          "volume": 94034
         },
         {
           "time": "2026-12-24T12:45:00-05:00",
           "close": 348.84,
-          "volume": 19225
+          "volume": 19224
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -4254,28 +4254,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
+          "title": "‘We’re Essentially Going to Be Renting the Product,’ Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T16:05:12Z",
+          "url": "https://247wallst.com/investing/2026/12/25/were-essentially-going-to-be-renting-the-product-says-jensen-huang-nvidia-is-up-15-in-a-week-heres-what-it-means-for-a-65-year-old-with-150000-in-nvda/"
+        },
+        {
+          "title": "Taiwan Semiconductor (TSM) Stock Makes a Statistical Case for a Comeback",
+          "publisher": "Barchart",
+          "published": "2026-12-25T13:15:02Z",
+          "url": "https://www.barchart.com/story/news/9437767/taiwan-semiconductor-tsm-stock-makes-a-statistical-case-for-a-comeback"
+        },
+        {
+          "title": "5 Best Long-Term Stocks To Buy According to English Capital Management",
+          "publisher": "Insider Monkey",
+          "published": "2026-12-25T03:43:02Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/5-best-long-term-stocks-034302708.html"
+        },
+        {
           "title": "5 Stocks That Will Make You Rich Over the Next 5 Years",
           "publisher": "Insider Monkey",
           "published": "2026-12-25T02:10:21Z",
           "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-rich-over-next-021021479.html"
-        },
-        {
-          "title": "Cathie Wood Loads Up on TSMC Stock, Cuts Anthropic Stake",
-          "publisher": "TipRanks",
-          "published": "2026-12-24T22:10:06Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-loads-tsmc-stock-221006381.html"
-        },
-        {
-          "title": "Cathie Wood Buys $9 Million of TSMC Stock Ahead of a Big December",
-          "publisher": "GuruFocus.com",
-          "published": "2026-12-24T19:18:00Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-buys-9-million-191800242.html"
-        },
-        {
-          "title": "Taiwan Semiconductor Manufacturing (TSMC) Just Posted Another Monster Month of Sales. Here's What It Says About 2027.",
-          "publisher": "Motley Fool",
-          "published": "2026-12-24T18:05:02Z",
-          "url": "https://www.fool.com/investing/2026/12/24/taiwan-semiconductor-manufacturing-tsmc-just-posted-another-monster-month-of-sales-here-s-what-it-says-about-2027/"
         }
       ],
       "name": "台灣積體電路製造（台積電）",
@@ -4352,7 +4352,7 @@
           "volume": 530400,
           "sma20": 308.97,
           "sma50": 279.14,
-          "bb_upper": 347.97,
+          "bb_upper": 347.96,
           "bb_lower": 269.97
         },
         {
@@ -5804,12 +5804,12 @@
         {
           "time": "2026-12-23T10:40:00-05:00",
           "close": 153.37,
-          "volume": 2542
+          "volume": 2584
         },
         {
           "time": "2026-12-23T10:45:00-05:00",
           "close": 152.94,
-          "volume": 2455
+          "volume": 2413
         },
         {
           "time": "2026-12-23T10:50:00-05:00",
@@ -5999,12 +5999,12 @@
         {
           "time": "2026-12-23T13:55:00-05:00",
           "close": 154.65,
-          "volume": 15411
+          "volume": 15618
         },
         {
           "time": "2026-12-23T14:00:00-05:00",
           "close": 154.83,
-          "volume": 10341
+          "volume": 10134
         },
         {
           "time": "2026-12-23T14:05:00-05:00",
@@ -6054,12 +6054,12 @@
         {
           "time": "2026-12-23T14:50:00-05:00",
           "close": 155.55,
-          "volume": 2037
+          "volume": 2038
         },
         {
           "time": "2026-12-23T14:55:00-05:00",
           "close": 155.59,
-          "volume": 4670
+          "volume": 4669
         },
         {
           "time": "2026-12-23T15:00:00-05:00",
@@ -7880,12 +7880,12 @@
         {
           "time": "2026-12-23T13:20:00-05:00",
           "close": 30.94,
-          "volume": 17893
+          "volume": 17943
         },
         {
           "time": "2026-12-23T13:25:00-05:00",
           "close": 30.97,
-          "volume": 28053
+          "volume": 28003
         },
         {
           "time": "2026-12-23T13:30:00-05:00",
@@ -7975,17 +7975,17 @@
         {
           "time": "2026-12-23T14:55:00-05:00",
           "close": 31.19,
-          "volume": 44917
+          "volume": 44911
         },
         {
           "time": "2026-12-23T15:00:00-05:00",
           "close": 31.23,
-          "volume": 58377
+          "volume": 58385
         },
         {
           "time": "2026-12-23T15:05:00-05:00",
           "close": 31.22,
-          "volume": 32063
+          "volume": 32061
         },
         {
           "time": "2026-12-23T15:10:00-05:00",
@@ -8015,12 +8015,12 @@
         {
           "time": "2026-12-23T15:35:00-05:00",
           "close": 31.19,
-          "volume": 82917
+          "volume": 83146
         },
         {
           "time": "2026-12-23T15:40:00-05:00",
           "close": 31.16,
-          "volume": 76723
+          "volume": 76494
         },
         {
           "time": "2026-12-23T15:45:00-05:00",
@@ -8035,12 +8035,12 @@
         {
           "time": "2026-12-23T15:55:00-05:00",
           "close": 31.45,
-          "volume": 983823
+          "volume": 985023
         },
         {
           "time": "2026-12-23T16:00:00-05:00",
           "close": 31.44,
-          "volume": 992165
+          "volume": 990965
         },
         {
           "time": "2026-12-23T16:10:00-05:00",
@@ -8215,12 +8215,12 @@
         {
           "time": "2026-12-24T09:45:00-05:00",
           "close": 31.39,
-          "volume": 112385
+          "volume": 112230
         },
         {
           "time": "2026-12-24T09:50:00-05:00",
           "close": 31.41,
-          "volume": 31500
+          "volume": 31655
         },
         {
           "time": "2026-12-24T09:55:00-05:00",
@@ -8265,12 +8265,12 @@
         {
           "time": "2026-12-24T10:35:00-05:00",
           "close": 31.17,
-          "volume": 62637
+          "volume": 62687
         },
         {
           "time": "2026-12-24T10:40:00-05:00",
           "close": 31.2,
-          "volume": 24004
+          "volume": 23954
         },
         {
           "time": "2026-12-24T10:45:00-05:00",
@@ -8310,12 +8310,12 @@
         {
           "time": "2026-12-24T11:20:00-05:00",
           "close": 31.22,
-          "volume": 33204
+          "volume": 0
         },
         {
           "time": "2026-12-24T11:25:00-05:00",
           "close": 31.21,
-          "volume": 33849
+          "volume": 1353961
         },
         {
           "time": "2026-12-24T11:30:00-05:00",
@@ -8355,12 +8355,12 @@
         {
           "time": "2026-12-24T12:05:00-05:00",
           "close": 31.17,
-          "volume": 39665
+          "volume": 39670
         },
         {
           "time": "2026-12-24T12:10:00-05:00",
           "close": 31.12,
-          "volume": 57131
+          "volume": 57126
         },
         {
           "time": "2026-12-24T12:15:00-05:00",
@@ -8375,12 +8375,12 @@
         {
           "time": "2026-12-24T12:25:00-05:00",
           "close": 31.19,
-          "volume": 37901
+          "volume": 38744
         },
         {
           "time": "2026-12-24T12:30:00-05:00",
           "close": 31.12,
-          "volume": 59786
+          "volume": 58943
         },
         {
           "time": "2026-12-24T12:35:00-05:00",
@@ -8390,12 +8390,12 @@
         {
           "time": "2026-12-24T12:40:00-05:00",
           "close": 30.98,
-          "volume": 102194
+          "volume": 102234
         },
         {
           "time": "2026-12-24T12:45:00-05:00",
           "close": 30.98,
-          "volume": 28558
+          "volume": 28518
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -8488,16 +8488,16 @@
           "url": "https://finance.yahoo.com/technology/ai/articles/asxs-ems-business-shifts-toward-161600207.html"
         },
         {
+          "title": "Asian Equities Traded in the US as American Depositary Receipts Advance in Monday Trading",
+          "publisher": "MT Newswires",
+          "published": "2026-12-21T15:46:19Z",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-equities-traded-us-american-154619725.html"
+        },
+        {
           "title": "Asian Equities Traded in the US as American Depositary Receipts Edge Lower in Friday Trading",
           "publisher": "MT Newswires",
           "published": "2026-12-18T15:41:08Z",
           "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-equities-traded-us-american-154108043.html"
-        },
-        {
-          "title": "Nebius Soars 8%, ASE Technology Holding Co. Up 8% as AI Stocks Rebound, Shrugging Off Baird’s Target Cut",
-          "publisher": "TIKR",
-          "published": "2026-12-16T19:38:58Z",
-          "url": "https://www.tikr.com/blog/nebius-soars-8-ase-technology-holding-co-up-8-as-ai-stocks-rebound-shrugging-off-bairds-target-cut?ref=yahoofinance&tlnk=yf-261216-2vqvf77j"
         }
       ],
       "name": "日月光投控",
@@ -10111,12 +10111,12 @@
         {
           "time": "2026-12-23T11:55:00-05:00",
           "close": 7.74,
-          "volume": 897
+          "volume": 794
         },
         {
           "time": "2026-12-23T12:00:00-05:00",
           "close": 7.74,
-          "volume": 4463
+          "volume": 4566
         },
         {
           "time": "2026-12-23T12:05:00-05:00",
@@ -10126,12 +10126,12 @@
         {
           "time": "2026-12-23T12:10:00-05:00",
           "close": 7.72,
-          "volume": 7510
+          "volume": 7501
         },
         {
           "time": "2026-12-23T12:15:00-05:00",
           "close": 7.7,
-          "volume": 6162
+          "volume": 6171
         },
         {
           "time": "2026-12-23T12:20:00-05:00",
@@ -10221,12 +10221,12 @@
         {
           "time": "2026-12-23T13:50:00-05:00",
           "close": 7.75,
-          "volume": 1078
+          "volume": 1253
         },
         {
           "time": "2026-12-23T13:55:00-05:00",
           "close": 7.76,
-          "volume": 5858
+          "volume": 5683
         },
         {
           "time": "2026-12-23T14:00:00-05:00",
@@ -10336,12 +10336,12 @@
         {
           "time": "2026-12-23T15:45:00-05:00",
           "close": 7.77,
-          "volume": 9955
+          "volume": 9946
         },
         {
           "time": "2026-12-23T15:50:00-05:00",
           "close": 7.78,
-          "volume": 18324
+          "volume": 18333
         },
         {
           "time": "2026-12-23T15:55:00-05:00",
@@ -10466,12 +10466,12 @@
         {
           "time": "2026-12-24T11:05:00-05:00",
           "close": 7.78,
-          "volume": 5916
+          "volume": 5834
         },
         {
           "time": "2026-12-24T11:10:00-05:00",
           "close": 7.8,
-          "volume": 7264
+          "volume": 7346
         },
         {
           "time": "2026-12-24T11:15:00-05:00",
@@ -12197,12 +12197,12 @@
         {
           "time": "2026-12-23T15:50:00-05:00",
           "close": 12.81,
-          "volume": 331006
+          "volume": 331106
         },
         {
           "time": "2026-12-23T15:55:00-05:00",
           "close": 12.84,
-          "volume": 1707495
+          "volume": 1707395
         },
         {
           "time": "2026-12-23T16:00:00-05:00",
@@ -12467,12 +12467,12 @@
         {
           "time": "2026-12-24T10:25:00-05:00",
           "close": 12.61,
-          "volume": 51146
+          "volume": 51124
         },
         {
           "time": "2026-12-24T10:30:00-05:00",
           "close": 12.63,
-          "volume": 72061
+          "volume": 72083
         },
         {
           "time": "2026-12-24T10:35:00-05:00",
@@ -12512,12 +12512,12 @@
         {
           "time": "2026-12-24T11:10:00-05:00",
           "close": 12.65,
-          "volume": 28499
+          "volume": 28599
         },
         {
           "time": "2026-12-24T11:15:00-05:00",
           "close": 12.65,
-          "volume": 36044
+          "volume": 35944
         },
         {
           "time": "2026-12-24T11:20:00-05:00",
@@ -14458,12 +14458,12 @@
         {
           "time": "2026-12-23T10:15:00-05:00",
           "close": 36.31,
-          "volume": 884
+          "volume": 997
         },
         {
           "time": "2026-12-23T10:20:00-05:00",
           "close": 36.18,
-          "volume": 1838
+          "volume": 1725
         },
         {
           "time": "2026-12-23T10:30:00-05:00",
@@ -14843,27 +14843,27 @@
     },
     {
       "symbol": "AUOTY",
-      "price": 6.38,
-      "change_pct": -2.15,
-      "day_high": 6.45,
-      "day_low": 6.38,
-      "volume": 1000,
-      "rsi": 37.76,
-      "macd": -0.4785,
-      "macd_signal": -0.4948,
-      "sma20": 7.14,
-      "sma50": 8.34,
+      "price": 6.5,
+      "change_pct": -0.31,
+      "day_high": 6.5,
+      "day_low": 6.34,
+      "volume": 7700,
+      "rsi": 38.86,
+      "macd": -0.4689,
+      "macd_signal": -0.4929,
+      "sma20": 7.15,
+      "sma50": 8.35,
       "sma200": 7.8,
       "atr14": 0.45,
-      "atr_pct": 6.98,
-      "adx14": 26.09,
-      "volume_ratio": 0.04,
-      "bb_upper": 8.26,
-      "bb_lower": 6.02,
+      "atr_pct": 6.9,
+      "adx14": 26.16,
+      "volume_ratio": 0.29,
+      "bb_upper": 8.25,
+      "bb_lower": 6.05,
       "support20": 6.08,
       "resistance20": 8.09,
-      "stop_reference": 5.48,
-      "relative_strength_vs_spy_pct": -15.13,
+      "stop_reference": 5.6,
+      "relative_strength_vs_spy_pct": -13.47,
       "technical_score": -2,
       "trend": "偏空",
       "action": "保守觀察：暫不急著加碼，先確認是否重新站回 SMA20／SMA50；若持有，依個人風險承受度檢查停損與部位。",
@@ -16304,15 +16304,15 @@
         },
         {
           "date": "2026-12-24",
-          "open": 6.45,
-          "high": 6.45,
-          "low": 6.38,
-          "close": 6.38,
-          "volume": 1000,
-          "sma20": 7.14,
-          "sma50": 8.34,
-          "bb_upper": 8.26,
-          "bb_lower": 6.02
+          "open": 6.47,
+          "high": 6.5,
+          "low": 6.34,
+          "close": 6.5,
+          "volume": 7700,
+          "sma20": 7.15,
+          "sma50": 8.35,
+          "bb_upper": 8.25,
+          "bb_lower": 6.05
         }
       ],
       "extended": [
@@ -16558,12 +16558,12 @@
       "sector": "面板與顯示技術",
       "exchange": "OTC",
       "profile": "友達光電美國 OTC 存託憑證；觀察面板報價、產能利用率及景氣循環。美國 OTC 報價流動性與資料完整度可能較低。",
-      "relative_strength_note": "近 20 個交易日相對 SPY 弱勢 15.13 個百分點",
+      "relative_strength_note": "近 20 個交易日相對 SPY 弱勢 13.47 個百分點",
       "investment_view": "風險優先"
     }
   ],
-  "generated_at": "2026-12-25T11:02:36.302587+08:00",
-  "generated_at_taipei": "2026-12-25 11:02:36",
+  "generated_at": "2026-12-26T10:57:20.190539+08:00",
+  "generated_at_taipei": "2026-12-26 10:57:20",
   "market": {
     "score": 9,
     "regime": "偏多",
@@ -17125,7 +17125,7 @@
           "low": 764.6,
           "close": 765.79,
           "volume": 34054200,
-          "sma20": 764.65,
+          "sma20": 764.66,
           "sma50": 752.53,
           "bb_upper": 773.48,
           "bb_lower": 755.83
@@ -20202,7 +20202,7 @@
           "close": 517.88,
           "volume": 3079200,
           "sma20": 524.38,
-          "sma50": 524.96,
+          "sma50": 524.95,
           "bb_upper": 538.17,
           "bb_lower": 510.6
         },
@@ -57974,8 +57974,8 @@
       "day_high": 106.36,
       "day_low": 105.97,
       "volume": 0,
-      "rsi": 62.87,
-      "macd": 0.7582,
+      "rsi": 62.81,
+      "macd": 0.7579,
       "macd_signal": 0.7832,
       "sma20": 105.42,
       "sma50": 103.69,
@@ -61280,12 +61280,12 @@
         {
           "time": "2026-12-24T12:50:00-05:00",
           "close": 274.27,
-          "volume": 528482
+          "volume": 528442
         },
         {
           "time": "2026-12-24T12:55:00-05:00",
           "close": 274.31,
-          "volume": 1018989
+          "volume": 1019029
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -61526,28 +61526,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Why Amazon ultimately had to drop 'Artificial,' the Sam Altman biopic",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:27:56Z",
-          "url": "https://finance.yahoo.com/video/why-amazon-ultimately-had-to-drop-artificial-the-sam-altman-biopic-142756442.html"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "5 Stocks That Will Make You Rich Over the Next 5 Years",
-          "publisher": "Insider Monkey",
-          "published": "2026-12-25T02:10:21Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-rich-over-next-021021479.html"
+          "title": "Amazon.com (AMZN) Cancels $45 Million Sam Altman Biopic",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-25T22:07:07Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-cancels-45-220707874.html"
         },
         {
-          "title": "Amazon, Walmart, Netflix forced to drop endless AI customer calls",
-          "publisher": "TheStreet",
-          "published": "2026-12-25T00:00:00Z",
-          "url": "https://www.thestreet.com/retail/amazon-walmart-netflix-face-15-minute-customer-service-deadline-ai-chatbot"
+          "title": "“The Bulk Power Overhang Is Over”: Why Generac Stock Keeps Surging",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T18:02:49Z",
+          "url": "https://247wallst.com/investing/2026/12/25/the-bulk-power-overhang-is-over-why-generac-stock-keeps-surging/"
         },
         {
-          "title": "Beloved toy retailer's comeback draws cheers from billionaire twins",
-          "publisher": "TheStreet",
-          "published": "2026-12-24T20:00:00Z",
-          "url": "https://www.thestreet.com/crypto/retail/beloved-toy-retailers-comeback-draws-cheers-from-billionaire-twins"
+          "title": "ServiceNow vs. Palantir: Which AI Software Stock Is a Better Investment for 2027?",
+          "publisher": "Motley Fool",
+          "published": "2026-12-25T16:28:08Z",
+          "url": "https://www.fool.com/coverage/better-buy/2026/12/25/servicenow-vs-palantir-which-ai-software-stock-is-a-better-investment-for-2027/"
         }
       ],
       "relative_strength_bonus": 1,
@@ -63298,12 +63298,12 @@
         {
           "time": "2026-12-24T11:25:00-05:00",
           "close": 293.14,
-          "volume": 306317
+          "volume": 306332
         },
         {
           "time": "2026-12-24T11:30:00-05:00",
           "close": 292.91,
-          "volume": 144736
+          "volume": 144721
         },
         {
           "time": "2026-12-24T11:35:00-05:00",
@@ -63313,12 +63313,12 @@
         {
           "time": "2026-12-24T11:40:00-05:00",
           "close": 292.04,
-          "volume": 204476
+          "volume": 204508
         },
         {
           "time": "2026-12-24T11:45:00-05:00",
           "close": 292.39,
-          "volume": 294965
+          "volume": 294933
         },
         {
           "time": "2026-12-24T11:50:00-05:00",
@@ -63348,12 +63348,12 @@
         {
           "time": "2026-12-24T12:15:00-05:00",
           "close": 292.55,
-          "volume": 101905
+          "volume": 101873
         },
         {
           "time": "2026-12-24T12:20:00-05:00",
           "close": 292.42,
-          "volume": 84183
+          "volume": 84215
         },
         {
           "time": "2026-12-24T12:25:00-05:00",
@@ -63397,7 +63397,7 @@
         },
         {
           "time": "2026-12-24T13:05:00-05:00",
-          "close": 292.75,
+          "close": 292.84,
           "volume": 0
         },
         {
@@ -63634,28 +63634,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:57:02Z",
-          "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
+          "title": "Alphabet (GOOGL) Draws $2.5 Million Fine Proposal Over Unaccompanied Minors Rides",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-26T02:05:39Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-googl-draws-2-5-020539455.html"
         },
         {
-          "title": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
           "publisher": "Motley Fool",
-          "published": "2026-12-24T22:08:42Z",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
-          "publisher": "Motley Fool",
-          "published": "2026-12-24T21:57:02Z",
-          "url": "https://www.fool.com/investing/2026/12/24/big-tech-is-dragging-the-market-lower-heres-why-that-matters-for-your-etf-portfolio/"
+          "title": "Spotify and YouTube have a Jan. 1 problem",
+          "publisher": "TheStreet",
+          "published": "2026-12-26T00:17:00Z",
+          "url": "https://www.thestreet.com/entertainment/spotify-and-youtube-have-a-jan-1-problem"
         },
         {
-          "title": "Alphabet (GOOGL) Outpaces Stock Market Gains: What You Should Know",
-          "publisher": "Zacks",
-          "published": "2026-12-24T21:45:05Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-googl-outpaces-stock-market-214505983.html"
+          "title": "Michael Burry is buying a chip supplier to Google",
+          "publisher": "TheStreet",
+          "published": "2026-12-25T18:47:00Z",
+          "url": "https://www.thestreet.com/investing/michael-burry-buying-broadcom-google-chip-supplier"
         }
       ],
       "relative_strength_bonus": 1,
@@ -64053,7 +64053,7 @@
           "volume": 27094900,
           "sma20": 584.91,
           "sma50": 594.0,
-          "bb_upper": 625.69,
+          "bb_upper": 625.7,
           "bb_lower": 544.13
         },
         {
@@ -65331,12 +65331,12 @@
         {
           "time": "2026-12-24T09:35:00-05:00",
           "close": 738.68,
-          "volume": 286306
+          "volume": 286385
         },
         {
           "time": "2026-12-24T09:40:00-05:00",
           "close": 743.17,
-          "volume": 384407
+          "volume": 384328
         },
         {
           "time": "2026-12-24T09:45:00-05:00",
@@ -65346,12 +65346,12 @@
         {
           "time": "2026-12-24T09:50:00-05:00",
           "close": 740.33,
-          "volume": 115042
+          "volume": 115043
         },
         {
           "time": "2026-12-24T09:55:00-05:00",
           "close": 739.66,
-          "volume": 345969
+          "volume": 345968
         },
         {
           "time": "2026-12-24T10:00:00-05:00",
@@ -65371,12 +65371,12 @@
         {
           "time": "2026-12-24T10:15:00-05:00",
           "close": 739.69,
-          "volume": 69355
+          "volume": 69505
         },
         {
           "time": "2026-12-24T10:20:00-05:00",
           "close": 739.08,
-          "volume": 49336
+          "volume": 49186
         },
         {
           "time": "2026-12-24T10:25:00-05:00",
@@ -65401,12 +65401,12 @@
         {
           "time": "2026-12-24T10:45:00-05:00",
           "close": 739.05,
-          "volume": 55737
+          "volume": 55626
         },
         {
           "time": "2026-12-24T10:50:00-05:00",
           "close": 739.46,
-          "volume": 54627
+          "volume": 54738
         },
         {
           "time": "2026-12-24T10:55:00-05:00",
@@ -65481,12 +65481,12 @@
         {
           "time": "2026-12-24T12:05:00-05:00",
           "close": 736.91,
-          "volume": 43634
+          "volume": 43654
         },
         {
           "time": "2026-12-24T12:10:00-05:00",
           "close": 736.46,
-          "volume": 41506
+          "volume": 41486
         },
         {
           "time": "2026-12-24T12:15:00-05:00",
@@ -65742,28 +65742,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:57:02Z",
-          "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "Shopify Stock Is 74 Cents From a Record at 109 Times Earnings. Time to Take Profits?",
+          "title": "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26%",
           "publisher": "24/7 Wall St.",
-          "published": "2026-12-24T21:02:44Z",
-          "url": "https://247wallst.com/investing/2026/12/24/shopify-stock-is-74-cents-from-a-record-at-109-times-earnings-time-to-take-profits/"
+          "published": "2026-12-25T21:48:35Z",
+          "url": "https://247wallst.com/investing/2026/12/25/billionaire-george-soros-fund-increased-its-stake-in-one-magnificent-seven-stock-by-596-while-cutting-another-by-26/"
         },
         {
-          "title": "Wall Street ends higher on Christmas Eve on trade optimism, megacap gains",
-          "publisher": "Reuters",
-          "published": "2026-12-24T18:26:07Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-edge-higher-104241217.html"
+          "title": "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:47:51Z",
+          "url": "https://247wallst.com/investing/2026/12/25/hold-amd-near-480-export-headlines-keep-volatility-high-heres-what-i-need-to-see-to-add-more/"
         },
         {
-          "title": "Apple reclaims title as most valuable company, re-approaches $5T",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T18:24:43Z",
-          "url": "https://finance.yahoo.com/video/apple-reclaims-title-as-most-valuable-company-re-approaches-5t-182443138.html"
+          "title": "Prediction: This Stock Could Double by the End of 2027",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:04:15Z",
+          "url": "https://247wallst.com/investing/2026/12/25/prediction-this-stock-could-double-by-the-end-of-2027/"
         }
       ],
       "relative_strength_bonus": 1,
@@ -67404,12 +67404,12 @@
         {
           "time": "2026-12-24T09:35:00-05:00",
           "close": 397.94,
-          "volume": 295166
+          "volume": 295164
         },
         {
           "time": "2026-12-24T09:40:00-05:00",
           "close": 397.4,
-          "volume": 331149
+          "volume": 331151
         },
         {
           "time": "2026-12-24T09:45:00-05:00",
@@ -67424,12 +67424,12 @@
         {
           "time": "2026-12-24T09:55:00-05:00",
           "close": 399.86,
-          "volume": 346255
+          "volume": 346249
         },
         {
           "time": "2026-12-24T10:00:00-05:00",
           "close": 399.83,
-          "volume": 158190
+          "volume": 158196
         },
         {
           "time": "2026-12-24T10:05:00-05:00",
@@ -67459,12 +67459,12 @@
         {
           "time": "2026-12-24T10:30:00-05:00",
           "close": 399.88,
-          "volume": 106644
+          "volume": 106878
         },
         {
           "time": "2026-12-24T10:35:00-05:00",
           "close": 399.6,
-          "volume": 187802
+          "volume": 187568
         },
         {
           "time": "2026-12-24T10:40:00-05:00",
@@ -67529,12 +67529,12 @@
         {
           "time": "2026-12-24T11:40:00-05:00",
           "close": 399.38,
-          "volume": 122034
+          "volume": 121940
         },
         {
           "time": "2026-12-24T11:45:00-05:00",
           "close": 399.24,
-          "volume": 69769
+          "volume": 69863
         },
         {
           "time": "2026-12-24T11:50:00-05:00",
@@ -67599,12 +67599,12 @@
         {
           "time": "2026-12-24T12:50:00-05:00",
           "close": 398.46,
-          "volume": 152051
+          "volume": 152045
         },
         {
           "time": "2026-12-24T12:55:00-05:00",
           "close": 398.35,
-          "volume": 528088
+          "volume": 528094
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -67850,28 +67850,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "This Analyst Picks Bloom Energy As His ‘Single Best Idea’ For 2027, Broadcom ‘Safest’ Bet",
-          "publisher": "Stocktwits",
-          "published": "2026-12-24T22:36:22Z",
-          "url": "https://stocktwits.com/news-articles/markets/equity/this-analyst-picks-bloom-energy-as-his-single-best-idea-for-2027-broadcom-safest-bet/cNdleYWRaJt"
+          "title": "How Investors Are Reacting To Broadcom (AVGO) AI Chip Growth",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-25T23:09:04Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/investors-reacting-broadcom-avgo-ai-230904051.html"
         },
         {
-          "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
+          "title": "Should AI Chip Growth Require Action From Broadcom (AVGO) Investors?",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-25T22:07:49Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ai-chip-growth-require-action-220749950.html"
+        },
+        {
+          "title": "The 3 Best Stocks to Buy Before the New Year",
           "publisher": "Motley Fool",
-          "published": "2026-12-24T22:24:47Z",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+          "published": "2026-12-25T18:49:01Z",
+          "url": "https://www.fool.com/investing/2026/12/25/the-3-best-stocks-to-buy-before-the-new-year/"
         },
         {
-          "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
-          "publisher": "Reuters",
-          "published": "2026-12-24T21:48:42Z",
-          "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html"
-        },
-        {
-          "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
-          "publisher": "Motley Fool",
-          "published": "2026-12-24T21:20:02Z",
-          "url": "https://www.fool.com/investing/2026/12/24/not-nvidia-not-broadcom-this-stock-gets-paid-either-way-in-the-ai-chip-war/"
+          "title": "Michael Burry is buying a chip supplier to Google",
+          "publisher": "TheStreet",
+          "published": "2026-12-25T18:47:00Z",
+          "url": "https://www.thestreet.com/investing/michael-burry-buying-broadcom-google-chip-supplier"
         }
       ],
       "relative_strength_bonus": 1,
@@ -69667,12 +69667,12 @@
         {
           "time": "2026-12-24T11:50:00-05:00",
           "close": 120.04,
-          "volume": 180226
+          "volume": 180250
         },
         {
           "time": "2026-12-24T11:55:00-05:00",
           "close": 120.15,
-          "volume": 91632
+          "volume": 91608
         },
         {
           "time": "2026-12-24T12:00:00-05:00",
@@ -69712,12 +69712,12 @@
         {
           "time": "2026-12-24T12:35:00-05:00",
           "close": 120.08,
-          "volume": 200384
+          "volume": 200302
         },
         {
           "time": "2026-12-24T12:40:00-05:00",
           "close": 119.81,
-          "volume": 238591
+          "volume": 238673
         },
         {
           "time": "2026-12-24T12:45:00-05:00",
@@ -69958,28 +69958,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Oracle Stock Rises With $638 Billion in Contracts. When Does the Cash Arrive?",
-          "publisher": "GuruFocus.com",
-          "published": "2026-12-24T19:17:45Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-rises-638-billion-191745607.html"
-        },
-        {
-          "title": "Will Oracle Stock Recover After Losing Half Its Value?",
-          "publisher": "Trefis",
-          "published": "2026-12-24T18:05:04Z",
-          "url": "https://www.trefis.com/stock/orcl/articles/638423/will-oracle-stock-recover-after-losing-half-its-value/2026-12-24"
-        },
-        {
-          "title": "Sam Altman Wants a Federal Agency to Cap How Smart AI Can Get",
+          "title": "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More",
           "publisher": "24/7 Wall St.",
-          "published": "2026-12-24T15:23:52Z",
-          "url": "https://247wallst.com/investing/2026/12/24/sam-altman-wants-a-federal-agency-to-cap-how-smart-ai-can-get/"
+          "published": "2026-12-25T17:47:51Z",
+          "url": "https://247wallst.com/investing/2026/12/25/hold-amd-near-480-export-headlines-keep-volatility-high-heres-what-i-need-to-see-to-add-more/"
         },
         {
-          "title": "Nasdaq Composite Today: Trade Truce Spurs Tech Before the Opening Bell",
+          "title": "Oracle Is Down 38% This Year While Michael Burry Issues a ‘Could Fail’ Warning. What Would It Take to Get ORCL Stock Back to $150?",
           "publisher": "24/7 Wall St.",
-          "published": "2026-12-24T14:18:06Z",
-          "url": "https://247wallst.com/investing/2026/12/24/nasdaq-composite-today-trade-truce-spurs-tech-before-the-opening-bell/"
+          "published": "2026-12-25T17:09:18Z",
+          "url": "https://247wallst.com/investing/2026/12/25/oracle-is-down-38-this-year-while-michael-burry-issues-a-could-fail-warning-what-would-it-take-to-get-orcl-stock-back-to-150/"
+        },
+        {
+          "title": "Prediction: This Stock Could Double by the End of 2027",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:04:15Z",
+          "url": "https://247wallst.com/investing/2026/12/25/prediction-this-stock-could-double-by-the-end-of-2027/"
+        },
+        {
+          "title": "Sam Altman: OpenAI Has “Substantially Slowed” Its Capability Gains. That’s a Problem for Microsoft",
+          "publisher": "TIKR",
+          "published": "2026-12-25T15:50:30Z",
+          "url": "https://www.tikr.com/blog/openai-slowdown-microsoft-stock?ref=yahoofinance&tlnk=yf-261225-hc35wqcm"
         }
       ],
       "relative_strength_bonus": 1,
@@ -71569,7 +71569,7 @@
         },
         {
           "time": "2026-12-24T08:30:00-05:00",
-          "close": 65.21,
+          "close": 65.25,
           "volume": 0
         },
         {
@@ -71680,12 +71680,12 @@
         {
           "time": "2026-12-24T10:20:00-05:00",
           "close": 65.22,
-          "volume": 255116
+          "volume": 255118
         },
         {
           "time": "2026-12-24T10:25:00-05:00",
           "close": 65.29,
-          "volume": 186674
+          "volume": 186672
         },
         {
           "time": "2026-12-24T10:30:00-05:00",
@@ -71725,22 +71725,22 @@
         {
           "time": "2026-12-24T11:05:00-05:00",
           "close": 65.64,
-          "volume": 363437
+          "volume": 363471
         },
         {
           "time": "2026-12-24T11:10:00-05:00",
           "close": 65.71,
-          "volume": 289645
+          "volume": 289611
         },
         {
           "time": "2026-12-24T11:15:00-05:00",
           "close": 65.71,
-          "volume": 297918
+          "volume": 297841
         },
         {
           "time": "2026-12-24T11:20:00-05:00",
           "close": 65.68,
-          "volume": 276610
+          "volume": 276687
         },
         {
           "time": "2026-12-24T11:25:00-05:00",
@@ -71835,7 +71835,7 @@
         {
           "time": "2026-12-24T12:55:00-05:00",
           "close": 65.62,
-          "volume": 1084829
+          "volume": 1085349
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -72066,10 +72066,10 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Everything that's gone wrong for Netflix this year",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-24T16:51:03Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/everything-thats-gone-wrong-for-netflix-this-year-165103693.html"
+          "title": "Spotify Cuts 5% of Staff, Citing the “Biggest Shift Since Piracy.” The Stock Is Up 6.6% in 2026",
+          "publisher": "TIKR",
+          "published": "2026-12-25T11:18:11Z",
+          "url": "https://www.tikr.com/blog/spotify-cuts-5-of-staff-citing-the-biggest-shift-since-piracy-the-stock-is-up-6-6-in-2026?ref=yahoofinance&tlnk=yf-261225-pp23qq6p"
         },
         {
           "title": "Netflix Stock Fell 33% in 2026. Is It Finally a Buy?",
@@ -73833,22 +73833,22 @@
         {
           "time": "2026-12-24T11:20:00-05:00",
           "close": 395.03,
-          "volume": 227003
+          "volume": 226998
         },
         {
           "time": "2026-12-24T11:25:00-05:00",
           "close": 394.86,
-          "volume": 201572
+          "volume": 201577
         },
         {
           "time": "2026-12-24T11:30:00-05:00",
           "close": 394.81,
-          "volume": 126205
+          "volume": 126212
         },
         {
           "time": "2026-12-24T11:35:00-05:00",
           "close": 394.5,
-          "volume": 118194
+          "volume": 118187
         },
         {
           "time": "2026-12-24T11:40:00-05:00",
@@ -73888,22 +73888,22 @@
         {
           "time": "2026-12-24T12:15:00-05:00",
           "close": 394.7,
-          "volume": 123878
+          "volume": 123875
         },
         {
           "time": "2026-12-24T12:20:00-05:00",
           "close": 394.84,
-          "volume": 172736
+          "volume": 172739
         },
         {
           "time": "2026-12-24T12:25:00-05:00",
           "close": 395.18,
-          "volume": 114507
+          "volume": 114512
         },
         {
           "time": "2026-12-24T12:30:00-05:00",
           "close": 394.6,
-          "volume": 218336
+          "volume": 218331
         },
         {
           "time": "2026-12-24T12:35:00-05:00",
@@ -73913,22 +73913,22 @@
         {
           "time": "2026-12-24T12:40:00-05:00",
           "close": 393.42,
-          "volume": 213019
+          "volume": 212996
         },
         {
           "time": "2026-12-24T12:45:00-05:00",
           "close": 393.41,
-          "volume": 187334
+          "volume": 187357
         },
         {
           "time": "2026-12-24T12:50:00-05:00",
           "close": 394.38,
-          "volume": 290479
+          "volume": 290517
         },
         {
           "time": "2026-12-24T12:55:00-05:00",
           "close": 393.37,
-          "volume": 557397
+          "volume": 557359
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -74174,28 +74174,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Tesla's first Cybercab private owner takes a 'thrilling' inaugural drive",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T16:01:48Z",
-          "url": "https://finance.yahoo.com/video/teslas-first-cybercab-private-owner-takes-a-thrilling-inaugural-drive-160703294.html"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-24T15:00:00Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html"
+          "title": "Tesla's new $29,990 car comes with an expensive catch",
+          "publisher": "TheStreet",
+          "published": "2026-12-25T19:03:00Z",
+          "url": "https://www.thestreet.com/automotive/tesla-29990-cybercab-monthly-subscription-cost-geographic-restrictions"
         },
         {
-          "title": "Tesla's Cybercab turns a $29,990 car into recurring revenue",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T15:13:57Z",
-          "url": "https://finance.yahoo.com/video/teslas-cybercab-turns-a-29990-car-into-recurring-revenue-151357054.html"
+          "title": "‘Tesla FSD Is Mindblowing,’ Says Elon Musk, Who Also Floated 200 MPGe for Cybercab. Tesla Has Jumped 8% in a Week",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:07:17Z",
+          "url": "https://247wallst.com/investing/2026/12/25/tesla-fsd-is-mindblowing-says-elon-musk-who-also-floated-200-mpge-for-cybercab-tesla-has-jumped-8-in-a-week/"
         },
         {
-          "title": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:57:02Z",
-          "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
+          "title": "GM Is About to Beat Tesla Stock Two Years in a Row for the First Time Since Its 2010 IPO",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T16:42:46Z",
+          "url": "https://247wallst.com/investing/2026/12/25/gm-is-about-to-beat-tesla-stock-two-years-in-a-row-for-the-first-time-since-its-2010-ipo/"
         }
       ],
       "relative_strength_bonus": 0,
@@ -75966,12 +75966,12 @@
         {
           "time": "2026-12-24T11:35:00-05:00",
           "close": 344.9,
-          "volume": 139857
+          "volume": 139841
         },
         {
           "time": "2026-12-24T11:40:00-05:00",
           "close": 344.78,
-          "volume": 77306
+          "volume": 77322
         },
         {
           "time": "2026-12-24T11:45:00-05:00",
@@ -76036,17 +76036,17 @@
         {
           "time": "2026-12-24T12:45:00-05:00",
           "close": 345.0,
-          "volume": 225166
+          "volume": 225168
         },
         {
           "time": "2026-12-24T12:50:00-05:00",
           "close": 345.38,
-          "volume": 466924
+          "volume": 466932
         },
         {
           "time": "2026-12-24T12:55:00-05:00",
           "close": 345.74,
-          "volume": 1212794
+          "volume": 1212784
         },
         {
           "time": "2026-12-24T13:00:00-05:00",
@@ -76282,28 +76282,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Apple reclaims title as most valuable company, re-approaches $5T",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T18:24:43Z",
-          "url": "https://finance.yahoo.com/video/apple-reclaims-title-as-most-valuable-company-re-approaches-5t-182443138.html"
+          "title": "Apple shoppers face a surprising deadline after Christmas",
+          "publisher": "TheStreet",
+          "published": "2026-12-26T02:37:00Z",
+          "url": "https://www.thestreet.com/technology/apple-shoppers-face-a-surprising-deadline-after-christmas"
         },
         {
-          "title": "DOW back above 50K, Huang returns to the public eye, bridging the gap between AI and Main St.",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T15:07:21Z",
-          "url": "https://finance.yahoo.com/video/dow-back-above-50k-huang-returns-to-the-public-eye-bridging-the-gap-between-ai-and-main-st-150721877.html"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:57:02Z",
-          "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
+          "title": "Billionaire George Soros’ Fund Increased Its Stake in One Magnificent Seven Stock by 596% While Cutting Another by 26%",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T21:48:35Z",
+          "url": "https://247wallst.com/investing/2026/12/25/billionaire-george-soros-fund-increased-its-stake-in-one-magnificent-seven-stock-by-596-while-cutting-another-by-26/"
         },
         {
-          "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-24T14:45:00Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html"
+          "title": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T21:02:45Z",
+          "url": "https://247wallst.com/investing/2026/12/25/every-sp-500-sector-is-up-this-quarter-except-tech-and-its-dragging-the-whole-market-down/"
         }
       ],
       "relative_strength_bonus": -1,
@@ -78390,28 +78390,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Stock Market Today, Dec. 24: Nvidia Stock Climbs as SpaceX Reportedly Plans $250 Billion AI Chip Spending Spree",
-          "publisher": "Motley Fool",
-          "published": "2026-12-24T22:24:47Z",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-nvidia-stock-climbs-as-spacex-reportedly-plans-usd250-billion-ai-chip-spending-spree/"
+          "title": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T21:02:45Z",
+          "url": "https://247wallst.com/investing/2026/12/25/every-sp-500-sector-is-up-this-quarter-except-tech-and-its-dragging-the-whole-market-down/"
         },
         {
-          "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
-          "publisher": "TheStreet",
-          "published": "2026-12-24T22:17:00Z",
-          "url": "https://www.thestreet.com/investing/stocks/jim-cramer-splits-nvidia-amd-stocks-ceo-warning"
+          "title": "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:47:51Z",
+          "url": "https://247wallst.com/investing/2026/12/25/hold-amd-near-480-export-headlines-keep-volatility-high-heres-what-i-need-to-see-to-add-more/"
         },
         {
-          "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
-          "publisher": "Reuters",
-          "published": "2026-12-24T21:48:42Z",
-          "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html"
+          "title": "‘We’re Essentially Going to Be Renting the Product,’ Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T16:05:12Z",
+          "url": "https://247wallst.com/investing/2026/12/25/were-essentially-going-to-be-renting-the-product-says-jensen-huang-nvidia-is-up-15-in-a-week-heres-what-it-means-for-a-65-year-old-with-150000-in-nvda/"
         },
         {
-          "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
-          "publisher": "Stocktwits",
-          "published": "2026-12-24T20:36:18Z",
-          "url": "https://stocktwits.com/news-articles/markets/equity/trump-reportedly-backs-down-from-veto-threat-on-sweeping-chip-export-bill-rare-earth-stocks-rebound/cNdld1ARaJA"
+          "title": "$10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T15:57:38Z",
+          "url": "https://247wallst.com/investing/2026/12/25/10000-in-amd-became-22460-in-2026-the-same-in-nvidia-is-7600/"
         }
       ],
       "relative_strength_bonus": 1,
@@ -80117,22 +80117,22 @@
         {
           "time": "2026-12-24T10:40:00-05:00",
           "close": 142.13,
-          "volume": 1942820
+          "volume": 1942819
         },
         {
           "time": "2026-12-24T10:45:00-05:00",
           "close": 142.26,
-          "volume": 1318993
+          "volume": 1318994
         },
         {
           "time": "2026-12-24T10:50:00-05:00",
           "close": 142.6,
-          "volume": 1555757
+          "volume": 1555857
         },
         {
           "time": "2026-12-24T10:55:00-05:00",
           "close": 142.73,
-          "volume": 1666174
+          "volume": 1666074
         },
         {
           "time": "2026-12-24T11:00:00-05:00",
@@ -80142,12 +80142,12 @@
         {
           "time": "2026-12-24T11:05:00-05:00",
           "close": 142.71,
-          "volume": 1928390
+          "volume": 1928430
         },
         {
           "time": "2026-12-24T11:10:00-05:00",
           "close": 142.9,
-          "volume": 1617755
+          "volume": 1617715
         },
         {
           "time": "2026-12-24T11:15:00-05:00",
@@ -80157,12 +80157,12 @@
         {
           "time": "2026-12-24T11:20:00-05:00",
           "close": 142.85,
-          "volume": 1290027
+          "volume": 1290022
         },
         {
           "time": "2026-12-24T11:25:00-05:00",
           "close": 143.18,
-          "volume": 2518596
+          "volume": 2518601
         },
         {
           "time": "2026-12-24T11:30:00-05:00",
@@ -80207,12 +80207,12 @@
         {
           "time": "2026-12-24T12:10:00-05:00",
           "close": 142.37,
-          "volume": 1588444
+          "volume": 1588448
         },
         {
           "time": "2026-12-24T12:15:00-05:00",
           "close": 142.39,
-          "volume": 978047
+          "volume": 978043
         },
         {
           "time": "2026-12-24T12:20:00-05:00",
@@ -80222,12 +80222,12 @@
         {
           "time": "2026-12-24T12:25:00-05:00",
           "close": 142.37,
-          "volume": 947896
+          "volume": 947895
         },
         {
           "time": "2026-12-24T12:30:00-05:00",
           "close": 142.25,
-          "volume": 1592373
+          "volume": 1592374
         },
         {
           "time": "2026-12-24T12:35:00-05:00",
@@ -80276,7 +80276,7 @@
         },
         {
           "time": "2026-12-24T13:20:00-05:00",
-          "close": 140.48,
+          "close": 140.49,
           "volume": 0
         },
         {
@@ -80498,28 +80498,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Investors shouldn't obsess over CEOs. Look at Nvidia and American Express.",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T18:37:27Z",
-          "url": "https://finance.yahoo.com/video/investors-shouldnt-obsess-over-ceos-look-at-nvidia-and-american-express-183727717.html"
-        },
-        {
-          "title": "Will Nvidia be able to hold on to its growth narrative in 2027?",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T18:35:40Z",
-          "url": "https://finance.yahoo.com/video/will-nvidia-be-able-to-hold-on-to-its-growth-narrative-in-2027-183540930.html"
-        },
-        {
-          "title": "Trump says he'll sign sweeping AI chips export bill: Report",
+          "title": "My Christmas message to investors: Jensen Huang isn't your investment strategy",
           "publisher": "Yahoo Finance",
-          "published": "2026-12-24T18:33:42Z",
-          "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html"
+          "published": "2026-12-25T14:00:00Z",
+          "url": "https://finance.yahoo.com/markets/stocks/article/my-christmas-message-to-investors-jensen-huang-isnt-your-investment-strategy-140000647.html"
         },
         {
-          "title": "Trump says he will sign the chip export bill. Will that reveal more Nvidias?",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T18:29:18Z",
-          "url": "https://finance.yahoo.com/video/trump-says-he-will-sign-the-chip-export-bill-will-that-reveal-more-nvidias-182918658.html"
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
+        },
+        {
+          "title": "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T01:20:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/if-wall-streets-most-bullish-analyst-is-right-nvidia-will-be-an-8-4-trillion-company-by-the-end-of-2027/"
+        },
+        {
+          "title": "Could Investing $300 a Month in SpaceX Help You Retire a Millionaire?",
+          "publisher": "Motley Fool",
+          "published": "2026-12-26T00:20:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/could-investing-usd300-a-month-in-spacex-help-you-retire-a-millionaire/"
         }
       ],
       "relative_strength_bonus": -1,
@@ -82245,12 +82245,12 @@
         {
           "time": "2026-12-24T10:45:00-05:00",
           "close": 464.21,
-          "volume": 79909
+          "volume": 79912
         },
         {
           "time": "2026-12-24T10:50:00-05:00",
           "close": 463.88,
-          "volume": 68293
+          "volume": 68290
         },
         {
           "time": "2026-12-24T10:55:00-05:00",
@@ -82335,17 +82335,17 @@
         {
           "time": "2026-12-24T12:15:00-05:00",
           "close": 464.18,
-          "volume": 56497
+          "volume": 56536
         },
         {
           "time": "2026-12-24T12:20:00-05:00",
           "close": 464.11,
-          "volume": 63931
+          "volume": 63897
         },
         {
           "time": "2026-12-24T12:25:00-05:00",
           "close": 463.93,
-          "volume": 85355
+          "volume": 85350
         },
         {
           "time": "2026-12-24T12:30:00-05:00",
@@ -82365,12 +82365,12 @@
         {
           "time": "2026-12-24T12:45:00-05:00",
           "close": 464.64,
-          "volume": 116451
+          "volume": 116571
         },
         {
           "time": "2026-12-24T12:50:00-05:00",
           "close": 465.38,
-          "volume": 269805
+          "volume": 269685
         },
         {
           "time": "2026-12-24T12:55:00-05:00",
@@ -82606,28 +82606,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Magnificent 7 stocks need this to go right in 2027 to get their magic back",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-24T14:57:02Z",
-          "url": "https://finance.yahoo.com/video/magnificent-7-stocks-need-this-to-go-right-in-2027-to-get-their-magic-back-145702556.html"
-        },
-        {
-          "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
-          "publisher": "Stocktwits",
-          "published": "2026-12-24T23:27:17Z",
-          "url": "https://stocktwits.com/news-articles/markets/equity/dan-ives-calls-chip-selloff-overdone-relative-to-ai-buildout-strength-says-hyperscaler-capex-is-the-next-catalyst/cNdlBc2RaJM"
-        },
-        {
-          "title": "Stock Market Today, Dec. 24: Anthropic Stock Hits Record High, Putting Its $2 Trillion Valuation in Focus",
+          "title": "Vanguard's Tech ETF Leaves Out 4 \"Magnificent Seven\" Stocks. Here's the Fund I'd Pair With It in 2027.",
           "publisher": "Motley Fool",
-          "published": "2026-12-24T22:08:42Z",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-anthropic-stock-hits-record-high-putting-its-usd2-trillion-valuation-in-focus/"
+          "published": "2026-12-26T01:51:02Z",
+          "url": "https://www.fool.com/investing/2026/12/25/vanguard-s-tech-etf-leaves-out-4-magnificent-seven-stocks-here-s-the-fund-i-d-pair-with-it-in-2027/"
         },
         {
-          "title": "Big Tech Is Dragging the Market Lower. Here's Why That Matters for Your ETF Portfolio.",
-          "publisher": "Motley Fool",
-          "published": "2026-12-24T21:57:02Z",
-          "url": "https://www.fool.com/investing/2026/12/24/big-tech-is-dragging-the-market-lower-heres-why-that-matters-for-your-etf-portfolio/"
+          "title": "Is Microsoft (MSFT) Fully Valued Following Its Bosch AI Partnership?",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-25T19:07:40Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-fully-valued-following-190740239.html"
+        },
+        {
+          "title": "Hold AMD Near $480: Export Headlines Keep Volatility High—Here’s What I Need to See to Add More",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:47:51Z",
+          "url": "https://247wallst.com/investing/2026/12/25/hold-amd-near-480-export-headlines-keep-volatility-high-heres-what-i-need-to-see-to-add-more/"
+        },
+        {
+          "title": "VIG Pays Quarterly. WisdomTree’s $16 Billion Dividend Growth ETF Pays Every Month and Has Averaged About 12.5% a Year Since 2013",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-25T17:33:18Z",
+          "url": "https://247wallst.com/investing/etf/2026/12/25/vig-pays-quarterly-wisdomtrees-16-billion-dividend-growth-etf-pays-every-month-and-has-averaged-about-12-5-a-year-since-2013/"
         }
       ],
       "relative_strength_bonus": -1,
