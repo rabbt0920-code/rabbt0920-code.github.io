@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '0.3.2', MAXLV = 5;
+  const VERSION = '0.4.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -86,6 +86,30 @@
     calm:  { name: '鎮定迴路', part: '脊椎', cost: 70, load: 0, desc: '失真消退快一倍，基礎失真 -12。' },
     heart: { name: '備用心臟', part: '心',   cost: 85, load: 6, desc: '最大血量 +25%，並補滿增加的部分。' },
     coil:  { name: '感應線圈', part: '手',   cost: 85, load: 6, desc: '招牌技充能快 40%。' },
+  };
+
+  /* ---------- 融合大招：力場決定形狀，發射決定攻擊。招牌技充到 200% 就會變成它 ---------- */
+  const FUSE = {
+    f: { // n 名稱前半、d 說明、k 威力係數
+      zone:  { n: '共振', d: '張開巨大的圓形力場，從邊緣往內', k: 1 },
+      wall:  { n: '鏡陣', d: '立起三面鏡牆，往前方一起', k: 1 },
+      ward:  { n: '衛星', d: '大護罩跟著你走、擋下子彈，以你為中心往外', k: 1 },
+      hole:  { n: '塌縮', d: '開一個大黑洞把敵人吸成一團，從四周往中心', k: 1 },
+      lane:  { n: '超導', d: '鋪出又長又寬的軌道，沿著軌道往前', k: 1 },
+      totem: { n: '砲陣', d: '架起三座砲台，各自瞄準敵人', k: 1 },
+    },
+    s: { // n 名稱後半、d 說明、gap 間隔、c 一次幾發、o 子彈
+      rail:  { n: '貫流', d: '射出貫穿光束',   gap: 0.5,  c: 3, o: { k: 'rail',  spd: 2300, r: 11, dmg: 40, life: 0.6, pierce: 99 } },
+      swarm: { n: '蜂潮', d: '放出追蹤飛彈',   gap: 0.36, c: 4, o: { k: 'swarm', spd: 540,  r: 8,  dmg: 21, life: 1.8, turn: 4.6 } },
+      blade: { n: '迴旋', d: '甩出貫穿的旋刃', gap: 0.7,  c: 3, o: { k: 'disc',  spd: 620,  r: 22, dmg: 34, life: 1.3, pierce: 99, turn: 1.6 } },
+      burst: { n: '怒爆', d: '噴出扇形散彈',   gap: 0.5,  c: 10, o: { k: 'burst', spd: 900,  r: 7,  dmg: 11, life: 0.5, push: 200 } },
+      disc:  { n: '亂流', d: '射出會反彈的飛碟', gap: 0.55, c: 3, o: { k: 'disc', spd: 660,  r: 13, dmg: 27, life: 2.4, pierce: 3, bn: 6 } },
+      arc:   { n: '轟炸', d: '落下爆炸榴彈',   gap: 0.42, c: 2, o: { k: 'arc',   spd: 620,  r: 10, dmg: 46, fz: 1 } },
+    },
+    k: { 'zone+rail': 0.21, 'zone+swarm': 0.82, 'zone+blade': 0.75, 'zone+burst': 1.09, 'zone+disc': 0.88, 'zone+arc': 0.66, 'wall+rail': 1.05, 'wall+swarm': 1.36, 'wall+blade': 1.24, 'wall+burst': 2.34, 'wall+disc': 1.46, 'wall+arc': 0.97, 'ward+rail': 2.15, 'ward+swarm': 1.83, 'ward+blade': 2.18, 'ward+burst': 3.54, 'ward+disc': 2.02, 'ward+arc': 0.94, 'hole+rail': 0.29, 'hole+swarm': 0.57, 'hole+blade': 0.11, 'hole+burst': 0.82, 'hole+disc': 0.59, 'hole+arc': 0.29, 'lane+rail': 1.42, 'lane+swarm': 1.51, 'lane+blade': 1.54, 'lane+burst': 2.62, 'lane+disc': 1.05, 'lane+arc': 0.89, 'totem+rail': 0.81, 'totem+swarm': 0.98, 'totem+blade': 0.95, 'totem+burst': 1.06, 'totem+disc': 1.04, 'totem+arc': 0.66 }, // 個別威力修正。刻意保留約 50% 的強弱差距，讓流派有個性
+    name: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].n + FUSE.s[b].n; },
+    desc: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].d + FUSE.s[b].d + '。'; },
+    ids: () => Object.keys(FUSE.f).flatMap((a) => Object.keys(FUSE.s).map((b) => a + '+' + b)),
   };
 
   /* ---------- 主機零件：關掉主機之後三選一 ---------- */
@@ -212,5 +236,5 @@
   const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」` }[t](); };
 
   const COLORS = ['#3fe0cf', '#ffb14d', '#b39bff', '#b9e35a'], HOSTILE = '#ff4b36';
-  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
 });

@@ -48,10 +48,10 @@
       const un = new Set((q.un || []).filter((k) => D.LOCKED.has(k))), ok = (k) => !D.LOCKED.has(k) || un.has(k);
       const p = {
         idx: i, name: q.name, role: q.role, bot: !!q.bot, up, x: 0, y: 0, lx: 0, ly: 0, vx: 0, vy: 0, aim: 0, st: 0, dist: 0, floor: 0, ramp: 0, own: 0, sync: 0, inv: 0, hold: 0, holdOn: null, arm: 0,
-        skills: R.skills.map((id) => ({ id, chips: [null, null], cd: 0, max: 1 })), gunCd: 0, gunN: 0, dashT: 0, dvx: 0, dvy: 0, dcd: 0, ch: 1, chMax: 1, dcdMax: 1.5, spd: 1, slow: 1, imps: {}, rel: {}, cred: 0, organ: 0, bleed: 0, buff: null, buffT: 0, drumT: 0, ult: 25, ultQ: 0,
+        skills: R.skills.map((id) => ({ id, chips: [null, null], cd: 0, max: 1 })), gunCd: 0, gunN: 0, dashT: 0, dvx: 0, dvy: 0, dcd: 0, ch: 1, chMax: 1, dcdMax: 1.5, spd: 1, slow: 1, imps: {}, rel: {}, cred: 0, organ: 0, bleed: 0, buff: null, buffT: 0, drumT: 0, ult: 25, ultQ: 0, fuse: null, fuseLab: null,
         inp: { mx: 0, my: 0, ax: 0, ay: 0, fire: 0, cast: 0, dash: 0, act: 0 }, buf: [0, 0, 0], ultBuf: 0, dashBuf: 0, leechCap: 0, offer: null, voted: null, done: false, brain: { t: 0 }, pend: up.head, quick: null, roll: up.roll, life: up.life, page: 0, organHp: 0,
         poolS: D.SK.filter((k) => !D.SKILLS[k].hidden && (ok('s:' + k) || R.skills.includes(k))), poolC: D.CH.filter((k) => (!D.CHIPS[k].own || D.CHIPS[k].own === q.role) && (ok('c:' + k))), poolT: Object.keys(D.RELICS).filter((k) => ok('t:' + k)),
-        s: { dmg: 0, printed: 0, pass: 0, mate: 0, given: 0, ramp: 0, save: 0, revive: 0, down: 0, kill: 0, react: 0, maxPass: 0, maxCred: 0, hack: 0, lv5: 0, ults: 0, drown: 0 },
+        s: { dmg: 0, printed: 0, pass: 0, mate: 0, given: 0, ramp: 0, save: 0, revive: 0, down: 0, kill: 0, react: 0, maxPass: 0, maxCred: 0, hack: 0, lv5: 0, ults: 0, fus: 0, drown: 0 },
       };
       p.hp = p.maxHp = 1; p.skills[R.chip[0]].chips[0] = { id: R.chip[1], lv: 1 }; this.refresh(p); p.hp = p.maxHp; return p;
     }
@@ -137,9 +137,12 @@
       if (S.end === 'shop') this.toShop(); else { this.phase = 'reward'; for (const p of this.players) { p.done = false; this.makeOffer(p, S.end); } } this.emit('done', {}); this.dirty(); this.autoBots();
     }
     makeOffer(p, kind) {
-      if (kind === 'relic') { const l = p.poolT.filter((k) => !p.rel[k]); p.offer = { kind, ids: this.sample(l, 3) }; } else if (kind === 'skill') p.offer = { kind, ids: this.sample(p.poolS.filter((s) => !p.skills.some((q) => q.id === s)), 3) };
+      p.offer = null; if (kind === 'fuse') p.offer = { kind, ids: this.fuseOffer(p) }; else if (kind === 'relic') { const l = p.poolT.filter((k) => !p.rel[k]); p.offer = { kind, ids: this.sample(l, 3) }; } else if (kind === 'skill') p.offer = { kind, ids: this.sample(p.poolS.filter((s) => !p.skills.some((q) => q.id === s)), 3) };
       else { const o = this.owned(p), l = Object.keys(o).filter((k) => o[k].lv < D.MAXLV); p.offer = l.length ? { kind: 'refine', ids: this.sample(l, 3) } : { kind: 'relic', ids: this.sample(p.poolT.filter((k) => !p.rel[k]), 3) }; }
-      if (!p.offer.ids.length) { p.offer = null; p.done = true; }
+      if (!p.offer.ids.length) this.nextOffer(p, kind);
+    }
+    nextOffer(p, kind) { // 關掉主機後：先拿零件，再選融合
+      p.offer = null; if (D.ROUTE[this.stage].boss && kind !== 'fuse') this.makeOffer(p, 'fuse'); else p.done = true;
     }
     toShop() { this.phase = 'shop'; for (const p of this.players) { p.done = false; p.offer = null; p.shop = this.sample(Object.keys(D.IMPLANTS).filter((k) => !p.imps[k]), 3); p.forge = 0; } }
     advance() {
@@ -159,10 +162,10 @@
         case 'roll': if (p.roll <= 0) return false; if (this.phase === 'fight' && p.quick) this.makeQuick(p); else if (this.phase === 'reward' && p.offer && !p.done) this.makeOffer(p, p.offer.kind); else return false; p.roll--; this.dirty(); return true;
         case 'take': {
           if (this.phase !== 'reward' || !p.offer || p.done || !p.offer.ids.includes(m.id)) return false; const k = p.offer.kind;
-          if (k === 'skill') { if (p.skills.length < 3) p.skills.push({ id: m.id, chips: [null, null], cd: 0, max: 1 }); else { if (!sk) return false; sk.id = m.id; } } else if (k === 'relic') p.rel[m.id] = 1; else { const o = this.owned(p)[m.id]; if (!o) return false; o.ref.lv = Math.min(D.MAXLV, o.ref.lv + 2); }
-          p.offer = null; p.done = true; return ok();
+          if (k === 'skill') { if (p.skills.length < 3) p.skills.push({ id: m.id, chips: [null, null], cd: 0, max: 1 }); else { if (!sk) return false; sk.id = m.id; } } else if (k === 'fuse') p.fuse = m.id; else if (k === 'relic') p.rel[m.id] = 1; else { const o = this.owned(p)[m.id]; if (!o) return false; o.ref.lv = Math.min(D.MAXLV, o.ref.lv + 2); }
+          this.nextOffer(p, k); return ok();
         }
-        case 'skip': if (this.phase !== 'reward' || p.done) return false; this.earn(p, 35); p.offer = null; p.done = true; return ok();
+        case 'skip': if (this.phase !== 'reward' || p.done) return false; { const k = p.offer && p.offer.kind; if (k !== 'fuse') this.earn(p, 35); this.nextOffer(p, k); } return ok();
         case 'swap': { if (this.phase === 'fight') return false; const b = p.skills[m.s2]; if (!sk || !b || !(m.c in [0, 1]) || !(m.c2 in [0, 1])) return false; const t = sk.chips[m.c]; sk.chips[m.c] = b.chips[m.c2]; b.chips[m.c2] = t; return ok(); }
         case 'vote': if (this.phase !== 'contract' || !this.offers.includes(m.id)) return false; p.voted = m.id; return ok();
         case 'imp': { const I = Object.hasOwn(D.IMPLANTS, m.id) && D.IMPLANTS[m.id]; if (this.phase !== 'shop' || !I || !p.shop.includes(m.id) || p.cred < I.cost) return false; p.cred -= I.cost; p.imps[m.id] = 1; p.shop = p.shop.filter((k) => k !== m.id); return ok(); }
@@ -176,7 +179,7 @@
     }
     autoBots() {
       for (const p of this.players) if (p.bot) {
-        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { if (!p.done && p.offer) { const f = p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) this.command(i, { cmd: 'done' }); }
+        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { for (let g = 3; g-- && this.phase === 'reward' && !p.done && p.offer;) { const f = p.offer.kind === 'fuse' ? this.pick(p.offer.ids) : p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) this.command(i, { cmd: 'done' }); }
       }
     }
     botPick(p) { const q = p.quick; let b = 0, v = -1; q.forEach((o, i) => { const s = o.t === 'new' ? 2.2 : o.t === 'up' ? 1.6 + o.lv * 0.25 : p.hp < p.maxHp * 0.4 && o.t === 'heal' ? 3 : 0.5; const r = s + this.rnd(); if (r > v) { v = r; b = i; } }); return b; }
@@ -229,7 +232,7 @@
       if (own && mate) { own.s.given++; this.charge(own, 0.06); for (const q of own.skills) q.cd = Math.max(0, q.cd - 0.025); if (p && p.rel.bell) for (const q of p.skills) q.cd = Math.max(0, q.cd - 0.02); }
       for (const c of f.chips) if (c) this.stamp(s, c.id, c.lv * (mate ? MATE : 1), c.lv >= D.MAXLV);
     }
-    charge(p, v) { if (p.ultQ > 0) return; p.ult = Math.min(100, p.ult + v * (1 + 0.1 * p.up.ult) * (p.imps.coil ? 1.4 : 1)); }
+    charge(p, v) { if (p.ultQ > 0) return; p.ult = Math.min(p.fuse ? 200 : 100, p.ult + v * (1 + 0.1 * p.up.ult) * (p.imps.coil ? 1.4 : 1)); }
     reach(p, L) { const dx = Math.cos(p.aim), dy = Math.sin(p.aim); let l = clamp(hyp(p.inp.ax - p.x, p.inp.ay - p.y), 40, L); while (l > 40 && T.solidAt(this.env, p.x + dx * l, p.y + dy * l)) l -= 18; return l; }
     addField(p, id, o) { const f = Object.assign({ id: this.nid++, k: id, ki: D.SK.indexOf(id), o: p.idx, a: p.aim, r: 100, hw: 0, m: 0, st: 0, tick: 0, hot: 0, hp: 0, cd: 0 }, o); f.T = f.t; for (const c of f.chips) if (c) f.m |= 1 << D.CH.indexOf(c.id); this.fields.push(f); if (p.rel.drum) p.drumT = 3; return f; }
     cast(p, i, free) {
@@ -244,8 +247,42 @@
       const amp = ch.find((c) => c && c.id === 'amp'), sp = ch.find((c) => c && c.id === 'split'), bigr = (amp ? 1.12 + 0.05 * amp.lv : 1) * (p.imps.spine ? 1.12 : 1), t = K.dur * (sp ? 1.1 + 0.06 * sp.lv : 1) * (p.imps.spine ? 1.5 : 1) * (1 + 0.07 * p.up.field), L = this.reach(p, 520), at = { x: p.x + dx * L, y: p.y + dy * L }, c = ch.slice();
       if (s.id === 'zone') this.addField(p, 'zone', { ...at, r: 125 * bigr, t, chips: c }); else if (s.id === 'hole') this.addField(p, 'hole', { ...at, r: 95 * bigr, t, chips: c }); else if (s.id === 'wall') this.addField(p, 'wall', { x: p.x + dx * 95, y: p.y + dy * 95, r: 130 * bigr, t, chips: c }); else if (s.id === 'ward') this.addField(p, 'ward', { x: p.x, y: p.y, r: 92 * bigr, t, chips: c }); else if (s.id === 'lane') this.addField(p, 'lane', { x: p.x + dx * 260, y: p.y + dy * 260, r: 230 * bigr, hw: 58 * bigr, t, chips: c }); else if (s.id === 'totem') { const q = this.reach(p, 260); this.addField(p, 'totem', { x: p.x + dx * q, y: p.y + dy * q, r: 78 * bigr, t, chips: c }); }
     }
+    /* ---------- 融合大招 ---------- */
+    fuseChips(p, id) { // 兩招身上的晶片合在一起，重複的留等級高的
+      const [a, b] = id.split('+'), c = {}; for (const s of p.skills) if (s.id === a || s.id === b) for (const h of s.chips) if (h && (!c[h.id] || c[h.id].lv < h.lv)) c[h.id] = h; return Object.values(c);
+    }
+    castFuse(p) {
+      const id = p.fuse, [a, b] = id.split('+'), dx = Math.cos(p.aim), dy = Math.sin(p.aim), ch = this.fuseChips(p, id), t = 5.5, put = (k, o) => this.addField(p, k, Object.assign({ t, chips: ch.slice(), fus: 1 }, o)); p.ult = 0; p.ultQ = 6; p.s.ults++; p.s.fus++;
+      this.emit('fuse', { p: p.idx, id, x: p.x, y: p.y, a: p.aim }); let L; const at = (n) => { const l = this.reach(p, n); return { x: p.x + dx * l, y: p.y + dy * l }; };
+      if (a === 'zone') L = [put('zone', { ...at(520), r: 205 })]; else if (a === 'hole') L = [put('hole', { ...at(520), r: 140, t: 5 })];
+      else if (a === 'ward') { L = [put('ward', { x: p.x, y: p.y, r: 165 })]; this.bul = this.bul.filter((q) => hyp(q.x - p.x, q.y - p.y) > 220); this.armor(p, 25, 60); }
+      else if (a === 'wall') L = [0, -1, 1].map((i) => put('wall', { x: p.x + dx * (120 - Math.abs(i) * 45) - dy * i * 205, y: p.y + dy * (120 - Math.abs(i) * 45) + dx * i * 205, r: 105, a: p.aim + i * 0.5 }));
+      else if (a === 'lane') L = [put('lane', { x: p.x + dx * 430, y: p.y + dy * 430, r: 430, hw: 82 })];
+      else { const o = at(300); L = [0, 1, 2].map((i) => { const q = p.aim + (i * TAU) / 3; let x = o.x + Math.cos(q) * 95, y = o.y + Math.sin(q) * 95; if (T.solidAt(this.env, x, y)) { x = o.x; y = o.y; } return put('totem', { x, y, r: 88 }); }); }
+      L[0].fu = { s: b, cd: 0.25, n: 0, L, k: D.FUSE.f[a].k * (D.FUSE.k[id] || 1), ch: (p.skills.find((s) => s.id === b) || { chips: [] }).chips };
+    }
+    fuseTick(f, p, dt) { // 每隔一段時間從力場射出一輪
+      const u = f.fu, K = D.FUSE.s[u.s]; u.cd -= dt; if (u.cd > 0 || f.t < 0.2) return; u.cd = K.gap; const i0 = u.n++, near = (x, y, m) => { let b = null, bd = m; for (const e of this.foes) if (e.hp > 0) { const d = hyp(e.x - x, e.y - y); if (d < bd) { bd = d; b = e; } } return b; };
+      const dmg = K.o.dmg * u.k * (1 + this.stage * 0.05), burst = u.s === 'burst', src = Math.min(K.c, burst ? 2 : K.c), per = burst ? 5 : 1;
+      for (let j = 0; j < src; j++) {
+        let x = f.x, y = f.y, a = f.a; const q = i0 * 0.73 + (j * TAU) / src;
+        if (f.k === 'zone' || f.k === 'hole') { const r = f.r * (f.k === 'zone' ? 0.95 : 1.55); x += Math.cos(q) * r; y += Math.sin(q) * r; const e = f.k === 'zone' && near(f.x, f.y, f.r * 1.7); a = Math.atan2((e ? e.y : f.y) - y, (e ? e.x : f.x) - x); }
+        else if (f.k === 'ward') { const e = j === 0 && near(f.x, f.y, 560); a = e ? Math.atan2(e.y - f.y, e.x - f.x) : q; x += Math.cos(a) * 30; y += Math.sin(a) * 30; }
+        else if (f.k === 'wall') { const w = u.L[j % 3]; x = w.x; y = w.y; const o = (this.rnd() - 0.5) * w.r * 1.4; x -= Math.sin(w.a) * o; y += Math.cos(w.a) * o; const e = near(x, y, 620); a = e && Math.abs(adiff(Math.atan2(e.y - y, e.x - x), f.a)) < 0.9 ? Math.atan2(e.y - y, e.x - x) : f.a; }
+        else if (f.k === 'lane') { const s = ((i0 * 0.37 + j / src) % 1) * 1.5 - 0.95, o = ((j % 3) - 1) * f.hw * 0.55; x += Math.cos(f.a) * f.r * s - Math.sin(f.a) * o; y += Math.sin(f.a) * f.r * s + Math.cos(f.a) * o; }
+        else { const w = u.L[(i0 + j) % 3]; x = w.x; y = w.y; const e = near(x, y, 620); a = e ? Math.atan2(e.y - y, e.x - x) + (this.rnd() - 0.5) * 0.1 : q; }
+        if (T.solidAt(this.env, x, y)) { x = f.k === 'ward' ? p.x : f.x; y = f.k === 'ward' ? p.y : f.y; if (T.solidAt(this.env, x, y)) { x = p.x; y = p.y; } }
+        const o = Object.assign({ x, y }, K.o, { dmg }); if (o.fz) { const e = near(f.k === 'lane' ? x : f.x, f.k === 'lane' ? y : f.y, 520), tx = e ? e.x + (this.rnd() - 0.5) * 60 : f.x + (this.rnd() - 0.5) * f.r, ty = e ? e.y + (this.rnd() - 0.5) * 60 : f.y + (this.rnd() - 0.5) * f.r; a = Math.atan2(ty - y, tx - x); o.life = Math.max(0.12, hyp(tx - x, ty - y) / o.spd); }
+        for (let n = 0; n < per; n++) { const s = this.fireShot(null, Object.assign({}, o), a + (burst ? (n - 2) * 0.13 : 0)); s.o = p.idx; s.dmg *= this.mult(p); if (o.fz && f.k === 'lane') { s.seen.add(f.id); s.n = 1; for (const c of f.chips) if (c && !u.ch.includes(c)) this.stamp(s, c.id, c.lv, 0); } /* 軌道會加速子彈，榴彈會飛過頭 */ for (const c of u.ch) if (c) this.stamp(s, c.id, c.lv, c.lv >= D.MAXLV); }
+      }
+    }
+    fuseOffer(p) { // 自己的組合，加一張「實驗配方」：一半是自己的，另一半是沒學過的
+      const F = p.skills.filter((s) => D.FUSE.f[s.id]).map((s) => s.id), G = p.skills.filter((s) => D.FUSE.s[s.id]).map((s) => s.id), own = this.sample(F.flatMap((a) => G.map((b) => a + '+' + b)).filter((k) => k !== p.fuse), 2), lab = [];
+      for (const a of F) for (const b of p.poolS) if (D.FUSE.s[b] && !G.includes(b)) lab.push(a + '+' + b); for (const b of G) for (const a of p.poolS) if (D.FUSE.f[a] && !F.includes(a)) lab.push(a + '+' + b);
+      const l = [...own, ...this.sample(lab.filter((k) => k !== p.fuse), 3 - own.length)]; return l;
+    }
     castUlt(p) {
-      p.ult = 0; p.s.ults++; const dx = Math.cos(p.aim), dy = Math.sin(p.aim), r = p.role, lv = 1 + this.stage * 0.12; this.emit('ult', { p: p.idx, r, x: p.x, y: p.y, a: p.aim });
+      if (p.fuse && p.ult >= 200) { this.castFuse(p); return; } p.ult = Math.max(0, p.ult - 100); p.s.ults++; const dx = Math.cos(p.aim), dy = Math.sin(p.aim), r = p.role, lv = 1 + this.stage * 0.12; this.emit('ult', { p: p.idx, r, x: p.x, y: p.y, a: p.aim });
       if (r === 'ferry') { const c = {}; for (const q of this.players) if (!q.st) for (const s of q.skills) if (D.SKILLS[s.id].type === 'field') for (const h of s.chips) if (h && (!c[h.id] || c[h.id].lv < h.lv)) c[h.id] = h; this.addField(p, 'ferryman', { x: p.x + dx * 480, y: p.y + dy * 480, r: 480, hw: 85, t: 7, chips: Object.values(c).slice(0, 8) }); p.ultQ = 7; }
       if (r === 'guard') { const s = p.skills.find((q) => D.SKILLS[q.id].type === 'field'); this.addField(p, 'zone', { x: p.x, y: p.y, r: 250, t: 6, chips: s ? s.chips.slice() : [], dome: 1 }); this.bul = this.bul.filter((b) => hyp(b.x - p.x, b.y - p.y) > 250); for (const q of this.players) this.armor(q, 30, 60); p.ultQ = 6; }
       if (r === 'paper') { const s = p.skills.find((q) => D.SKILLS[q.id].type === 'shot'); for (let i = 0; i < 30; i++) this.later.push({ t: i * 0.065, f: () => { if (!p.st) this.fireShot(p, { k: 'swarm', x: p.x, y: p.y, spd: 560, r: 8, dmg: 20 * lv, life: 2, turn: 5 }, p.aim + Math.sin(i * 1.9) * 0.9, s ? s.chips : []); } }); p.ultQ = 2; }
@@ -287,14 +324,15 @@
     inField(px, py, x, y, f, pad) { if (f.k === 'wall' || f.k === 'mirror') return crossWall(px, py, x, y, f, pad); if (f.hw) return inLane(f, x, y, pad) || inLane(f, (px + x) / 2, (py + y) / 2, pad); return hyp(x - f.x, y - f.y) < f.r + (pad || 0) || segDist(f.x, f.y, px, py, x, y) < f.r; }
     touch(f, o, pad) { return f.k === 'wall' ? Math.abs((o.x - f.x) * Math.cos(f.a) + (o.y - f.y) * Math.sin(f.a)) < 26 + pad && Math.abs(-(o.x - f.x) * Math.sin(f.a) + (o.y - f.y) * Math.cos(f.a)) < f.r : f.hw ? inLane(f, o.x, o.y, pad * 0.5) : hyp(o.x - f.x, o.y - f.y) < f.r + pad * 0.5; }
     updateFields(dt) {
-      for (const f of this.fields) {
+      for (const f of this.fields.slice()) {
+        if (f.fu && !f.st) this.fuseTick(f, this.players[f.o], dt);
         f.t -= dt; f.hot = Math.max(0, f.hot - dt); if (f.st) { if (f.st === 2) { f.a += f.spin * dt; if (f.hp <= 0 || f.t <= 0) { f.t = 0; this.emit('shatterM', { x: f.x, y: f.y }); } } continue; }
         const own = this.players[f.o], C = {}; for (const c of f.chips) if (c) C[c.id] = c.lv; if (f.k === 'ward') { if (own.st) f.t = 0; f.x = own.x; f.y = own.y; } else if (C.seek && !f.dome) { let b = null, bd = 460; for (const e of this.foes) { const d = hyp(e.x - f.x, e.y - f.y); if (d < bd && d > 30) { bd = d; b = e; } } if (b) { const v = 40 + 10 * C.seek; f.x += ((b.x - f.x) / bd) * v * dt; f.y += ((b.y - f.y) / bd) * v * dt; } }
         f.tick -= dt; const tick = f.tick <= 0; if (tick) f.tick = 0.4; const m = tick ? this.mult(own) * (1 + this.stage * 0.18) : 1, pullR = f.k === 'hole' ? f.r * 2.6 : C.grav ? f.r * 1.5 : 0;
         for (const e of this.foes) {
           if (pullR && !big(e.k)) { const d = hyp(e.x - f.x, e.y - f.y); if (d < pullR && d > 8 && f.k !== 'wall') { const k = Math.min(d, (f.k === 'hole' ? 440 : 120) * (1 - d / (pullR * 1.2)) * dt); T.move(this.env, e, -((e.x - f.x) / d) * k, -((e.y - f.y) / d) * k, e.r, false); } }
           if (!this.touch(f, e, e.r)) continue; if (f.k === 'zone' || f.k === 'lane') e.slowT = 0.2; if (!tick) continue; const q = { o: own, kind: 'field' };
-          if (f.k === 'hole') this.hurt(e, 7 * m, q); if (C.burn) e.burn += (3 + 2 * C.burn) * m; if (C.chill) this.chill(e, 8 + 4 * C.chill, C.chill >= 5); if (C.rot) e.rot += (3 + 2 * C.rot) * m; if (C.brine) { e.wet = 3; e.wetV = 0.06 + 0.04 * C.brine; } if (C.tag) this.addTag(e, 1, C.tag, own, C.tag >= 5); if (C.chain) { this.hurt(e, (5 + 4 * C.chain) * m, q); this.emit('arc', { x: f.x, y: f.y, x2: e.x, y2: e.y }); } if (C.quake) this.push(e, f.x, f.y, 90 + 50 * C.quake);
+          if (f.k === 'hole') this.hurt(e, 7 * m, q); if (C.burn) e.burn += (3 + 2 * C.burn) * m; if (C.chill) this.chill(e, 8 + 4 * C.chill, C.chill >= 5); if (C.rot) e.rot += (3 + 2 * C.rot) * m; if (C.brine) { e.wet = 3; e.wetV = 0.06 + 0.04 * C.brine; } if (C.tag) this.addTag(e, 1, C.tag, own, C.tag >= 5); if (C.chain) { this.hurt(e, (5 + 4 * C.chain) * m, q); this.emit('arc', { x: f.x, y: f.y, x2: e.x, y2: e.y, o: f.o }); } if (C.quake) this.push(e, f.x, f.y, 90 + 50 * C.quake);
         }
         if (tick) for (const q of this.players) if (!q.st && (f.k === 'wall' ? hyp(q.x - f.x, q.y - f.y) < f.r : f.hw ? inLane(f, q.x, q.y, 14) : hyp(q.x - f.x, q.y - f.y) < f.r + 12)) { if (C.leech) this.heal(q, 0.7 + 0.45 * C.leech); if (C.mend) this.heal(q, 0.7 + 0.45 * C.mend); if (own.role === 'tide') this.heal(q, 0.7); if (C.bulwark) this.armor(q, 0.6 + 0.4 * C.bulwark, 20 + 8 * C.bulwark); }
         if (f.k === 'totem') { f.cd -= dt; if (f.cd <= 0) { let b = null, bd = 560; for (const e of this.foes) if (e.hp > 0) { const d = hyp(e.x - f.x, e.y - f.y); if (d < bd && T.los(this.env, f.x, f.y, e.x, e.y)) { bd = d; b = e; } } if (b) { f.cd = 0.42; const s = this.fireShot(own, { k: 'turret', x: f.x, y: f.y, spd: 820, r: 6, dmg: 13 * (1 + this.stage * 0.06), life: 0.9 }, Math.atan2(b.y - f.y, b.x - f.x)); void s; } } }
@@ -306,9 +344,9 @@
     /* ---------- 傷害 ---------- */
     push(e, x, y, v) { if (big(e.k)) return; const d = hyp(e.x - x, e.y - y) || 1; e.kx += ((e.x - x) / d) * v; e.ky += ((e.y - y) / d) * v; }
     chill(e, v, aw) { if (e.frz > 0 || D.FOES[e.k].fix) return; const el = D.FOES[e.k].elite; e.chill += v * (el ? (el === 2 ? 0.16 : 0.3) : 1); if (e.chill >= 100) { e.chill = 0; e.frz = (el ? 0.9 : 2) * (aw && !el ? 1.6 : 1); e.frzA = aw; this.emit('freeze', { x: e.x, y: e.y, r: e.r }); } }
-    addTag(e, n, lv, p, aw) { e.tag += n; if (e.tag < (aw ? 3 : 4)) return; e.tag = 0; const d = (18 + 14 * lv) * (p ? this.mult(p) : 1) * (1 + this.stage * 0.16); this.emit('boom', { x: e.x, y: e.y, r: 100, b: 0, c: 1 }); for (const f of this.foes) if (f.hp > 0 && hyp(f.x - e.x, f.y - e.y) < 100 + f.r) { this.hurt(f, d, { o: p, kind: 'proc', n: 1 }); if (aw && f !== e) f.tag = Math.min(2, f.tag + 1); } }
-    boom(x, y, r, dmg, o, b) { this.emit('boom', { x, y, r, b: b || 0 }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - x, e.y - y) < r + e.r) { this.hurt(e, dmg, { o, kind: 'boom' }); this.push(e, x, y, 240); } }
-    area(x, y, r, dmg, src, c) { this.emit('boom', { x, y, r, b: 0, c }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - x, e.y - y) < r + e.r) this.hurt(e, dmg, src); }
+    addTag(e, n, lv, p, aw) { e.tag += n; if (e.tag < (aw ? 3 : 4)) return; e.tag = 0; const d = (18 + 14 * lv) * (p ? this.mult(p) : 1) * (1 + this.stage * 0.16); this.emit('boom', { x: e.x, y: e.y, r: 100, b: 0, c: 1, o: p ? p.idx : -1 }); for (const f of this.foes) if (f.hp > 0 && hyp(f.x - e.x, f.y - e.y) < 100 + f.r) { this.hurt(f, d, { o: p, kind: 'proc', n: 1 }); if (aw && f !== e) f.tag = Math.min(2, f.tag + 1); } }
+    boom(x, y, r, dmg, o, b) { this.emit('boom', { x, y, r, b: b || 0, o: o ? o.idx : -1 }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - x, e.y - y) < r + e.r) { this.hurt(e, dmg, { o, kind: 'boom' }); this.push(e, x, y, 240); } }
+    area(x, y, r, dmg, src, c) { this.emit('boom', { x, y, r, b: 0, c, o: src && src.o ? src.o.idx : -1 }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - x, e.y - y) < r + e.r) this.hurt(e, dmg, src); }
     hurt(e, dmg, q) {
       if (e.hp <= 0 || this.phase !== 'fight') return; const p = q.o; let crit = 0, el = D.FOES[e.k].elite;
       if (p && q.kind === 'shot' && ((p.imps.eye && this.rnd() < 0.2) || (q.crit && this.rnd() < q.crit))) { dmg *= 2; crit = 1; } if (e.frz > 0) dmg *= e.frzA ? 1.65 : 1.35; if (e.stun > 0 && el === 2) dmg *= 1.5; if (e.wet > 0) dmg *= 1 + e.wetV; if (p && p.rel && p.rel.nail && el) dmg *= 1.25; if (el === 2 || !this.god) dmg *= this.heat; if (e.ward > 0) dmg *= e.ward; if (e.k === 'warden' && !(q.n > 0)) dmg *= 0.6;
@@ -342,11 +380,11 @@
       if (c.exec && e.hp > 0 && el !== 2 && !D.FOES[e.k].fix && e.hp < e.max * (0.04 + 0.03 * c.exec)) { this.hurt(e, e.hp + 1, sm); this.emit('exec', { x: e.x, y: e.y }); if (A('exec')) this.area(e.x, e.y, 120, d * 0.8, sm); } if (c.void && this.pulls.length < 6 && this.rnd() < (0.08 + 0.03 * c.void) * (s.k === 'gun' ? 0.6 : 1)) { this.pulls.push({ id: this.nid++, x: e.x, y: e.y, r: A('void') ? 170 : 115, t: 0.8, T: 0.8, o: p, dmg: A('void') ? d * 0.18 : 0 }); }
       if (c.fear && !big(e.k) && this.rnd() < 0.04 + 0.025 * c.fear) { e.fear = 2.2; e.fearA = A('fear'); this.emit('fear', { x: e.x, y: e.y }); }
     }
-    react(p, t, e) { if (p) p.s.react++; this.emit('react', { t, x: e.x, y: e.y }); }
+    react(p, t, e) { if (p) p.s.react++; this.emit('react', { t, o: p ? p.idx : -1, x: e.x, y: e.y }); }
     shareHeal(s, v) { for (const id of s.seen) { const f = this.fields.find((q) => q.id === id); if (f && f.o !== s.o) this.heal(this.players[f.o], v); } }
     arcs(e, dmg, n, c, sm, p, more, d) {
       if (e.burn > 18) { const v = e.burn; e.burn = 0; this.react(p, 'plasma', e); this.area(e.x, e.y, 120, v * 1.3 + d * 0.5, sm); } if (e.wet > 0 && e.wetA && !big(e.k)) e.daze = 0.7;
-      const l = this.foes.filter((f) => f !== e && f.hp > 0 && hyp(f.x - e.x, f.y - e.y) < 215).sort((a, b) => hyp(a.x - e.x, a.y - e.y) - hyp(b.x - e.x, b.y - e.y)).slice(0, n); for (const f of l) { this.emit('arc', { x: e.x, y: e.y, x2: f.x, y2: f.y }); this.hurt(f, dmg, sm); if (c.burn) f.burn += dmg * 0.5; if (c.chill) this.chill(f, 7 * c.chill); if (f.wet > 0 && f.wetA && !big(f.k)) f.daze = 0.7; } if (more && l.length) { const f = l[l.length - 1]; for (const g of this.foes.filter((q) => q !== f && q !== e && q.hp > 0 && hyp(q.x - f.x, q.y - f.y) < 200).slice(0, n)) { this.emit('arc', { x: f.x, y: f.y, x2: g.x, y2: g.y }); this.hurt(g, dmg * 0.7, sm); } }
+      const l = this.foes.filter((f) => f !== e && f.hp > 0 && hyp(f.x - e.x, f.y - e.y) < 215).sort((a, b) => hyp(a.x - e.x, a.y - e.y) - hyp(b.x - e.x, b.y - e.y)).slice(0, n); for (const f of l) { this.emit('arc', { x: e.x, y: e.y, x2: f.x, y2: f.y, o: sm.o ? sm.o.idx : -1 }); this.hurt(f, dmg, sm); if (c.burn) f.burn += dmg * 0.5; if (c.chill) this.chill(f, 7 * c.chill); if (f.wet > 0 && f.wetA && !big(f.k)) f.daze = 0.7; } if (more && l.length) { const f = l[l.length - 1]; for (const g of this.foes.filter((q) => q !== f && q !== e && q.hp > 0 && hyp(q.x - f.x, q.y - f.y) < 200).slice(0, n)) { this.emit('arc', { x: f.x, y: f.y, x2: g.x, y2: g.y }); this.hurt(g, dmg * 0.7, sm); } }
     }
     updateShots(dt) {
       const env = this.env, list = this.shots, n0 = list.length, bub = this.bul.filter((b) => b.k === 2);
@@ -375,7 +413,7 @@
       this.shots = this.shots.filter((s) => !s.dead);
     }
     turnBack(s) { s.ret = true; s.hit.clear(); s.seen.clear(); s.life = 2.2; s.max = 99; }
-    landArc(s) { const p = this.players[s.o]; this.emit('boom', { x: s.x, y: s.y, r: 120, b: 1 }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - s.x, e.y - s.y) < 120 + e.r) { this.shotHit(s, e); this.push(e, s.x, s.y, 200); } void p; }
+    landArc(s) { const p = this.players[s.o]; this.emit('boom', { x: s.x, y: s.y, r: 120, b: 1, o: s.o }); for (const e of this.foes) if (e.hp > 0 && hyp(e.x - s.x, e.y - s.y) < 120 + e.r) { this.shotHit(s, e); this.push(e, s.x, s.y, 200); } void p; }
 
     /* ---------- 敵方子彈 ---------- */
     shoot(x, y, a, spd, dmg, r, k) { if (this.bul.length < 520) { const b = { id: this.nid++, x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: r || 7, dmg, t: 7, k: k || 0, sp: null }; this.bul.push(b); return b; } return null; }
@@ -511,7 +549,7 @@
     }
     shuffle(e, ph) { for (const f of this.foes) if (f.k === 'image') f.hp = 0; const P = this.sample([[0.22, 0.28], [0.5, 0.24], [0.78, 0.28], [0.25, 0.62], [0.75, 0.62], [0.5, 0.7]], 2 + Math.min(2, ph)), at = (q) => [this.env.w * q[0], this.env.h * q[1]]; this.emit('blink', { x: e.x, y: e.y }); [e.x, e.y] = at(P[0]); this.emit('blink', { x: e.x, y: e.y }); for (const q of P.slice(1)) { const [x, y] = at(q), f = this.addFoe('image', x, y); f.onDie = () => { for (let j = 0; j < 12; j++) this.shoot(x, y, (j / 12) * TAU, 200, 10, 8, 1); }; this.emit('blink', { x, y }); } }
     ai_thunder(e, dt, ph) {
-      this.hint = this.foes.some((f) => f.k === 'pylon') ? 3 : 1; this.hover(e, dt, 0.5, 0.45, 260, 90, 0.6); const fs = this.fields.filter((f) => !f.st && f.k !== 'ward' && f.k !== 'ferryman' && !f.dome && f.t > 1.2), a = this.choose(e, [['spiral', 3], ['strike', 3], ['fan', 3], ['beam', ph > 1 ? 3 : 0], ['steal', ph > 1 && fs.length ? 6 : 0], ['adds', ph > 1 && this.foes.length < 6 ? 2 : 0], ['grid', ph > 2 ? 4 : 0]], [0, 1.15, 0.9, 0.65]);
+      this.hint = this.foes.some((f) => f.k === 'pylon') ? 3 : 1; this.hover(e, dt, 0.5, 0.45, 260, 90, 0.6); const fs = this.fields.filter((f) => !f.st && f.k !== 'ward' && f.k !== 'ferryman' && !f.dome && !f.fus && f.t > 1.2), a = this.choose(e, [['spiral', 3], ['strike', 3], ['fan', 3], ['beam', ph > 1 ? 3 : 0], ['steal', ph > 1 && fs.length ? 6 : 0], ['adds', ph > 1 && this.foes.length < 6 ? 2 : 0], ['grid', ph > 2 ? 4 : 0]], [0, 1.15, 0.9, 0.65]);
       if (a === 'spiral') this.A_spiral(e, 34 + ph * 8, ph + 1, 205 + ph * 12); if (a === 'strike') this.A_strike(e, 3 + ph, ph, 20); if (a === 'fan') this.A_fan(e, 3, 2 + ph, 0.15, 300); if (a === 'beam') this.A_beam(e, ph + 1, 0.38 + ph * 0.06); if (a === 'adds') this.A_adds(e, ['crawler', 'crawler', 'gunner', 'shield'], 2 + this.n); if (a === 'grid') this.A_grid(e, 20, 2);
       if (a === 'steal') { fs.sort((x, y) => y.chips.filter(Boolean).length - x.chips.filter(Boolean).length); const f = fs[0]; e.q.push({ t: 0.7, f: () => { if (!this.fields.includes(f) || f.st) return; f.st = 1; f.t = f.T = 9; f.hp = 420 * D.SCALE.boss[this.n - 1] * this.ramped('hp'); this.emit('steal', { x: f.x, y: f.y, x2: e.x, y2: e.y }); for (let i = 0; i < 7; i++) e.q.push({ t: 0.35 + i * 0.22, f: () => { const q = Math.atan2(f.y - e.y, f.x - e.x); for (const w of [-0.08, 0.08]) this.shoot(e.x, e.y, q + w, 290, 10, 8, 1); } }); } }); e.at = 3; }
     }
@@ -551,7 +589,7 @@
       I.mx = bx; I.my = by; if (fd && here < 1.6 && !I.act) { I.mx = fd.x; I.my = fd.y; } else if (!fd && !tg && here < 1.6 && !I.act) { const q = hyp(gx - p.x, gy - p.y); if (q > 60) { I.mx = (gx - p.x) / q; I.my = (gy - p.y) / q; } } if (here > 3.2 && this.rnd() < 0.3 && !(env.sea && this.room)) I.dash = 1; if (tg && this.rnd() < 0.16) { I.mx *= 0.2; I.my *= 0.2; } if (!tg) { I.ax = p.x + bx * 100; I.ay = p.y + by * 100; return; }
       const tt = bd / 950, ax = tg.x + (tg.vx || 0) * tt, ay = tg.y + (tg.vy || 0) * tt, ja = (this.rnd() - 0.5) * 34, see = T.los(env, p.x, p.y, tg.x, tg.y); const D1 = hyp(tg.x - p.x, tg.y - p.y); if (!(nm || lk) || !I.cast) { I.ax = ax + ja; I.ay = ay + ja; } I.fire = see && D1 < (p.role === 'guard' || p.role === 'mask' ? 400 : 680) ? 1 : 0;
       B.t -= 0.1; if (B.t > 0 || (p.ramp > 0 && !p.own)) return; const hot = p.dist > 80 && this.rnd() < 0.93 && !p.own, foes = this.foes.length, thru = line || this.fields.some((f) => !f.st && f.chips.some(Boolean) && this.inField(p.x, p.y, ax, ay, f));
-      if (p.ult >= 100 && see && (foes > 5 || this.god || this.foes.some((e) => e.k === 'warden')) && (p.role !== 'tide' || this.players.some((q) => q.st === 1 || q.hp < q.maxHp * 0.5) || this.rnd() < 0.05)) { I.cast |= 8; B.t = 0.6; return; }
+      if (p.ult >= (p.fuse && !(p.role === 'tide' && this.players.some((q) => q.st === 1)) && p.ult < 200 && this.rnd() > 0.006 ? 200 : 100) && see && (foes > 5 || this.god || this.foes.some((e) => e.k === 'warden')) && (p.role !== 'tide' || this.players.some((q) => q.st === 1 || q.hp < q.maxHp * 0.5) || this.rnd() < 0.05)) { I.cast |= 8; B.t = 0.6; return; }
       for (let i = 0; i < p.skills.length; i++) {
         const s = p.skills[i]; if (s.cd > 0 || hot) continue; const K = D.SKILLS[s.id]; if (K.type === 'shot') { if ((see || s.id === 'arc') && D1 < (s.id === 'burst' ? 260 : 620) && (thru || this.rnd() < 0.12)) { I.cast |= 1 << i; B.t = 0.5; break; } } else {
           if (this.fields.filter((f) => !f.st && f.o === p.idx).length && this.rnd() < 0.8) continue; const c = lead || p, a = Math.atan2(tg.y - c.y, tg.x - c.x), dd = hyp(tg.x - c.x, tg.y - c.y); if (dd > 750) continue; if (s.id === 'zone') { const m = Math.min(190, dd * 0.45); I.ax = c.x + Math.cos(a) * m; I.ay = c.y + Math.sin(a) * m; } else if (s.id === 'hole') { if (foes < 4 && !this.god) continue; I.ax = tg.x; I.ay = tg.y; } else if (s.id === 'ward' && !(p.hp < p.maxHp * 0.6 || nb.length > 3 || (lead && hyp(lead.x - p.x, lead.y - p.y) < 90) || this.rnd() < 0.03)) continue; else if ((s.id === 'lane' || s.id === 'wall') && !see) continue; I.cast |= 1 << i; B.t = 0.9; break;
@@ -571,7 +609,7 @@
     meta() {
       const S = D.ROUTE[this.stage], chip = (c) => (c ? [c.id, c.lv] : null);
       return { rev: this.metaRev, env: this.envRev, phase: this.phase, stage: this.stage, contract: this.contract, diff: this.diff, offers: this.phase === 'contract' ? this.offers : null, over: this.over, secs: Math.round(this.secs), sname: S.boss ? D.BOSSES[this.god || this.gods[S.boss - 1]].name + '的機房' : S.name, heat: !!this.god && this.heat > 1, wait: this.phase !== 'fight' && this.waitT > 0 ? Math.ceil(this.waitT) : 0, god: this.god, hasBoss: this.bossL.length > 0, beaten: this.beaten, maps: this.maps, route: D.ROUTE.map((r, i) => (r.boss ? (i <= this.stage ? this.gods[r.boss - 1] : 'god') : r.map)), next: D.ROUTE[this.stage + 1] ? (D.ROUTE[this.stage + 1].boss ? this.gods[D.ROUTE[this.stage + 1].boss - 1] : null) : null, rooms: this.env.rooms.map((r) => [r.st || 0, r.rw || 0]), doors: this.env.doors.map((d) => d.shut || 0),
-        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, spd: 1 + 0.04 * p.up.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
+        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), fuse: p.fuse, cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, spd: 1 + 0.04 * p.up.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
     }
   }
   return { World, KINDS, stepMove, adiff, segDist, clamp, TAU, boss, big };

@@ -26,8 +26,9 @@
     const p = me(); if (!p) return; const l = foes(), v = R && vec(R, SR * 0.8); tgt = nearest(l); const m = L && vec(L, SR);
     if (v && v.k > 0.22) { const q = snap(l, v.a); dir = v.a; aimed = q ? { x: q.e.x, y: q.e.y, fire: 1 } : { x: p.x + Math.cos(dir) * 330, y: p.y + Math.sin(dir) * 330, fire: 1 }; } else if (opt.auto && tgt) { dir = tgt.a; aimed = { x: tgt.e.x, y: tgt.e.y, fire: tgt.d < 690 && !R ? 1 : 0 }; } else { if (m && m.k > 0.3) dir = m.a; aimed = { x: p.x + Math.cos(dir) * 230, y: p.y + Math.sin(dir) * 230, fire: 0 }; }
   }
+  const fus = () => { const p = me(), m = H.meta(), f = m && m.players[H.me()].fuse; return p && f && p.ult >= 200 ? f.split('+')[0] : null; }; // 第二段充滿時，這顆鈕會放出哪種融合力場
   function spot(i, v) { // 技能要放在哪裡。v 有值＝玩家拖曳指定
-    const p = me(), s = skills()[i], id = i === 3 ? 'ult' : s && s.id, far = RANGE[id] || (id === 'ult' ? 480 : 300);
+    const p = me(), s = skills()[i], id = i === 3 ? fus() || 'ult' : s && s.id, far = (i === 3 && id === 'totem' ? 300 : RANGE[id]) || (id === 'ult' ? 480 : 300);
     if (v) { const d = Math.max(50, v.k * far); return { x: p.x + Math.cos(v.a) * d, y: p.y + Math.sin(v.a) * d }; }
     if (R && vec(R, SR * 0.8).k > 0.22 || !tgt) { const d = Math.min(far, 200); return { x: p.x + Math.cos(dir) * d, y: p.y + Math.sin(dir) * d }; }
     const d = id === 'zone' ? Math.min(190, tgt.d * 0.45) : id === 'totem' ? Math.min(150, tgt.d * 0.5) : Math.min(tgt.d, far); return { x: p.x + Math.cos(tgt.a) * d, y: p.y + Math.sin(tgt.a) * d };
@@ -60,8 +61,8 @@
 
   /* ---------- 每一格更新 ---------- */
   function preview() {
-    if (!B || !B.out) return null; if (!B.drag) return { cancel: 1 }; const p = me(), q = spot(B.i, vec(B, 84)), id = B.i === 3 ? 'ult' : skills()[B.i].id, role = H.meta().players[H.me()].role;
-    return { x: q.x, y: q.y, a: Math.atan2(q.y - p.y, q.x - p.x), k: SIZE[id] || (id === 'ult' && role === 'seal') ? 'spot' : id === 'wall' ? 'wall' : id === 'ward' ? 'self' : id === 'lane' || (id === 'ult' && role === 'ferry') ? 'lane' : 'line', r: SIZE[id] || (id === 'ward' ? 92 : 190), l: id === 'ult' ? 960 : 490 };
+    if (!B || !B.out) return null; if (!B.drag) return { cancel: 1 }; const p = me(), q = spot(B.i, vec(B, 84)), fz = B.i === 3 && fus(), id = fz || (B.i === 3 ? 'ult' : skills()[B.i].id), role = H.meta().players[H.me()].role;
+    return { x: q.x, y: q.y, a: Math.atan2(q.y - p.y, q.x - p.x), k: SIZE[id] || (id === 'ult' && role === 'seal') ? 'spot' : id === 'wall' ? 'wall' : id === 'ward' ? 'self' : id === 'lane' || (id === 'ult' && role === 'ferry') ? 'lane' : 'line', r: fz ? { zone: 205, hole: 140, totem: 160, ward: 165 }[fz] || 190 : SIZE[id] || (id === 'ward' ? 92 : 190), l: fz === 'lane' ? 860 : id === 'ult' ? 960 : 490 };
   }
   const setC = (e, k, v) => { if (e['_' + k] !== v) { e['_' + k] = v; e.classList.toggle(k, v); } };
   function frame(f, view) {
@@ -77,7 +78,7 @@
   }
 
   /* ---------- 文字：把鍵盤說法換成觸控說法 ---------- */
-  const TX = [['隊友失控了！靠過去按住 F，把他拉回來', '隊友失控了！靠過去按住「拉回」鈕'], ['方向鍵還能勉強拉一點', '左搖桿還能勉強拉一點'], ['按住 F 扶起倒地的隊友', '靠近倒地的隊友，按住「扶起」鈕'], ['按 1、2、3 選晶片，不用停下來', '點上面的卡片選晶片，不用停下來'], ['WASD 移動，滑鼠瞄準，按住左鍵開火。跟著地上的箭頭走', '左邊拖曳移動，跟著地上的箭頭走。看得到敵人會自動開火，右邊拖曳可以自己瞄準'], ['按 Q 張開你的力場', '點技能鈕張開力場，按住拖曳可以指定位置'], ['招牌技充滿了，按 R 放出來', '招牌技充滿了，點發亮的菱形鈕'], ['靠近砲塔按住 F，可以駭過來用', '靠近砲塔，按住「駭入」鈕搶過來用'], ['按 1、2、3 選晶片', '點卡片選晶片'], ['會放進 E 鍵', '會放進第三個技能鈕'], ['清完房間按 <b>1、2、3</b> 選，不用停下來', '清完房間點上面的卡片選，不用停下來'], ['按 R 放招牌技', '點菱形鈕放招牌技'], ['<b>按住 F</b> 拉你回來', '<b>按住「拉回」鈕</b>救你'], ['按住 F', '按住動作鈕']];
+  const TX = [['先別按 R，忍到兩段全滿就是融合大招', '菱形鈕先別按，忍到兩段全滿就是融合大招'], ['融合大招好了，按 R 放出來', '融合大招好了，點金色的菱形鈕，按住拖曳可以指定位置'], ['和招牌技共用 R 鍵', '和招牌技共用菱形鈕'], ['隊友失控了！靠過去按住 F，把他拉回來', '隊友失控了！靠過去按住「拉回」鈕'], ['方向鍵還能勉強拉一點', '左搖桿還能勉強拉一點'], ['按住 F 扶起倒地的隊友', '靠近倒地的隊友，按住「扶起」鈕'], ['按 1、2、3 選晶片，不用停下來', '點上面的卡片選晶片，不用停下來'], ['WASD 移動，滑鼠瞄準，按住左鍵開火。跟著地上的箭頭走', '左邊拖曳移動，跟著地上的箭頭走。看得到敵人會自動開火，右邊拖曳可以自己瞄準'], ['按 Q 張開你的力場', '點技能鈕張開力場，按住拖曳可以指定位置'], ['招牌技充滿了，按 R 放出來', '招牌技充滿了，點發亮的菱形鈕'], ['靠近砲塔按住 F，可以駭過來用', '靠近砲塔，按住「駭入」鈕搶過來用'], ['按 1、2、3 選晶片', '點卡片選晶片'], ['會放進 E 鍵', '會放進第三個技能鈕'], ['清完房間按 <b>1、2、3</b> 選，不用停下來', '清完房間點上面的卡片選，不用停下來'], ['按 R 放招牌技', '點菱形鈕放招牌技'], ['<b>按住 F</b> 拉你回來', '<b>按住「拉回」鈕</b>救你'], ['按住 F', '按住動作鈕']];
   const tx = (s) => { if (on) for (const [a, b] of TX) if (s.includes(a)) { s = s.replace(a, b); break; } return s; };
 
   window.Touch = {
