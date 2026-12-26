@@ -48,7 +48,7 @@
       const un = new Set((q.un || []).filter((k) => D.LOCKED.has(k))), ok = (k) => !D.LOCKED.has(k) || un.has(k);
       const p = {
         idx: i, name: q.name, role: q.role, bot: !!q.bot, up, x: 0, y: 0, lx: 0, ly: 0, vx: 0, vy: 0, aim: 0, st: 0, dist: 0, floor: 0, ramp: 0, own: 0, sync: 0, inv: 0, hold: 0, holdOn: null, arm: 0,
-        skills: R.skills.map((id) => ({ id, chips: [null, null], cd: 0, max: 1 })), gunCd: 0, gunN: 0, dashT: 0, dvx: 0, dvy: 0, dcd: 0, ch: 1, chMax: 1, dcdMax: 1.5, spd: 1, slow: 1, imps: {}, rel: {}, cred: 0, organ: 0, bleed: 0, buff: null, buffT: 0, drumT: 0, ult: 25, ultQ: 0, fuse: null, fuseLab: null,
+        skills: R.skills.map((id) => ({ id, chips: [null, null], cd: 0, max: 1 })), gunCd: 0, gunN: 0, dashT: 0, dvx: 0, dvy: 0, dcd: 0, ch: 1, chMax: 1, dcdMax: 1.5, spd: 1, slow: 1, imps: {}, over: { hp: 0, spd: 0 }, rel: {}, cred: 0, organ: 0, bleed: 0, buff: null, buffT: 0, drumT: 0, ult: 25, ultQ: 0, fuse: null, fuseLab: null,
         inp: { mx: 0, my: 0, ax: 0, ay: 0, fire: 0, cast: 0, dash: 0, act: 0 }, buf: [0, 0, 0], ultBuf: 0, dashBuf: 0, leechCap: 0, offer: null, voted: null, done: false, brain: { t: 0 }, pend: up.head, quick: null, roll: up.roll, life: up.life, page: 0, organHp: 0,
         poolS: D.SK.filter((k) => !D.SKILLS[k].hidden && (ok('s:' + k) || R.skills.includes(k))), poolC: D.CH.filter((k) => (!D.CHIPS[k].own || D.CHIPS[k].own === q.role) && (ok('c:' + k))), poolT: Object.keys(D.RELICS).filter((k) => ok('t:' + k)),
         s: { dmg: 0, printed: 0, pass: 0, mate: 0, given: 0, ramp: 0, save: 0, revive: 0, down: 0, kill: 0, react: 0, maxPass: 0, maxCred: 0, hack: 0, lv5: 0, ults: 0, fus: 0, drown: 0 },
@@ -58,7 +58,7 @@
     refresh(p) {
       let f = 0; p.skills.forEach((s, i) => { if (i > 1) f += D.LOAD.skill; for (const c of s.chips) if (c) f += D.LOAD.chip; }); for (const k in p.imps) f += D.IMPLANTS[k].load; if (p.imps.calm) f -= 12; f -= p.up.calm * 4;
       p.floor = clamp(f, 0, 85); p.dist = Math.max(p.dist, p.floor); p.chMax = p.imps.legs ? 2 : 1; p.ch = Math.min(p.ch, p.chMax); p.dcdMax = p.rel.scale ? 0.98 : 1.5;
-      const hp = Math.round((D.ROLES[p.role].hp * (1 + 0.06 * p.up.hp) * (p.imps.heart ? 1.25 : 1)) - p.organHp); if (hp > p.maxHp) p.hp += hp - p.maxHp; p.maxHp = hp; p.hp = Math.min(p.hp, hp);
+      const hp = Math.round((D.ROLES[p.role].hp * (1 + 0.06 * p.up.hp) * (p.imps.heart ? 1.25 : 1) * (1 + D.OVER.hp.per * p.over.hp)) - p.organHp); if (hp > p.maxHp) p.hp += hp - p.maxHp; p.maxHp = hp; p.hp = Math.min(p.hp, hp);
       p.s.lv5 = p.skills.reduce((a, s) => a + s.chips.filter((c) => c && c.lv >= D.MAXLV).length, 0);
     }
     owned(p) { const o = {}; p.skills.forEach((s, i) => s.chips.forEach((c, j) => { if (c) o[c.id] = { s: i, c: j, lv: c.lv, ref: c }; })); return o; }
@@ -155,6 +155,7 @@
     checkDone() {
       const hum = this.players.filter((p) => !p.bot); if (this.phase === 'reward' || this.phase === 'shop') { if (this.players.every((p) => p.done)) this.advance(); } else if (this.phase === 'contract' && (hum.length ? hum : this.players).every((p) => p.voted)) { const v = {}; (hum.length ? hum : this.players).forEach((p) => { v[p.voted] = (v[p.voted] || 0) + 1; }); const m = Math.max(...Object.values(v)); this.contract = this.pick(Object.keys(v).filter((k) => v[k] === m)); this.emit('signed', { c: this.contract }); this.goNext(); }
     }
+    full(p) { const o = Object.values(this.owned(p)); return o.length > 0 && o.every((c) => c.lv >= D.MAXLV); } // 身上的晶片全部滿級
     forgeCost(p) { return 45 + p.forge * 25; }
     command(i, m) {
       const p = this.players[i]; if (!p || !m) return false; const sk = p.skills[m.s], ok = () => { this.refresh(p); this.dirty(); this.checkDone(); return true; };
@@ -173,6 +174,7 @@
         case 'heal': if (this.phase !== 'shop' || p.cred < 30 || p.hp >= p.maxHp) return false; p.cred -= 30; p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.45); return ok();
         case 'organ': if (this.phase !== 'shop' || p.organ >= 3) return false; p.organ++; p.organHp += Math.round(D.ROLES[p.role].hp * 0.15); p.cred += 60; return ok();
         case 'forge': { const o = this.owned(p)[m.id], c = this.forgeCost(p); if (this.phase !== 'shop' || !o || o.lv >= D.MAXLV || p.cred < c) return false; p.cred -= c; p.forge++; o.ref.lv++; return ok(); }
+        case 'over': { const k = m.id === 'hp' || m.id === 'spd' ? m.id : ''; if (this.phase !== 'shop' || !k || !this.full(p) || p.over[k] >= D.OVER.max || p.cred < D.OVER.cost) return false; p.cred -= D.OVER.cost; p.over[k]++; return ok(); }
         case 'melt': { if (this.phase !== 'shop' || !sk || !(m.c in [0, 1]) || !sk.chips[m.c]) return false; p.cred += 15 * sk.chips[m.c].lv; sk.chips[m.c] = null; return ok(); }
         case 'done': if (this.phase !== 'shop') return false; p.done = !p.done; return ok();
       }
@@ -180,7 +182,7 @@
     }
     autoBots() {
       for (const p of this.players) if (p.bot) {
-        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { for (let g = 3; g-- && this.phase === 'reward' && !p.done && p.offer;) { const f = p.offer.kind === 'fuse' ? this.pick(p.offer.ids) : p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) this.command(i, { cmd: 'done' }); }
+        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { for (let g = 3; g-- && this.phase === 'reward' && !p.done && p.offer;) { const f = p.offer.kind === 'fuse' ? this.pick(p.offer.ids) : p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) { for (const k of ['hp', 'spd', 'hp', 'spd', 'hp', 'spd']) if (this.full(p) && p.cred >= D.OVER.cost) this.command(i, { cmd: 'over', id: k }); this.command(i, { cmd: 'done' }); } }
       }
     }
     botPick(p) { const q = p.quick; let b = 0, v = -1; q.forEach((o, i) => { const s = o.t === 'new' ? 2.2 : o.t === 'up' ? 1.6 + o.lv * 0.25 : p.hp < p.maxHp * 0.4 && o.t === 'heal' ? 3 : 0.5; const r = s + this.rnd(); if (r > v) { v = r; b = i; } }); return b; }
@@ -305,7 +307,7 @@
           fire = 1; p.rampCast = (p.rampCast || 0) - dt; if (p.rampCast <= 0) { p.rampCast = 0.55; const r = p.skills.map((s, i) => i).filter((i) => p.skills[i].cd <= 0); if (r.length) { p.aim = aimTo; this.cast(p, this.pick(r)); } }
         }
       } else if (p.dist > p.floor) p.dist = Math.max(p.floor, p.dist - dt * 3.8 * (p.imps.calm ? 2 : 1) * (this.contract === 'leak' ? 0.5 : 1));
-      p.aim = aimTo; const px = p.x, py = p.y; p.iced = Math.max(0, (p.iced || 0) - dt); p.slow = p.holdOn ? 0.45 : p.iced > 0 ? 0.62 : 1; p.spd = (1 + 0.04 * p.up.spd) * (p.drumT > 0 ? 1.25 : 1); if (I.dash) { p.dashBuf = 0.14; I.dash = 0; } p.dashBuf -= dt;
+      p.aim = aimTo; const px = p.x, py = p.y; p.iced = Math.max(0, (p.iced || 0) - dt); p.slow = p.holdOn ? 0.45 : p.iced > 0 ? 0.62 : 1; p.spd = (1 + 0.04 * p.up.spd + D.OVER.spd.per * p.over.spd) * (p.drumT > 0 ? 1.25 : 1); if (I.dash) { p.dashBuf = 0.14; I.dash = 0; } p.dashBuf -= dt;
       const mv = stepMove(p, mx, my, p.dashBuf > 0, dt, this.env); if (mv & 1) { p.dashBuf = 0; p.inv = Math.max(p.inv, 0.27); this.emit('dash', { p: p.idx, x: px, y: py }); } if (mv & 2) { this.emit('splash', { x: p.x, y: p.y, p: p.idx }); if (!p.rel.scale) { p.inv = 0; this.harm(p, 12, 'water'); } }
       if (p.st) return; if (p.dashT > 0 && p.imps.ghost) for (const f of this.fields) if (!f.st && this.inField(px, py, p.x, p.y, f, 10) && f.chips.some(Boolean)) { p.buff = f.chips.filter(Boolean); p.buffT = 4; }
       if (p.dashT <= 0 && T.zap(T.tileAt(this.env, p.x, p.y), this.t) === 2) this.harm(p, 10, 'zap');
@@ -726,7 +728,7 @@
     meta() {
       const S = D.ROUTE[this.stage], chip = (c) => (c ? [c.id, c.lv] : null);
       return { rev: this.metaRev, env: this.envRev, phase: this.phase, stage: this.stage, contract: this.contract, diff: this.diff, offers: this.phase === 'contract' ? this.offers : null, over: this.over, secs: Math.round(this.secs), sname: S.boss ? D.BOSSES[this.god || this.gods[S.boss - 1]].name + '的機房' : S.name, heat: !!this.god && this.heat > 1, wait: this.phase !== 'fight' && this.waitT > 0 ? Math.ceil(this.waitT) : 0, god: this.god, hasBoss: this.bossL.length > 0, form: this.boss && this.boss.form === 2 ? 2 : 1, beaten: this.beaten, maps: this.maps, route: D.ROUTE.map((r, i) => (r.boss ? (i <= this.stage ? this.gods[r.boss - 1] : 'god') : r.map)), next: D.ROUTE[this.stage + 1] ? (D.ROUTE[this.stage + 1].boss ? this.gods[D.ROUTE[this.stage + 1].boss - 1] : null) : null, rooms: this.env.rooms.map((r) => [r.st || 0, r.rw || 0]), doors: this.env.doors.map((d) => d.shut || 0),
-        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), fuse: p.fuse, cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, spd: 1 + 0.04 * p.up.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
+        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), fuse: p.fuse, cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, over: p.over, full: this.full(p), spd: 1 + 0.04 * p.up.spd + D.OVER.spd.per * p.over.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
     }
   }
   return { World, KINDS, stepMove, adiff, segDist, clamp, TAU, boss, big };

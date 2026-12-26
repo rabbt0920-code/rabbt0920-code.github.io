@@ -1,4 +1,4 @@
-/* 存檔：永久強化（黑市工坊）、解鎖紀錄、累計紀錄。只存在這台電腦的瀏覽器，可以用存檔碼搬家。 */
+/* 存檔：永久強化（黑市工坊）、解鎖紀錄、累計紀錄。存在這台裝置的瀏覽器，可以用存檔碼搬家，登入 Google 時另外同步到雲端（cloud.js）。 */
 (function () {
   'use strict';
   const D = window.DATA, KEY = 'echo2.save';
@@ -10,7 +10,7 @@
   }
   let raw = null; try { raw = JSON.parse(localStorage.getItem(KEY)); } catch { /* 無痕模式 */ }
   let d = clean(raw), fresh = [];
-  const put = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* 無痕模式 */ } };
+  const put = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* 無痕模式 */ } if (window.Save && window.Save.onput) window.Save.onput(); };
   function check() { for (const u of D.UNLOCKS) if (!d.un.includes(u.id) && u.get(d.st) >= u.need) { d.un.push(u.id); fresh.push(u.id); } }
   const has = (id) => !D.LOCKED.has(id) || d.un.includes(id);
   const spent = () => Object.keys(D.ALTAR).reduce((a, k) => a + D.ALTAR[k].cost.slice(0, d.up[k]).reduce((x, y) => x + y, 0), 0);
@@ -33,6 +33,10 @@
   function code() { const s = JSON.stringify(d), b = btoa(unescape(encodeURIComponent(s))); return 'ECHO2.' + sum(b) + '.' + b; }
   function load(c) { const m = /^\s*ECHO2\.([a-z0-9]+)\.([A-Za-z0-9+/=]+)\s*$/.exec(c || ''); if (!m || sum(m[2]) !== m[1]) return false; try { d = clean(JSON.parse(decodeURIComponent(escape(atob(m[2]))))); check(); fresh = []; put(); return true; } catch { return false; } }
   function wipe() { d = clean(null); fresh = []; put(); }
+  /* 給雲端用：parse 檢查內容、replace 換掉整份、backup 把沒選的那份留在這台裝置 */
+  const parse = (o) => clean(o);
+  function replace(o) { d = clean(o); check(); fresh = []; put(); }
+  function backup(o) { try { localStorage.setItem(KEY + '.bak', JSON.stringify(o)); } catch { /* 無痕模式 */ } }
   check(); fresh = [];
-  window.Save = { get d() { return d; }, get fresh() { return fresh; }, get bank() { return bank; }, has, spent, buy, refund, begin, deposit, code, load, wipe };
+  window.Save = { onput: null, parse, replace, backup, get d() { return d; }, get fresh() { return fresh; }, get bank() { return bank; }, has, spent, buy, refund, begin, deposit, code, load, wipe };
 })();

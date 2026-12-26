@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '0.5.0', MAXLV = 5;
+  const VERSION = '0.6.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -188,6 +188,9 @@
   };
   const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷', '打破護盾，或站進力場擋', '彈幕要倒流了，注意背後', '只有綠圈裡安全', '第一次亮的是假的', '它在穩壓，傷害暫時被壓低'];
 
+  /* ---------- 晶片全部滿級後，診所開放的加購 ---------- */
+  const OVER = { cost: 200, max: 3, hp: { name: '加厚裝甲', per: 0.12, desc: '血量上限 +12%' }, spd: { name: '高速關節', per: 0.05, desc: '移動速度 +5%' } };
+
   /* ---------- 地圖陷阱：敵我不分，引敵人進去一樣有效。P 週期、idle 停機、warn 預警，剩下的時間啟動 ---------- */
   const TRAPS = {
     gas:  { name: '毒氣閥',   r: 120, P: 9,   idle: 4.5, warn: 1,   c: '#a6e34d' },
@@ -258,5 +261,5 @@
   const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」` }[t](); };
 
   const COLORS = ['#3fe0cf', '#ffb14d', '#b39bff', '#b9e35a'], HOSTILE = '#ff4b36';
-  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
 });
