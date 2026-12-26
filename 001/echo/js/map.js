@@ -2,7 +2,7 @@
  * 地形：50px 一格。0 牆、1 地板、2 水（走不過去，子彈可以；衝刺能跨）、3/8 漏電地板（兩組輪流通電）、4~7 輸送帶（右下左上）
  * 關卡由「房間＋走廊」串成，中間一段是二選一的岔路。Boss 用沒有障礙的矩形大房間。
  */
-(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.Terrain = f(); })(typeof self !== 'undefined' ? self : this, function () {
+(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(require('./data.js')); else root.Terrain = f(root.DATA); })(typeof self !== 'undefined' ? self : this, function (D) {
   'use strict';
   const C = 50, WALL = 0, FLOOR = 1, WATER = 2, ZAP = 3, BELT = [[1, 0], [0, 1], [-1, 0], [0, -1]], BELT_V = 115;
   const at = (e, c, r) => (c < 0 || r < 0 || c >= e.cols || r >= e.rows ? (e.sea ? WATER : WALL) : e.g[r * e.cols + c]);
@@ -38,14 +38,14 @@
 
   /* ---------- 產生關卡 ---------- */
   function arena(cols, rows) { const g = new Uint8Array((cols + 2) * (rows + 2)); for (let r = 1; r <= rows; r++) for (let c = 1; c <= cols; c++) g[r * (cols + 2) + c] = FLOOR; const e = base(cols + 2, rows + 2, g, 'shrine'); e.rooms = [{ id: 0, c: 1, r: 1, w: cols, h: rows, k: 'boss' }]; e.start = { x: e.w / 2, y: e.h * 0.76 }; return e; }
-  function base(cols, rows, g, theme) { return { cols, rows, w: cols * C, h: rows * C, g, shut: new Uint8Array(g.length), theme, sea: theme === 'temple' ? 1 : 0, rooms: [], doors: [], drops: [], turrets: [] }; }
+  function base(cols, rows, g, theme) { return { cols, rows, w: cols * C, h: rows * C, g, shut: new Uint8Array(g.length), theme, sea: theme === 'temple' ? 1 : 0, rooms: [], doors: [], drops: [], turrets: [], traps: [] }; }
 
   function make(theme, rnd) {
     for (let t = 0; t < 30; t++) { const e = build(theme, rnd); if (e) return e; }
     throw new Error('地圖產生失敗');
   }
   function build(theme, rnd) {
-    const I = (a, b) => a + Math.floor(rnd() * (b - a + 1)), LB = 46, M = 23; const rooms = [], doors = [], lamps = [], guns = [], carve = []; // 先在「前進方向 a × 橫向 b」的抽象座標鋪，最後再轉向
+    const I = (a, b) => a + Math.floor(rnd() * (b - a + 1)), LB = 46, M = 23; const rooms = [], doors = [], lamps = [], guns = [], traps = [], carve = []; // 先在「前進方向 a × 橫向 b」的抽象座標鋪，最後再轉向
     const R = (a0, b0, a1, b1) => carve.push([a0, b0, a1, b1]); const order = [['R', 'F', 'R'], ['F', 'R', 'R'], ['R', 'R', 'F']][I(0, 2)];
     let a = 2, b = M + I(-4, 4); R(a, b - 4, a + 7, b + 4); const st = { a: a + 3, b }; a += 7;
     const link = (b0, b1, len) => { // 從 b0 走到 b1 的走廊，會轉彎
@@ -79,6 +79,8 @@
         const v = I(0, 2); if (v === 0) for (let x = r.a0 + 4; x < r.a1 - 3; x += 5) { box(x, r.b0 + 3, 1, 3, WALL); box(x, r.b1 - 6, 1, 3, WALL); } if (v === 1) { box(ca - 1, r.b0 + 3, 2, 3, WALL); box(ca - 1, r.b1 - 6, 2, 3, WALL); box(r.a0 + 5, cb - 1, 3, 2, WALL); box(r.a1 - 8, cb - 1, 3, 2, WALL); } if (v === 2) scatter(r, 5, [[1, 5], [2, 2], [1, 4]], WALL); for (let i = 0; i < 14; i++) { const [zw, zh] = rnd() < 0.5 ? [1, 5] : [6, 1], x = I(r.a0 + 2, r.a1 - zw - 2), y = I(r.b0 + 1, r.b1 - zh - 1); if (clearBox(r, x, y, zw, zh, 1)) box(x, y, zw, zh, i % 2 ? 3 : 8); }
       }
       if (rnd() < 0.55) for (let i = 0; i < 20; i++) { const x = I(r.a0 + 4, r.a1 - 5), y = I(r.b0 + 2, r.b1 - 3); if (get(x, y) === FLOOR && clearBox(r, x, y, 1, 1, 1)) { guns.push([x, y, r.id]); break; } }
+      const M0 = D.TRAPMAP[theme] || {}, mine = []; for (const k in M0) for (let n = I(M0[k][0], M0[k][1]); n > 0; n--) for (let i = 0; i < 40; i++) { // 陷阱：彼此隔開，不擋門口
+        const x = I(r.a0 + 4, r.a1 - 5), y = I(r.b0 + 1, r.b1 - 2); if (get(x, y) !== FLOOR || !clearBox(r, x, y, 1, 1, 1) || mine.some((q) => Math.hypot(q[0] - x, q[1] - y) < 5) || guns.some((q) => Math.hypot(q[0] - x, q[1] - y) < 3)) continue; mine.push([x, y]); traps.push([x, y, r.id, k, Math.round(rnd() * 90) / 10]); break; }
     }
     // 門一定要是地板
     for (const d of doors) box(d.a, d.b, d.w, d.h, FLOOR);
@@ -86,14 +88,14 @@
     const o = ['E', 'E', 'W', 'N', 'S'][I(0, 4)], sw = o === 'N' || o === 'S', cols = sw ? LB : LA, rows = sw ? LA : LB, T = (x, y) => (o === 'E' ? [x, y] : o === 'W' ? [LA - 1 - x, y] : o === 'S' ? [y, x] : [y, LA - 1 - x]), g = new Uint8Array(cols * rows);
     const rot = { E: 0, S: 1, W: 2, N: 3 }[o]; for (let y = 0; y < LB; y++) for (let x = 0; x < LA; x++) { const [c, r] = T(x, y); let v = G[y * LA + x]; if (v >= 4 && v <= 7) v = 4 + (o === 'W' ? (v - 4 + 2) % 4 : sw ? (v - 4 + rot) % 4 : v - 4); g[r * cols + c] = v; }
     const e = base(cols, rows, g, theme), rect = (x0, y0, x1, y1) => { const p = T(x0, y0), q = T(x1 - 1, y1 - 1); return { c: Math.min(p[0], q[0]), r: Math.min(p[1], q[1]), w: Math.abs(p[0] - q[0]) + 1, h: Math.abs(p[1] - q[1]) + 1 }; }, mid = (p) => { const q = T(p[0], p[1]); return { x: (q[0] + 0.5) * C, y: (q[1] + 0.5) * C }; };
-    e.dir = o; e.rooms = rooms.map((r) => Object.assign({ id: r.id, k: r.k, pair: r.pair }, rect(r.a0, r.b0, r.a1, r.b1))); e.doors = doors.map((d) => Object.assign({ room: d.room }, rect(d.a, d.b, d.a + d.w, d.b + d.h))); e.start = mid([st.a, st.b]); e.exit = mid([ex.a, ex.b]); e.drops = lamps.map(mid); e.turrets = guns.map((q) => Object.assign(mid(q), { room: q[2] }));
+    e.dir = o; e.rooms = rooms.map((r) => Object.assign({ id: r.id, k: r.k, pair: r.pair }, rect(r.a0, r.b0, r.a1, r.b1))); e.doors = doors.map((d) => Object.assign({ room: d.room }, rect(d.a, d.b, d.a + d.w, d.b + d.h))); e.start = mid([st.a, st.b]); e.exit = mid([ex.a, ex.b]); e.drops = lamps.map(mid); e.turrets = guns.map((q) => Object.assign(mid(q), { room: q[2] })); e.traps = traps.map((q) => Object.assign(mid(q), { room: q[2], k: q[3], ph: q[4] }));
     // 檢查：每一間房都走得到，而且房裡大部分地板連得起來
     const f = flow(e, e.start.x, e.start.y); if (f[Math.floor(e.exit.y / C) * cols + Math.floor(e.exit.x / C)] < 0) return null; for (const r of e.rooms) { let ok = 0, all = 0; for (let y = r.r; y < r.r + r.h; y++) for (let x = r.c; x < r.c + r.w; x++) { const i = y * cols + x; if (g[i] !== WALL && g[i] !== WATER) { all++; if (f[i] >= 0) ok++; } } if (all < 70 || ok < all * 0.93) return null; } if (e.drops.some((d) => f[Math.floor(d.y / C) * cols + Math.floor(d.x / C)] < 0)) e.drops = e.drops.filter((d) => f[Math.floor(d.y / C) * cols + Math.floor(d.x / C)] >= 0);
     return e;
   }
   function shutDoor(e, d, v) { for (let r = d.r; r < d.r + d.h; r++) for (let c = d.c; c < d.c + d.w; c++) e.shut[r * e.cols + c] = v ? 1 : 0; d.shut = v ? 1 : 0; }
   // 傳給隊友：格子用行程編碼壓縮
-  function pack(e) { let s = ''; const g = e.g; for (let i = 0; i < g.length;) { let j = i; while (j < g.length && g[j] === g[i] && j - i < 90) j++; s += String.fromCharCode(48 + g[i], 33 + (j - i)); i = j; } return { cols: e.cols, rows: e.rows, theme: e.theme, god: e.god, dir: e.dir, rooms: e.rooms, doors: e.doors, start: e.start, exit: e.exit, z: s }; }
-  function unpack(o) { const g = new Uint8Array(o.cols * o.rows); let p = 0; for (let i = 0; i < o.z.length; i += 2) { const v = o.z.charCodeAt(i) - 48, n = o.z.charCodeAt(i + 1) - 33; g.fill(v, p, p + n); p += n; } const e = base(o.cols, o.rows, g, o.theme); Object.assign(e, { god: o.god, dir: o.dir, rooms: o.rooms, doors: o.doors, start: o.start, exit: o.exit }); for (const d of e.doors) shutDoor(e, d, d.shut); return e; }
+  function pack(e) { let s = ''; const g = e.g; for (let i = 0; i < g.length;) { let j = i; while (j < g.length && g[j] === g[i] && j - i < 90) j++; s += String.fromCharCode(48 + g[i], 33 + (j - i)); i = j; } return { cols: e.cols, rows: e.rows, theme: e.theme, god: e.god, dir: e.dir, rooms: e.rooms, doors: e.doors, start: e.start, exit: e.exit, traps: e.traps, z: s }; }
+  function unpack(o) { const g = new Uint8Array(o.cols * o.rows); let p = 0; for (let i = 0; i < o.z.length; i += 2) { const v = o.z.charCodeAt(i) - 48, n = o.z.charCodeAt(i + 1) - 33; g.fill(v, p, p + n); p += n; } const e = base(o.cols, o.rows, g, o.theme); Object.assign(e, { god: o.god, dir: o.dir, rooms: o.rooms, doors: o.doors, start: o.start, exit: o.exit, traps: o.traps || [] }); for (const d of e.doors) shutDoor(e, d, d.shut); return e; }
   return { C, WALL, FLOOR, WATER, BELT, BELT_V, at, solid, blocked, tileAt, solidAt, walkAt, move, belt, zap, los, flow, dir, arena, make, shutDoor, pack, unpack };
 });

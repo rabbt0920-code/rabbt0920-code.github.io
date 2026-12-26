@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '0.4.0', MAXLV = 5;
+  const VERSION = '0.5.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -101,7 +101,7 @@
     s: { // n 名稱後半、d 說明、gap 間隔、c 一次幾發、o 子彈
       rail:  { n: '貫流', d: '射出貫穿光束',   gap: 0.5,  c: 3, o: { k: 'rail',  spd: 2300, r: 11, dmg: 40, life: 0.6, pierce: 99 } },
       swarm: { n: '蜂潮', d: '放出追蹤飛彈',   gap: 0.36, c: 4, o: { k: 'swarm', spd: 540,  r: 8,  dmg: 21, life: 1.8, turn: 4.6 } },
-      blade: { n: '迴旋', d: '甩出貫穿的旋刃', gap: 0.7,  c: 3, o: { k: 'disc',  spd: 620,  r: 22, dmg: 34, life: 1.3, pierce: 99, turn: 1.6 } },
+      blade: { n: '迴旋', d: '甩出貫穿的旋刃', gap: 0.7,  c: 3, o: { k: 'saw',   spd: 620,  r: 22, dmg: 34, life: 1.3, pierce: 99, turn: 1.6 } },
       burst: { n: '怒爆', d: '噴出扇形散彈',   gap: 0.5,  c: 10, o: { k: 'burst', spd: 900,  r: 7,  dmg: 11, life: 0.5, push: 200 } },
       disc:  { n: '亂流', d: '射出會反彈的飛碟', gap: 0.55, c: 3, o: { k: 'disc', spd: 660,  r: 13, dmg: 27, life: 2.4, pierce: 3, bn: 6 } },
       arc:   { n: '轟炸', d: '落下爆炸榴彈',   gap: 0.42, c: 2, o: { k: 'arc',   spd: 620,  r: 10, dmg: 46, fz: 1 } },
@@ -155,6 +155,15 @@
     lobber:  { name: '迫擊機',   hp: 70,  r: 19, spd: 85,  dmg: 18, cost: 2.2 },
     chanter: { name: '維修機',   hp: 85,  r: 19, spd: 100, dmg: 0,  cost: 2.4 },
     thief:   { name: '吸電蟲',   hp: 58,  r: 16, spd: 215, dmg: 8,  cost: 1.8 },
+    drone:   { name: '飛蜂機',   hp: 20,  r: 12, spd: 225, dmg: 7,  cost: 0.6, fly: 1 },
+    hive:    { name: '母巢機',   hp: 150, r: 26, spd: 60,  dmg: 0,  cost: 3.2 },
+    spitter: { name: '毒霧機',   hp: 78,  r: 19, spd: 90,  dmg: 0,  cost: 2.2 },
+    torch:   { name: '噴火機',   hp: 105, r: 21, spd: 120, dmg: 8,  cost: 2.4 },
+    frost:   { name: '冷凍機',   hp: 74,  r: 18, spd: 95,  dmg: 8,  cost: 2.1 },
+    miner:   { name: '佈雷機',   hp: 62,  r: 17, spd: 170, dmg: 20, cost: 1.9 },
+    phase:   { name: '相位機',   hp: 66,  r: 17, spd: 140, dmg: 20, cost: 2.3 },
+    aegis:   { name: '護盾機',   hp: 120, r: 22, spd: 90,  dmg: 0,  cost: 2.7 },
+    cannon:  { name: '重砲車',   hp: 1250, r: 42, spd: 58, dmg: 22, cost: 12, elite: 1 },
     warden:  { name: '監工',     hp: 1300, r: 38, spd: 105, dmg: 22, cost: 12, elite: 1 },
     pylon:   { name: '電塔',     hp: 420, r: 26, spd: 0,   dmg: 0,  cost: 0, fix: 1 },
     candle:  { name: '倒數器', hp: 300, r: 24, spd: 0,   dmg: 0,  cost: 0, fix: 1 },
@@ -163,7 +172,7 @@
     tideb:   { name: '洩洪',     hp: 42000,  r: 66, dmg: 18, elite: 2 },
     gate:    { name: '哨兵機甲', hp: 66000,  r: 50, dmg: 20, elite: 2 },
     mirror:  { name: '鏡像',     hp: 145000, r: 50, dmg: 19, elite: 2 },
-    thunder: { name: '電網',     hp: 230000, r: 74, dmg: 20, elite: 2 },
+    thunder: { name: '電網',     hp: 290000, r: 74, dmg: 20, elite: 2 },
     yama:    { name: '終審',     hp: 430000, r: 70, dmg: 21, elite: 2 },
   };
   const FO = Object.keys(FOES);
@@ -172,24 +181,37 @@
     tideb:   { tier: 1, name: '洩洪', title: '防洪主機', line: '「水位過高。損失由住戶自行負擔。」', tip: '洪水有缺口，也可以用衝刺穿過去' },
     gate:    { tier: 2, name: '雙哨', title: '邊境主機', line: '「查無通行碼。開始清除。」', tip: '兩台靠在一起時會共用護盾，把它們引開' },
     mirror:  { tier: 2, name: '鏡像', title: '監控主機', line: '「你們每個人，我都有備份。」', tip: '偏光板會彈回普通子彈，帶晶片的子彈才打得破' },
-    thunder: { tier: 3, name: '電網', title: '供電主機', line: '「你們身上的電，也是我的。」', tip: '它會偷走你們的力場，打那座力場就能搶回來' },
-    yama:    { tier: 3, name: '終審', title: '判決主機', line: '「判決早就寫好了。我只是在等時間到。」', tip: '被宣判時，站進任何一座力場就能躲過', lock: 1 },
+    thunder: { tier: 3, name: '電網', title: '供電主機', line: '「你們身上的電，也是我的。」', tip: '它會偷走你們的力場，打那座力場就能搶回來',
+      form2: { name: '電網・逆流', line: '「斷電？我有備用電源。」', tip: '打出去的彈幕會倒流，留意背後。它蓄力時打破護盾，或站進力場' } },
+    yama:    { tier: 3, name: '終審', title: '判決主機', line: '「判決早就寫好了。我只是在等時間到。」', tip: '被宣判時，站進任何一座力場就能躲過', lock: 1,
+      form2: { name: '終審・死刑', line: '「上訴駁回。即刻執行。」', tip: '第一次亮的是假判決，看清楚再跑。縮圈時待在綠圈裡' } },
   };
-  const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷'];
+  const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷', '打破護盾，或站進力場擋', '彈幕要倒流了，注意背後', '只有綠圈裡安全', '第一次亮的是假的', '它在穩壓，傷害暫時被壓低'];
+
+  /* ---------- 地圖陷阱：敵我不分，引敵人進去一樣有效。P 週期、idle 停機、warn 預警，剩下的時間啟動 ---------- */
+  const TRAPS = {
+    gas:  { name: '毒氣閥',   r: 120, P: 9,   idle: 4.5, warn: 1,   c: '#a6e34d' },
+    fire: { name: '噴火口',   r: 80,  P: 5.6, idle: 3,   warn: 0.9, c: '#ff8a3c' },
+    ice:  { name: '冷媒閥',   r: 120, P: 8,   idle: 4,   warn: 1,   c: '#8fd8ff' },
+    bomb: { name: '炸藥桶',   r: 155, c: '#ffd65c' },
+  };
+  const HAZ = ['gas', 'fire', 'ice', 'mine', 'safe'], TK = Object.keys(TRAPS);
+  const TRAPMAP = { alley: { bomb: [2, 3] }, temple: { gas: [1, 2], ice: [0, 1] }, dock: { bomb: [2, 3], fire: [2, 3] }, power: { ice: [1, 2], gas: [1, 2] }, tower: { fire: [2, 3], gas: [1, 2], bomb: [1, 2], ice: [0, 1] } };
 
   /* ---------- 路線：五張推進地圖，中間穿插三台主機 ---------- */
   const ROUTE = [
-    { map: 'alley',  name: '貨櫃屋巷',   budget: 17, foes: { crawler: 6, gunner: 3 },                                                            end: 'skill' },
-    { map: 'temple', name: '水上黑市',   budget: 21, foes: { crawler: 4, gunner: 4, shield: 2, lobber: 1 },                                       end: 'shop' },
+    { map: 'alley',  name: '貨櫃屋巷',   budget: 17, foes: { crawler: 6, gunner: 3, drone: 3 },                                                            end: 'skill' },
+    { map: 'temple', name: '水上黑市',   budget: 21, foes: { crawler: 4, gunner: 3, shield: 2, lobber: 1, drone: 3, hive: 1, spitter: 1 },                                       end: 'shop' },
     { boss: 1,       name: '第一間機房', end: 'relic' },
-    { map: 'dock',   name: '乾船塢',     budget: 26, foes: { crawler: 4, gunner: 3, shield: 2, bomber: 3, thief: 1 },                              end: 'refine' },
-    { map: 'power',  name: '變電層',     budget: 30, foes: { crawler: 3, gunner: 3, shield: 2, sniper: 2, chanter: 1, lobber: 1, thief: 1 },       end: 'shop' },
+    { map: 'dock',   name: '乾船塢',     budget: 26, foes: { crawler: 3, gunner: 2, shield: 2, bomber: 3, thief: 1, torch: 2, miner: 2 },                              end: 'refine' },
+    { map: 'power',  name: '變電層',     budget: 30, foes: { crawler: 3, gunner: 2, shield: 2, sniper: 2, chanter: 1, thief: 1, frost: 2, aegis: 1, hive: 1 },       end: 'shop' },
     { boss: 2,       name: '第二間機房', end: 'relic' },
-    { map: 'tower',  name: '企業塔底層', budget: 35, foes: { crawler: 3, gunner: 3, shield: 2, bomber: 2, sniper: 2, chanter: 1, lobber: 2, thief: 1 }, end: 'shop' },
+    { map: 'tower',  name: '企業塔底層', budget: 35, foes: { crawler: 2, gunner: 2, shield: 1, bomber: 1, sniper: 2, chanter: 1, lobber: 1, thief: 1, phase: 2, aegis: 1, frost: 1, torch: 1, spitter: 1, miner: 1 }, end: 'shop' },
     { boss: 3,       name: '頂樓機房', end: 'win' },
   ];
   const SCALE = { n: [0.7, 1.2, 2.0, 2.55], hp: [0.95, 1.4, 2.5, 3.5], boss: [0.2, 0.5, 1.8, 2.8], stage: [1, 1.6, 1.8, 2.9, 4.6, 4.8, 7.6, 8],
-    dmg: [0.8, 1, 1.15, 1.15], early: [0.7, 0.85], man: 0.06, heat: [75, 45], heatR: [60, 40], wait: 60 }; // 受到的傷害：依人數、前幾站放輕、每多一位真人再少一點（AI 隊友比真人會閃）。heat：主機（heatR：一般房間）打超過幾秒開始過熱，之後每幾秒多受一倍傷害。wait：一半的真人選好後，其他人還有幾秒
+    dmg: [0.8, 1, 1.15, 1.15], early: [0.62, 0.78, 0.9, 0.9], man: 0.06, heat: [75, 45], heatR: [60, 40], wait: 60, life2: 0.6, minT: [26, 36] }; // minT：最終主機兩條命各自至少撐幾秒，打得比這快時傷害會被壓低
+ // 受到的傷害：依人數、前幾站放輕、每多一位真人再少一點（AI 隊友比真人會閃）。heat：主機（heatR：一般房間）打超過幾秒開始過熱，之後每幾秒多受一倍傷害。wait：一半的真人選好後，其他人還有幾秒
   const AI_DMG = 0.5;
   const DIFF = {
     easy:   { name: '輕鬆', hp: 0.72, dmg: 0.7,  gain: 0.8, tip: '先熟悉力場怎麼用' },
@@ -236,5 +258,5 @@
   const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」` }[t](); };
 
   const COLORS = ['#3fe0cf', '#ffb14d', '#b39bff', '#b9e35a'], HOSTILE = '#ff4b36';
-  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
 });
