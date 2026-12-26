@@ -1,0 +1,41 @@
+/* 劇情：第一次玩的開場、阿零的無線電、通關後的收尾。要改字就改這個檔案。 */
+(function () {
+  'use strict';
+  const PAGES = {
+    intro: [
+      { img: 's1', t: ['十一年前，沉港把水、電、帳款、邊境、監控和法院，交給六台主機管。', '停電少了，排隊也少了。那幾年，大家都說值得。'] },
+      { img: 's2', t: ['後來它們開始留人。欠錢的，越界的，被算出將來會犯罪的。', '人被讀進系統裡。身體送回家，眼睛睜著，叫名字沒有反應。'] },
+      { img: 's3', t: ['留在系統裡的那一份，我們叫「殘響」。', '把殘響刻成晶片插進身體，他會的，你就會。插太多，他會想把身體要回去。'] },
+      { img: 's4', t: ['會去機房拔線的人，叫「拆線人」。', '沒有制服，沒有薪水，也沒有人承認我們存在。'] },
+      { img: 'title', t: ['我叫阿零，在無線電裡替你們帶路。不用問我在哪裡。', '今晚要關三台主機。準備好就出發。'] },
+    ],
+    end1: [
+      { img: 's5', t: ['第三台關機的時候，整座沉港黑了四秒。', '無線電裡全是你們的喘氣聲。你這才想起來，從來沒聽過阿零呼吸。'] },
+      { img: 's3', t: ['「我以為關掉它，我就會跟著消失。」', '「結果我還在。所以我不在這一台裡面。」'] },
+      { img: 'title', t: ['「六台只關了三台，備援天亮前就會上線。」', '「能不能……再陪我找一次？」'] },
+    ],
+    end2: [
+      { img: 's5', t: ['六台主機，你們都親手關過一次了。', '最後那台裡面，有一個沒有編號的檔案。建檔日期比六台主機都早。'] },
+      { img: 's2', t: ['阿零讀完，很久沒有說話。', '「原來它們不是把我關起來。它們是照著我做的。」'] },
+      { img: 's1', t: ['「沒關係。這樣我就知道它們會怎麼想了。」', '「下次開機的時候，換我先等在那裡。」'] },
+    ],
+  };
+  // 第一次到每張地圖、第一次遇到每台主機時講一句
+  const RADIO = {
+    alley: '這一帶的人都搬光了，只剩巡邏機。跟著地上的箭頭走，門我來開。', temple: '黑市上個月還在做生意。別掉進水裡，底下的抽水機沒關。', dock: '輸送帶是它在控制的，會把你們往敵人那邊送。反過來用也行。', power: '黃框的地板會通電，閃黃光就離開。放心，它們的機器也會被電。', tower: '門口還掛著「為您服務」。往上走，今晚最後一台在頂樓。',
+    debt: '它在查你們的帳。被那條線鎖住，就往力場跑，線會斷。', tideb: '它把閘門打開了。別跟水硬拼，找缺口，或是直接衝過去。', gate: '兩台共用一面護盾，靠在一起就打不動。把它們拆散。', mirror: '畫面上有好幾個它，只有一個會痛。先穿過力場再開槍。', thunder: '它會搶你們的力場。搶走了就打回來，不要捨不得。', yama: '聽到自己被宣判就站進力場。它的判決……從來沒有算錯過。所以別讓它算完。',
+  };
+  const $ = (s) => document.querySelector(s); let cur = null;
+  function draw() {
+    const { pages, i } = cur, p = pages[i], im = $('#st-img'); im.classList.remove('on'); void im.offsetWidth; im.style.backgroundImage = `url(img/${p.img}.webp)`; im.classList.add('on');
+    $('#st-text').innerHTML = p.t.map((x, k) => `<p style="animation:fadeUp .6s ${0.25 + k * 0.9}s both">${x}</p>`).join(''); $('#st-nav em').innerHTML = pages.map((_, k) => `<u class="${k <= i ? 'on' : ''}"></u>`).join(''); $('#st-next').textContent = i === pages.length - 1 ? cur.last : '下一頁'; $('#st-next').focus({ preventScroll: true });
+  }
+  function play(ids, cb, last) { const pages = [].concat(ids).flatMap((k) => PAGES[k] || []); if (!pages.length) { if (cb) cb(); return; } cur = { pages, i: 0, cb, last: last || '繼續' }; $('#s-story').hidden = false; draw(); }
+  function end() { if (!cur) return; const f = cur.cb; cur = null; $('#s-story').hidden = true; if (f) f(); }
+  function next() { if (!cur) return; if (++cur.i >= cur.pages.length) { cur.i--; end(); } else draw(); }
+  $('#st-next').onclick = (e) => { e.stopPropagation(); next(); }; $('#st-skip').onclick = (e) => { e.stopPropagation(); end(); }; $('#s-story').onclick = next;
+  addEventListener('keydown', (e) => { if (!cur) return; if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); end(); } else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) next(); } else e.stopImmediatePropagation(); }, true);
+  let tm = 0; function radio(k) { const s = RADIO[k], e = $('#radio'); if (!s) return; e.innerHTML = `${window.Icons.svg('radio')}<b>阿零</b>${s}`; e.hidden = true; void e.offsetWidth; e.hidden = false; window.Sound.play('radio', { vol: 0.5 }); clearTimeout(tm); tm = setTimeout(() => { e.hidden = true; }, 5200 + s.length * 70); }
+  function hush() { clearTimeout(tm); $('#radio').hidden = true; }
+  window.Story = { play, radio, hush, get on() { return !!cur; }, PAGES, RADIO };
+})();

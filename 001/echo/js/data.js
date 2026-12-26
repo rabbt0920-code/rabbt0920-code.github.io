@@ -1,0 +1,216 @@
+/* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
+(function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+  const VERSION = '0.3.2', MAXLV = 5;
+  const pc = (x) => Math.round(x * 100) + '%';
+
+  /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
+  const SKILLS = {
+    rail:  { name: '磁軌砲',   type: 'shot',  cd: 3.0,  desc: '極快的一發，貫穿整條線，也打得穿盾。' },
+    swarm: { name: '蜂群',     type: 'shot',  cd: 4.6,  desc: '六枚會自己找目標的飛彈。' },
+    blade: { name: '回力刃',   type: 'shot',  cd: 4.0,  desc: '飛出去再飛回手上，來回都能穿過力場。' },
+    burst: { name: '霰射',     type: 'shot',  cd: 2.6,  desc: '近距離九發散彈，能把敵人推進海裡或撞上牆。' },
+    disc:  { name: '彈跳碟',   type: 'shot',  cd: 3.8,  desc: '三片飛碟，碰到牆會反彈六次，可以反覆穿過力場。' },
+    arc:   { name: '榴彈',     type: 'shot',  cd: 4.2,  desc: '拋過牆頭，在你指的位置爆炸。' },
+    zone:  { name: '共振場',   type: 'field', cd: 7.5,  dur: 5.5, desc: '在你指的位置張開圓形力場，裡面的敵人變慢。' },
+    wall:  { name: '稜鏡牆',   type: 'field', cd: 8,    dur: 6,   desc: '在面前立一道牆，擋住敵人的子彈，自己人的穿得過去。' },
+    ward:  { name: '隨身護罩', type: 'field', cd: 9.5,  dur: 4.5, desc: '跟著你走的護罩，吸收敵人的子彈。' },
+    hole:  { name: '黑洞',     type: 'field', cd: 10,   dur: 3.2, desc: '把敵人吸到同一點，最後塌縮爆炸。' },
+    lane:  { name: '加速軌道',   type: 'field', cd: 8.5,  dur: 6,   desc: '沿著瞄準方向鋪一條軌道，子彈在裡面飛得更快。' },
+    totem: { name: '自動砲座',     type: 'field', cd: 9,    dur: 9,   desc: '架一座小砲台，會自己開火，它的子彈也帶著力場的晶片。' },
+  };
+  const SK = Object.keys(SKILLS).concat(['ferryman']); // ferryman：中繼手招牌技用的長廊
+  SKILLS.ferryman = { name: '高速通道', type: 'field', cd: 0, dur: 7, hidden: 1, desc: '' };
+
+  /* ---------- 晶片：每人每種只有一片，重複拿就升級。e 是有效等級，隊友的力場 ×1.25 ---------- */
+  const CHIPS = {
+    split:   { name: '分裂', c: '#dfe9ff', fx: (e) => `一發變三發，每發 ${pc(split(e))} 傷害`,            field: '力場多撐一些時間', aw: '五連分裂：一發變五發' },
+    burn:    { name: '灼熱', c: '#ff8a3c', fx: (e) => `點燃敵人，再燒 ${pc(0.16 + 0.08 * e)} 傷害`,        field: '裡面的敵人著火', aw: '野火：燒死的敵人會爆開，把火傳出去' },
+    chill:   { name: '冷凍', c: '#8fd8ff', fx: (e) => `累積寒氣 ×${(0.6 + 0.25 * e).toFixed(2)}，滿了就結凍`, field: '裡面的敵人慢慢結凍', aw: '絕對零度：凍更久，結凍時多受 65% 傷害' },
+    chain:   { name: '連鎖', c: '#b79bff', fx: (e) => `電弧跳到 ${2 + Math.floor(e / 2)} 個敵人，${pc(0.2 + 0.07 * e)} 傷害`, field: '定時電擊裡面的敵人', aw: '擴散：電弧會再跳一輪' },
+    leech:   { name: '汲取', c: '#7ee08a', fx: (e) => `傷害的 ${(3 + 1.5 * e).toFixed(1)}% 變成血量`,       field: '幫裡面的隊友回血', aw: '溢流：滿血時改成護甲' },
+    blast:   { name: '爆裂', c: '#ffc27a', fx: (e) => `命中爆炸，${pc(0.22 + 0.1 * e)} 範圍傷害`,          field: '力場結束時大爆炸', aw: '二次引爆：原地再炸一次' },
+    seek:    { name: '追蹤', c: '#ff9bd0', fx: (e) => `會轉彎追敵人，傷害 +${pc(0.05 * e)}`,               field: '力場會飄向敵人', aw: '連續鎖定：打中後會再找下一個' },
+    amp:     { name: '增幅', c: '#f2efe2', fx: (e) => `傷害 +${pc(0.18 + 0.08 * e)}，體積變大`,             field: '力場變大', aw: '巨大化：再大一倍，兩成機率爆擊' },
+    pierce:  { name: '穿刺', c: '#ffe08a', fx: (e) => `多貫穿 ${1 + Math.floor(e / 2)} 個敵人，無視盾牌`,    field: '', aw: '串燒：每貫穿一個，傷害 +15%' },
+    grav:    { name: '重力', c: '#9aa7ff', fx: (e) => `把 ${90 + 10 * e | 0} 範圍內的敵人拉到命中點`,        field: '慢慢把敵人拉向中心', aw: '重壓：被拉到的敵人會暈一下' },
+    rot:     { name: '腐蝕', c: '#b5d65a', fx: (e) => `腐蝕 ${pc(0.12 + 0.06 * e)} 傷害，死亡時傳染`,       field: '裡面的敵人被腐蝕', aw: '崩解：被腐蝕的敵人攻擊力 -30%' },
+    fortune: { name: '抽成', c: '#ffd65c', fx: (e) => `命中有 ${pc(0.02 * e)} 機率掉出信用點`,              field: '', aw: '複利：每 25 信用點，傷害 +1%' },
+    // 角色專屬
+    guide:   { name: '轉發', c: '#3fe0cf', own: 'ferry', fx: (e) => `每穿過一座力場，傷害再 +${pc(0.05 + 0.03 * e)}`, field: '', aw: '全速：最多能疊十座，而且越飛越快' },
+    ebb:     { name: '回彈', c: '#59f0c0', own: 'ferry', fx: (e) => `飛到盡頭會掉頭再飛一次，傷害 ${pc(0.5 + 0.1 * e)}`, field: '', aw: '來回：可以掉頭兩次' },
+    bulwark: { name: '裝甲', c: '#ffb14d', own: 'guard', fx: (e) => `命中替射手和你補 ${(0.4 * e).toFixed(1)} 點護甲`,  field: '替裡面的隊友補護甲', aw: '過壓：護甲補滿時震開周圍' },
+    quake:   { name: '震波', c: '#ff9a5c', own: 'guard', fx: (e) => `推開敵人，撞牆再受 ${pc(0.5 + 0.2 * e)} 傷害`,    field: '定時把敵人往外推', aw: '重擊：撞牆的敵人會暈一秒' },
+    tag:     { name: '標記', c: '#c9a8ff', own: 'paper', fx: (e) => `標記滿四層就引爆，${Math.round((18 + 14 * e) * 10)} 傷害`, field: '定時標記裡面的敵人', aw: '連鎖引爆：三層就爆，還會標記旁邊的敵人' },
+    fold:    { name: '子機', c: '#e2b8ff', own: 'paper', fx: (e) => `${pc(0.12 + 0.05 * e)} 機率分出兩架追蹤子機`,      field: '', aw: '蜂巢：子機會帶著同樣的晶片' },
+    exec:    { name: '格式化', c: '#b9e35a', own: 'seal',  fx: (e) => `血量低於 ${pc(0.04 + 0.03 * e)} 直接清除，對主機多 ${pc(0.04 + 0.03 * e)} 傷害`, field: '', aw: '連帶清除：清除時爆炸' },
+    void:    { name: '塌縮', c: '#8fbf3f', own: 'seal',  fx: (e) => `${pc(0.08 + 0.03 * e)} 機率在命中處開出小黑洞`,    field: '', aw: '事件視界：小黑洞變大，也會傷人' },
+    mend:    { name: '修復', c: '#8fe8e0', own: 'tide',  fx: (e) => `傷害的 ${(3 + 1.5 * e).toFixed(1)}% 治療血最少的隊友`, field: '幫裡面的隊友回血', aw: '深層修復：治療時也降低失真' },
+    brine:   { name: '導電液', c: '#6fc8ff', own: 'tide',  fx: (e) => `敵人 3 秒內多受 ${pc(0.06 + 0.04 * e)} 傷害`,      field: '裡面的敵人沾上導電液', aw: '短路：沾濕的敵人被連鎖打中會麻痺' },
+    mad:     { name: '超載', c: '#ff7a8a', own: 'mask',  fx: (e) => `射手失真越高越痛，最多 +${pc(0.15 + 0.09 * e)}`,    field: '', aw: '臨界：失真 80 以上，三成機率爆擊' },
+    fear:    { name: '誤判', c: '#ff5c9e', own: 'mask',  fx: (e) => `${pc(0.04 + 0.025 * e)} 機率讓敵人把同伴當成目標`,       field: '', aw: '擴散感染：中招的敵人死亡時傳給旁邊的敵人' },
+  };
+  function split(e) { return Math.min(0.62, 0.35 + 0.05 * e); }
+  const CH = Object.keys(CHIPS);
+  const REACT = { shatter: '碎冰', plasma: '電漿', toxic: '毒爆' };
+
+  /* ---------- 角色 ---------- */
+  const ROLES = {
+    ferry: { name: '中繼手', hp: 100, skills: ['rail', 'zone'],  chip: [1, 'split'], own: ['guide', 'ebb'],
+      gun: { gap: 0.13, dmg: 7, spd: 980, n: 1, spread: 0.03, life: 0.85, r: 5 }, talent: '轉發：隊友的子彈穿過你的力場，傷害再 +12%。',
+      ult: { name: '高速通道', desc: '鋪出貫穿全場的通道，帶著全隊所有力場晶片。' }, desc: '連射。替隊友的子彈鋪路。' },
+    guard: { name: '重裝員', hp: 150, skills: ['burst', 'ward'], chip: [1, 'leech'], own: ['bulwark', 'quake'],
+      gun: { gap: 0.42, dmg: 7, spd: 860, n: 5, spread: 0.13, life: 0.42, r: 5 }, talent: '掩護：附近的隊友受到的傷害 -18%。',
+      ult: { name: '防火牆', desc: '罩下巨大護盾，擋住所有子彈，裡面的隊友傷害減半。' }, desc: '近身散彈，血最厚。' },
+    paper: { name: '無人機手', hp: 90, skills: ['swarm', 'wall'], chip: [1, 'burn'], own: ['tag', 'fold'],
+      gun: { gap: 0.34, dmg: 8, spd: 900, n: 3, spread: 0.05, life: 0.8, r: 5, volley: 1 }, talent: '自動標定：每四輪普攻，有一輪會自動追蹤。',
+      ult: { name: '飽和攻擊', desc: '兩秒內連射三十枚追蹤彈。' }, desc: '三連發，會追人的彈藥最多。' },
+    seal:  { name: '重力技師', hp: 115, skills: ['blade', 'hole'], chip: [1, 'blast'], own: ['exec', 'void'],
+      gun: { gap: 0.48, dmg: 27, spd: 720, n: 1, spread: 0.01, life: 0.95, r: 9 }, talent: '回收：敵人死在力場裡，你的技能冷卻 -0.4 秒。',
+      ult: { name: '奇異點', desc: '超大黑洞，塌縮時清除血量低的敵人。' }, desc: '重砲慢射，把敵人吸成一團。' },
+    tide:  { name: '急救員', hp: 105, skills: ['disc', 'lane'], chip: [1, 'chill'], own: ['mend', 'brine'], lock: 1,
+      gun: { gap: 0.24, dmg: 11, spd: 760, n: 1, spread: 0.02, life: 1.15, r: 6, bounce: 1 }, talent: '搶救：扶人、拉人快一倍，隊友在你的力場裡會緩慢回血。',
+      ult: { name: '全員重啟', desc: '往前推出一道衝擊波，捲走敵人，經過的隊友回血，倒地的站起來。' }, desc: '子彈會在牆上反彈，負責撐住全隊。' },
+    mask:  { name: '超頻者', hp: 95, skills: ['arc', 'totem'], chip: [1, 'amp'], own: ['mad', 'fear'], lock: 1,
+      gun: { gap: 0.1, dmg: 6, spd: 840, n: 1, spread: 0.12, life: 0.5, r: 5 }, talent: '超頻：失真 50 以上時，傷害加成變成 +60%。失控時還能自己走。',
+      ult: { name: '解除限制', desc: '主動失控 8 秒，但完全聽你的，傷害加倍，技能幾乎沒有冷卻。' }, desc: '雙槍亂射，失真越高越強。' },
+  };
+  const RO = Object.keys(ROLES);
+
+  const IMPLANTS = {
+    legs:  { name: '雙發推進', part: '腿',   cost: 70, load: 6, desc: '衝刺可以連用兩次。' },
+    ghost: { name: '相位步',   part: '腿',   cost: 80, load: 8, desc: '衝刺穿過力場後，普攻帶著它的晶片 4 秒。' },
+    eye:   { name: '弱點標定', part: '眼',   cost: 80, load: 8, desc: '兩成機率打出兩倍傷害。' },
+    hand:  { name: '過熱扳機', part: '手',   cost: 75, load: 8, desc: '普攻射速 +35%。' },
+    spine: { name: '長效電容', part: '脊椎', cost: 75, load: 6, desc: '力場多撐一半時間，再大一點。' },
+    calm:  { name: '鎮定迴路', part: '脊椎', cost: 70, load: 0, desc: '失真消退快一倍，基礎失真 -12。' },
+    heart: { name: '備用心臟', part: '心',   cost: 85, load: 6, desc: '最大血量 +25%，並補滿增加的部分。' },
+    coil:  { name: '感應線圈', part: '手',   cost: 85, load: 6, desc: '招牌技充能快 40%。' },
+  };
+
+  /* ---------- 主機零件：關掉主機之後三選一 ---------- */
+  const RELICS = {
+    bell:   { name: '共鳴器',   desc: '借用隊友力場時，你的技能冷卻也會縮短。' },
+    ash:    { name: '濃縮藥劑',     desc: '撿到的急救罐多回一倍血，並降低 15 失真。' },
+    nail:   { name: '破甲釘',   desc: '對主機和監工的傷害 +25%。' },
+    rope:   { name: '過壓彈匣',   desc: '普攻傷害 +35%。' },
+    drum:   { name: '節拍器',   desc: '施放力場後 3 秒內，跑速和射速 +25%。' },
+    fuse:   { name: '斷保險絲', desc: '失真 70 以上，傷害 +35%。' },
+    ledger: { name: '清算的帳本', desc: '身上每 20 信用點，傷害 +1.5%，最多 +40%。', boss: 'debt' },
+    scale:  { name: '洩洪的閥門', desc: '衝刺冷卻 -35%，掉進水裡不會受傷。',        boss: 'tideb' },
+    bolt:   { name: '雙哨的通行碼', desc: '力場冷卻 -25%。',                        boss: 'gate' },
+    shard:  { name: '鏡像的備份', desc: '發射技能有三成機率再放一次。',            boss: 'mirror' },
+    coilr:  { name: '電網的線圈', desc: '所有電弧多跳兩個目標，傷害 +50%。',       boss: 'thunder' },
+    page:   { name: '終審的緩刑書', desc: '每一區第一次倒地時，自己站起來。',        boss: 'yama' },
+  };
+
+  const CONTRACTS = {
+    clean: { name: '乾淨的委託', bad: '沒有附帶條件',      good: '全隊回復 25% 血量' },
+    rush:  { name: '趕工件',     bad: '敵人快 25%',        good: '每人多 45 信用點', cred: 45 },
+    dense: { name: '清倉',       bad: '敵人多 40%',        good: '每清一間房，多選一次晶片', extra: 1 },
+    leak:  { name: '漏電區',     bad: '失真消退減半',      good: '每人多 55 信用點', cred: 55 },
+    thin:  { name: '拆掉護甲',     bad: '受到的傷害 +30%',   good: '每清一間房，多選一次晶片', extra: 1 },
+    elite: { name: '督工到場',   bad: '最後一間多一隻監工', good: '每人多 70 信用點', cred: 70 },
+  };
+  // 岔路兩邊的招牌
+  const FORKS = {
+    elite: { name: '重兵區', desc: '有監工，多選一次晶片', c: '#ff4b36' },
+    spring:{ name: '醫療站', desc: '回復 45% 血量，失真歸零', c: '#7ee08a' },
+    vault: { name: '金庫', desc: '每人 60 信用點', c: '#ffd65c' },
+    forge: { name: '改裝間', desc: '隨機一片晶片升一級', c: '#ffb14d' },
+  };
+  const LOAD = { chip: 3, skill: 5 };
+
+  /* ---------- 敵人 ---------- */
+  const FOES = {
+    crawler: { name: '爬行機', hp: 46,  r: 17, spd: 190, dmg: 12, cost: 1 },
+    gunner:  { name: '警衛機', hp: 62,  r: 18, spd: 115, dmg: 9,  cost: 1.7 },
+    shield:  { name: '防暴機', hp: 115, r: 23, spd: 95,  dmg: 16, cost: 2.6 },
+    sniper:  { name: '狙擊機',   hp: 54,  r: 17, spd: 90,  dmg: 28, cost: 2.4 },
+    bomber:  { name: '自爆機',   hp: 40,  r: 16, spd: 235, dmg: 26, cost: 1.5 },
+    lobber:  { name: '迫擊機',   hp: 70,  r: 19, spd: 85,  dmg: 18, cost: 2.2 },
+    chanter: { name: '維修機',   hp: 85,  r: 19, spd: 100, dmg: 0,  cost: 2.4 },
+    thief:   { name: '吸電蟲',   hp: 58,  r: 16, spd: 215, dmg: 8,  cost: 1.8 },
+    warden:  { name: '監工',     hp: 1300, r: 38, spd: 105, dmg: 22, cost: 12, elite: 1 },
+    pylon:   { name: '電塔',     hp: 420, r: 26, spd: 0,   dmg: 0,  cost: 0, fix: 1 },
+    candle:  { name: '倒數器', hp: 300, r: 24, spd: 0,   dmg: 0,  cost: 0, fix: 1 },
+    image:   { name: '假影',     hp: 260, r: 50, spd: 0,   dmg: 0,  cost: 0, fix: 1 },
+    debt:    { name: '清算',     hp: 56000,  r: 62, dmg: 18, elite: 2 },
+    tideb:   { name: '洩洪',     hp: 42000,  r: 66, dmg: 18, elite: 2 },
+    gate:    { name: '哨兵機甲', hp: 66000,  r: 50, dmg: 20, elite: 2 },
+    mirror:  { name: '鏡像',     hp: 145000, r: 50, dmg: 19, elite: 2 },
+    thunder: { name: '電網',     hp: 230000, r: 74, dmg: 20, elite: 2 },
+    yama:    { name: '終審',     hp: 430000, r: 70, dmg: 21, elite: 2 },
+  };
+  const FO = Object.keys(FOES);
+  const BOSSES = {
+    debt:    { tier: 1, name: '清算', title: '追債主機', line: '「呼吸也在計費。你們欠很久了。」', tip: '被鎖定扣款時，拉著那條線穿過任何一座力場就能切斷' },
+    tideb:   { tier: 1, name: '洩洪', title: '防洪主機', line: '「水位過高。損失由住戶自行負擔。」', tip: '洪水有缺口，也可以用衝刺穿過去' },
+    gate:    { tier: 2, name: '雙哨', title: '邊境主機', line: '「查無通行碼。開始清除。」', tip: '兩台靠在一起時會共用護盾，把它們引開' },
+    mirror:  { tier: 2, name: '鏡像', title: '監控主機', line: '「你們每個人，我都有備份。」', tip: '偏光板會彈回普通子彈，帶晶片的子彈才打得破' },
+    thunder: { tier: 3, name: '電網', title: '供電主機', line: '「你們身上的電，也是我的。」', tip: '它會偷走你們的力場，打那座力場就能搶回來' },
+    yama:    { tier: 3, name: '終審', title: '判決主機', line: '「判決早就寫好了。我只是在等時間到。」', tip: '被宣判時，站進任何一座力場就能躲過', lock: 1 },
+  };
+  const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷'];
+
+  /* ---------- 路線：五張推進地圖，中間穿插三台主機 ---------- */
+  const ROUTE = [
+    { map: 'alley',  name: '貨櫃屋巷',   budget: 17, foes: { crawler: 6, gunner: 3 },                                                            end: 'skill' },
+    { map: 'temple', name: '水上黑市',   budget: 21, foes: { crawler: 4, gunner: 4, shield: 2, lobber: 1 },                                       end: 'shop' },
+    { boss: 1,       name: '第一間機房', end: 'relic' },
+    { map: 'dock',   name: '乾船塢',     budget: 26, foes: { crawler: 4, gunner: 3, shield: 2, bomber: 3, thief: 1 },                              end: 'refine' },
+    { map: 'power',  name: '變電層',     budget: 30, foes: { crawler: 3, gunner: 3, shield: 2, sniper: 2, chanter: 1, lobber: 1, thief: 1 },       end: 'shop' },
+    { boss: 2,       name: '第二間機房', end: 'relic' },
+    { map: 'tower',  name: '企業塔底層', budget: 35, foes: { crawler: 3, gunner: 3, shield: 2, bomber: 2, sniper: 2, chanter: 1, lobber: 2, thief: 1 }, end: 'shop' },
+    { boss: 3,       name: '頂樓機房', end: 'win' },
+  ];
+  const SCALE = { n: [0.7, 1.2, 2.0, 2.55], hp: [0.95, 1.4, 2.5, 3.5], boss: [0.2, 0.5, 1.8, 2.8], stage: [1, 1.6, 1.8, 2.9, 4.6, 4.8, 7.6, 8],
+    dmg: [0.8, 1, 1.15, 1.15], early: [0.7, 0.85], man: 0.06, heat: [75, 45], heatR: [60, 40], wait: 60 }; // 受到的傷害：依人數、前幾站放輕、每多一位真人再少一點（AI 隊友比真人會閃）。heat：主機（heatR：一般房間）打超過幾秒開始過熱，之後每幾秒多受一倍傷害。wait：一半的真人選好後，其他人還有幾秒
+  const AI_DMG = 0.5;
+  const DIFF = {
+    easy:   { name: '輕鬆', hp: 0.72, dmg: 0.7,  gain: 0.8, tip: '先熟悉力場怎麼用' },
+    normal: { name: '普通', hp: 1,    dmg: 1,    gain: 1,   tip: '要會躲，也要會借力場' },
+    hard:   { name: '過載', hp: 1.5,  dmg: 1.35, gain: 1.5, tip: '沒有流派就撐不過去', lock: 1 },
+    abyss:  { name: '崩潰', hp: 2.3,  dmg: 1.75, gain: 2.2, tip: '晶片要覺醒，永久強化也要跟上', lock: 1 },
+  };
+
+  /* ---------- 黑市工坊：永久強化（用資料碎片購買，可以全部退回） ---------- */
+  const ALTAR = {
+    dmg:   { name: '火力',   max: 5, cost: [40, 70, 110, 160, 220], per: '傷害 +4%' },
+    hp:    { name: '強化骨架',   max: 5, cost: [35, 60, 95, 140, 200],  per: '最大血量 +6%' },
+    spd:   { name: '推進器',   max: 3, cost: [50, 100, 170],          per: '跑速 +4%' },
+    cd:    { name: '散熱',   max: 5, cost: [45, 80, 120, 170, 230], per: '技能冷卻 -3%' },
+    field: { name: '大電容',   max: 4, cost: [45, 85, 135, 200],      per: '力場時間 +7%' },
+    ult:   { name: '預充能',   max: 3, cost: [60, 110, 180],          per: '招牌技充能 +10%' },
+    calm:  { name: '穩定劑',   max: 3, cost: [60, 110, 180],          per: '基礎失真 -4' },
+    cred:  { name: '回扣', max: 3, cost: [40, 80, 140],           per: '信用點 +12%' },
+    roll:  { name: '重抽',   max: 3, cost: [50, 100, 170],          per: '每輪多一次重抽' },
+    head:  { name: '開局晶片', max: 2, cost: [90, 200],               per: '開場多選一次晶片' },
+    life:  { name: '備援電源',   max: 1, cost: [260],                   per: '第一次倒地會自己起身' },
+  };
+
+  /* ---------- 解鎖簿 ---------- */
+  const n = (o, k) => (o && o[k]) || 0;
+  const UNLOCKS = [
+    { id: 'c:pierce',  how: '關掉任何一台主機',                 need: 1,    get: (s) => s.bossKills },
+    { id: 'c:grav',    how: '讓一發子彈穿過 5 座力場',         need: 5,    get: (s) => s.maxPass },
+    { id: 'c:rot',     how: '累計觸發 150 次晶片反應',         need: 150,  get: (s) => s.react },
+    { id: 'c:fortune', how: '身上同時有 200 信用點',           need: 200,  get: (s) => s.maxCred },
+    { id: 's:disc',    how: '走完 4 張地圖',                  need: 4,    get: (s) => s.maps },
+    { id: 's:arc',     how: '累計擊倒 250 個敵人',             need: 250,  get: (s) => s.kill },
+    { id: 's:lane',    how: '累計借用隊友力場 2,500 次',       need: 2500, get: (s) => s.mate },
+    { id: 's:totem',   how: '駭入 5 座砲塔',                  need: 5,    get: (s) => s.hack },
+    { id: 'r:tide',    how: '累計扶起或拉回隊友 8 次',         need: 8,    get: (s) => s.save + s.revive },
+    { id: 'r:mask',    how: '累計失控 6 次',                  need: 6,    get: (s) => s.ramp },
+    { id: 'b:yama',    how: '關掉「電網」',                       need: 1,    get: (s) => n(s.boss, 'thunder') },
+    { id: 'd:hard',    how: '通關一次',                       need: 1,    get: (s) => s.wins },
+    { id: 'd:abyss',   how: '通關過載難度',                   need: 1,    get: (s) => n(s.diffWin, 'hard') },
+  ];
+  for (const k in RELICS) if (RELICS[k].boss) UNLOCKS.push({ id: 't:' + k, how: `關掉「${BOSSES[RELICS[k].boss].name}」`, need: 1, get: (s) => n(s.boss, RELICS[k].boss) });
+  for (const r of RO) UNLOCKS.push({ id: 'c:' + ROLES[r].own[1], how: `用${ROLES[r].name}累計關掉 2 台主機`, need: 2, get: (s) => n(s.roleBoss, r) });
+  const LOCKED = new Set(UNLOCKS.map((u) => u.id)); // 沒列在這裡的，一開始就能用
+  const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」` }[t](); };
+
+  const COLORS = ['#3fe0cf', '#ffb14d', '#b39bff', '#b9e35a'], HOSTILE = '#ff4b36';
+  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, IMPLANTS, RELICS, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+});
