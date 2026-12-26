@@ -9,8 +9,8 @@
 <meta name="apple-mobile-web-app-title" content="殘響協定">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="app.webmanifest">
-<title>殘響協定（試玩版 3）</title>
-<meta name="description" content="賽博龐克多人合作動作 Roguelike 試玩版：子彈穿過隊友的力場，就會帶上他的晶片。">
+<title>殘響協定</title>
+<meta name="description" content="賽博龐克多人合作動作 Roguelike：子彈穿過隊友的力場，就會帶上他的晶片。">
 <meta name="theme-color" content="#060a14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a14'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338e1ff' stroke-width='3'/%3E%3Cpath d='M3 16h26' stroke='%23ff3f86' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
@@ -39,7 +39,7 @@
   <section class="screen" id="s-title">
     <h1 class="plaque" aria-label="殘響協定"><span>殘</span><span>響</span><span>協</span><span>定</span></h1>
     <div class="tmenu">
-      <p class="tag">沉港拆線人<br>試玩版 3</p>
+      <p class="tag">沉港拆線人</p>
       <label for="t-name">你的名字</label>
       <div class="inp"><input id="t-name" type="text" maxlength="8" autocomplete="off" spellcheck="false"></div>
       <button class="btn main" id="b-solo">帶 AI 隊友出勤</button>
@@ -47,6 +47,7 @@
       <div class="joinrow"><div class="inp"><input id="t-code" type="text" maxlength="5" placeholder="房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"></div><button class="btn" id="b-join">加入</button></div>
       <p id="t-msg" role="status"></p>
       <div class="duo"><button class="btn" id="b-altar"></button><button class="btn" id="b-book"></button></div>
+      <button class="btn" id="b-cloud" hidden></button>
       <div class="mini"><button class="link" id="b-how">怎麼玩</button><button class="link" id="b-story">重看劇情</button><button class="link" id="b-set">設定</button><button class="link" id="b-full">全螢幕</button></div>
     </div>
   </section>
@@ -78,6 +79,8 @@
 <script src="js/map.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/save.js"></script>
+<script src="js/cloud-config.js"></script>
+<script src="js/cloud.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/sfx-data.js"></script>
 <script src="js/audio.js"></script>
