@@ -66,3 +66,5 @@
 @media (max-aspect-ratio:8/5){.touch #s-title{background-size:auto,cover}}
 .touch .inp{height:50px}
 .touch .btn.on:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--ink)}
+
+.touch .fu .two{margin-bottom:6px}.touch .fu .two i{font-size:19px}
