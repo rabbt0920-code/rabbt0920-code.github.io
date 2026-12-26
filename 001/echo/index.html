@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover,interactive-widget=overlays-content">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="殘響協定">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="app.webmanifest">
+<title>殘響協定（試玩版 3）</title>
+<meta name="description" content="賽博龐克多人合作動作 Roguelike 試玩版：子彈穿過隊友的力場，就會帶上他的晶片。">
+<meta name="theme-color" content="#060a14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a14'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338e1ff' stroke-width='3'/%3E%3Cpath d='M3 16h26' stroke='%23ff3f86' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/touch.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="戰鬥畫面"></canvas>
+
+  <div id="hud" hidden>
+    <div id="top"><div id="stageinfo"><b id="where"></b><span id="goal"></span><small id="deal"></small></div><div id="bossbar" hidden><div class="bn"><b id="bname"></b><span id="bosshint"></span></div><div class="bb"><i id="bosshp"></i><u style="left:66%"></u><u style="left:33%"></u></div><div class="bk"><i id="bossbrk"></i></div></div></div>
+    <div id="team"></div>
+    <div id="purse"><span id="credwrap">信用點 <b id="cred"></b></span><div id="rels"></div></div>
+    <div id="quick" hidden></div>
+    <div id="self"><div id="vit"><div class="vh"><i id="hpbar"></i><i id="armbar"></i><span id="hptxt"></span></div><div class="vd"><i id="distbar"></i><u></u><span id="disttxt"></span></div></div><div id="slots"></div></div>
+    <div id="radio" role="status" hidden></div>
+    <div id="hint" hidden></div>
+    <button id="b-menu" aria-label="選單"><span></span><span></span><span></span></button>
+    <div id="net"></div>
+  </div>
+
+  <div id="pad" hidden><div class="stk" id="p-ls"><i></i></div><div class="stk" id="p-rs"><i></i></div><div class="pb" id="p-dash"><div class="cd"></div><b>衝刺</b></div><div class="pb" id="p-act" hidden><b></b></div></div>
+
+  <section class="screen" id="s-load"><p id="loadmsg">正在連上沉港</p></section>
+
+  <section class="screen" id="s-title">
+    <h1 class="plaque" aria-label="殘響協定"><span>殘</span><span>響</span><span>協</span><span>定</span></h1>
+    <div class="tmenu">
+      <p class="tag">沉港拆線人<br>試玩版 3</p>
+      <label for="t-name">你的名字</label>
+      <div class="inp"><input id="t-name" type="text" maxlength="8" autocomplete="off" spellcheck="false"></div>
+      <button class="btn main" id="b-solo">帶 AI 隊友出勤</button>
+      <button class="btn" id="b-host">開房間找朋友</button>
+      <div class="joinrow"><div class="inp"><input id="t-code" type="text" maxlength="5" placeholder="房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"></div><button class="btn" id="b-join">加入</button></div>
+      <p id="t-msg" role="status"></p>
+      <div class="duo"><button class="btn" id="b-altar"></button><button class="btn" id="b-book"></button></div>
+      <div class="mini"><button class="link" id="b-how">怎麼玩</button><button class="link" id="b-story">重看劇情</button><button class="link" id="b-set">設定</button><button class="link" id="b-full">全螢幕</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-lobby">
+    <header><button class="btn sm" id="l-back">離開</button><div id="l-code"></div><div id="l-right"><div id="l-diff"></div><div id="l-go"></div></div></header>
+    <div id="seats"></div>
+    <div id="rolebox"></div>
+  </section>
+
+  <section class="screen page" id="s-altar">
+    <header><button class="btn sm" id="a-back">返回</button><h2>黑市工坊</h2><p>帶回來的資料碎片，在這裡換成永久強化。可以隨時全部退回。</p><div id="a-inc"></div></header>
+    <div id="altar"></div>
+    <footer><button class="btn sm" id="a-re">全部退回</button><button class="btn sm" id="a-code">存檔碼</button></footer>
+  </section>
+
+  <section class="screen page" id="s-book">
+    <header><button class="btn sm" id="k-back">返回</button><h2>解鎖紀錄</h2><p id="k-sum"></p></header>
+    <div id="book"></div>
+  </section>
+
+  <section class="screen over" id="s-phase"><div id="phase"></div><p id="waitbox" hidden></p></section>
+  <div id="s-story" role="dialog" aria-label="劇情" hidden><div id="st-img"></div><div id="st-text" aria-live="polite"></div><div id="st-nav"><em></em><button class="btn sm" id="st-skip">跳過</button><button class="btn" id="st-next">下一頁</button></div></div>
+  <div id="veil"><div id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+  <div id="toast" role="status"></div>
+</div>
+<div id="turn"><i></i><p>請把手機轉成橫的</p></div>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/save.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/sfx-data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/peerjs.min.js"></script>
+<script src="js/story.js"></script>
+<script src="js/net.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
