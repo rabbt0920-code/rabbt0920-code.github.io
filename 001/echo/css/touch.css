@@ -1,0 +1,68 @@
+/* 手機、平板版面。只在觸控模式生效（html.touch）。版面約 960～1250 × 540 */
+.touch,.touch body,.touch #stage,.touch #veil,.touch button{touch-action:none;overscroll-behavior:none}.touch #phase button,.touch #book *,.touch #modal *,.touch .rd *{touch-action:pan-y}
+.touch{-webkit-text-size-adjust:none;text-size-adjust:none}.touch body{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.touch #game{width:100%;height:100%}
+.touch .btn:hover:not(:disabled):not(.main):not(.on){background:rgba(21,37,64,.92);border-color:var(--line)}.touch .fu:hover:not(:disabled):not(.on){transform:none}
+.touch .btn{min-height:50px;padding:4px 20px;font-size:calc(21px*var(--fs))}.touch .btn.sm{min-height:46px;padding:4px 15px;font-size:calc(18px*var(--fs))}
+.touch #modal .opt.pc{display:none}.touch #b-full{display:inline}
+/* 打字時把輸入框移到最上面，不被螢幕鍵盤蓋住 */
+.touch input[type=text]:focus{position:fixed;left:50%;top:16px;width:520px;height:64px;margin-left:-260px;z-index:20;font-size:30px;background:#0c1626;border-color:var(--teal);box-shadow:0 0 0 2000px rgba(4,7,15,.86)}
+.port #turn{display:grid;position:fixed;inset:0;z-index:50;place-content:center;justify-items:center;gap:22px;background:var(--ink);font-size:22px;font-weight:700}#turn i{width:54px;height:96px;border:4px solid var(--teal);border-radius:10px;animation:turn 2s infinite}@keyframes turn{0%,25%{transform:none}65%,100%{transform:rotate(-90deg)}}
+
+/* 主選單 */
+.touch #s-title{background:linear-gradient(90deg,#060a14 12%,rgba(6,10,20,.8) 22%,rgba(6,10,20,.55) 46%,rgba(6,10,20,0) 62%),url(../img/title.webp) 100% 26%/88% auto no-repeat #060a14}
+.touch .plaque{left:calc(28px + var(--sl));top:22px;width:124px;height:calc(100% - 44px);font-size:92px}
+.touch .tmenu{left:calc(186px + var(--sl));top:16px;width:350px;height:calc(100% - 32px);gap:8px;justify-content:center}.touch .tag{font-size:21px;margin:0}.touch .tag br{display:none}.touch .tmenu label{display:none}
+.touch input[type=text]{height:50px;font-size:22px}.touch .tmenu .btn.main{min-height:60px;font-size:25px}.touch .duo .btn{min-height:54px}.touch #t-msg{min-height:26px;font-size:18px}.touch .mini{justify-content:space-between;gap:8px}.touch .link{font-size:20px;padding:8px 0}
+
+/* 大廳 */
+.touch #s-lobby header{left:calc(18px + var(--sl));right:calc(18px + var(--sr));top:10px;height:56px;grid-template-columns:auto 1fr auto;gap:12px}
+.touch #l-code{gap:10px}.touch #l-code b{font-size:34px;letter-spacing:3px}.touch #l-code h2{font-size:26px}.touch #l-code small{font-size:14.5px;line-height:1.3;max-width:190px}.touch #l-right{gap:10px}.touch #l-diff .btn{padding:4px 10px}
+.touch #seats{left:calc(18px + var(--sl));right:calc(18px + var(--sr));width:auto;top:76px;height:calc(100% - 326px);gap:12px}.touch .seat .who b{font-size:20px}.touch .seat .who span{font-size:18px}.touch .seat .who{bottom:5px;left:10px}.touch .seat .st,.touch .seat .x{font-size:16px;padding:4px 10px}.touch .seat .x{padding:8px 14px}.touch .seat.empty{gap:8px;font-size:17px}
+.touch #rolebox{left:calc(18px + var(--sl));right:calc(18px + var(--sr));width:auto;top:auto;bottom:12px;height:226px;grid-template-columns:repeat(6,76px) 1fr;gap:6px}.touch .rb{font-size:16.5px}.touch .rd{overflow-y:auto;touch-action:pan-y;display:block;font-size:calc(16.5px*var(--fs));padding:8px 12px}.touch .rd p{margin-bottom:6px}
+
+/* 工坊、紀錄 */
+.touch .page header{left:calc(18px + var(--sl));right:calc(18px + var(--sr));top:10px;height:52px;gap:16px}.touch .page header h2{font-size:28px;white-space:nowrap}.touch .page header p{font-size:16px;line-height:1.3}.touch #a-inc{white-space:nowrap}
+.touch #altar{left:calc(18px + var(--sl));right:calc(18px + var(--sr));top:72px;width:auto;gap:8px 10px}.touch .al{height:88px;padding:0 12px;gap:11px;grid-template-columns:46px 1fr auto}.touch .al>i{width:46px;height:46px;padding:8px}.touch .al b{font-size:21px}.touch .al small{font-size:16px;line-height:1.2;display:block}.touch .al em{margin-top:4px}.touch .al u{width:18px;height:6px}
+.touch .page footer{left:calc(18px + var(--sl));bottom:12px}
+.touch #book{left:calc(18px + var(--sl));right:calc(18px + var(--sr));width:auto;top:72px;height:calc(100% - 82px);grid-template-columns:repeat(2,1fr);touch-action:pan-y}
+
+/* 戰鬥：右下角圍著右搖桿一圈是技能，左上角是自己和隊友 */
+.touch #pad{display:block;position:absolute;inset:0;pointer-events:none}.touch #pad[hidden]{display:none!important}
+.stk{position:absolute;left:0;top:0;width:0;height:0;opacity:.42}.stk.on{opacity:.85}.stk:before{content:"";position:absolute;left:-62px;top:-62px;width:124px;height:124px;border-radius:50%;background:rgba(9,16,30,.45);border:3px solid rgba(148,175,203,.75)}.stk i{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;background:rgba(214,230,245,.75)}#p-rs:before{border-color:rgba(255,99,150,.9)}#p-rs i{background:rgba(255,120,165,.8)}
+.pb,.touch #slots .sl,.touch #slots .ul{position:absolute;width:calc(80px*var(--ps));height:calc(80px*var(--ps));right:calc(var(--sr) + (var(--x) - 40px)*var(--ps));bottom:calc((var(--y) - 40px)*var(--ps));margin:0}
+.pb{border-radius:50%;background:rgba(6,10,20,.72);border:3px solid var(--line);display:grid;place-items:center;overflow:hidden}.pb b{position:relative;font:900 20px var(--serif)}.pb .cd{position:absolute;inset:0;background:rgba(6,10,20,.75);transform-origin:50% 100%}
+#p-dash{--x:280px;--y:98px}#p-dash.rdy{border-color:var(--bone)}#p-dash.hit{background:var(--bone);color:var(--ink)}
+#p-act{--x:374px;--y:106px;overflow:visible;border:0;background:conic-gradient(#fff var(--h,0deg),var(--sodium) 0);animation:ult 1s infinite}#p-act:before{content:"";position:absolute;inset:6px;border-radius:50%;background:#3a1c0c}#p-act.hit:before{background:#6b3413}
+.touch #self{position:absolute;inset:0;transform:none;display:block}.touch #slots kbd{display:none}
+.touch #slots .sl{border-radius:50%;border-width:3px;background:rgba(6,10,20,.72)}.touch #slots .sl:not(.field){border-radius:18px}.touch .sl .ic{inset:15px}.touch #slots .sl:nth-child(1){--x:264px;--y:194px}.touch #slots .sl:nth-child(2){--x:188px;--y:262px}.touch #slots .sl:nth-child(3){--x:94px;--y:266px}.touch #slots .sl.none{opacity:.2}.touch .sl .ch{bottom:-8px}.touch .sl .ch i{width:25px;height:25px;padding:3px}
+.touch #slots .ul{--x:354px;--y:238px;transform:rotate(45deg) scale(.74)}.touch .ul .ic{inset:17px}.touch .ul span{font-size:20px;padding:0 6px}.touch #slots .press{background:var(--sea2);border-color:#fff!important}
+.touch #vit{position:absolute;left:calc(14px + var(--sl));top:10px;width:212px;gap:4px}.touch .vh{height:26px}.touch .vd{height:21px}.touch .vh span{line-height:22px!important}.touch .vd span{font-size:14px!important;line-height:17px!important}.touch .vd u{top:-3px;height:22px}
+.touch #team{left:calc(14px + var(--sl));top:68px;width:150px;gap:5px}.touch .tm{grid-template-columns:32px 1fr;gap:7px;padding:3px 7px 3px 4px;border-left-width:4px}.touch .tm .f{width:32px;height:32px}.touch .tm b{font-size:14.5px;line-height:1.15}.touch .tm .h{height:6px;margin-top:2px}.touch .tm .d{height:3px;margin-top:2px}
+.touch #stageinfo{top:8px;font-size:16.5px;gap:10px;padding:3px 14px}.touch #stageinfo b{font-size:19px}.touch #stageinfo small{display:none}
+.touch #bossbar{left:50%;width:min(540px,calc(100% - 500px));transform:translateX(-50%);top:4px}.touch .bn{font-size:15px}.touch .bn b{font-size:22px;white-space:nowrap}.touch .bb{height:15px}.touch .bk{height:5px;margin-top:3px}
+.touch #b-menu{right:calc(14px + var(--sr));top:8px;width:56px;height:48px}.touch #net{right:calc(80px + var(--sr));top:18px;font-size:15px}
+.touch #purse{left:calc(236px + var(--sl));bottom:6px;max-width:210px}.touch #credwrap{font-size:14px}.touch #cred{font-size:18px}.touch #rels i{width:24px;height:24px;padding:3px}.touch #rels{gap:3px;margin-top:1px}
+.touch #quick{left:calc(238px + var(--sl));right:calc(190px + var(--sr));top:44px;width:auto;max-width:800px;grid-template-columns:repeat(3,1fr) auto;gap:6px;animation:qk .2s ease-out}@keyframes qk{from{opacity:0}}.touch #hud.god #quick{top:66px}
+.touch #quick h4{grid-column:4;grid-row:1;flex-direction:column;justify-content:center;gap:3px;font-size:0}.touch #quick h4 small{font-size:13px;white-space:nowrap}.touch .rr{margin:0;padding:6px 8px;height:100%;font-size:14px}.touch #quick h4:not(:has(.rr)):not(:has(small)){display:none}
+.touch .qk{grid-template-columns:28px 1fr;gap:7px;padding:6px 8px;min-height:60px;font-size:14.5px;line-height:1.22;border-left-width:4px;align-items:start}.touch .qk kbd,.touch .qk small{display:none}.touch .qk i{width:28px;height:28px}.touch .qk b{font-size:17.5px;gap:6px}.touch .qk u{font-size:14px}
+.touch #hint{bottom:58px;left:calc(236px + var(--sl));right:calc(440px*var(--ps) + var(--sr));transform:none;white-space:normal;font-size:16.5px;line-height:1.35;padding:7px 12px;border-left-width:5px}
+.touch #radio,.touch #hud.god #radio{left:calc(236px + var(--sl));right:calc(440px*var(--ps) + var(--sr));top:auto;bottom:128px;transform:none;width:auto;max-width:none;font-size:16px;line-height:1.35;padding:7px 12px 8px 46px;animation:fadeUp .25s ease-out}.touch #radio svg{left:9px;top:10px;width:29px;height:29px}.touch #radio b{font-size:14px}
+.touch #toast{bottom:auto;top:138px;font-size:18px;padding:7px 18px}
+.touch .intro div{left:calc(40px + var(--sl));top:90px;width:560px}.touch .intro p{font-size:23px}.touch .intro h2,.touch .intro h2.l{font-size:92px}.touch .intro .q{font-size:21px}.touch .intro .t{font-size:18px;margin-top:14px}
+
+/* 選牌、診所、結算 */
+.touch #phase{padding:8px calc(18px + var(--sr)) 8px calc(18px + var(--sl));overflow-y:auto;touch-action:pan-y}.touch #phase>*{flex:none}
+.touch #phase h2{font-size:28px}.touch #phase .sub{font-size:16.5px;margin:0 0 8px;line-height:1.35}.touch .cards{gap:14px}
+.touch .fu{width:270px;min-height:206px;padding:12px 14px;font-size:16px;line-height:1.35}.touch .fu .seal{width:44px;height:44px;padding:7px;margin-bottom:6px}.touch .fu h3{font-size:22px;margin-bottom:4px}.touch .fu small{font-size:15px}.touch .fu.sh{min-height:190px}
+.touch .rack{gap:10px;margin-top:10px}.touch .rk{width:292px;padding:7px 10px}.touch .rk .n{font-size:17px}.touch .rk .n i{width:26px;height:26px}.touch .rk .n small{font-size:15px}.touch .so{margin-top:6px;gap:8px}.touch .sk{height:48px;font-size:16px;gap:6px}.touch .sk i{width:24px;height:24px}.touch .sk small{font-size:14px}.touch .so p button{height:42px;font-size:15px}
+.touch .who2{font-size:17px;min-height:52px;gap:14px;padding-top:4px}.touch .shop{grid-template-columns:repeat(3,276px);gap:10px 12px}.touch .shop .fu{width:auto;min-height:122px;padding:9px 13px}.touch .shop .fu h3{font-size:20px}.touch .shop .seal{width:34px;height:34px;padding:5px}.touch .svc{margin-top:8px;gap:10px}
+.touch .route{gap:6px;margin-bottom:3px}.touch .route i{width:30px;height:30px;font-size:16px}
+.touch .res{width:100%;max-width:1080px}.touch .facts{gap:8px}.touch .facts b,.touch .fin .facts b{font-size:22px}.touch .facts div,.touch .fin .facts div{font-size:15px;padding:4px 11px}.touch table{font-size:17px}.touch th{font-size:15px}.touch .fin td,.touch .fin th{padding:3px 8px}.touch .rate,.touch .fin .rate{font-size:16.5px;gap:8px 24px}.touch .rate .q button,.touch .fin .rate .q button{width:42px;height:42px}
+.touch #waitbox{right:calc(18px + var(--sr));top:8px;font-size:15px;padding:6px 12px}
+.touch #modal{width:min(820px,calc(100% - 80px));max-height:calc(100% - 28px);padding:14px 24px;font-size:18.5px;touch-action:pan-y}.touch #modal h2{font-size:28px;margin-bottom:6px}.touch #modal .opt{min-height:56px}.touch #modal input[type=range]{height:40px}.touch .howl{gap:9px}.touch .howl small{font-size:16px}.touch .keys{font-size:16.5px}.touch #modal .row{position:sticky;bottom:-14px;background:var(--sea);padding:8px 0 10px;margin-top:6px}
+.touch #st-text{padding:90px calc(60px + var(--sr)) 74px calc(60px + var(--sl));min-height:240px;font-size:22px}.touch #st-nav{left:calc(60px + var(--sl));right:calc(36px + var(--sr));bottom:14px}
+.touch #radio{background:rgba(9,16,30,.8)}
+@media (max-aspect-ratio:8/5){.touch #s-title{background-size:auto,cover}}
+.touch .inp{height:50px}
+.touch .btn.on:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--ink)}
