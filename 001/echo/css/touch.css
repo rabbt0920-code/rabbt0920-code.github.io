@@ -68,3 +68,4 @@
 .touch .btn.on:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--ink)}
 
 .touch .fu .two{margin-bottom:6px}.touch .fu .two i{font-size:19px}
+.touch .rd{padding:5px 12px;line-height:1.2;font-size:15.5px}.touch .rd p em{font-size:14px}
