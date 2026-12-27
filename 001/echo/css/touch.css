@@ -10,10 +10,7 @@
 .port #turn{display:grid;position:fixed;inset:0;z-index:50;place-content:center;justify-items:center;gap:22px;background:var(--ink);font-size:22px;font-weight:700}#turn i{width:54px;height:96px;border:4px solid var(--teal);border-radius:10px;animation:turn 2s infinite}@keyframes turn{0%,25%{transform:none}65%,100%{transform:rotate(-90deg)}}
 
 /* 主選單 */
-.touch #s-title{background:linear-gradient(90deg,#060a14 12%,rgba(6,10,20,.8) 22%,rgba(6,10,20,.55) 46%,rgba(6,10,20,0) 62%),url(../img/title.webp) 100% 26%/88% auto no-repeat #060a14}
-.touch .plaque{left:calc(28px + var(--sl));top:22px;width:124px;height:calc(100% - 44px);font-size:92px}
-.touch .tmenu{left:calc(186px + var(--sl));top:16px;width:350px;height:calc(100% - 32px);gap:8px;justify-content:center}.touch .tag{font-size:21px;margin:0}.touch .tag br{display:none}.touch .tag b{font-size:30px;margin-right:12px}.touch .tmenu label{display:none}
-.touch input[type=text]{height:50px;font-size:22px}.touch .tmenu .btn.main{min-height:60px;font-size:25px}.touch .duo .btn{min-height:54px}.touch #t-msg{min-height:26px;font-size:18px}.touch .mini{justify-content:space-between;gap:8px}.touch .link{font-size:20px;padding:8px 0}
+.touch input[type=text]{height:50px;font-size:22px}.touch .link{font-size:20px;padding:8px 0}
 
 /* 大廳 */
 .touch #s-lobby header{left:calc(18px + var(--sl));right:calc(18px + var(--sr));top:10px;height:56px;grid-template-columns:auto 1fr auto;gap:12px}
@@ -63,7 +60,6 @@
 .touch #modal{width:min(820px,calc(100% - 80px));max-height:calc(100% - 28px);padding:14px 24px;font-size:18.5px;touch-action:pan-y}.touch #modal h2{font-size:28px;margin-bottom:6px}.touch #modal .opt{min-height:56px}.touch #modal input[type=range]{height:40px}.touch .howl{gap:9px}.touch .howl small{font-size:16px}.touch .keys{font-size:16.5px}.touch #modal .row{position:sticky;bottom:-14px;background:var(--sea);padding:8px 0 10px;margin-top:6px}
 .touch #st-text{padding:90px calc(60px + var(--sr)) 74px calc(60px + var(--sl));min-height:240px;font-size:22px}.touch #st-nav{left:calc(60px + var(--sl));right:calc(36px + var(--sr));bottom:14px}
 .touch #radio{background:rgba(9,16,30,.8)}
-@media (max-aspect-ratio:8/5){.touch #s-title{background-size:auto,cover}}
 .touch .inp{height:50px}
 .touch .btn.on:hover:not(:disabled){background:var(--teal);border-color:var(--teal);color:var(--ink)}
 
