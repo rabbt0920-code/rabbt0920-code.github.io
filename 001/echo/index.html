@@ -15,6 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060a14'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2338e1ff' stroke-width='3'/%3E%3Cpath d='M3 16h26' stroke='%23ff3f86' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/touch.css">
+<link rel="stylesheet" href="css/title.css">
 </head>
 <body>
 <div id="stage">
@@ -37,19 +38,25 @@
   <section class="screen" id="s-load"><p id="loadmsg">正在連上沉港</p></section>
 
   <section class="screen" id="s-title">
-    <h1 class="plaque" aria-label="殘響協定 Echo Pact"><span>殘</span><span>響</span><span>協</span><span>定</span></h1>
-    <div class="tmenu">
-      <p class="tag"><b lang="en">Echo Pact</b>沉港拆線人</p>
-      <label for="t-name">你的名字</label>
-      <div class="inp"><input id="t-name" type="text" maxlength="8" autocomplete="off" spellcheck="false"></div>
-      <button class="btn main" id="b-solo">帶 AI 隊友出勤</button>
-      <button class="btn" id="b-host">開房間找朋友</button>
-      <div class="joinrow"><div class="inp"><input id="t-code" type="text" maxlength="5" placeholder="房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"></div><button class="btn" id="b-join">加入</button></div>
-      <p id="t-msg" role="status"></p>
-      <div class="duo"><button class="btn" id="b-altar"></button><button class="btn" id="b-book"></button></div>
-      <button class="btn" id="b-cloud" hidden></button>
-      <div class="mini"><button class="link" id="b-how">怎麼玩</button><button class="link" id="b-story">重看劇情</button><button class="link" id="b-set">設定</button><button class="link" id="b-full">全螢幕</button></div>
+    <i class="rain" aria-hidden="true"></i>
+    <svg class="frame" viewBox="0 0 1280 720" aria-hidden="true"><path d="M30 170V60L58 14H440L460 34H530"/><path class="r" d="M30 210V420"/><path d="M24 700H360L374 688H580L594 700H1256"/><path class="r" d="M1256 660V560"/><path class="f" d="M62 26h12l-7 8H55zM80 26h12l-7 8H73zM98 26h12l-7 8H91z"/><path class="g" d="M120 694h12l-9 10h-12zM138 694h12l-9 10h-12zM156 694h12l-9 10h-12z"/></svg>
+    <div class="logo">
+      <svg class="ring" viewBox="0 0 176 176" fill="none" aria-hidden="true"><circle cx="88" cy="88" r="80" stroke="#ff3f86" stroke-width="5" stroke-dasharray="150 60 90 203"/><circle cx="88" cy="88" r="69" stroke="#38e1ff" stroke-width="2" stroke-dasharray="110 30 60 20" opacity=".7"/><circle cx="88" cy="88" r="58" stroke="#2b6d90" stroke-width="7" stroke-dasharray="2 7"/></svg>
+      <p class="en" lang="en">Echo Pact</p><h1>殘響協定</h1>
+      <svg class="pulse" viewBox="0 0 118 40" fill="none" stroke="#ff6ba2" stroke-width="3" aria-hidden="true"><path d="M0 22H34l7-14 9 28 9-34 8 26 5-6h46"/></svg>
+      <p class="sub">沉港拆線人</p>
     </div>
+    <div class="tmenu">
+      <button class="mi main" id="b-solo"><u></u><svg viewBox="0 0 24 24"><path d="M3 4l9 8-9 8 3-8zM12 4l9 8-9 8 3-8z"/></svg><span><b>帶 AI 隊友出勤</b><small lang="en">START RUN</small></span></button>
+      <button class="mi" id="b-host"><u></u><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M18.500 8v6M15.500 11h6"/></svg><span><b>開房間找朋友</b><small lang="en">HOST CO-OP</small></span></button>
+      <div class="mi join"><u></u><svg viewBox="0 0 24 24"><path d="M13 3h7v18h-7M3 12h11M10 8l4 4-4 4"/></svg><input id="t-code" type="text" maxlength="5" placeholder="輸入房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"><button id="b-join">加入</button></div>
+      <div class="two"><button class="mi" id="b-altar"><u></u><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></svg><span><b>黑市工坊</b><small></small></span></button><button class="mi" id="b-book"><u></u><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4.500L5 21zM9 8h6M9 12h6"/></svg><span><b>解鎖紀錄</b><small></small></span></button></div>
+      <div class="mini"><button class="link" id="b-how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.400-1.200.9-1.200 1.900M12 17v.1"/></svg>怎麼玩</button><button class="link" id="b-story"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v13"/></svg>重看劇情</button><button class="link" id="b-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4M5.300 5.300l2.800 2.800M15.900 15.900l2.800 2.800M5.300 18.700l2.800-2.800M15.900 8.100l2.800-2.800"/></svg>設定</button><button class="link" id="b-full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>全螢幕</button></div>
+      <p id="t-msg" role="status"></p>
+    </div>
+    <div class="cut pcard"><i class="av" id="p-av"></i><label for="t-name">你的名字</label><input id="t-name" type="text" maxlength="8" autocomplete="off" spellcheck="false" title="點一下可以改名字"><p class="st" id="p-st"></p><button class="btn" id="b-cloud" hidden></button></div>
+    <button class="cut news" id="b-news" aria-label="更新日誌"></button>
+    <p class="ver" id="t-ver"></p>
   </section>
 
   <section class="screen" id="s-lobby">
