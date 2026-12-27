@@ -33,7 +33,7 @@ input::placeholder{color:#7f9ab8}
 .plaque:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 4px)}
 @keyframes neon{0%,91%,94%,97%,100%{opacity:1}92.5%,95.5%{opacity:.35}}
 .tmenu{position:absolute;left:276px;top:48px;width:350px;height:624px;display:flex;flex-direction:column;gap:13px}
-.tag{font:900 27px/1.45 var(--serif);color:var(--paper);margin-bottom:auto}
+.tag{font:900 27px/1.45 var(--serif);color:var(--paper);margin-bottom:auto}.tag b{font:700 38px/1 var(--num);margin-right:16px;color:#eefcff;text-shadow:0 0 3px #fff,0 0 14px #38e1ff,0 0 32px rgba(56,225,255,.7)}
 .tmenu label{font-size:calc(20px*var(--fs));color:var(--soft);margin-bottom:-8px}
 .tmenu .btn{width:100%}.tmenu .btn.main{min-height:70px;font-size:calc(27px*var(--fs))}
 .joinrow{display:grid;grid-template-columns:1fr 120px;gap:12px}#t-code{text-transform:uppercase;font-family:var(--num);letter-spacing:3px}#t-code::placeholder{font-family:var(--sans);letter-spacing:0}

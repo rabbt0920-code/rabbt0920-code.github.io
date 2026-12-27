@@ -12,7 +12,7 @@
 /* 主選單 */
 .touch #s-title{background:linear-gradient(90deg,#060a14 12%,rgba(6,10,20,.8) 22%,rgba(6,10,20,.55) 46%,rgba(6,10,20,0) 62%),url(../img/title.webp) 100% 26%/88% auto no-repeat #060a14}
 .touch .plaque{left:calc(28px + var(--sl));top:22px;width:124px;height:calc(100% - 44px);font-size:92px}
-.touch .tmenu{left:calc(186px + var(--sl));top:16px;width:350px;height:calc(100% - 32px);gap:8px;justify-content:center}.touch .tag{font-size:21px;margin:0}.touch .tag br{display:none}.touch .tmenu label{display:none}
+.touch .tmenu{left:calc(186px + var(--sl));top:16px;width:350px;height:calc(100% - 32px);gap:8px;justify-content:center}.touch .tag{font-size:21px;margin:0}.touch .tag br{display:none}.touch .tag b{font-size:30px;margin-right:12px}.touch .tmenu label{display:none}
 .touch input[type=text]{height:50px;font-size:22px}.touch .tmenu .btn.main{min-height:60px;font-size:25px}.touch .duo .btn{min-height:54px}.touch #t-msg{min-height:26px;font-size:18px}.touch .mini{justify-content:space-between;gap:8px}.touch .link{font-size:20px;padding:8px 0}
 
 /* 大廳 */
