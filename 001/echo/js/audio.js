@@ -1,7 +1,7 @@
 /* 音效與音樂。音效內嵌在 sfx-data.js，直接雙擊 index.html 也能播。 */
 (function () {
   'use strict';
-  let ctx = null, master = null, sfxVol = 0.8, bgmVol = 0.5, ready = false;
+  let ctx = null, master = null, top = null, sfxVol = 0.8, bgmVol = 0.5, ready = false;
   const buf = {}, last = {};
   const tracks = {};
   let cur = null, wanted = null;
@@ -11,7 +11,7 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       ctx = new AC();
-      master = ctx.createGain(); master.gain.value = sfxVol;
+      master = ctx.createGain(); master.gain.value = sfxVol; top = ctx.createGain(); top.gain.value = sfxVol; top.connect(ctx.destination); // top 不經過壓縮器，給一定要聽到的聲音
       const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 6;
       master.connect(comp); comp.connect(ctx.destination);
       for (const k in window.SFX_DATA) ctx.decodeAudioData(b64(window.SFX_DATA[k]), (b) => { buf[k] = b; }, () => {});
@@ -30,8 +30,9 @@
     s.playbackRate.value = (o.rate || 1) * (1 + (Math.random() - 0.5) * (o.vary == null ? 0.1 : o.vary));
     const g = ctx.createGain(); g.gain.value = o.vol == null ? 0.7 : o.vol;
     if (o.len) { g.gain.setValueAtTime(g.gain.value, now + o.len * 0.6); g.gain.linearRampToValueAtTime(0.0001, now + o.len); }
-    s.connect(g);
-    if (ctx.createStereoPanner && o.pan) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); p.connect(master); } else g.connect(master);
+    s.connect(g); const to = o.top ? top : master;
+    if (o.top) { const m = master.gain; m.cancelScheduledValues(now); m.setValueAtTime(sfxVol * 0.5, now); m.linearRampToValueAtTime(sfxVol, now + 0.3); } // 其他音效先讓開
+    if (ctx.createStereoPanner && o.pan) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); g.connect(p); p.connect(to); } else g.connect(to);
     s.start(); if (o.len) s.stop(now + o.len + 0.02);
   }
   // iPhone 不讓網頁調 <audio> 的音量，改用 Web Audio 的音量節點，否則兩首會一起大聲播
@@ -53,5 +54,5 @@
     }
   }, 50);
   document.addEventListener('visibilitychange', () => { if (cur && tracks[cur]) { if (document.hidden) tracks[cur].pause(); else if (ready) tracks[cur].play().catch(() => {}); } });
-  window.Sound = { unlock, play, bgm, set(s, b) { sfxVol = s; bgmVol = b; if (master) master.gain.value = s; } };
+  window.Sound = { unlock, play, bgm, set(s, b) { sfxVol = s; bgmVol = b; if (master) { master.gain.cancelScheduledValues(0); master.gain.value = s; top.gain.value = s; } } };
 })();

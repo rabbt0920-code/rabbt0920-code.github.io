@@ -3,7 +3,7 @@
   'use strict';
   const D = window.DATA, TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, HOT = D.HOSTILE, COL = D.COLORS;
   const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`, rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  const ACC = ['#8ff3ff', '#ffc53d', '#ff6ec7', '#ff9a3d', '#8dff6b', '#b79bff']; // 貫流、蜂潮、迴旋、怒爆、亂流、轟炸
+  const ACC = ['#8ff3ff', '#ffd04a', '#c48bff', '#eef8ff', '#8dff6b', '#b79bff']; // 貫流、蜂潮、迴旋、怒爆、亂流、轟炸
   const PETAL = [2, 6, 3, 5, 3, 8], KI = { rail: 0, swarm: 1, saw: 2, burst: 3, disc: 4, arc: 5 };
   const circ = (g, x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); };
   const poly = (g, x, y, n, r, o) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo(x + cos((i * TAU) / n + o) * r, y + sin((i * TAU) / n + o) * r); g.closePath(); };
