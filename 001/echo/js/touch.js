@@ -4,7 +4,7 @@
   'use strict';
   const D = window.DATA, S = window.Sim, T = window.Terrain, hyp = Math.hypot, $ = (s) => document.querySelector(s);
   const coarse = () => matchMedia('(hover:none) and (pointer:coarse)').matches;
-  const SR = 62, RANGE = { zone: 520, hole: 520, arc: 640, totem: 260 }, SIZE = { zone: 125, hole: 95, arc: 80, totem: 78 };
+  const SR = 62, RANGE = { zone: 520, hole: 520, arc: 640, totem: 260, leap: 330, hook: 480 }, SIZE = { zone: 125, hole: 95, arc: 80, totem: 78 };
   // 按鈕中心到右下角的距離、半徑。要和 touch.css 的位置一致
   const POS = { rs: [140, 128, SR], dash: [280, 98, 40], s0: [264, 194, 40], s1: [188, 262, 40], s2: [94, 266, 40], ult: [354, 238, 40], act: [374, 106, 42] };
   let H = null, on = false, W = 1168, HH = 540, sr = 0, sl = 0, F = null, L = null, R = null, B = null, A = null, tgt = null, dir = 0, ov = null, ovT = 0, actK = null;
@@ -24,7 +24,7 @@
   let aimed = { x: 0, y: 0, fire: 0 };
   function aim() {
     const p = me(); if (!p) return; const l = foes(), v = R && vec(R, SR * 0.8); tgt = nearest(l); const m = L && vec(L, SR);
-    if (v && v.k > 0.22) { const q = snap(l, v.a); dir = v.a; aimed = q ? { x: q.e.x, y: q.e.y, fire: 1 } : { x: p.x + Math.cos(dir) * 330, y: p.y + Math.sin(dir) * 330, fire: 1 }; } else if (opt.auto && tgt) { dir = tgt.a; aimed = { x: tgt.e.x, y: tgt.e.y, fire: tgt.d < 690 && !R ? 1 : 0 }; } else { if (m && m.k > 0.3) dir = m.a; aimed = { x: p.x + Math.cos(dir) * 230, y: p.y + Math.sin(dir) * 230, fire: 0 }; }
+    if (v && v.k > 0.22) { const q = snap(l, v.a); dir = v.a; aimed = q ? { x: q.e.x, y: q.e.y, fire: 1 } : { x: p.x + Math.cos(dir) * 330, y: p.y + Math.sin(dir) * 330, fire: 1 }; } else if (opt.auto && tgt) { dir = tgt.a; aimed = { x: tgt.e.x, y: tgt.e.y, fire: tgt.d < (skills().length && H.meta().players[H.me()].role === 'claw' ? 230 + tgt.e.r : 690) && !R ? 1 : 0 }; } else { if (m && m.k > 0.3) dir = m.a; aimed = { x: p.x + Math.cos(dir) * 230, y: p.y + Math.sin(dir) * 230, fire: 0 }; }
   }
   const fus = () => { const p = me(), m = H.meta(), f = m && m.players[H.me()].fuse; return p && f && p.ult >= 200 ? f.split('+')[0] : null; }; // 第二段充滿時，這顆鈕會放出哪種融合力場
   function spot(i, v) { // 技能要放在哪裡。v 有值＝玩家拖曳指定

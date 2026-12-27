@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '0.9.0', MAXLV = 5;
+  const VERSION = '0.10.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -18,6 +18,9 @@
     hole:  { name: '黑洞',     type: 'field', cd: 10,   dur: 3.2, desc: '把敵人吸到同一點，最後塌縮爆炸。' },
     lane:  { name: '加速軌道',   type: 'field', cd: 8.5,  dur: 6,   desc: '沿著瞄準方向鋪一條軌道，子彈在裡面飛得更快。' },
     totem: { name: '自動砲座',     type: 'field', cd: 9,    dur: 9,   desc: '架一座小砲台，會自己開火，它的子彈也帶著力場的晶片。' },
+    // 破拆手專屬
+    leap:  { name: '躍斬',     type: 'shot',  cd: 4.4, own: 'claw', desc: '跳到準心位置劈下，擊殺退還一半冷卻。起跳點留下一小圈力場。' },
+    hook:  { name: '鋼索',     type: 'shot',  cd: 4.8, own: 'claw', desc: '小怪拉過來，大怪和主機則把自己拉過去。沒勾到就往前滑。' },
   };
   const SK = Object.keys(SKILLS).concat(['ferryman']); // ferryman：中繼手招牌技用的長廊
   SKILLS.ferryman = { name: '高速通道', type: 'field', cd: 0, dur: 7, hidden: 1, desc: '' };
@@ -52,6 +55,8 @@
     brine:   { name: '導電液', c: '#6fc8ff', own: 'tide',  fx: (e) => `敵人 3 秒內多受 ${pc(0.06 + 0.04 * e)} 傷害`,      field: '裡面的敵人沾上導電液', aw: '短路：沾濕的敵人被連鎖打中會麻痺' },
     mad:     { name: '超載', c: '#d3a6ff', own: 'mask',  fx: (e) => `射手失真越高越痛，最多 +${pc(0.15 + 0.09 * e)}`,    field: '', aw: '臨界：失真 80 以上，三成機率爆擊' },
     fear:    { name: '誤判', c: '#b88cff', own: 'mask',  fx: (e) => `${pc(0.06 + 0.03 * e)} 機率讓敵人打同伴並多受 40% 傷害；對主機 +${pc(0.05 * e)}`,       field: '', aw: '擴散感染：中招的敵人死亡時傳給旁邊的敵人' },
+    rip:     { name: '反刃', c: '#8fc4ff', own: 'claw',  fx: (e) => `刀每次斬掉 ${1 + e} 發子彈並彈回去，帶著刀上的晶片；子彈則會抵消沿路的彈幕`, field: '', aw: '迴風：斬掉的數量加倍' },
+    hunt:    { name: '獵殺', c: '#c4d4ff', own: 'claw',  fx: (e) => `連續打同一個敵人，每下 +${pc(0.025 + 0.007 * e)}，最多十層`, field: '', aw: '鎖喉：疊滿後三成機率爆擊' },
   };
   function split(e) { return Math.min(0.52, 0.31 + 0.035 * e); }
   const CH = Object.keys(CHIPS);
@@ -77,6 +82,9 @@
     mask:  { name: '超頻者', hp: 95, skills: ['arc', 'totem'], chip: [1, 'amp'], own: ['mad', 'fear'], lock: 1,
       gun: { gap: 0.1, dmg: 6, spd: 840, n: 1, spread: 0.12, life: 0.5, r: 5 }, talent: '超頻：失真 50 以上時，傷害加成變成 +60%。失控時還能自己走。',
       ult: { name: '解除限制', desc: '主動失控 8 秒，但完全聽你的，傷害加倍，技能幾乎沒有冷卻。' }, desc: '雙槍亂射，失真越高越強。' },
+    claw:  { name: '破拆手', hp: 125, skills: ['leap', 'hook'], chip: [0, 'chain'], own: ['rip', 'hunt'], lock: 1, melee: 1,
+      gun: { gap: 0.3, dmg: 15, spd: 0, n: 1, spread: 0, life: 0, r: 0 }, talent: '人就是子彈：自己穿過力場，刀就帶上它的晶片，最多三座。砍中回護甲，碰到主機不會受傷。',
+      ult: { name: '斷線處刑', desc: '在敵人之間連續閃斬，場上力場越多，斬得越多次。' }, desc: '近戰三連斬，第三刀會斬掉子彈。' },
   };
   const RO = Object.keys(ROLES);
   /* 流派推薦（輕鬆、普通才顯示）：配對模擬挑出來的，每人兩套。s 技能、c 晶片，越前面越優先 */
@@ -87,6 +95,7 @@
     paper: two(['totem', 'hole', 'lane', 'swarm', 'wall'],  ['標記彈雨', 'split burn chain amp seek tag'], ['腐蝕蜂巢', 'rot grav fold tag chain seek']),
     seal:  two(['totem', 'zone', 'disc', 'blade', 'hole'],  ['分裂重砲', 'split burn chain amp seek exec'], ['黑洞處刑', 'rot grav void exec blast chain']),
     tide:  two(['totem', 'rail', 'burst', 'disc', 'lane'],  ['追蹤彈跳', 'split burn chain amp seek brine'], ['急凍救護', 'mend chill brine chain seek blast']),
+    claw:  two(['totem', 'zone', 'ward', 'swarm', 'blade'], ['獵殺連斬', 'hunt chain split amp burn seek'], ['反刃屏障', 'rip chill blast grav leech pierce']),
     mask:  two(['blade', 'burst', 'swarm', 'totem', 'arc'], ['超載亂射', 'mad split burn chain amp seek'], ['失控冰爆', 'mad chill fear blast seek chain']),
   };
 
@@ -118,8 +127,9 @@
       burst: { n: '怒爆', d: '噴出扇形散彈',   gap: 0.5,  c: 10, o: { k: 'burst', spd: 900,  r: 7,  dmg: 11, life: 0.5, push: 200 } },
       disc:  { n: '亂流', d: '射出會反彈的飛碟', gap: 0.55, c: 3, o: { k: 'disc', spd: 660,  r: 13, dmg: 27, life: 2.4, pierce: 3, bn: 6 } },
       arc:   { n: '轟炸', d: '落下爆炸榴彈',   gap: 0.42, c: 2, o: { k: 'arc',   spd: 620,  r: 10, dmg: 46, fz: 1 } },
+      leap:  { n: '斬陣', d: '劈出大片刀影',   gap: 0.55, c: 3, o: { k: 'cres',  spd: 700,  r: 34, dmg: 34, life: 0.75, pierce: 99 } },
     },
-    k: { 'zone+rail': 0.21, 'zone+swarm': 0.82, 'zone+blade': 0.75, 'zone+burst': 1.09, 'zone+disc': 0.88, 'zone+arc': 0.66, 'wall+rail': 1.05, 'wall+swarm': 1.36, 'wall+blade': 1.24, 'wall+burst': 2.34, 'wall+disc': 1.46, 'wall+arc': 0.97, 'ward+rail': 2.15, 'ward+swarm': 1.83, 'ward+blade': 2.18, 'ward+burst': 3.54, 'ward+disc': 2.02, 'ward+arc': 0.94, 'hole+rail': 0.29, 'hole+swarm': 0.57, 'hole+blade': 0.11, 'hole+burst': 0.82, 'hole+disc': 0.59, 'hole+arc': 0.29, 'lane+rail': 1.42, 'lane+swarm': 1.51, 'lane+blade': 1.54, 'lane+burst': 2.62, 'lane+disc': 1.05, 'lane+arc': 0.89, 'totem+rail': 0.81, 'totem+swarm': 0.98, 'totem+blade': 0.95, 'totem+burst': 1.06, 'totem+disc': 1.04, 'totem+arc': 0.66 }, // 個別威力修正。刻意保留約 50% 的強弱差距，讓流派有個性
+    k: { 'zone+rail': 0.21, 'zone+swarm': 0.82, 'zone+blade': 0.75, 'zone+burst': 1.09, 'zone+disc': 0.88, 'zone+arc': 0.66, 'wall+rail': 1.05, 'wall+swarm': 1.36, 'wall+blade': 1.24, 'wall+burst': 2.34, 'wall+disc': 1.46, 'wall+arc': 0.97, 'ward+rail': 2.15, 'ward+swarm': 1.83, 'ward+blade': 2.18, 'ward+burst': 3.54, 'ward+disc': 2.02, 'ward+arc': 0.94, 'hole+rail': 0.29, 'hole+swarm': 0.57, 'hole+blade': 0.11, 'hole+burst': 0.82, 'hole+disc': 0.59, 'hole+arc': 0.29, 'lane+rail': 1.42, 'lane+swarm': 1.51, 'lane+blade': 1.54, 'lane+burst': 2.62, 'lane+disc': 1.05, 'lane+arc': 0.89, 'totem+rail': 0.81, 'totem+swarm': 0.98, 'totem+blade': 0.95, 'totem+burst': 1.06, 'totem+disc': 1.04, 'totem+arc': 0.66, 'zone+leap': 0.68, 'wall+leap': 0.96, 'ward+leap': 1.55, 'hole+leap': 0.9, 'lane+leap': 1.3, 'totem+leap': 0.72 }, // 個別威力修正。刻意保留約 50% 的強弱差距，讓流派有個性
     name: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].n + FUSE.s[b].n; },
     desc: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].d + FUSE.s[b].d + '。'; },
     ids: () => Object.keys(FUSE.f).flatMap((a) => Object.keys(FUSE.s).map((b) => a + '+' + b)),
@@ -273,6 +283,7 @@
     { id: 's:totem',   how: '駭入 5 座砲塔',                  need: 5,    get: (s) => s.hack },
     { id: 'r:tide',    how: '累計扶起或拉回隊友 8 次',         need: 8,    get: (s) => s.save + s.revive },
     { id: 'r:mask',    how: '累計失控 6 次',                  need: 6,    get: (s) => s.ramp },
+    { id: 'r:claw',    how: '通關一次（任何難度）',            need: 1,    get: (s) => s.wins },
     { id: 'b:yama',    how: '關掉「電網」',                       need: 1,    get: (s) => n(s.boss, 'thunder') },
     { id: 'd:hard',    how: '通關一次',                       need: 1,    get: (s) => s.wins },
     { id: 'd:abyss',   how: '通關過載難度',                   need: 1,    get: (s) => n(s.diffWin, 'hard') },

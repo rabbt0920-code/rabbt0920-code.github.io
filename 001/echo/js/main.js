@@ -69,7 +69,7 @@
   function seat(name, role, o) { return Object.assign({ name, role, bot: false, ready: false, link: null, up: {}, un: [] }, o); }
   const mySeat = () => seat(myName(), myRole, { link: 'me', up: Save.d.up, un: Save.d.un });
   const BOTN = ['阿燈', '老K', '小薇', '石頭'];
-  function addBot() { const used = lobby.seats.map((s) => s.role), ok = D.RO.filter((r) => Save.has('r:' + r)), role = ['guard', 'paper', 'ferry', 'seal', 'tide', 'mask'].find((r) => ok.includes(r) && !used.includes(r)) || ok[(Math.random() * ok.length) | 0], n = BOTN.find((b) => !lobby.seats.some((s) => s.name === b)) || 'AI'; lobby.seats.push(seat(n, role, { bot: true, ready: true, up: Save.d.up, un: Save.d.un })); } // AI 沿用你的強化和解鎖
+  function addBot() { const used = lobby.seats.map((s) => s.role), ok = D.RO.filter((r) => Save.has('r:' + r)), role = ['guard', 'paper', 'ferry', 'seal', 'tide', 'mask', 'claw'].find((r) => ok.includes(r) && !used.includes(r)) || ok[(Math.random() * ok.length) | 0], n = BOTN.find((b) => !lobby.seats.some((s) => s.name === b)) || 'AI'; lobby.seats.push(seat(n, role, { bot: true, ready: true, up: Save.d.up, un: Save.d.un })); } // AI 沿用你的強化和解鎖
   // 第一次出勤前先放開場劇情，看過就不再出現
   const tale = store.get('tale') || {}, told = (k) => { tale[k] = 1; store.set('tale', tale); }, first = (go) => { if (tale.intro) go(); else { told('intro'); Story.play('intro', go, '出發'); } };
   $('#b-story').onclick = () => Story.play(['intro', ...(tale.end1 ? ['end1'] : []), ...(tale.end2 ? ['end2'] : [])], null, '回到選單');
@@ -283,15 +283,18 @@
   function watch(ev) { for (const e of ev) if (e.k === 'pass' && e.o === me) { passes.own++; if (e.mt) passes.mate++; } else if (e.k === 'hurt' && e.p === me) Touch.buzz(25); }
   const bad = (p) => p.ramp > 0 && !p.own, tileNear = (f, v) => { const p = f.players[me], E = env(); if (!E) return false; for (let i = 0; i < 8; i++) if (v.includes(T.tileAt(E, p.x + Math.cos(i * 0.785) * 110, p.y + Math.sin(i * 0.785) * 110))) return true; return false; };
   const trapNear = (f, k) => { const e = env(), p = f.players[me]; return !!e && (e.traps || []).some((u, i) => u.k === k && f.traps[i] && f.traps[i].s < 3 && Math.hypot(u.x - p.x, u.y - p.y) < 330); };
+  const claw = () => meta.players[me].role === 'claw';
   const HINTS = [
     ['ramp', (f) => f.players.some((p) => p.idx !== me && bad(p)), '隊友失控了！靠過去按住 F，把他拉回來', (f, t) => t > 5 || !f.players.some((p) => p.idx !== me && bad(p))],
     ['self', (f) => bad(f.players[me]), '殘響正在用你的身體，方向鍵還能勉強拉一點', (f, t) => t > 4],
     ['down', (f) => f.players.some((p) => p.idx !== me && p.st === 1), '按住 F 扶起倒地的隊友', (f, t) => t > 5 || !f.players.some((p) => p.idx !== me && p.st === 1)],
     ['quick', () => !!meta.players[me].quick, '按 1、2、3 選晶片，不用停下來', (f, t) => t > 8 || !meta.players[me].quick],
     ['move', (f, s) => s > 1.2, 'WASD 移動，滑鼠瞄準，按住左鍵開火。跟著地上的箭頭走', (f, t) => t > 5],
-    ['cast', (f) => f.foes.length > 0, '按 Q 張開你的力場', (f, t) => t > 9 || f.fields.some((q) => q.o === me)],
-    ['pass', (f) => f.fields.some((q) => !q.st && q.o === me), '讓子彈穿過力場。準心旁邊會預告這一槍帶上什麼', (f, t) => t > 9 || passes.own > 12],
-    ['mate', (f) => f.fields.some((q) => !q.st && q.o !== me && q.m), '穿過隊友的力場更強，站到他的力場後面開火', (f, t) => t > 9 || passes.mate > 12],
+    ['edge', (f) => claw() && f.fields.some((q) => !q.st && q.m), '自己衝過力場，刀就帶上它的晶片，最多三座。再去砍敵人', (f, t) => t > 9 || f.players[me].en > 1],
+    ['cut', (f) => claw() && f.bul.length > 6, '第三刀和躍斬會斬掉面前的子彈', (f, t) => t > 7],
+    ['cast', (f) => !claw() && f.foes.length > 0, '按 Q 張開你的力場', (f, t) => t > 9 || f.fields.some((q) => q.o === me)],
+    ['pass', (f) => !claw() && f.fields.some((q) => !q.st && q.o === me), '讓子彈穿過力場。準心旁邊會預告這一槍帶上什麼', (f, t) => t > 9 || passes.own > 12],
+    ['mate', (f) => !claw() && f.fields.some((q) => !q.st && q.o !== me && q.m), '穿過隊友的力場更強，站到他的力場後面開火', (f, t) => t > 9 || passes.mate > 12],
     ['ult', (f) => f.players[me].ult >= 100, '招牌技充滿了，按 R 放出來', (f, t) => t > 9 || f.players[me].ult < 100],
     ['fuse2', (f) => !!meta.players[me].fuse && f.players[me].ult >= 100 && f.players[me].ult < 200, '先別按 R，忍到兩段全滿就是融合大招', (f, t) => t > 7 || f.players[me].ult < 100 || f.players[me].ult >= 200], ['fuse3', (f) => !!meta.players[me].fuse && f.players[me].ult >= 200, '融合大招好了，按 R 放出來', (f, t) => t > 9 || f.players[me].ult < 200],
     ['fork', () => !!env() && env().rooms.some((r) => r.k === 'fork' && r.st === 0) && env().rooms.filter((r) => r.k !== 'fork' && r.st === 0).length < 2, '前面是岔路，只能選一邊，看門上的招牌', (f, t) => t > 6],
