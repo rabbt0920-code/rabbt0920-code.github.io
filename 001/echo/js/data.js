@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '0.10.0', MAXLV = 5;
+  const VERSION = '1.0.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
