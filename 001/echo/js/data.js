@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '1.0.1', MAXLV = 5;
+  const VERSION = '1.1.0', MAXLV = 5;
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -295,5 +295,12 @@
 
   // 紅、橘紅、洋紅只留給敵人和危險區；自己人用青、藍、紫、黃綠，晶片用金、藍、綠、紫
   const COLORS = ['#3fe0cf', '#5b9dff', '#c48bff', '#b9e35a'], HOSTILE = '#ff4b36';
-  return { VERSION, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  // 主選單右下角的更新日誌，最新的放最前面。v 版本、d 日期、t 標題、l 內容
+  const NEWS = [
+    { v: '1.1.0', d: '2026.12.27', t: '主選單換新裝', l: ['主選單重新設計，名字和雲端存檔移到右上角', '新增更新日誌，就是你現在看的這個'] },
+    { v: '1.0.1', d: '2026.12.27', t: '連線更穩、更安全', l: ['斷線後重新加入，會回到自己原本的角色', '加強連線安全，加入陌生人的房間更放心'] },
+    { v: '1.0.0', d: '2026.12.27', t: '正式版上線', l: ['新角色「破拆手」：近戰刀客，通關一次就能解鎖', '新晶片「反刃」「獵殺」，新增六種融合大招', '修正最終主機一直被冰凍時打不死的問題'] },
+    { v: '0.9.0', d: '2026.12.27', t: '主機會變身', l: ['崩潰難度的主機會變身，最後一台有三條命', '主機戰會叫來小怪', '分裂晶片：多穿一座分裂力場一定更強'] },
+  ];
+  return { VERSION, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
 });
