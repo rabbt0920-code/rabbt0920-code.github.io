@@ -82,11 +82,13 @@
     host = H; mode = 'host'; me = 0; lobby = { seats: [mySeat()], code: H.code }; msg(''); show('lobby'); drawLobby();
     if (Net.http && H.ways.lan) fetch('api/health').then((r) => r.json()).then((d) => { if (lobby) { lobby.urls = d.urls; drawLobby(); } }).catch(() => {});
   }
+  // 回到原位用的暗號：只存在這個分頁，只傳給房主，房主不會轉給別人
+  function myKey() { let k = ''; try { k = sessionStorage.getItem('echo2.key') || ''; } catch { /* 無痕模式 */ } if (!k) { k = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''); try { sessionStorage.setItem('echo2.key', k); } catch { /* 無痕模式 */ } } return k; }
   async function join() {
     const cd = codeEl.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (cd.length !== 5) { msg('房號是 5 個英文字母或數字'); return; }
     const b = $('#b-join'); if (b.disabled) return; b.disabled = true; msg('正在找房間…'); const cl = new Net.Client({ msg: hostMsg, snap: onSnap, lost: () => { if (client === cl) leave('和房主的連線斷了，按「加入」可以回到原位'); } }); const ok = await cl.join(cd); b.disabled = false;
     if (!ok) { cl.close(); msg(cl.err === 'peer-unavailable' ? '找不到這個房號' : '連不上。確認房號，或請對方重開一次房間。'); return; }
-    client = cl; mode = 'client'; hostHeard = performance.now(); msg(''); cl.send({ k: 'hi', name: myName(), role: myRole, v: D.VERSION, up: Save.d.up, un: Save.d.un });
+    client = cl; mode = 'client'; hostHeard = performance.now(); msg(''); cl.send({ k: 'hi', name: myName(), role: myRole, key: myKey(), v: D.VERSION, up: Save.d.up, un: Save.d.un });
   }
   codeEl.addEventListener('input', () => { if (Touch.on && codeEl.value.trim().length >= 5) codeEl.blur(); }); nameEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') nameEl.blur(); });
   $('#b-join').onclick = () => first(join); codeEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); codeEl.blur(); first(join); } };
@@ -147,9 +149,12 @@
     if (m.k === 'hi') {
       if (s) return; if (m.v !== D.VERSION) { host.send(id, { k: 'bye', why: '兩邊遊戲版本不同，請用同一份檔案' }); return; }
       const name = cleanName(m.name) || '拆線人', role = typeof m.role === 'string' && Object.hasOwn(D.ROLES, m.role) ? m.role : 'ferry', up = {}, un = Array.isArray(m.un) ? m.un.filter((k) => D.LOCKED.has(k)) : []; for (const k in D.ALTAR) up[k] = Math.max(0, Math.min(D.ALTAR[k].max, (m.up && m.up[k]) | 0));
-      if (world) { const b = lobby.seats.findIndex((q) => q.bot); if (b < 0 || world.phase === 'over') { host.send(id, { k: 'bye', why: '房間滿了' }); return; } Object.assign(lobby.seats[b], { bot: false, link: id, name }); world.players[b].name = name; world.toBot(b, false); host.send(id, { k: 'start', you: b }); host.send(id, envMsg()); host.send(id, { k: 'meta', m: world.meta() }); toast(name + ' 接手了一位 AI 隊友'); return; }
+      const key = typeof m.key === 'string' && /^[0-9a-f]{32}$/.test(m.key) ? m.key : '', mine = key ? lobby.seats.findIndex((q) => q.key === key && q.link !== 'me') : -1;
+      if (mine >= 0) { const o = lobby.seats[mine].link; if (o) { lobby.seats[mine].link = id; const l = host.links.get(o); heard.delete(o); host.drop(o); try { if (l) l.close(); } catch { /* 已經斷了 */ } } } // 舊連線還沒逾時就回來了：直接換成新連線
+      if (mine >= 0 && !world) { Object.assign(lobby.seats[mine], { link: id, name, up, un }); pushLobby(); return; }
+      if (world) { const free = lobby.seats.findIndex((q) => q.bot && !q.key), b = mine >= 0 ? mine : free >= 0 ? free : lobby.seats.findIndex((q) => q.bot); if (b < 0 || world.phase === 'over') { host.send(id, { k: 'bye', why: '房間滿了' }); return; } Object.assign(lobby.seats[b], { bot: false, link: id, name, key }); world.players[b].name = name; world.toBot(b, false); host.send(id, { k: 'start', you: b }); host.send(id, envMsg()); host.send(id, { k: 'meta', m: world.meta() }); toast(name + (mine >= 0 ? ' 回來了' : ' 接手了一位 AI 隊友')); return; }
       if (lobby.seats.length >= 4) { const b = lobby.seats.findIndex((q) => q.bot); if (b < 0) { host.send(id, { k: 'bye', why: '房間滿了' }); return; } lobby.seats.splice(b, 1); }
-      lobby.seats.push(seat(name, role, { link: id, up, un })); Snd.play('join', { vol: 0.7 }); pushLobby(); return;
+      lobby.seats.push(seat(name, role, { link: id, up, un, key })); Snd.play('join', { vol: 0.7 }); pushLobby(); return;
     }
     if (!s) return;
     if (m.k === 'role' && typeof m.role === 'string' && Object.hasOwn(D.ROLES, m.role) && !world) { setRole(i, m.role); pushLobby(); } else if (m.k === 'ready' && !world) { s.ready = !!m.v; pushLobby(); } else if (m.k === 'cmd' && world) world.command(i, m.c); else if (m.k === 'i' && world) takeInput(world.players[i], m);
@@ -159,8 +164,11 @@
   function guestLeft(id) { if (!lobby) return; const i = lobby.seats.findIndex((s) => s.link === id); if (i < 0) return; const s = lobby.seats[i]; toast(s.name + ' 離線了' + (world ? '，AI 先頂著' : '')); if (world) { Object.assign(s, { bot: true, link: null }); world.toBot(i, true); } else { lobby.seats.splice(i, 1); pushLobby(); } }
 
   /* ---------- 客人：處理房主 ---------- */
-  function hostMsg(m) {
-    hostHeard = performance.now();
+  // 房主也可能是陌生人：文字裡能變成網頁程式碼的符號全部拿掉，角色只收認得的。地圖壓縮字串（z）只會拆成數字，不處理
+  function scrub(v, d) { if (typeof v === 'string') return v.replace(/[<>&"'`\\]/g, ''); if (!v || typeof v !== 'object') return v; if (d > 12) return null; if (Array.isArray(v)) return v.map((x) => scrub(x, d + 1)); const o = {}; for (const k of Object.keys(v)) if (k !== '__proto__' && !/[<>&"'`]/.test(k)) o[k] = k === 'z' ? v[k] : scrub(v[k], d + 1); return o; }
+  const knownRole = (L) => { if (Array.isArray(L)) for (const q of L) if (q && !(typeof q.role === 'string' && Object.hasOwn(D.ROLES, q.role))) q.role = 'ferry'; };
+  function hostMsg(m0) {
+    hostHeard = performance.now(); if (!m0 || typeof m0 !== 'object') return; const m = scrub(m0, 0); if (m.k === 'lobby') { if (!Array.isArray(m.seats) || !m.seats[m.you]) return; knownRole(m.seats); } if (m.k === 'meta' && m.m) knownRole(m.m.players);
     if (m.k === 'lobby') { const first = screen !== 'lobby'; lobby = { seats: m.seats, code: m.code, diff: m.diff }; me = m.you; if (first) { snaps = []; meta = null; envC = null; show('lobby'); cursor(); Snd.bgm('menu'); } drawLobby(); } else if (m.k === 'start') { me = m.you; enterGame(); } else if (m.k === 'env') { try { envC = T.unpack(m.e); envC.rev = m.rev; } catch { leave('收到的地圖壞了，請重新加入'); } } else if (m.k === 'meta') setMeta(m.m); else if (m.k === 'e') { if (view && meta) { view.handle(m.e, me); watch(m.e); } } else if (m.k === 'bye') { const w = m.why; client.closed = true; setTimeout(() => leave(w), 0); } else if (m.k === 'pong') { rtt = rtt ? rtt * 0.7 + (performance.now() - m.t) * 0.3 : performance.now() - m.t; $('#net').textContent = Math.round(rtt) + ' ms'; }
   }
   let snaps = [], off = 1e15, rtt = 0, pred = null, hist = [], lastSeq = 0, lastTp = 0;

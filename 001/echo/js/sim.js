@@ -61,7 +61,7 @@
       const hp = Math.round((D.ROLES[p.role].hp * (1 + 0.06 * p.up.hp) * (p.imps.heart ? 1.25 : 1) * (1 + D.OVER.hp.per * p.over.hp)) - p.organHp); if (hp > p.maxHp) p.hp += hp - p.maxHp; p.maxHp = hp; p.hp = Math.min(p.hp, hp);
       p.s.lv5 = p.skills.reduce((a, s) => a + s.chips.filter((c) => c && c.lv >= D.MAXLV).length, 0);
     }
-    owned(p) { const o = {}; p.skills.forEach((s, i) => s.chips.forEach((c, j) => { if (c) o[c.id] = { s: i, c: j, lv: c.lv, ref: c }; })); return o; }
+    owned(p) { const o = Object.create(null); p.skills.forEach((s, i) => s.chips.forEach((c, j) => { if (c) o[c.id] = { s: i, c: j, lv: c.lv, ref: c }; })); return o; }
     get n() { return this.players.length; }
     get alive() { return this.players.filter((p) => p.st === 0); }
     soft() { const C = D.SCALE, h = this.players.filter((p) => !p.bot).length; return C.dmg[this.n - 1] * (C.early[this.stage] || 1) * (1 - C.man * Math.max(0, h - 1)); }
@@ -157,10 +157,11 @@
     }
     full(p) { const o = Object.values(this.owned(p)); return o.length > 0 && o.every((c) => c.lv >= D.MAXLV); } // 身上的晶片全部滿級
     forgeCost(p) { return 45 + p.forge * 25; }
-    command(i, m) {
-      const p = this.players[i]; if (!p || !m) return false; const sk = p.skills[m.s], ok = () => { this.refresh(p); this.dirty(); this.checkDone(); return true; };
+    command(i, m0) { // 客人送來的東西一律不信：插槽只收 0～2、欄位只收 0 或 1、名稱只收文字，其他當作沒填
+      const p = this.players[i]; if (!p || !m0 || typeof m0 !== 'object') return false; const N = (v, a) => (Number.isInteger(v) && v >= 0 && v <= a ? v : -1), m = { cmd: m0.cmd, id: typeof m0.id === 'string' ? m0.id : '', i: N(m0.i, 9), s: N(m0.s, 2), s2: N(m0.s2, 2), c: N(m0.c, 1), c2: N(m0.c2, 1) };
+      const sk = p.skills[m.s], ok = () => { this.refresh(p); this.dirty(); this.checkDone(); return true; };
       switch (m.cmd) {
-        case 'quick': return this.phase === 'fight' && this.takeQuick(p, m.i | 0);
+        case 'quick': return this.phase === 'fight' && m.i >= 0 && this.takeQuick(p, m.i);
         case 'roll': if (p.roll <= 0) return false; if (this.phase === 'fight' && p.quick) this.makeQuick(p); else if (this.phase === 'reward' && p.offer && !p.done) this.makeOffer(p, p.offer.kind); else return false; p.roll--; this.dirty(); return true;
         case 'take': {
           if (this.phase !== 'reward' || !p.offer || p.done || !p.offer.ids.includes(m.id)) return false; const k = p.offer.kind;
@@ -168,14 +169,14 @@
           this.nextOffer(p, k); return ok();
         }
         case 'skip': if (this.phase !== 'reward' || p.done) return false; { const k = p.offer && p.offer.kind; if (k !== 'fuse') this.earn(p, 35); this.nextOffer(p, k); } return ok();
-        case 'swap': { if (this.phase === 'fight') return false; const b = p.skills[m.s2]; if (!sk || !b || !(m.c in [0, 1]) || !(m.c2 in [0, 1])) return false; const t = sk.chips[m.c]; sk.chips[m.c] = b.chips[m.c2]; b.chips[m.c2] = t; return ok(); }
+        case 'swap': { if (this.phase === 'fight') return false; const b = p.skills[m.s2]; if (!sk || !b || m.c < 0 || m.c2 < 0) return false; const t = sk.chips[m.c]; sk.chips[m.c] = b.chips[m.c2]; b.chips[m.c2] = t; return ok(); }
         case 'vote': if (this.phase !== 'contract' || !this.offers.includes(m.id)) return false; p.voted = m.id; return ok();
         case 'imp': { const I = Object.hasOwn(D.IMPLANTS, m.id) && D.IMPLANTS[m.id]; if (this.phase !== 'shop' || !I || !p.shop.includes(m.id) || p.cred < I.cost) return false; p.cred -= I.cost; p.imps[m.id] = 1; p.shop = p.shop.filter((k) => k !== m.id); return ok(); }
         case 'heal': if (this.phase !== 'shop' || p.cred < 30 || p.hp >= p.maxHp) return false; p.cred -= 30; p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.45); return ok();
         case 'organ': if (this.phase !== 'shop' || p.organ >= 3) return false; p.organ++; p.organHp += Math.round(D.ROLES[p.role].hp * 0.15); p.cred += 60; return ok();
         case 'forge': { const o = this.owned(p)[m.id], c = this.forgeCost(p); if (this.phase !== 'shop' || !o || o.lv >= D.MAXLV || p.cred < c) return false; p.cred -= c; p.forge++; o.ref.lv++; return ok(); }
         case 'over': { const k = m.id === 'hp' || m.id === 'spd' ? m.id : ''; if (this.phase !== 'shop' || !k || !this.full(p) || p.over[k] >= D.OVER.max || p.cred < D.OVER.cost) return false; p.cred -= D.OVER.cost; p.over[k]++; return ok(); }
-        case 'melt': { if (this.phase !== 'shop' || !sk || !(m.c in [0, 1]) || !sk.chips[m.c]) return false; p.cred += 15 * sk.chips[m.c].lv; sk.chips[m.c] = null; return ok(); }
+        case 'melt': { if (this.phase !== 'shop' || !sk || m.c < 0 || !sk.chips[m.c]) return false; p.cred += 15 * sk.chips[m.c].lv; sk.chips[m.c] = null; return ok(); }
         case 'done': if (this.phase !== 'shop') return false; p.done = !p.done; return ok();
       }
       return false;
