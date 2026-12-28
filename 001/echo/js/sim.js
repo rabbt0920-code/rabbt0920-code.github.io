@@ -145,7 +145,7 @@
     nextOffer(p, kind) { // 關掉主機後：先拿零件，再選融合
       p.offer = null; if (D.ROUTE[this.stage].boss && kind !== 'fuse') this.makeOffer(p, 'fuse'); else p.done = true;
     }
-    toShop() { this.phase = 'shop'; for (const p of this.players) { p.done = false; p.offer = null; p.shop = this.sample(Object.keys(D.IMPLANTS).filter((k) => !p.imps[k]), 3); p.forge = 0; } }
+    toShop() { this.phase = 'shop'; for (const p of this.players) { p.done = false; p.offer = null; p.shop = this.sample(Object.keys(D.IMPLANTS).filter((k) => !p.imps[k]), 3); p.learn = this.sample(p.poolS.filter((s) => !p.skills.some((q) => q.id === s)), 1)[0] || null; p.forge = 0; } }
     advance() {
       const S = D.ROUTE[this.stage], N = D.ROUTE[this.stage + 1]; if (N.boss) { this.contract = 'clean'; this.goNext(); return; }
       this.phase = 'contract'; const [a, b] = this.sample(Object.keys(D.CONTRACTS).filter((k) => k !== 'clean'), 2); this.offers = ['clean', a, b]; for (const p of this.players) { p.voted = null; p.done = false; } void S; this.dirty(); this.autoBots(); if (!this.hasHuman()) { for (const p of this.players) p.voted = 'clean'; this.checkDone(); }
@@ -172,6 +172,7 @@
         case 'swap': { if (this.phase === 'fight') return false; const b = p.skills[m.s2]; if (!sk || !b || m.c < 0 || m.c2 < 0) return false; const t = sk.chips[m.c]; sk.chips[m.c] = b.chips[m.c2]; b.chips[m.c2] = t; return ok(); }
         case 'vote': if (this.phase !== 'contract' || !this.offers.includes(m.id)) return false; p.voted = m.id; return ok();
         case 'imp': { const I = Object.hasOwn(D.IMPLANTS, m.id) && D.IMPLANTS[m.id]; if (this.phase !== 'shop' || !I || !p.shop.includes(m.id) || p.cred < I.cost) return false; p.cred -= I.cost; p.imps[m.id] = 1; p.shop = p.shop.filter((k) => k !== m.id); return ok(); }
+        case 'learn': { if (this.phase !== 'shop' || !p.learn || m.id !== p.learn || p.cred < D.LEARN) return false; if (p.skills.length < 3) p.skills.push({ id: m.id, chips: [null, null], cd: 0, max: 1 }); else { if (!sk) return false; sk.id = m.id; sk.cd = 0; } p.cred -= D.LEARN; p.learn = null; return ok(); }
         case 'heal': if (this.phase !== 'shop' || p.cred < 30 || p.hp >= p.maxHp) return false; p.cred -= 30; p.hp = Math.min(p.maxHp, p.hp + p.maxHp * 0.45); return ok();
         case 'organ': if (this.phase !== 'shop' || p.organ >= 3) return false; p.organ++; p.organHp += Math.round(D.ROLES[p.role].hp * 0.15); p.cred += 60; return ok();
         case 'forge': { const o = this.owned(p)[m.id], c = this.forgeCost(p); if (this.phase !== 'shop' || !o || o.lv >= D.MAXLV || p.cred < c) return false; p.cred -= c; p.forge++; o.ref.lv++; return ok(); }
@@ -183,7 +184,7 @@
     }
     autoBots() {
       for (const p of this.players) if (p.bot) {
-        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { for (let g = 3; g-- && this.phase === 'reward' && !p.done && p.offer;) { const f = p.offer.kind === 'fuse' ? this.pick(p.offer.ids) : p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) { for (const k of ['hp', 'spd', 'hp', 'spd', 'hp', 'spd']) if (this.full(p) && p.cred >= D.OVER.cost) this.command(i, { cmd: 'over', id: k }); this.command(i, { cmd: 'done' }); } }
+        const i = p.idx; if (this.phase === 'fight') { let g = 12; while (p.quick && g--) this.takeQuick(p, this.botPick(p)); } else if (this.phase === 'reward') { for (let g = 3; g-- && this.phase === 'reward' && !p.done && p.offer;) { const f = p.offer.kind === 'fuse' ? this.pick(p.offer.ids) : p.offer.kind === 'skill' && p.offer.ids.find((k) => D.SKILLS[k].type === 'field'); if (p.offer.kind === 'skill' && p.skills.length >= 3) this.command(i, { cmd: 'skip' }); else this.command(i, { cmd: 'take', id: f || p.offer.ids[0] }); } } else if (this.phase === 'shop' && !p.done) { if (p.skills.length < 3 && p.learn) this.command(i, { cmd: 'learn', id: p.learn }); if (p.hp < p.maxHp * 0.55) this.command(i, { cmd: 'heal' }); for (const k of p.shop.slice()) if (p.floor < 42) this.command(i, { cmd: 'imp', id: k }); let g = 6; while (g--) { const o = Object.keys(this.owned(p)).filter((k) => this.owned(p)[k].lv < D.MAXLV); if (!o.length || !this.command(i, { cmd: 'forge', id: this.pick(o) })) break; } if (this.phase === 'shop' && !p.done) { for (const k of ['hp', 'spd', 'hp', 'spd', 'hp', 'spd']) if (this.full(p) && p.cred >= D.OVER.cost) this.command(i, { cmd: 'over', id: k }); this.command(i, { cmd: 'done' }); } }
       }
     }
     botPick(p) { const q = p.quick; let b = 0, v = -1; q.forEach((o, i) => { const s = o.t === 'new' ? 2.2 : o.t === 'up' ? 1.6 + o.lv * 0.25 : p.hp < p.maxHp * 0.4 && o.t === 'heal' ? 3 : 0.5; const r = s + this.rnd(); if (r > v) { v = r; b = i; } }); return b; }
@@ -229,12 +230,19 @@
       const i = D.CH.indexOf(c), old = s.chips[c] || 0, v = Math.min(8, Math.max(old, e) + 0.3 * Math.min(old, e)); s.m |= 1 << i; if (aw) s.aw |= 1 << i; s.chips[c] = v;
       if (c === 'split') { if (s.spl >= 2 || this.shots.length > 380 || s.k === 'mini') return; s.spl++; const five = aw && s.spl === 1; s.dmg *= D.split(e) * (five ? D.TUNE.five : 1); for (const q of five ? [-2, -1, 1, 2] : [-1, 1]) { const t = Object.assign({}, s, { id: this.nid++, a: s.a + q * (s.k === 'blade' ? 0.32 : five ? 0.12 : 0.17), chips: Object.assign({}, s.chips), hit: new Set(s.hit), seen: new Set(s.seen) }); this.shots.push(t); } } else if (old) { if (c === 'amp') s.dmg *= 1.08; } else if (c === 'amp') { s.dmg *= 1.18 + 0.08 * e; s.r *= aw ? 1.6 : 1.22; } else if (c === 'seek') { s.turn = Math.max(s.turn, 2.2 + 0.7 * e); s.dmg *= 1 + 0.05 * e; if (aw) s.pierce += 2; } else if (c === 'pierce') s.pierce += 1 + Math.floor(e / 2); else if (c === 'ebb') s.back = aw ? 2 : 1;
     }
+    // 力場被借用會退冷卻。以前沒有上限，力場越多退越快，最後疊出幾十座。現在每座最多退 2 秒，每個技能每次施放最多退掉三成半
+    refund(f, p, v, key) {
+      const R = f.rf || (f.rf = {}); v = Math.min(v, D.STACK.back - (R[key] || 0)); if (v <= 0) return; R[key] = (R[key] || 0) + v;
+      for (const q of p.skills) { const k = Math.min(v, q.cd, q.max * D.STACK.part - (q.rf || 0)); if (k > 0) { q.cd -= k; q.rf = (q.rf || 0) + k; } }
+    }
+    regen(f) { let v = this.players[f.o].role === 'tide' ? 0.7 : 0; for (const c of f.chips) if (c && (c.id === 'leech' || c.id === 'mend')) v += 0.7 + 0.45 * c.lv; return v; }
+    covers(f, q) { return f.k === 'wall' ? hyp(q.x - f.x, q.y - f.y) < f.r : f.hw ? inLane(f, q.x, q.y, 14) : hyp(q.x - f.x, q.y - f.y) < f.r + 12; }
     imprint(s, f) {
       s.seen.add(f.id); if (s.n >= 10) return; const own = this.players[f.o], mate = f.o !== s.o || this.n === 1; s.n++; if (mate) s.mt++; const p = this.players[s.o];
       s.dmg *= s.n > 6 ? 1.02 : mate ? 1.12 : 1.05; if (mate && own.role === 'ferry') s.dmg *= 1.12; if (f.k === 'lane' || f.k === 'ferryman') { s.spd *= 1.18; s.life += 0.25; } if (s.aw & (1 << D.CH.indexOf('guide'))) s.spd *= 1.08;
       this.emit('pass', { x: s.x, y: s.y, n: s.n, mt: mate ? 1 : 0, o: s.o, m: f.m }); f.hot = 0.12;
       if (p) { p.s.pass++; p.s.maxPass = Math.max(p.s.maxPass, s.n); if (mate) p.s.mate++; if (s.k !== 'turret' && s.k !== 'mini') this.charge(p, mate ? 0.17 : 0.07); }
-      if (own && mate) { own.s.given++; this.charge(own, 0.06); for (const q of own.skills) q.cd = Math.max(0, q.cd - 0.025); if (p && p.rel.bell) for (const q of p.skills) q.cd = Math.max(0, q.cd - 0.02); }
+      if (own && mate) { own.s.given++; this.charge(own, 0.06); this.refund(f, own, 0.025, 'r'); if (p && p.rel.bell) this.refund(f, p, 0.02, 'b' + p.idx); }
       for (const c of f.chips) if (c) this.stamp(s, c.id, c.lv * (mate ? MATE : 1), c.lv >= D.MAXLV);
     }
     charge(p, v) { if (p.ultQ > 0) return; p.ult = Math.min(p.fuse ? 200 : 100, p.ult + v * (1 + 0.1 * p.up.ult) * (p.imps.coil ? 1.4 : 1)); }
@@ -242,7 +250,7 @@
     addField(p, id, o) { const f = Object.assign({ id: this.nid++, k: id, ki: D.SK.indexOf(id), o: p.idx, a: p.aim, r: 100, hw: 0, m: 0, st: 0, tick: 0, hot: 0, hp: 0, cd: 0 }, o); f.T = f.t; for (const c of f.chips) if (c) f.m |= 1 << D.CH.indexOf(c.id); this.fields.push(f); if (p.rel.drum) p.drumT = 3; return f; }
     cast(p, i, free) {
       const s = p.skills[i], K = D.SKILLS[s.id], dx = Math.cos(p.aim), dy = Math.sin(p.aim), ch = s.chips; let x = p.x + dx * 24, y = p.y + dy * 24; if (T.solidAt(this.env, x, y)) { x = p.x; y = p.y; }
-      if (!free) { s.cd = s.max = K.cd * (1 - 0.03 * p.up.cd) * (p.ramp > 0 ? (p.own ? 0.22 : 0.35) : 1) * (K.type === 'field' && p.rel.bolt ? 0.75 : 1); if (!p.own) this.addDist(p, K.type === 'shot' ? 8 : 6); } this.emit('cast', { p: p.idx, s: s.id, x, y, a: p.aim }); const lv = 1 + this.stage * 0.03;
+      if (!free) { s.rf = 0; s.cd = s.max = K.cd * (1 - 0.03 * p.up.cd) * (p.ramp > 0 ? (p.own ? 0.22 : 0.35) : 1) * (K.type === 'field' && p.rel.bolt ? 0.75 : 1); if (!p.own) this.addDist(p, K.type === 'shot' ? 8 : 6); } this.emit('cast', { p: p.idx, s: s.id, x, y, a: p.aim }); const lv = 1 + this.stage * 0.03;
       if (K.type === 'shot') {
         const go = () => {
           if (s.id === 'leap') { this.leap(p, s, (46 + this.stage * 6) * lv); return; } if (s.id === 'hook') { this.hook(p, s, 44 * lv); return; } if (s.id === 'rail') this.fireShot(p, { k: 'rail', x, y, spd: 2300, r: 11, dmg: 62 * lv, life: 0.62, pierce: 99 }, p.aim, ch); else if (s.id === 'swarm') for (let j = 0; j < 6; j++) this.fireShot(p, { k: 'swarm', x, y, spd: 520, r: 7, dmg: 17 * lv, life: 1.7, turn: 4.2 }, p.aim + (j - 2.5) * 0.24, ch); else if (s.id === 'blade') this.fireShot(p, { k: 'blade', x, y, spd: 760, r: 24, dmg: 38 * lv, life: 1.5, pierce: 99 }, p.aim, ch);
@@ -250,14 +258,17 @@
         }; go(); if (p.rel.shard && this.rnd() < 0.3) this.later.push({ t: 0.14, f: () => { if (!p.st) { const a = p.aim; go(); p.aim = a; } } }); return;
       }
       const amp = ch.find((c) => c && c.id === 'amp'), sp = ch.find((c) => c && c.id === 'split'), bigr = (amp ? 1.12 + 0.05 * amp.lv : 1) * (p.imps.spine ? 1.12 : 1), t = K.dur * (sp ? 1.1 + 0.06 * sp.lv : 1) * (p.imps.spine ? 1.5 : 1) * (1 + 0.07 * p.up.field), L = this.reach(p, 520), at = { x: p.x + dx * L, y: p.y + dy * L }, c = ch.slice();
+      const mineF = this.fields.filter((f) => f.cs && !f.st && f.o === p.idx && f.k === s.id && f.t > 0.05); for (const f of mineF.slice(0, Math.max(0, mineF.length - D.STACK.max + 1))) f.t = 0.05; // 同一個技能最多同時三座，再放就收掉最舊的
+      const nf = this.nid;
       if (s.id === 'zone') this.addField(p, 'zone', { ...at, r: 125 * bigr, t, chips: c }); else if (s.id === 'hole') this.addField(p, 'hole', { ...at, r: 95 * bigr, t, chips: c }); else if (s.id === 'wall') this.addField(p, 'wall', { x: p.x + dx * 95, y: p.y + dy * 95, r: 130 * bigr, t, chips: c }); else if (s.id === 'ward') this.addField(p, 'ward', { x: p.x, y: p.y, r: 92 * bigr, t, chips: c }); else if (s.id === 'lane') this.addField(p, 'lane', { x: p.x + dx * 260, y: p.y + dy * 260, r: 230 * bigr, hw: 58 * bigr, t, chips: c }); else if (s.id === 'totem') { const q = this.reach(p, 260); this.addField(p, 'totem', { x: p.x + dx * q, y: p.y + dy * q, r: 78 * bigr, t, chips: c }); }
+      for (const f of this.fields) if (f.id >= nf && f.o === p.idx) f.cs = 1;
     }
     /* ---------- 破拆手：人就是子彈 ---------- */
     edgePass(p, px, py) { // 自己穿過力場，刀就帶上它的晶片
       for (const f of this.fields) {
         if (f.st || !f.chips.some(Boolean) || !this.inField(px, py, p.x, p.y, f, 12)) continue; const E = p.edge || (p.edge = { chips: {}, aw: 0, m: 0, n: 0, mt: 0, ids: [], L: [] }), old = E.L.find((l) => l.id === f.id); if (old) { old.t = 5; continue; }
         const own = this.players[f.o], mate = f.o !== p.idx || this.n === 1; E.L.push({ id: f.id, chips: f.chips.filter(Boolean), mt: mate ? 1 : 0, t: 5 }); if (E.L.length > 3) E.L.shift(); this.edgeSum(p);
-        f.hot = 0.12; p.s.pass++; p.s.maxPass = Math.max(p.s.maxPass, E.n); this.charge(p, mate ? 1.2 : 0.5); if (own && mate) { p.s.mate++; own.s.given++; this.charge(own, 0.5); for (const q of own.skills) q.cd = Math.max(0, q.cd - 0.2); } this.emit('edge', { p: p.idx, x: p.x, y: p.y, n: E.n, m: f.m });
+        f.hot = 0.12; p.s.pass++; p.s.maxPass = Math.max(p.s.maxPass, E.n); this.charge(p, mate ? 1.2 : 0.5); if (own && mate) { p.s.mate++; own.s.given++; this.charge(own, 0.5); this.refund(f, own, 0.2, 'r'); } this.emit('edge', { p: p.idx, x: p.x, y: p.y, n: E.n, m: f.m });
       }
     }
     edgeSum(p) { // 每座力場各自計時，掉了就重算刀上的晶片
@@ -396,7 +407,7 @@
           if (!this.touch(f, e, e.r)) continue; if (f.k === 'zone' || f.k === 'lane') e.slowT = 0.2; if (!tick) continue; const q = { o: own, kind: 'field' };
           if (f.k === 'hole') this.hurt(e, 7 * m, q); if (C.burn) e.burn += (3 + 2 * C.burn) * m; if (C.chill) this.chill(e, 8 + 4 * C.chill, C.chill >= 5, own, C.chill); if (C.rot) { e.rot += (4 + 3 * C.rot) * m; this.rust(e, C.rot, own); } if (C.burn) e.dotO = own; if (C.grav) this.press(e, C.grav); if (C.brine) { e.wet = 3; e.wetV = 0.06 + 0.04 * C.brine; } if (C.tag) this.addTag(e, 1, C.tag, own, C.tag >= 5); if (C.chain) { this.hurt(e, (5 + 4 * C.chain) * m, q); this.emit('arc', { x: f.x, y: f.y, x2: e.x, y2: e.y, o: f.o }); } if (C.quake) this.push(e, f.x, f.y, 90 + 50 * C.quake);
         }
-        if (tick) for (const q of this.players) if (!q.st && (f.k === 'wall' ? hyp(q.x - f.x, q.y - f.y) < f.r : f.hw ? inLane(f, q.x, q.y, 14) : hyp(q.x - f.x, q.y - f.y) < f.r + 12)) { if (C.leech) this.heal(q, 0.7 + 0.45 * C.leech); if (C.mend) this.heal(q, 0.7 + 0.45 * C.mend); if (own.role === 'tide') this.heal(q, 0.7); if (C.bulwark) this.armor(q, 0.6 + 0.4 * C.bulwark, 20 + 8 * C.bulwark); }
+        if (tick) for (const q of this.players) if (!q.st && this.covers(f, q)) { const v = this.regen(f); if (v > 0) this.heal(q, v * (this.fields.some((g) => { if (g === f || g.st) return false; const u = this.regen(g); return (u > v || (u === v && g.id < f.id)) && this.covers(g, q); }) ? D.STACK.heal : 1)); /* 重疊時只有最強的一座算全額 */ if (C.bulwark) this.armor(q, 0.6 + 0.4 * C.bulwark, 20 + 8 * C.bulwark); }
         if (f.k === 'totem') { f.cd -= dt; if (f.cd <= 0) { let b = null, bd = 560; for (const e of this.foes) if (e.hp > 0) { const d = hyp(e.x - f.x, e.y - f.y); if (d < bd && T.los(this.env, f.x, f.y, e.x, e.y)) { bd = d; b = e; } } if (b) { f.cd = 0.42; const s = this.fireShot(own, { k: 'turret', x: f.x, y: f.y, spd: 820, r: 6, dmg: 13 * (1 + this.stage * 0.06), life: 0.9 }, Math.atan2(b.y - f.y, b.x - f.x)); void s; } } }
         if (f.t <= 0) { const M = this.mult(own) * (1 + this.stage * 0.2); if (f.k === 'hole') { if (f.reap) for (const e of this.foes) if (hyp(e.x - f.x, e.y - f.y) < f.r * 1.3 && !boss(e.k) && e.hp < e.max * 0.45) this.hurt(e, e.hp + 1, { o: own, kind: 'exec' }); this.boom(f.x, f.y, f.r * 1.7, (f.reap ? 160 : 55) * M, own, 1); } if (C.blast) this.boom(f.x, f.y, f.k === 'ferryman' ? 260 : 150 + 8 * C.blast, (30 + 16 * C.blast) * M, own, 1); this.emit('fieldEnd', { x: f.x, y: f.y, r: f.r, s: f.ki, o: f.o, a: f.a, u: f.fus || 0 }); }
       }
@@ -799,7 +810,7 @@
     meta() {
       const S = D.ROUTE[this.stage], chip = (c) => (c ? [c.id, c.lv] : null);
       return { rev: this.metaRev, env: this.envRev, phase: this.phase, stage: this.stage, contract: this.contract, diff: this.diff, offers: this.phase === 'contract' ? this.offers : null, over: this.over, secs: Math.round(this.secs), sname: S.boss ? D.BOSSES[this.god || this.gods[S.boss - 1]].name + '的機房' : S.name, heat: !!this.god && this.heat > 1, wait: this.phase !== 'fight' && this.waitT > 0 ? Math.ceil(this.waitT) : 0, god: this.god, hasBoss: this.bossL.length > 0, form: (this.boss && this.boss.form) || 1, lives: this.god ? D.lives(this.god, this.diff) : 1, beaten: this.beaten, maps: this.maps, route: D.ROUTE.map((r, i) => (r.boss ? (i <= this.stage ? this.gods[r.boss - 1] : 'god') : r.map)), next: D.ROUTE[this.stage + 1] ? (D.ROUTE[this.stage + 1].boss ? this.gods[D.ROUTE[this.stage + 1].boss - 1] : null) : null, rooms: this.env.rooms.map((r) => [r.st || 0, r.rw || 0]), doors: this.env.doors.map((d) => d.shut || 0),
-        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), fuse: p.fuse, cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, over: p.over, full: this.full(p), spd: 1 + 0.04 * p.up.spd + D.OVER.spd.per * p.over.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
+        players: this.players.map((p) => ({ idx: p.idx, name: p.name, role: p.role, bot: p.bot, skills: p.skills.map((s) => ({ id: s.id, chips: s.chips.map(chip) })), imps: Object.keys(p.imps), rel: Object.keys(p.rel), fuse: p.fuse, cred: Math.floor(p.cred), organ: p.organ, floor: p.floor, hp: Math.ceil(p.hp), maxHp: p.maxHp, chMax: p.chMax, dcdMax: p.dcdMax, over: p.over, full: this.full(p), spd: 1 + 0.04 * p.up.spd + D.OVER.spd.per * p.over.spd, offer: p.offer, done: p.done, voted: p.voted, shop: this.phase === 'shop' ? p.shop : null, learn: this.phase === 'shop' ? p.learn : null, fc: this.phase === 'shop' ? this.forgeCost(p) : 0, quick: p.quick, pend: p.pend, roll: p.roll, s: this.phase === 'fight' ? null : p.s })) };
     }
   }
   return { World, KINDS, stepMove, adiff, segDist, clamp, TAU, boss, big };
