@@ -559,7 +559,7 @@
     spawnBoss() { this.heatT = 0;
       const k = this.god, w = this.env.w; const mk = (x, y, v) => { const e = this.addFoe(k, x, y); Object.assign(e, { ph: 1, act: 'intro', at: 2.6, last: '', q: [], v: v || 0 }); this.bossL.push(e); return e; }; if (k === 'gate') { mk(w * 0.36, 300, 0); mk(w * 0.64, 300, 1); } else mk(w / 2, 300); this.boss = this.bossL[0]; this.emit('boss', { g: k }); this.dirty();
     }
-    breakBoss(e) { e.brk = 0; e.brkN = (e.brkN || 1) * 1.35; e.stun = 5; e.act = 'stun'; e.at = 5; e.q = []; this.beams = []; this.links = []; this.tels = this.tels.filter((t) => t.k === 'warp'); this.emit('break', { x: e.x, y: e.y }); }
+    breakBoss(e) { e.brk = 0; e.brkN = (e.brkN || 1) * 1.35; e.stun = e.at = D.DIFF[this.diff].down; e.act = 'stun'; e.q = []; this.beams = []; this.links = []; this.tels = this.tels.filter((t) => t.k === 'warp'); this.emit('break', { x: e.x, y: e.y }); }
     strike(x, y, r, dmg, dur) { this.tel({ k: 'circle', x: clamp(x, 80, this.env.w - 80), y: clamp(y, 80, this.env.h - 80), r, dur, f: (t) => { this.emit('bolt', { x: t.x, y: t.y, r }); for (const p of this.players) if (!p.st && hyp(p.x - t.x, p.y - t.y) < r + 8) this.harm(p, dmg, 'bolt'); } }); }
     laneHit(x, y, a, l, r, dmg, dur, ev) { this.tel({ k: 'lane', x, y, a, l, r, dur, f: (t) => { for (const p of this.players) if (!p.st && segDist(p.x, p.y, t.x, t.y, t.x + Math.cos(t.a) * t.l, t.y + Math.sin(t.a) * t.l) < t.r + 8) this.harm(p, dmg, 'grid'); this.emit(ev || 'gridHit', { x: t.x, y: t.y, a: t.a, l: t.l, r: t.r }); } }); }
     hover(e, dt, cx, cy, ax, ay, k) { e.x += (this.env.w * cx + Math.sin(this.t * 0.35 + e.v * 3) * ax - e.x) * dt * k; e.y += (this.env.h * cy + Math.sin(this.t * 0.5 + e.v) * ay - e.y) * dt * k; }
