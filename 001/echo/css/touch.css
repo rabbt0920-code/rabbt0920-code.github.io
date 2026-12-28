@@ -53,7 +53,7 @@
 .touch #phase h2{font-size:28px}.touch #phase .sub{font-size:16.5px;margin:0 0 8px;line-height:1.35}.touch .cards{gap:14px}
 .touch .fu{width:270px;min-height:206px;padding:12px 14px;font-size:16px;line-height:1.35}.touch .fu .seal{width:44px;height:44px;padding:7px;margin-bottom:6px}.touch .fu h3{font-size:22px;margin-bottom:4px}.touch .fu small{font-size:15px}.touch .fu.sh{min-height:190px}
 .touch .rack{gap:10px;margin-top:10px}.touch .rk{width:292px;padding:7px 10px}.touch .rk .n{font-size:17px}.touch .rk .n i{width:26px;height:26px}.touch .rk .n small{font-size:15px}.touch .so{margin-top:6px;gap:8px}.touch .sk{height:48px;font-size:16px;gap:6px}.touch .sk i{width:24px;height:24px}.touch .sk small{font-size:14px}.touch .so p button{height:42px;font-size:15px}
-.touch .who2{font-size:17px;min-height:52px;gap:14px;padding-top:4px}.touch .shop{grid-template-columns:repeat(3,276px);gap:10px 12px}.touch .shop .fu{width:auto;min-height:122px;padding:9px 13px}.touch .shop .fu h3{font-size:20px}.touch .shop .seal{width:34px;height:34px;padding:5px}.touch .svc{margin-top:8px;gap:10px}
+.touch .who2{font-size:17px;min-height:52px;gap:14px;padding-top:4px}.touch .shop{width:100%;max-width:1120px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:10px 12px}.touch .shop .fu{width:auto;min-height:122px;padding:9px 13px}.touch .shop .fu h3{font-size:20px}.touch .shop .seal{width:34px;height:34px;padding:5px}.touch .svc{margin-top:8px;gap:10px}
 .touch .route{gap:6px;margin-bottom:3px}.touch .route i{width:30px;height:30px;font-size:16px}
 .touch .res{width:100%;max-width:1080px}.touch .facts{gap:8px}.touch .facts b,.touch .fin .facts b{font-size:22px}.touch .facts div,.touch .fin .facts div{font-size:15px;padding:4px 11px}.touch table{font-size:17px}.touch th{font-size:15px}.touch .fin td,.touch .fin th{padding:3px 8px}.touch .rate,.touch .fin .rate{font-size:16.5px;gap:8px 24px}.touch .rate .q button,.touch .fin .rate .q button{width:42px;height:42px}
 .touch #waitbox{right:calc(18px + var(--sr));top:8px;font-size:15px;padding:6px 12px}
@@ -65,3 +65,5 @@
 
 .touch .fu .two{margin-bottom:6px}.touch .fu .two i{font-size:19px}
 .touch .rd{padding:4px 12px;line-height:1.16;font-size:15px}.touch .rd p{margin-bottom:3px}.touch .rd p em{font-size:14px;line-height:1.1}.touch .rb{font-size:15px}
+.touch #rolebox .rd{overflow-y:auto}
+.touch .shop .fu{min-height:104px;padding:7px 12px}.touch .shop .fu p+p{margin-top:2px}.touch .shop .hd{margin-bottom:3px}.touch .shop .foot{padding-top:4px}.touch .shop~.svc{margin-top:6px}.touch .shop~.svc .btn{min-height:42px}.touch .shop~.rack{margin-top:6px}.touch .shop~.rack .rk{padding:5px 10px}.touch .shop~.rack .so p button{height:38px}.touch .shop~.who2{min-height:48px;padding-top:2px}.touch #phase .pickone{margin:4px 0 0}
