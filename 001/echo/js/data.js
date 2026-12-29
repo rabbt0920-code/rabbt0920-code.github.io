@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '1.1.2', MAXLV = 5;
+  const VERSION = '1.3.0', SEASON = 1, MAXLV = 5; // SEASON：平衡大改時加 1，排行榜就換新的一季，舊榜保留
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -108,6 +108,7 @@
     calm:  { name: '鎮定迴路', part: '脊椎', cost: 70, load: 0, desc: '失真消退快一倍，基礎失真 -12。' },
     heart: { name: '備用心臟', part: '心',   cost: 85, load: 6, desc: '最大血量 +25%，並補滿增加的部分。' },
     coil:  { name: '感應線圈', part: '手',   cost: 85, load: 6, desc: '招牌技充能快 40%。' },
+    aimer: { name: '自瞄義眼',   part: '眼',   cost: 90, load: 8, desc: '沒按開火時，自動瞄準並攻擊最近的敵人，傷害 85%。自己按住開火就照你的準心打。' },
   };
 
   /* ---------- 融合大招：力場決定形狀，發射決定攻擊。招牌技充到 200% 就會變成它 ---------- */
@@ -119,6 +120,7 @@
       hole:  { n: '塌縮', d: '開一個大黑洞把敵人吸成一團，從四周往中心', k: 1 },
       lane:  { n: '超導', d: '鋪出又長又寬的軌道，沿著軌道往前', k: 1 },
       totem: { n: '砲陣', d: '架起三座砲台，各自瞄準敵人', k: 1 },
+      leap:  { n: '躍空', d: '跳到準心位置劈開刀陣，每秒自動再斬一圈，並從刀陣往外', k: 1 }, // 破拆手專屬，不需要力場技能
     },
     s: { // n 名稱後半、d 說明、gap 間隔、c 一次幾發、o 子彈
       rail:  { n: '貫流', d: '射出貫穿光束',   gap: 0.5,  c: 3, o: { k: 'rail',  spd: 2300, r: 11, dmg: 40, life: 0.6, pierce: 99 } },
@@ -128,11 +130,12 @@
       disc:  { n: '亂流', d: '射出會反彈的飛碟', gap: 0.55, c: 3, o: { k: 'disc', spd: 660,  r: 13, dmg: 27, life: 2.4, pierce: 3, bn: 6 } },
       arc:   { n: '轟炸', d: '落下爆炸榴彈',   gap: 0.42, c: 2, o: { k: 'arc',   spd: 620,  r: 10, dmg: 46, fz: 1 } },
       leap:  { n: '斬陣', d: '劈出大片刀影',   gap: 0.55, c: 3, o: { k: 'cres',  spd: 700,  r: 34, dmg: 34, life: 0.75, pierce: 99 } },
+      hook:  { n: '縛網', d: '射出鋼索，把小怪拖回來', gap: 0.6, c: 4, o: { k: 'hook', spd: 1050, r: 13, dmg: 36, life: 0.5, pierce: 99, pull: 1 } },
     },
-    k: { 'zone+rail': 0.21, 'zone+swarm': 0.82, 'zone+blade': 0.75, 'zone+burst': 1.09, 'zone+disc': 0.88, 'zone+arc': 0.66, 'wall+rail': 1.05, 'wall+swarm': 1.36, 'wall+blade': 1.24, 'wall+burst': 2.34, 'wall+disc': 1.46, 'wall+arc': 0.97, 'ward+rail': 2.15, 'ward+swarm': 1.83, 'ward+blade': 2.18, 'ward+burst': 3.54, 'ward+disc': 2.02, 'ward+arc': 0.94, 'hole+rail': 0.29, 'hole+swarm': 0.57, 'hole+blade': 0.11, 'hole+burst': 0.82, 'hole+disc': 0.59, 'hole+arc': 0.29, 'lane+rail': 1.42, 'lane+swarm': 1.51, 'lane+blade': 1.54, 'lane+burst': 2.62, 'lane+disc': 1.05, 'lane+arc': 0.89, 'totem+rail': 0.81, 'totem+swarm': 0.98, 'totem+blade': 0.95, 'totem+burst': 1.06, 'totem+disc': 1.04, 'totem+arc': 0.66, 'zone+leap': 0.68, 'wall+leap': 0.96, 'ward+leap': 1.55, 'hole+leap': 0.9, 'lane+leap': 1.3, 'totem+leap': 0.72 }, // 個別威力修正。刻意保留約 50% 的強弱差距，讓流派有個性
+    k: { 'zone+rail': 0.21, 'zone+swarm': 0.82, 'zone+blade': 0.75, 'zone+burst': 1.09, 'zone+disc': 0.88, 'zone+arc': 0.66, 'wall+rail': 1.05, 'wall+swarm': 1.36, 'wall+blade': 1.24, 'wall+burst': 2.34, 'wall+disc': 1.46, 'wall+arc': 0.97, 'ward+rail': 2.15, 'ward+swarm': 1.83, 'ward+blade': 2.18, 'ward+burst': 3.54, 'ward+disc': 2.02, 'ward+arc': 0.94, 'hole+rail': 0.29, 'hole+swarm': 0.57, 'hole+blade': 0.11, 'hole+burst': 0.82, 'hole+disc': 0.59, 'hole+arc': 0.29, 'lane+rail': 1.42, 'lane+swarm': 1.51, 'lane+blade': 1.54, 'lane+burst': 2.62, 'lane+disc': 1.05, 'lane+arc': 0.89, 'totem+rail': 0.81, 'totem+swarm': 0.98, 'totem+blade': 0.95, 'totem+burst': 1.06, 'totem+disc': 1.04, 'totem+arc': 0.66, 'zone+leap': 0.68, 'wall+leap': 0.96, 'ward+leap': 1.55, 'hole+leap': 0.9, 'lane+leap': 1.3, 'totem+leap': 0.72, 'zone+hook': 0.62, 'wall+hook': 0.86, 'ward+hook': 1.98, 'hole+hook': 0.9, 'lane+hook': 1.35, 'totem+hook': 0.77, 'leap+rail': 1.9, 'leap+swarm': 1.2, 'leap+blade': 0.92, 'leap+burst': 1.95, 'leap+disc': 1.06, 'leap+arc': 0.71, 'leap+hook': 2.1 }, // 個別威力修正。刻意保留約 50% 的強弱差距，讓流派有個性
     name: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].n + FUSE.s[b].n; },
     desc: (id) => { const [a, b] = id.split('+'); return FUSE.f[a].d + FUSE.s[b].d + '。'; },
-    ids: () => Object.keys(FUSE.f).flatMap((a) => Object.keys(FUSE.s).map((b) => a + '+' + b)),
+    ids: () => Object.keys(FUSE.f).flatMap((a) => Object.keys(FUSE.s).filter((b) => b !== a).map((b) => a + '+' + b)),
   };
 
   /* ---------- 主機零件：關掉主機之後三選一 ---------- */
@@ -197,6 +200,8 @@
     mirror:  { name: '鏡像',     hp: 145000, r: 50, dmg: 19, elite: 2 },
     thunder: { name: '電網',     hp: 290000, r: 74, dmg: 20, elite: 2 },
     yama:    { name: '終審',     hp: 430000, r: 70, dmg: 21, elite: 2 },
+    dummy:   { name: '靶機',     hp: 300, r: 26, spd: 0, dmg: 0, cost: 0, dummy: 1 }, // 練習場專用，放最後
+    dummyb:  { name: '主機靶',   hp: 9000, r: 52, spd: 0, dmg: 0, cost: 0, fix: 1, dummy: 1 },
   };
   const FO = Object.keys(FOES);
   const BOSSES = {
@@ -269,6 +274,7 @@
     roll:  { name: '重抽',   max: 3, cost: [50, 100, 170],          per: '每輪多一次重抽' },
     head:  { name: '開局晶片', max: 2, cost: [90, 200],               per: '開場多選一次晶片' },
     life:  { name: '備援電源',   max: 1, cost: [260],                   per: '第一次倒地會自己起身' },
+    aimer: { name: '自瞄義眼',   max: 1, cost: [150],                   per: '開場就裝好這個義體', need: 'i:aimer' },
   };
 
   /* ---------- 解鎖簿 ---------- */
@@ -282,6 +288,7 @@
     { id: 's:arc',     how: '累計擊倒 250 個敵人',             need: 250,  get: (s) => s.kill },
     { id: 's:lane',    how: '累計借用隊友力場 2,500 次',       need: 2500, get: (s) => s.mate },
     { id: 's:totem',   how: '駭入 5 座砲塔',                  need: 5,    get: (s) => s.hack },
+    { id: 'i:aimer',   how: '累計擊倒 1,500 個敵人',           need: 1500, get: (s) => s.kill },
     { id: 'r:tide',    how: '累計扶起或拉回隊友 8 次',         need: 8,    get: (s) => s.save + s.revive },
     { id: 'r:mask',    how: '累計失控 6 次',                  need: 6,    get: (s) => s.ramp },
     { id: 'r:claw',    how: '通關一次（任何難度）',            need: 1,    get: (s) => s.wins },
@@ -292,7 +299,7 @@
   for (const k in RELICS) if (RELICS[k].boss) UNLOCKS.push({ id: 't:' + k, how: `關掉「${BOSSES[RELICS[k].boss].name}」`, need: 1, get: (s) => n(s.boss, RELICS[k].boss) });
   for (const r of RO) UNLOCKS.push({ id: 'c:' + ROLES[r].own[1], how: `用${ROLES[r].name}累計關掉 2 台主機`, need: 2, get: (s) => n(s.roleBoss, r) });
   const LOCKED = new Set(UNLOCKS.map((u) => u.id)); // 沒列在這裡的，一開始就能用
-  const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」` }[t](); };
+  const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」`, i: () => `義體「${IMPLANTS[k].name}」` }[t](); };
 
   // 紅、橘紅、洋紅只留給敵人和危險區；自己人用青、藍、紫、黃綠，晶片用金、藍、綠、紫
   const COLORS = ['#3fe0cf', '#5b9dff', '#c48bff', '#b9e35a'], HOSTILE = '#ff4b36';
@@ -301,6 +308,8 @@
   const LEARN = 60; // 診所學技能的價錢
   // 主選單右下角的更新日誌，最新的放最前面。v 版本、d 日期、t 標題、l 內容
   const NEWS = [
+    { v: '1.3.0', d: '2026.12.29', t: '練習場、手把、破拆手融合', l: ['新增練習場：自由搭配技能、晶片、融合、義體，對著靶機看每秒傷害，還沒解鎖的也能試', '破拆手新增 13 種融合大招：「躍空」系列不需要力場技能，關掉第一台主機就能拿到「躍空縛網」', '支援手把，選單也能操作；設定裡可以改鍵盤、滑鼠和手把的按鍵', '新義體「自瞄義眼」：沒按開火時自動攻擊最近的敵人。累計擊倒 1,500 個敵人解鎖，黑市工坊可以買成開場自帶'] },
+    { v: '1.2.0', d: '2026.12.29', t: '自動存檔、SOLO、排行榜', l: ['每過一站自動存檔，關掉網頁也能從那一站的開頭繼續', '房主離線時會等他回來，也可以由任何一位隊友接手開房，房號不變', '新增 SOLO 模式：不帶 AI，一個人打完八站', '新增通關排行榜：單人榜看 SOLO，多人榜看兩位以上真人的隊伍，四種難度分開排', '主選單重新安排'] },
     { v: '1.1.2', d: '2026.12.28', t: '力場修正、診所學技能', l: ['修正力場冷卻會一直退回，疊出幾十座力場和無限回血的問題', '同一個技能最多同時三座力場；重疊的回血只有最強的一座算全額', '診所可以花 60 點學一項技能，技能欄滿了也能換', '跳過技能前會再問一次', '修正文字設成「大」時超出畫面'] },
     { v: '1.1.1', d: '2026.12.28', t: '主機斷線時間調整', l: ['普通、過載、崩潰難度：主機斷線從 5 秒改成 3 秒', '輕鬆難度維持 5 秒'] },
     { v: '1.1.0', d: '2026.12.27', t: '主選單換新裝', l: ['主選單重新設計，名字和雲端存檔移到右上角', '新增更新日誌，就是你現在看的這個'] },
@@ -308,5 +317,5 @@
     { v: '1.0.0', d: '2026.12.27', t: '正式版上線', l: ['新角色「破拆手」：近戰刀客，通關一次就能解鎖', '新晶片「反刃」「獵殺」，新增六種融合大招', '修正最終主機一直被冰凍時打不死的問題'] },
     { v: '0.9.0', d: '2026.12.27', t: '主機會變身', l: ['崩潰難度的主機會變身，最後一台有三條命', '主機戰會叫來小怪', '分裂晶片：多穿一座分裂力場一定更強'] },
   ];
-  return { VERSION, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  return { VERSION, SEASON, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
 });

@@ -61,7 +61,7 @@
 
   // 房主：把兩條路上的客人統一成 link = { send(obj), snap(buf), close() }
   class Host {
-    constructor(on) { this.on = on; this.links = new Map(); this.code = code(); this.ways = { lan: false, net: false }; this.closed = false; }
+    constructor(on, cd) { this.on = on; this.links = new Map(); this.code = cd || code(); this.taken = false; /* 這個房號已經有人開著 */ this.ways = { lan: false, net: false }; this.closed = false; }
     async open() {
       const tasks = [];
       if (await hasRelay()) tasks.push(this.openRelay());
@@ -74,7 +74,7 @@
         ws.onopen = () => ws.send(JSON.stringify({ host: this.code }));
         ws.onmessage = (e) => { // 文字：{from, m}；二進位只有房主→客人
           let m; try { m = JSON.parse(e.data); } catch { return; }
-          if (m.ok) { this.ways.lan = true; ok(); this.on.ways && this.on.ways(); return; }
+          if (m.ok) { this.ways.lan = true; ok(); this.on.ways && this.on.ways(); return; } if (m.err) { this.taken = true; ok(); return; }
           const id = 'L' + m.from; if (m.join) { const n = m.from; this.add(id, { send: (o) => raw(id, JSON.stringify({ to: n, m: o })), snap: (b) => { if (ws.bufferedAmount > 200000) return; const u = new Uint8Array(b.byteLength + 1); u[0] = n; u.set(new Uint8Array(b), 1); raw(id, u); }, close: () => raw(id, JSON.stringify({ kick: n })) }); } else if (m.left) this.drop(id); else if (m.m) this.on.msg(id, m.m);
         };
         ws.onclose = () => { this.ways.lan = false; for (const k of [...this.links.keys()]) if (k[0] === 'L') this.drop(k); ok(); }; ws.onerror = () => ok();
@@ -85,7 +85,7 @@
         if (!window.Peer || !window.RTCPeerConnection) return ok();
         let p; try { p = new window.Peer(PREFIX + this.code, peerOpts()); } catch { return ok(); } this.peer = p;
         p.on('open', () => { this.ways.net = true; ok(); this.on.ways && this.on.ways(); });
-        p.on('error', (e) => { if (!this.ways.net) { console.info('網路配對：' + e.type); ok(); } });
+        p.on('error', (e) => { if (e.type === 'unavailable-id' && !this.ways.net) this.taken = true; if (!this.ways.net) { console.info('網路配對：' + e.type); ok(); } });
         p.on('disconnected', () => { if (!this.closed && !p.destroyed) setTimeout(() => { try { p.reconnect(); } catch { /* 下次再試 */ } }, 2000); });
         p.on('connection', (c) => {
           const id = 'P' + c.peer; if (c.label === 'snap') { c.on('open', () => { const l = this.links.get(id); if (l) l.sc = c; else (this.wait = this.wait || {})[id] = c; }); c.on('data', (d) => { try { this.on.msg(id, JSON.parse(d)); } catch { /* 壞封包 */ } }); return; }

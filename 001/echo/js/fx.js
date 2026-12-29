@@ -3,8 +3,8 @@
   'use strict';
   const D = window.DATA, TAU = Math.PI * 2, cos = Math.cos, sin = Math.sin, HOT = D.HOSTILE, COL = D.COLORS;
   const rgba = (h, a) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},${a})`, rnd = (a, b) => a + Math.random() * (b - a), hyp = Math.hypot, cl = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-  const ACC = ['#8ff3ff', '#ffd04a', '#c48bff', '#eef8ff', '#8dff6b', '#b79bff', '#9fc2ff']; // 貫流、蜂潮、迴旋、怒爆、亂流、轟炸
-  const PETAL = [2, 6, 3, 5, 3, 8, 4], KI = { rail: 0, swarm: 1, saw: 2, burst: 3, disc: 4, arc: 5, cres: 6 };
+  const ACC = ['#8ff3ff', '#ffd04a', '#c48bff', '#eef8ff', '#8dff6b', '#b79bff', '#9fc2ff', '#5fe0b8']; // 貫流、蜂潮、迴旋、怒爆、亂流、轟炸、斬陣、縛網
+  const PETAL = [2, 6, 3, 5, 3, 8, 4, 7], KI = { rail: 0, swarm: 1, saw: 2, burst: 3, disc: 4, arc: 5, cres: 6, hook: 7 };
   const circ = (g, x, y, r) => { g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); };
   const poly = (g, x, y, n, r, o) => { g.beginPath(); for (let i = 0; i < n; i++) g.lineTo(x + cos((i * TAU) / n + o) * r, y + sin((i * TAU) / n + o) * r); g.closePath(); };
 
@@ -17,6 +17,7 @@
     else if (s === 3) { g.beginPath(); for (let i = 0; i < 8; i++) { const q = i % 2 ? z * 0.36 : z * 1.15; g.lineTo(cos((i * TAU) / 8) * q, sin((i * TAU) / 8) * q); } g.closePath(); g.fill(); }
     else if (s === 4) { poly(g, 0, 0, 3, z, 0); g.stroke(); circ(g, 0, 0, z * 0.25); g.fill(); }
     else if (s === 6) { g.beginPath(); g.moveTo(z * 0.2, -z * 1.4); g.quadraticCurveTo(z * 1.5, 0, z * 0.2, z * 1.4); g.quadraticCurveTo(z * 0.7, 0, z * 0.2, -z * 1.4); g.fill(); }
+    else if (s === 7) { g.beginPath(); g.moveTo(-z * 1.5, 0); g.lineTo(z * 0.5, 0); g.stroke(); for (const q of [-1, 0, 1]) { g.beginPath(); g.moveTo(z * 0.4, 0); g.quadraticCurveTo(z * 1.5, q * z * 1.1, z * 0.9, q * z * 1.1 - (q || 1) * z * 0.5 * (q ? 1 : 0)); g.stroke(); } }
     else { circ(g, 0, 0, z * 0.72); g.fill(); g.beginPath(); g.moveTo(-z, 0); g.lineTo(-z * 1.7, z * 0.5); g.moveTo(-z, 0); g.lineTo(-z * 1.7, -z * 0.5); g.stroke(); }
     g.restore();
   }
@@ -49,6 +50,13 @@
       for (let i = 0; i < 6; i++) { const k = (i / 6 + t * 0.3) % 1, x = -r + k * k * r * 2; g.strokeStyle = i % 2 ? '#fff' : A; g.lineWidth = 5; g.beginPath(); g.ellipse(x, 0, 13, h * 1.04, 0, 0, TAU); g.stroke(); mark(g, s, x, -h - 2, 8, 0, '#fff'); mark(g, s, x, h + 2, 8, 0, '#fff'); } g.globalCompositeOperation = 'source-over';
       g.fillStyle = '#fff'; g.fillRect(-r, -h - 3, r * 2, 6); g.fillRect(-r, h - 3, r * 2, 6); g.fillStyle = c; g.fillRect(-r, -h - 9, r * 2, 4); g.fillRect(-r, h + 5, r * 2, 4); if (!V.low && Math.random() < 0.7) { const x = rnd(-r, L); V.bolt(g, { x, y: -h }, { x: x + rnd(-60, 60), y: h }, t * 30, A, 3); } g.restore();
     },
+    leap(g, q, t, c, A, s, op, V) { // 躍空：地上一圈刀痕，刀光繞著轉，每秒往外斬一圈
+      const { x, y } = q, r = q.r * op; const gr = g.createRadialGradient(x, y, r * 0.15, x, y, r * 1.2); gr.addColorStop(0, rgba(A, 0.05)); gr.addColorStop(0.8, rgba(A, 0.2)); gr.addColorStop(1, rgba(A, 0)); g.fillStyle = gr; circ(g, x, y, r * 1.2); g.fill(); g.save(); g.translate(x, y);
+      g.globalCompositeOperation = 'lighter'; const n = V.low ? 4 : 7; for (let i = 0; i < n; i++) { g.save(); g.rotate(t * 3.4 + (i * TAU) / n); g.fillStyle = i % 2 ? '#fff' : A; g.globalAlpha = 0.85; g.beginPath(); g.moveTo(r * 0.5, -r * 0.34); g.quadraticCurveTo(r * 1.12, -r * 0.05, r * 0.72, r * 0.42); g.quadraticCurveTo(r * 0.88, 0, r * 0.5, -r * 0.34); g.fill(); g.restore(); } g.globalAlpha = 1;
+      const k = (t % 1); g.strokeStyle = rgba('#ffffff', 0.7 * (1 - k)); g.lineWidth = 12 * (1 - k) + 1; circ(g, 0, 0, r * (0.35 + 0.92 * k)); g.stroke(); g.globalCompositeOperation = 'source-over';
+      g.strokeStyle = c; g.lineWidth = 3; g.setLineDash([34, 16]); g.lineDashOffset = t * 90; circ(g, 0, 0, r); g.stroke(); g.setLineDash([]); g.strokeStyle = rgba(A, 0.8); g.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = i * 1.257 + 0.4; g.beginPath(); g.moveTo(cos(a) * r * 0.28, sin(a) * r * 0.28); g.lineTo(cos(a + 1.9) * r * 0.86, sin(a + 1.9) * r * 0.86); g.stroke(); } g.restore();
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU - t * 1.1; mark(g, s, x + cos(a) * r, y + sin(a) * r, 11, a, i % 2 ? '#fff' : A); }
+    },
     totem(g, q, t, c, A, s, op, V) { // 砲陣：三座重砲用雷射連成三角陣
       const { x, y } = q, r = q.r * op, o = V.prev ? V.prev.fields.filter((f) => f.fus && f.o === q.o && D.SK[f.ki] === 'totem') : [q], me = o.findIndex((f) => f.id === q.id); if (o.length > 1) { const b = o[(me + 1) % o.length]; g.globalCompositeOperation = 'lighter'; for (const [w, k] of [[14, rgba(A, 0.22)], [4, rgba(A, 0.9)]]) { g.strokeStyle = k; g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.lineTo(b.x, b.y); g.stroke(); } if (me === 0 && o.length === 3) { g.fillStyle = rgba(A, 0.1 + 0.05 * sin(t * 8)); g.beginPath(); for (const f of o) g.lineTo(f.x, f.y); g.fill(); } g.globalCompositeOperation = 'source-over'; }
       g.save(); g.translate(x, y); g.save(); g.rotate(t * 0.8); g.strokeStyle = A; g.lineWidth = 3; for (let i = 0; i < 4; i++) { g.rotate(TAU / 4); g.beginPath(); g.moveTo(r * 0.62, r * 0.8); g.lineTo(r * 0.8, r * 0.8); g.lineTo(r * 0.8, r * 0.62); g.stroke(); g.beginPath(); g.moveTo(r * 0.7, 0); g.lineTo(r, 0); g.stroke(); } g.restore(); g.strokeStyle = rgba(c, 0.5); circ(g, 0, 0, r * 0.7); g.stroke();
@@ -56,7 +64,7 @@
     },
   };
   function field(g, q, t, V) { // 融合力場。回傳 true 表示畫好了
-    const k = D.SK[q.ki], s = q.fus - 1, F = FIELD[k]; if (!F) return false; const op = cl((1 - q.tr) * 9), low = q.tr < 0.12 && ((t * 14) | 0) % 2; g.globalAlpha = low ? 0.55 : 1; F(g, q, t, COL[q.o], ACC[s] || COL[q.o], s, 1 - (1 - op) * (1 - op), V); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; return true;
+    const k = D.SK[q.ki], s = (q.fus - 1) & 15, F = q.fus > 16 ? FIELD.leap : FIELD[k]; if (!F) return false; const op = cl((1 - q.tr) * 9), low = q.tr < 0.12 && ((t * 14) | 0) % 2; g.globalAlpha = low ? 0.55 : 1; F(g, q, t, COL[q.o], ACC[s] || COL[q.o], s, 1 - (1 - op) * (1 - op), V); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; return true;
   }
   /* ---------- 招牌技的力場 ---------- */
   function highway(g, q, t, V) { // 中繼手：高速通道。車道線、車燈、一道道收費門架
@@ -86,6 +94,7 @@
     else if (i === 3) { G(30, 7, rgba(c, 0.55)); mark(g, 3, s.x, s.y, 10, s.a + t * 9, '#fff0c9'); }
     else if (i === 4) { G(38, 5, rgba(c, 0.5)); mark(g, 4, s.x, s.y, 17, t * 13 + s.id, c); }
     else if (i === 6) { g.save(); g.translate(s.x, s.y); g.rotate(s.a); for (let j = 2; j >= 0; j--) { g.globalAlpha = al * (1 - j * 0.3); g.fillStyle = j ? c : '#fff'; g.beginPath(); g.moveTo(-j * 13, -42); g.quadraticCurveTo(34 - j * 13, 0, -j * 13, 42); g.quadraticCurveTo(12 - j * 13, 0, -j * 13, -42); g.fill(); } g.restore(); }
+    else if (i === 7) { G(260, 9, rgba(c, 0.22)); g.setLineDash([9, 6]); G(260, 4, c); g.setLineDash([]); mark(g, 7, s.x, s.y, 17, s.a, '#fff'); }
     else { const h = Math.sin(Math.PI * s.lf) * 190; g.fillStyle = 'rgba(0,0,0,.4)'; g.beginPath(); g.ellipse(s.x, s.y, 17, 8, 0, 0, TAU); g.fill(); g.strokeStyle = rgba(c, 0.8); g.lineWidth = 2; circ(g, s.x, s.y, 26 * s.lf + 10); g.stroke(); mark(g, 5, s.x, s.y - h, 17, -Math.PI / 2 + (1 - s.lf) * 3.1, c); circ(g, s.x, s.y - h, 6); g.fillStyle = '#fff'; g.fill(); }
     return true;
   }
@@ -98,6 +107,7 @@
     v3(g, v, k) { g.translate(v.x, v.y); g.rotate(v.a); for (let i = -3; i <= 3; i++) { g.save(); g.rotate(i * 0.17); g.fillStyle = i % 2 ? v.c : '#fff3d0'; const l = 70 + 130 * k; g.beginPath(); g.moveTo(10 + l * 0.35, -10 * (1 - k)); g.lineTo(l * 1.2, 0); g.lineTo(10 + l * 0.35, 10 * (1 - k)); g.fill(); g.restore(); } },
     v4(g, v, k) { g.translate(v.x, v.y); g.strokeStyle = v.c; for (let i = 0; i < 3; i++) { g.lineWidth = 5 * (1 - k); poly(g, 0, 0, 3, (24 + i * 24) * (0.4 + k), v.a + k * 2 + i); g.stroke(); } },
     v6(g, v, k) { g.translate(v.x, v.y); g.rotate(v.a); g.strokeStyle = v.c; for (let i = -1; i < 2; i++) { g.lineWidth = 12 * (1 - k); g.beginPath(); g.arc(0, 0, 50 + 60 * k + i * 16, -1.2 + i * 0.3, 1.2 + i * 0.3); g.stroke(); } },
+    v7(g, v, k) { g.translate(v.x, v.y); g.rotate(v.a); g.strokeStyle = v.c; g.lineWidth = 4 * (1 - k); g.setLineDash([12, 8]); for (let i = -1; i < 2; i++) { g.beginPath(); g.moveTo(0, 0); g.lineTo(cos(i * 0.22) * 330 * Math.min(1, k * 2.4), sin(i * 0.22) * 330 * Math.min(1, k * 2.4)); g.stroke(); } g.setLineDash([]); g.lineWidth = 6 * (1 - k); circ(g, 0, 0, 16 + 40 * k); g.stroke(); },
     slashes(g, v, k) { g.translate(v.x, v.y); for (let i = 0; i < 7; i++) { const q = cl(k * 3 - i * 0.22); if (q <= 0 || q >= 1.6) continue; g.save(); g.rotate(i * 1.9 + v.a); g.fillStyle = i % 2 ? v.c : '#fff'; g.globalAlpha *= 1 - k; g.beginPath(); g.moveTo(-300 * q, 0); g.lineTo(0, 9 * (1 - k)); g.lineTo(300 * q, 0); g.lineTo(0, -9 * (1 - k)); g.fill(); g.restore(); } },
     v5(g, v, k) { g.translate(v.x, v.y); g.fillStyle = rgba(v.c, 0.6); g.fillRect(-9 * (1 - k), -170 * (0.4 + k), 18 * (1 - k), 170 * (0.4 + k)); g.fillStyle = '#fff'; g.fillRect(-3, -170 * (0.4 + k), 6, 170 * (0.4 + k)); g.strokeStyle = v.c; g.lineWidth = 5 * (1 - k); g.beginPath(); g.ellipse(0, 0, 60 * k + 12, 26 * k + 5, 0, 0, TAU); g.stroke(); },
     e_zone(g, v, k) { const q = k < 0.35 ? 1 - k / 0.35 : (k - 0.35) * 2.6; g.strokeStyle = v.c; for (let i = 0; i < 4; i++) { g.lineWidth = 12 * (1 - k); rosette(g, v.x, v.y, v.r * Math.max(0.03, q - i * 0.12), PETAL[v.s] || 4, 0.2, k * 6 + i); g.stroke(); } },
@@ -115,7 +125,7 @@
     ignite(g, v, k) { g.fillStyle = rgba('#e6ff7a', 0.6 * (1 - k)); circ(g, v.x, v.y, v.r * 1.25 * Math.sqrt(k)); g.fill(); for (let i = 0; i < 10; i++) { const a = i * 0.63, r = v.r * (0.3 + k); g.fillStyle = i % 2 ? '#ff8a3c' : '#ffe08a'; circ(g, v.x + cos(a) * r, v.y + sin(a) * r, 34 * (1 - k)); g.fill(); } },
     reboot(g, v, k) { g.strokeStyle = HOT; for (let i = 0; i < 6; i++) { const q = 1 - ((k * 3 + i / 6) % 1); g.globalAlpha = (1 - q) * (1 - k); g.lineWidth = 8; poly(g, v.x, v.y, 6, 900 * q + 40, i * 0.4 + k * 4); g.stroke(); } },
   };
-  const LIFE = { v0: 0.3, v1: 0.4, v2: 0.34, v3: 0.24, v4: 0.45, v5: 0.45, v6: 0.3, slashes: 0.7, lock: 2, toll: 0.8, bricks: 0.7, implode: 0.6, power: 0.9, glitch: 0.8, ignite: 0.55, reboot: 4.2 };
+  const LIFE = { v0: 0.3, v1: 0.4, v2: 0.34, v3: 0.24, v4: 0.45, v5: 0.45, v6: 0.3, v7: 0.36, slashes: 0.7, lock: 2, toll: 0.8, bricks: 0.7, implode: 0.6, power: 0.9, glitch: 0.8, ignite: 0.55, reboot: 4.2 };
   function draw(g, L, dt, V) { for (const v of L) { v.t += dt; const k = v.t / v.T; if (k >= 1 || k < 0) continue; g.save(); g.globalAlpha = (v.k === 'lock' ? Math.min(1, (1 - k) * 3) : k > 0.6 ? (1 - k) * 2.5 : 1) * (v.al == null ? 1 : v.al); g.globalCompositeOperation = 'lighter'; VS[v.k](g, v, k, V); g.restore(); } return L.filter((v) => v.t < v.T); }
   const make = (k, o) => Object.assign({ k, t: 0, T: LIFE[k] || 0.6, a: 0 }, o);
   const ULT = { ferry: 'toll', guard: 'bricks', paper: 'lock', seal: 'implode', tide: 'power', mask: 'glitch', claw: 'slashes' };
@@ -152,6 +162,10 @@
 
   /* ---------- 新敵人（已經平移、轉到面向） ---------- */
   const FOE = {
+    dummy(g, e, t, r, B) { // 練習場的靶機：鋼灰色，不用敵人的紅
+      g.rotate(-e.face); g.fillStyle = B === '#5b1a14' ? '#22344d' : B; g.strokeStyle = '#a9c3df'; g.lineWidth = r > 40 ? 5 : 3; if (r > 40) { poly(g, 0, 0, 8, r * 1.12, t * 0.2); g.fill(); g.stroke(); } circ(g, 0, 0, r); g.fill(); g.stroke(); for (const [k, c] of [[0.72, '#ffd65c'], [0.42, '#eef6ff']]) { g.strokeStyle = c; circ(g, 0, 0, r * k); g.stroke(); } g.fillStyle = '#ffd65c'; circ(g, 0, 0, r * 0.17); g.fill(); g.strokeStyle = 'rgba(169,195,223,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(-r, 0); g.lineTo(-r * 0.72, 0); g.moveTo(r, 0); g.lineTo(r * 0.72, 0); g.moveTo(0, -r); g.lineTo(0, -r * 0.72); g.moveTo(0, r); g.lineTo(0, r * 0.72); g.stroke();
+    },
+    dummyb(g, e, t, r, B) { FOE.dummy(g, e, t, r, B); },
     drone(g, e, t, r, B, L) { for (const s of [-1, 1]) { g.save(); g.translate(-2, s * r * 0.8); g.rotate(s * (0.5 + sin(t * 40 + e.id) * 0.35)); g.fillStyle = 'rgba(255,200,180,.5)'; g.beginPath(); g.ellipse(0, s * r * 0.4, r * 0.42, r * 0.95, 0, 0, TAU); g.fill(); g.restore(); } g.fillStyle = B; g.beginPath(); g.ellipse(0, 0, r, r * 0.58, 0, 0, TAU); g.fill(); g.stroke(); g.fillStyle = L; circ(g, r * 0.6, 0, 3); g.fill(); },
     hive(g, e, t, r, B, L, w) { poly(g, 0, 0, 6, r, 0); g.fill(); g.lineWidth = 4; g.stroke(); g.lineWidth = 2.5; for (let i = 0; i < 6; i++) { const a = (i / 6) * TAU + 0.52; poly(g, cos(a) * r * 0.55, sin(a) * r * 0.55, 6, r * 0.27, 0); g.fillStyle = sin(t * 5 + i * 1.3) + w * 2 > 0.7 ? '#ffd9a0' : '#2a0b08'; g.fill(); g.stroke(); } poly(g, 0, 0, 6, r * 0.27, 0); g.fillStyle = L; g.fill(); },
     spitter(g, e, t, r, B, L, w) { circ(g, 0, 0, r * 0.86); g.fill(); g.stroke(); g.fillStyle = '#a6e34d'; circ(g, -r * 0.2, 0, r * (0.42 + w * 0.2)); g.fill(); g.fillStyle = L; g.fillRect(r * 0.4, -7, r * 0.85, 14); g.fillStyle = '#2a0b08'; circ(g, r * 1.2, 0, 5); g.fill(); for (const s of [-1, 1]) { g.fillStyle = '#6c8f2c'; g.fillRect(-r * 1.1, s * r * 0.55 - 5, r * 0.8, 10); g.strokeRect(-r * 1.1, s * r * 0.55 - 5, r * 0.8, 10); } },

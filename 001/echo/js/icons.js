@@ -11,6 +11,7 @@
     leech: '<path d="M12 21S3.500 15 3.500 8.800A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8.500 1.800C20.500 15 12 21 12 21z"/><path d="M12 10v6M9 13h6"/>', blast: '<path d="M12 2l2 6 6-2-3 5.500 5 3.500-6 1 .5 6-4.500-4-4.500 4 .5-6-6-1 5-3.500L4 6l6 2z"/>',
     seek: '<circle cx="12" cy="12" r="7"/><path d="M12 1.500v6M12 16.500v6M1.500 12h6M16.500 12h6"/>', amp: '<path d="M5 14l7-7 7 7M5 20l7-7 7 7"/>',
     legs: '<path d="M8 2v8l5 5v5h7v-3l-4-2-2-4V2zM3 13h3M2 17h6M3 21h6"/>', ghost: '<path d="M4 21V10a8 8 0 0 1 16 0v11l-3-2.500-2.500 2.500-2.500-2.500L9.500 21 7 18.500z"/><path d="M9 10h.1M15 10h.1"/>',
+    aimer: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 8v8M8 12h8"/>', dummy: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
     eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', hand: '<path d="M7 22v-6l-3-4 2-1 3 3V5h2.500v6V3H14v8V5h2.500v7V8H19v8l-2 6z"/>',
     spine: '<path d="M12 2v20M8 4h8M7 8.500h10M7 13h10M8 17.500h8"/>', calm: '<rect x="8" y="2" width="8" height="5"/><path d="M9 7v12l3 3 3-3V7M9 12h6"/>',
     disc: '<circle cx="12" cy="12" r="6"/><path d="M12 6v12M6 12h12M2 5l3 3M22 5l-3 3M2 19l3-3M22 19l-3-3"/>', arc: '<path d="M3 19C5 7 15 3 19 14"/><path d="M15 12l4 3 2-5"/><circle cx="4" cy="19" r="2"/><path d="M14 21h8"/>',
