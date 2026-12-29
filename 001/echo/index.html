@@ -29,10 +29,12 @@
     <div id="self"><div id="vit"><div class="vh"><i id="hpbar"></i><i id="armbar"></i><span id="hptxt"></span></div><div class="vd"><i id="distbar"></i><u></u><span id="disttxt"></span></div></div><div id="slots"></div></div>
     <div id="radio" role="status" hidden></div>
     <div id="hint" hidden></div>
+    <div id="lab" hidden><small>近 5 秒，每秒傷害</small><b id="lb-now">0</b><p><span>這輪平均</span><u id="lb-avg">0</u></p><p><span>最高一擊</span><u id="lb-top">0</u></p><p><span>總傷害</span><u id="lb-sum">0</u></p><em id="lb-t"></em><div><button class="btn sm" id="lb-set">調整搭配</button><button class="btn sm" id="lb-zero">歸零</button></div></div>
     <button id="b-menu" aria-label="選單"><span></span><span></span><span></span></button>
     <div id="net"></div>
   </div>
 
+  <div id="padx" hidden><i></i></div>
   <div id="pad" hidden><div class="stk" id="p-ls"><i></i></div><div class="stk" id="p-rs"><i></i></div><div class="pb" id="p-dash"><div class="cd"></div><b>衝刺</b></div><div class="pb" id="p-act" hidden><b></b></div></div>
 
   <section class="screen" id="s-load"><p id="loadmsg">正在連上沉港</p></section>
@@ -47,9 +49,11 @@
       <p class="sub">沉港拆線人</p>
     </div>
     <div class="tmenu">
-      <button class="mi main" id="b-solo"><u></u><svg viewBox="0 0 24 24"><path d="M3 4l9 8-9 8 3-8zM12 4l9 8-9 8 3-8z"/></svg><span><b>帶 AI 隊友出勤</b><small lang="en">START RUN</small></span></button>
+      <button class="mi main go" id="b-resume" hidden><u></u><svg viewBox="0 0 24 24"><path d="M3 4l9 8-9 8 3-8zM12 4l9 8-9 8 3-8z"/></svg><span><b>繼續上一輪</b><small></small></span></button>
+      <div class="two duo"><button class="mi main" id="b-solo"><u></u><span><b>SOLO</b><small>一個人，拚排行</small></span></button><button class="mi main" id="b-ai"><u></u><span><b>帶 AI 隊友</b><small>三人小隊出勤</small></span></button></div>
       <button class="mi" id="b-host"><u></u><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.500 6.500-6.500s6.500 2.500 6.500 6.500M18.500 8v6M15.500 11h6"/></svg><span><b>開房間找朋友</b><small lang="en">HOST CO-OP</small></span></button>
       <div class="mi join"><u></u><svg viewBox="0 0 24 24"><path d="M13 3h7v18h-7M3 12h11M10 8l4 4-4 4"/></svg><input id="t-code" type="text" maxlength="5" placeholder="輸入房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"><button id="b-join">加入</button></div>
+      <div class="two"><button class="mi" id="b-board"><u></u><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8l-1-3H9z"/></svg><span><b>排行榜</b><small>通關時間</small></span></button><button class="mi" id="b-lab"><u></u><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><span><b>練習場</b><small>打靶試搭配</small></span></button></div>
       <div class="two"><button class="mi" id="b-altar"><u></u><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></svg><span><b>黑市工坊</b><small></small></span></button><button class="mi" id="b-book"><u></u><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4.500L5 21zM9 8h6M9 12h6"/></svg><span><b>解鎖紀錄</b><small></small></span></button></div>
       <div class="mini"><button class="link" id="b-how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.400-1.200.9-1.200 1.900M12 17v.1"/></svg>怎麼玩</button><button class="link" id="b-story"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v13"/></svg>重看劇情</button><button class="link" id="b-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4M5.300 5.300l2.800 2.800M15.900 15.900l2.800 2.800M5.300 18.700l2.800-2.800M15.900 8.100l2.800-2.800"/></svg>設定</button><button class="link" id="b-full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>全螢幕</button></div>
       <p id="t-msg" role="status"></p>
@@ -76,6 +80,12 @@
     <div id="book"></div>
   </section>
 
+  <section class="screen page" id="s-board">
+    <header><button class="btn sm" id="d-back">返回</button><h2>排行榜</h2><div id="d-kind"></div><p>比通關的戰鬥時間</p><div id="d-diff"></div></header>
+    <div id="board"></div>
+    <footer id="d-foot"></footer>
+  </section>
+
   <section class="screen over" id="s-phase"><div id="phase"></div><p id="waitbox" hidden></p></section>
   <div id="s-story" role="dialog" aria-label="劇情" hidden><div id="st-img"></div><div id="st-text" aria-live="polite"></div><div id="st-nav"><em></em><button class="btn sm" id="st-skip">跳過</button><button class="btn" id="st-next">下一頁</button></div></div>
   <div id="veil"><div id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
@@ -86,13 +96,17 @@
 <script src="js/map.js"></script>
 <script src="js/sim.js"></script>
 <script src="js/save.js"></script>
+<script src="js/run.js"></script>
 <script src="js/cloud-config.js"></script>
 <script src="js/cloud.js"></script>
+<script src="js/board.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/sfx-data.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/peerjs.min.js"></script>
 <script src="js/story.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/lab.js"></script>
 <script src="js/net.js"></script>
 <script src="js/touch.js"></script>
 <script src="js/fx.js"></script>
