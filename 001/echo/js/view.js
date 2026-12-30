@@ -33,7 +33,7 @@
 
   class View {
     constructor(c) { this.c = c; this.g = c.getContext('2d', { alpha: false }); this.opt = { shake: true, flash: true, big: false, line: true, fx: 1 }; this.cam = { x: 750, y: 700 }; this.k = 1; this.z = 0.88; this.tz = 1; this.look = { x: 0, y: 0 }; this.zf = 1; this.reset(); }
-    get lv() { return this.opt.fx == null ? 1 : this.opt.fx; } // 特效量：2 完整、1 精簡、0 極簡
+    get lv() { return this.low ? 0 : this.opt.fx == null ? 1 : this.opt.fx; } // 特效量：2 完整、1 精簡、0 極簡
     get low() { return this.touch && this.opt.q === 0; }
     reset() { this.p = []; this.nums = []; this.rip = []; this.sl = []; this.arcs = []; this.vs = []; this.cut = null; this.serif = SERIF; this.dm = 1; this.rec = [0, 0, 0, 0]; this.shake = 0; this.flash = 0; this.t = 0; this.ban = null; this.vig = 0; this.env = null; this.chunks = new Map(); this.hitT = 0; this.path = []; this.pathT = 0; this.acc = new Map(); this.lobs = []; this.up = []; this.prev = null; }
     resize(scale, w, h, touch) { W = w || 1280; H = h || 720; this.touch = !!touch; this.zf = touch ? H / 640 : 1; const q = this.opt.q == null ? 1 : this.opt.q; this.k = touch ? Math.min(scale * (window.devicePixelRatio || 1), scale * [1, 1.5, 2.2][q]) : Math.min(2, Math.max(0.5, scale * (window.devicePixelRatio || 1))); this.c.width = Math.round(W * this.k); this.c.height = Math.round(H * this.k); }
