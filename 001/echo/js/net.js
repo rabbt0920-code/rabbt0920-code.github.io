@@ -13,7 +13,7 @@
   const Q = 8, OFF = 100; // 座標精度 1/8 像素，可用範圍 -100～8000
   class W { constructor(n) { this.b = new ArrayBuffer(n); this.v = new DataView(this.b); this.p = 0; } u8(x) { this.v.setUint8(this.p++, x < 0 ? 0 : x > 255 ? 255 : x); } u16(x) { this.v.setUint16(this.p, x & 65535); this.p += 2; } u32(x) { this.v.setUint32(this.p, x >>> 0); this.p += 4; } i16(x) { this.v.setInt16(this.p, x < -32768 ? -32768 : x > 32767 ? 32767 : x); this.p += 2; } pos(x) { x = Math.round((x + OFF) * Q); this.u16(x < 0 ? 0 : x > 65535 ? 65535 : x); } xy(o) { this.pos(o.x); this.pos(o.y); } ang(a) { a %= S.TAU; if (a < 0) a += S.TAU; this.u8((a / S.TAU) * 256 & 255); } fine(a) { this.i16((a % S.TAU) * 5000); } fr(x) { this.u8(Math.round(x * 255)); } }
   class Rd { constructor(b) { this.v = new DataView(b); this.p = 0; } u8() { return this.v.getUint8(this.p++); } u16() { const x = this.v.getUint16(this.p); this.p += 2; return x; } u32() { const x = this.v.getUint32(this.p); this.p += 4; return x; } i16() { const x = this.v.getInt16(this.p); this.p += 2; return x; } pos() { return this.u16() / Q - OFF; } ang() { return (this.u8() / 256) * S.TAU; } fine() { return this.i16() / 5000; } fr() { return this.u8() / 255; } }
-  const TK = ['warp', 'circle', 'line', 'lane', 'name', 'whirl', 'fake', 'pierce'];
+  const TK = ['warp', 'circle', 'line', 'lane', 'name', 'whirl', 'fake', 'pierce', 'pool'];
   const JK = ['rush', 'cart', 'hunt', 'bet', 'tech', 'doc', 'snitch'];
   function jobOf(w) { const J = w.job; if (!J) return null; const left = (n) => Math.max(0, Math.ceil(n - J.t)); return { k: J.k, ok: !!J.ok, v: J.k === 'rush' ? left(D.JOB.rush * (w.contract === 'dense' ? 1.25 : 1)) : J.k === 'hunt' ? left(D.JOB.hunt) : J.k === 'cart' && w.cart ? Math.ceil((w.cart.hp / w.cart.max) * 100) : 0 }; } // 特殊房間的進度：v 是剩幾秒，或貨車剩幾成血
   function encode(w, seq, wall) {
@@ -27,7 +27,7 @@
     const Z = w.tels.slice(0, 255); o.u8(Z.length); for (const t of Z) { o.u16(t.id); o.u8(TK.indexOf(t.k)); o.xy(t); o.fine(t.a); o.u16(t.l); o.u16(t.r); o.fr(t.t / t.dur); }
     o.u8(w.beams.length); for (const b of w.beams) { o.u16(b.id); o.xy(b); o.fine(b.a); o.u16(b.l); o.u8(b.r); o.u8(b.on ? 1 : 0); }
     o.u8(w.turrets.length); for (const u of w.turrets) { o.xy(u); o.ang(u.a); o.u8(u.own < 0 ? 255 : u.own); o.fr(u.t / 14); }
-    o.u8(w.links.length); for (const l of w.links) { o.u16(l.id); o.u16(l.e.id); o.u8(l.p); o.fr(l.t / l.T); }
+    o.u8(w.links.length); for (const l of w.links) { o.u16(l.id); o.u16(l.k === 2 ? (l.h ? l.h.id : l.q2) : l.e.id); o.u8(l.p | ((l.k || 0) << 3) | (l.h ? 32 : 0)); o.fr(l.t / l.T); }
     o.u8(w.waves.length); for (const v of w.waves) { o.u16(v.id); o.u8(v.fr | (v.v ? 2 : 0) | (v.d > 0 && !v.fr ? 4 : 0) | (v.w > 0 ? 8 : 0)); if (v.fr) { o.xy(v); o.fine(v.a); o.u16(v.hw); o.u16(v.d); o.u8(v.o); } else { o.pos(v.p); o.u8(v.g); o.pos(v.gaps[0]); o.pos(v.gaps[1]); } }
     const G = w.drops.slice(0, 255); o.u8(G.length); for (const d of G) { o.u16(d.id); o.xy(d); o.u8(d.k); }
     o.u8(w.pulls.length); for (const q of w.pulls) { o.u16(q.id); o.xy(q); o.u8(q.r); o.fr(q.t / q.T); }
@@ -45,7 +45,7 @@
     f.tels = L(r.u8(), () => { const t = { id: r.u16(), k: TK[r.u8()] }; xy(t); t.a = r.fine(); t.l = r.u16(); t.r = r.u16(); t.q = r.fr(); return t; });
     f.beams = L(r.u8(), () => { const b = xy({ id: r.u16() }); b.a = r.fine(); b.l = r.u16(); b.r = r.u8(); b.on = r.u8(); return b; });
     f.turrets = L(r.u8(), (i) => { const u = xy({ id: i }); u.a = r.ang(); const o = r.u8(); u.own = o === 255 ? -1 : o; u.q = r.fr(); return u; });
-    f.links = L(r.u8(), () => ({ id: r.u16(), eid: r.u16(), p: r.u8(), q: r.fr() }));
+    f.links = L(r.u8(), () => { const l = { id: r.u16(), eid: r.u16() }, b = r.u8(); l.p = b & 7; l.k = (b >> 3) & 3; l.h = b >> 5; l.q = r.fr(); return l; });
     f.waves = L(r.u8(), () => { const v = { id: r.u16() }, b = r.u8(); v.fr = b & 1; if (v.fr) { xy(v); v.a = r.fine(); v.hw = r.u16(); v.d = r.u16(); v.o = r.u8(); } else { v.v = b & 2 ? 1 : 0; v.d = b & 4 ? 1 : -1; v.w = b & 8 ? 1 : 0; v.p = r.pos(); v.g = r.u8(); v.gaps = [r.pos(), r.pos()]; } return v; });
     f.drops = L(r.u8(), () => { const d = xy({ id: r.u16() }); d.k = r.u8(); return d; });
     f.pulls = L(r.u8(), () => { const q = xy({ id: r.u16() }); q.r = r.u8(); q.q = r.fr(); return q; });

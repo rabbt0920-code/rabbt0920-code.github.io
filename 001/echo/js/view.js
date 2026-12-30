@@ -35,7 +35,7 @@
     constructor(c) { this.c = c; this.g = c.getContext('2d', { alpha: false }); this.opt = { shake: true, flash: true, big: false, line: true, fx: 1 }; this.cam = { x: 750, y: 700 }; this.k = 1; this.z = 0.88; this.tz = 1; this.look = { x: 0, y: 0 }; this.zf = 1; this.reset(); }
     get lv() { return this.low ? 0 : this.opt.fx == null ? 1 : this.opt.fx; } // 特效量：2 完整、1 精簡、0 極簡
     get low() { return this.touch && this.opt.q === 0; }
-    reset() { this.p = []; this.nums = []; this.rip = []; this.sl = []; this.arcs = []; this.vs = []; this.cut = null; this.serif = SERIF; this.dm = 1; this.rec = [0, 0, 0, 0]; this.shake = 0; this.flash = 0; this.t = 0; this.ban = null; this.vig = 0; this.env = null; this.chunks = new Map(); this.hitT = 0; this.path = []; this.pathT = 0; this.acc = new Map(); this.lobs = []; this.up = []; this.prev = null; }
+    reset() { this.p = []; this.nums = []; this.rip = []; this.sl = []; this.arcs = []; this.vs = []; this.cut = this.gh = this.gh2 = null; this.serif = SERIF; this.dm = 1; this.rec = [0, 0, 0, 0]; this.shake = 0; this.flash = 0; this.t = 0; this.ban = null; this.vig = 0; this.env = null; this.chunks = new Map(); this.hitT = 0; this.path = []; this.pathT = 0; this.acc = new Map(); this.lobs = []; this.up = []; this.prev = null; }
     resize(scale, w, h, touch) { W = w || 1280; H = h || 720; this.touch = !!touch; this.zf = touch ? H / 640 : 1; const q = this.opt.q == null ? 1 : this.opt.q; this.k = touch ? Math.min(scale * (window.devicePixelRatio || 1), scale * [1, 1.5, 2.2][q]) : Math.min(2, Math.max(0.5, scale * (window.devicePixelRatio || 1))); this.c.width = Math.round(W * this.k); this.c.height = Math.round(H * this.k); }
     toWorld(sx, sy) { return { x: (sx - W / 2) / this.z + this.cam.x, y: (sy - H / 2) / this.z + this.cam.y }; }
     kick(n) { if (this.opt.shake) this.shake = Math.min(20, Math.max(this.shake, n)); }
@@ -77,6 +77,16 @@
           case 'court': P('door', { vol: 1, rate: 0.6 }); this.banner('縮圈', '待在綠圈裡', '#7ee08a', 1.7); break;
           case 'copy': P('radio', { vol: 0.8, rate: 0.7 }); this.word('你們的「' + D.CHIPS[e.c].name + '」', e.x, e.y + 150, 40, D.CHIPS[e.c].c, 1); this.ring(e.x, e.y, 210, D.CHIPS[e.c].c, 0.6, 10); break;
           case 'ghost': P('radio', { vol: 0.8, rate: 0.6 }); this.word('調閱：' + D.BOSSES[e.g].name, e.x, e.y - 120, 38, GC[e.g], 0.8); this.gh = { g: e.g, t: 0, x: e.x, y: e.y }; break;
+          case 'duo': { const u = D.DUO[e.d]; P('radio', { vol: 0.8, rate: 0.6 }); P('big', { vol: 0.5, rate: 0.8 }); this.kick(8); this.word(u.n, e.x, e.y - 130, 46, '#ffd3ca', 1.1); this.word(u.g.map((g) => D.BOSSES[g].name).join('＋'), e.x, e.y - 178, 24, GC[u.g[0]], 1.1); this.ring(e.x, e.y, 260, GC[u.g[0]], 0.7, 12); this.ring(e.x, e.y, 180, GC[u.g[1]], 0.7, 12); this.gh = { g: u.g[0], t: 0, x: e.x - 130, y: e.y }; this.gh2 = { g: u.g[1], t: 0, x: e.x + 130, y: e.y }; this.tipOnce('duo-' + e.d, u.n, u.d, HOT); break; }
+          case 'duoOff': P('brk', { vol: 0.9 }); this.word('哨站瓦解', e.x, e.y - 110, 36, '#7ee08a', 0.7); this.ring(e.x, e.y, 200, '#7ee08a', 0.6, 10); break;
+          case 'theft': { const nm = e.n ? D.FUSE.name(e.n) : D.ROLES[e.r].ult.name; P('radio', { vol: 0.9, rate: 0.5 }); P('ult', { vol: 0.9, rate: 0.7 }); this.kick(16); this.word('借用：' + nm, e.x, e.y - 130, 46, '#ff7df0', 1.4); this.ring(e.x, e.y, 330, '#ff7df0', 0.8, 14); this.arcs.push({ x: e.px, y: e.py, x2: e.x, y2: e.y, t: -0.4, s: 1, bolt: 1 }); this.tipOnce('theft', '她借走了你們的大招', '紅色是她的版本，先躲開', '#ff7df0'); break; }
+          case 'drain': P('steal', { vol: 1, rate: 0.7 }); this.word('吸取', e.x, e.y - 120, 42, '#7ee08a', 1); this.ring(e.x, e.y, 240, '#7ee08a', 0.7, 12); this.tipOnce('drain', '她在吸你們的血', '跑遠、站進力場，或用帶晶片的子彈打她，都能斷線', '#7ee08a'); break;
+          case 'sip': P('revive', { vol: 0.25, rate: 1.7, gap: 0.2 }); this.spark(e.x2, e.y2, 4, '#7ee08a', 160); break;
+          case 'drainOff': P('brk', { vol: 1 }); this.kick(10); this.word('全部切斷', e.x, e.y - 110, 40, '#ffffff', 0.8); this.ring(e.x, e.y, 240, '#ffffff', 0.6, 12); break;
+          case 'drained': this.word('零號回血了', e.x, e.y - 110, 34, '#7ee08a', 0.6); break;
+          case 'echo': this.ring(e.x, e.y, 26, '#ffd9a0', 0.35, 5); break;
+          case 'zapPool': P('bolt', { vol: 0.8, rate: 0.8 }); this.kick(9); this.flash = Math.max(this.flash, 0.12); break;
+          case 'lsteal': if (e.p === this.me) { this.nums.push({ x: e.x, y: e.y - 40, s: '+' + e.v, t: 0, z: 24, c: '#7ee08a', a: 1 }); this.spark(e.x, e.y, 5, '#7ee08a', 150); } break;
           case 'reboot': P('brk', { vol: 1 }); P('ramp', { vol: 1, rate: 0.6 }); this.kick(20); this.flash = 0.7; this.vs.push(FX.make('reboot', { x: e.x, y: e.y })); this.banner(e.f > 2 ? '它又重開機了' : '它還沒關機', e.f > 2 ? '最後一條命' : '備用電源啟動', HOT, 2); break;
           case 'squad': P('phase', { vol: 0.5 }); this.word('召喚支援', e.x, e.y - 30, 28, '#ffd3ca', 0.3); break;
           case 'form2': P('phase', { vol: 1 }); P('big', { vol: 1 }); this.kick(20); this.flash = 0.8; for (const r of [300, 600, 1000]) this.ring(e.x, e.y, r, r === 600 ? '#fff' : HOT, 1, 26); this.spark(e.x, e.y, 60, HOT, 800, { s: 2, T: 2 }); break;
@@ -126,7 +136,7 @@
           case 'tidal': P('splash', { vol: 0.9, rate: 0.6 }); P('warn', { vol: 0.4 }); break;
           case 'chain': P('lock', { vol: 0.9 }); this.tipOnce('chain', '鎖定扣款', '拉著那條線穿過任何一座力場就能切斷', HOT); break;
           case 'snap': P('brk', { vol: 0.5, rate: 1.5 }); this.spark(e.x, e.y, 20, '#ffd9a0', 420); this.word('切斷了', e.x, e.y - 20, 28, '#fff', 0.3); break;
-          case 'collect': P('no', { vol: 0.8 }); this.word('已扣款', e.x, e.y - 50, 36, HOT, 0.4); break;
+          case 'collect': P('no', { vol: 0.8 }); this.word(e.o ? '判決成立' : '已扣款', e.x, e.y - 50, 36, HOT, 0.4); break;
           case 'pop': P('splash', { vol: 0.25 * v, rate: 1.6, gap: 0.06 }); this.spark(e.x, e.y, 8, '#9fe0e8', 240); break;
           case 'mirrors': P('freeze', { vol: 0.8 }); this.tipOnce('mirror', '偏光板', '普通子彈會彈回來，先穿過力場再打', HOT); break;
           case 'shatterM': P('shatter', { vol: 0.8 }); this.spark(e.x, e.y, 26, '#e9e2ff', 460, { s: 1.4 }); break;

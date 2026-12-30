@@ -13,6 +13,7 @@
   const put = () => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* 無痕模式 */ } if (window.Save && window.Save.onput) window.Save.onput(); };
   function check() { for (const u of D.UNLOCKS) if (!d.un.includes(u.id) && u.get(d.st) >= u.need) { d.un.push(u.id); fresh.push(u.id); }
     for (const r of D.RO) while (d.st.file[r] < D.FILES.length && D.FILES[d.st.file[r]].ok(d.st, r)) { d.inc += D.FILES[d.st.file[r]].gain; d.st.file[r]++; fresh.push('f:' + r); } }
+  if (raw) check(); // 門檻調低時，已經達標的人一開遊戲就解鎖
   const has = (id) => !D.LOCKED.has(id) || d.un.includes(id);
   const spent = () => Object.keys(D.ALTAR).reduce((a, k) => a + D.ALTAR[k].cost.slice(0, d.up[k]).reduce((x, y) => x + y, 0), 0);
   function buy(k) { const A = D.ALTAR[k], n = d.up[k]; if (n >= A.max || d.inc < A.cost[n] || (A.need && !has(A.need))) return false; d.inc -= A.cost[n]; d.up[k]++; put(); return true; }

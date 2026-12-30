@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '2.3.0', SEASON = 2, MAXLV = 5; // SEASON：平衡大改時加 1，排行榜就換新的一季，舊榜保留
+  const VERSION = '2.4.0', SEASON = 2, MAXLV = 5; // SEASON：平衡大改時加 1，排行榜就換新的一季，舊榜保留
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -26,7 +26,7 @@
   SKILLS.ferryman = { name: '高速通道', type: 'field', cd: 0, dur: 7, hidden: 1, desc: '' };
 
   /* ---------- 晶片手感數值：調流派強弱先改這裡 ---------- */
-  const TUNE = { splProc: 0.7, five: 0.78, burn: (e) => 0.15 + 0.07 * e, chain: (e) => 0.18 + 0.06 * e, chillBoss: 0.24, crack: [0.5, 0.1], rust: [0.01, 0.004], rot: [0.22, 0.1], press: [0.2, 0.08] };
+  const TUNE = { leechT: 3, splProc: 0.7, five: 0.78, burn: (e) => 0.15 + 0.07 * e, chain: (e) => 0.18 + 0.06 * e, chillBoss: 0.24, crack: [0.5, 0.1], rust: [0.01, 0.004], rot: [0.22, 0.1], press: [0.2, 0.08] };
 
   /* ---------- 晶片：每人每種只有一片，重複拿就升級。e 是有效等級，隊友的力場 ×1.25 ---------- */
   const CHIPS = {
@@ -34,7 +34,7 @@
     burn:    { name: '灼熱', c: '#ffcf4a', fx: (e) => `點燃敵人，再燒 ${pc(TUNE.burn(e))} 傷害`,        field: '裡面的敵人著火', aw: '野火：燒死的敵人會爆開，把火傳出去' },
     chill:   { name: '冷凍', c: '#8fd8ff', fx: (e) => `寒氣 ×${(0.6 + 0.25 * e).toFixed(2)}，滿了結凍；解凍碎開，炸出期間傷害的 ${pc(TUNE.crack[0] + TUNE.crack[1] * e)}`, field: '裡面的敵人慢慢結凍', aw: '絕對零度：凍更久，結凍時多受 65% 傷害' },
     chain:   { name: '連鎖', c: '#b79bff', fx: (e) => `電弧跳到 ${2 + Math.floor(e / 2)} 個敵人，${pc(TUNE.chain(e))} 傷害`, field: '定時電擊裡面的敵人', aw: '擴散：電弧會再跳一輪' },
-    leech:   { name: '汲取', c: '#7ee08a', fx: (e) => `傷害的 ${(3 + 1.5 * e).toFixed(1)}% 變成血量`,       field: '幫裡面的隊友回血', aw: '溢流：滿血時改成護甲' },
+    leech:   { name: '汲取', c: '#7ee08a', fx: (e) => `傷害的 ${(3 + 1.5 * e).toFixed(1)}% 變成血量，每 3 秒回一次`, field: '幫裡面的隊友回血', aw: '溢流：滿血時改成護甲' },
     blast:   { name: '爆裂', c: '#ffe3a1', fx: (e) => `命中爆炸，${pc(0.22 + 0.1 * e)} 範圍傷害`,          field: '力場結束時大爆炸', aw: '二次引爆：原地再炸一次' },
     seek:    { name: '追蹤', c: '#c9b0ff', fx: (e) => `會轉彎追敵人，傷害 +${pc(0.05 * e)}`,               field: '力場會飄向敵人', aw: '連續鎖定：打中後會再找下一個' },
     amp:     { name: '增幅', c: '#f2efe2', fx: (e) => `傷害 +${pc(0.18 + 0.08 * e)}，體積變大`,             field: '力場變大', aw: '巨大化：再大一倍，兩成機率爆擊' },
@@ -239,10 +239,16 @@
     yama:    { tier: 3, name: '終審', title: '判決主機', line: '「判決早就寫好了。我只是在等時間到。」', tip: '被宣判時，站進任何一座力場就能躲過', lock: 1,
       form2: { name: '終審・死刑', line: '「上訴駁回。即刻執行。」', tip: '第一次亮的是假判決，看清楚再跑。縮圈時待在綠圈裡' },
       form3: { name: '終審・終焉', line: '「庭審結束。本區全數註銷。」', tip: '綠圈外整場都有傷害。所有人會同時被宣判，圈裡要先放好力場' } },
-    zero:    { tier: 4, name: '零號', title: '最初的主機', line: '「喂？你那邊現在幾點？」', tip: '它會照順序叫出你們今晚關掉的主機，每一招你們都看過',
-      form2: { name: '零號・你們', line: '「你們帶了誰來，我都認得。」', tip: '它會用你們等級最高的晶片。畫面會先寫出是哪一片' },
-      form3: { name: '零號・四點十七分', line: '「再陪我一下。快天亮了。」', tip: '它不再留手。四塊地板會有三塊通電，找安全的那一塊' } },
+    zero:    { tier: 4, name: '零號', title: '最初的主機', line: '「喂？你那邊現在幾點？」', tip: '她會把兩台主機的招合成一招。先看清楚招名，再決定往哪裡走',
+      form2: { name: '零號・你們', line: '「你們帶了誰來，我都認得。」', tip: '她會用你們等級最高的晶片，也會吸血。綠線連上時跑遠，或站進力場' },
+      form3: { name: '零號・四點十七分', line: '「再陪我一下。快天亮了。」', tip: '四塊地板會有三塊通電。血量剩三成時，她會借走你們其中一個人的大招' } },
   };
+  /* 零號的融合技：n 名稱、g 合成的兩台主機、d 解法 */
+  const DUO = {
+    bill: { n: '潮汐帳單', g: ['tideb', 'debt'], d: '缺口會輪流被掃射，掃完再穿過去' }, cell: { n: '高壓水牢', g: ['tideb', 'thunder'], d: '跳到隔壁沒有水的格子' }, post: { n: '鏡面哨站', g: ['gate', 'mirror'], d: '打破鏡子，雷射就會斷' },
+    oath: { n: '連帶判決', g: ['debt', 'yama'], d: '被綁住的兩個，一起站進同一個力場' }, echo: { n: '雷擊證人', g: ['thunder', 'mirror'], d: '雷會追著你走過的路，不要回頭' },
+  };
+  const DRAIN = { easy: 0.012, normal: 0.018, hard: 0.024, abyss: 0.03 }; // 零號一次吸取最多回多少血（佔這條命的比例）
   // 主機有幾條命：最高難度依序一、二、三條，其他難度只有最後一台兩條
   const bigger = (g, f) => (f > 1 && BOSSES[g].tier === 2 ? 1.25 : f > 2 ? 1.18 : 1); // 變身後放大幾倍
   const lives = (g, diff) => (diff === 'abyss' ? Math.min(3, BOSSES[g].tier) : BOSSES[g].tier >= 3 ? 2 : 1);
@@ -250,7 +256,7 @@
   const SQUAD = { debt: ['drone', 'bomber', 'drone'], tideb: ['frost', 'crawler', 'drone'], gate: ['shield', 'drone', 'miner'], mirror: ['phase', 'drone', 'sniper'], thunder: ['aegis', 'drone', 'crawler'], yama: ['torch', 'phase', 'drone'], zero: ['shade', 'shade', 'drone'] };
   const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷', '打破護盾，或站進力場擋', '彈幕要倒流了，注意背後', '只有綠圈裡安全', '第一次亮的是假的', '它在穩壓，傷害暫時被壓低',
     '它盯上最遠的人了，引它撞牆', '潛進水裡時打不到它，離開水圈', '它們在繞圈包夾，趁缺口衝出去', '紫線會穿過護盾，站在盾裡也要閃', '零件會追人，打零件本體也會受傷', '鏈身會穿過護盾，宣判時打不到它',
-    '它盯上最遠的人了，引它撞牆', '它貼地衝過來了，離開紅圈', '它們在繞圈包夾，趁缺口衝出去', '它連續換位，紅線亮起就閃', '零件會追人，打零件本體也會受傷', '別碰到它拖著的鏈身']; // 14～19 崩潰的移動招，20～25 普通和過載的
+    '它盯上最遠的人了，引它撞牆', '它貼地衝過來了，離開紅圈', '它們在繞圈包夾，趁缺口衝出去', '它連續換位，紅線亮起就閃', '零件會追人，打零件本體也會受傷', '別碰到它拖著的鏈身', '綠線在替她回血：跑遠、站進力場，或用帶晶片的子彈打她', '被綁住的兩個，要一起站進同一個力場', '跳到沒有水的格子', '離開紅圈', '用帶晶片的子彈打破鏡子']; // 14～19 崩潰的移動招，20～25 普通和過載的
   const MOVES = { debt: '強制追繳', tideb: '潛流', gate: '雙軌飄移', mirror: '連續閃現', thunder: '解體追蹤', yama: '蛇行宣判' }, HELL = { solo: 1.25, team: 1.5 }, GLIDE = { normal: { spd: 0.72, dmg: 0.8, gap: 1.5 }, hard: { spd: 0.85, dmg: 0.9, gap: 1.2 } }; // 崩潰難度：主機的高速移動，以及主機招式的傷害倍率（一個人、兩人以上）。GLIDE：普通、過載的移動招，spd 快慢、dmg 傷害、gap 間隔拉長幾倍；沒有無敵也不穿盾
 
   /* ---------- 晶片全部滿級後，診所開放的加購 ---------- */
@@ -263,7 +269,7 @@
     ice:  { name: '冷媒閥',   r: 120, P: 8,   idle: 4,   warn: 1,   c: '#8fd8ff' },
     bomb: { name: '炸藥桶',   r: 155, c: '#ffd65c' },
   };
-  const HAZ = ['gas', 'fire', 'ice', 'mine', 'safe'], TK = Object.keys(TRAPS);
+  const HAZ = ['gas', 'fire', 'ice', 'mine', 'safe', 'bad', 'anchor'], TK = Object.keys(TRAPS);
   const TRAPMAP = { alley: { bomb: [2, 3] }, temple: { gas: [1, 2], ice: [0, 1] }, dock: { bomb: [2, 3], fire: [2, 3] }, power: { ice: [1, 2], gas: [1, 2] }, tower: { fire: [2, 3], gas: [1, 2], bomb: [1, 2], ice: [0, 1] } };
 
   /* ---------- 路線：五張推進地圖，中間穿插三台主機 ---------- */
@@ -319,7 +325,7 @@
     { id: 's:arc',     how: '累計擊倒 250 個敵人',             need: 250,  get: (s) => s.kill },
     { id: 's:lane',    how: '累計借用隊友力場 2,500 次',       need: 2500, get: (s) => s.mate },
     { id: 's:totem',   how: '駭入 5 座砲塔',                  need: 5,    get: (s) => s.hack },
-    { id: 'i:aimer',   how: '累計擊倒 1,500 個敵人',           need: 1500, get: (s) => s.kill },
+    { id: 'i:aimer',   how: '累計擊倒 500 個敵人',             need: 500, get: (s) => s.kill },
     { id: 'r:tide',    how: '累計扶起或拉回隊友 8 次',         need: 8,    get: (s) => s.save + s.revive },
     { id: 'r:mask',    how: '累計失控 6 次',                  need: 6,    get: (s) => s.ramp },
     { id: 'r:claw',    how: '通關一次（任何難度）',            need: 1,    get: (s) => s.wins },
@@ -346,6 +352,7 @@
   const LEARN = 60; // 診所學技能的價錢
   // 主選單右下角的更新日誌，最新的放最前面。v 版本、d 日期、t 標題、l 內容
   const NEWS = [
+    { v: '2.4.0', d: '2026.12.30', t: '零號的新招', l: ['零號會把兩台主機的招合成一招，共五種融合技：潮汐帳單、高壓水牢、鏡面哨站、連帶判決、雷擊證人', '零號會吸血了：綠線連上時跑遠、站進力場，或用帶晶片的子彈打她，都能斷線', '最後一條命剩三成血時，零號會借走你們其中一個人的大招', '每一種晶片，零號都有對應的招式', '「汲取」改成每 3 秒回一次血', '自瞄義眼改成擊倒 500 個敵人就解鎖'] },
     { v: '2.3.0', d: '2026.12.30', t: '手機更順', l: ['手機的戰鬥畫面順很多，「省電」畫質也重做過', '覺得卡的時候會自動調低畫質，還是卡就改成穩定的每秒 30 格', '補血道具加上會閃的綠色光圈，更容易看到', '新增匿名對局統計，用來調整難度。不含名字，可以在設定關閉'] },
     { v: '2.2.0', d: '2026.12.30', t: '全像素化', l: ['戰場、角色、主機、敵人和地圖全部改成像素風格', '射擊、技能、大招和爆炸照像素畫的方式重新設計', '介面和字型也一起換了，角色立繪、劇情圖和主選單維持原樣', '規則和數值不變，存檔照舊'] },
     { v: '2.0.0', d: '2026.12.30', t: '沒有編號的樓層', l: ['六台主機都關過一次之後，打完最後一站可以繼續往下走', '第七台主機：它記得你們打倒過誰，也會用你們帶的晶片', '兩個結局，由全隊投票決定', '新增序章：第一次玩可以先跟阿零練兩分鐘，隨時能跳過，之後在劇情檔案重玩'] },
@@ -363,5 +370,5 @@
     { v: '1.0.0', d: '2026.12.27', t: '正式版上線', l: ['新角色「破拆手」：近戰刀客，通關一次就能解鎖', '新晶片「反刃」「獵殺」，新增六種融合大招', '修正最終主機一直被冰凍時打不死的問題'] },
     { v: '0.9.0', d: '2026.12.27', t: '主機會變身', l: ['崩潰難度的主機會變身，最後一台有三條命', '主機戰會叫來小怪', '分裂晶片：多穿一座分裂力場一定更強'] },
   ];
-  return { VERSION, SEASON, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, PAIR, JOB, EVENT, LAND, LOAD, FOES, FO, BOSSES, HINTS, MOVES, HELL, GLIDE, OVER, TRAPS, TK, HAZ, TRAPMAP, LEN, SIX, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, FILES, TIES, unlockName, COLORS, HOSTILE };
+  return { DUO, DRAIN, VERSION, SEASON, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, PAIR, JOB, EVENT, LAND, LOAD, FOES, FO, BOSSES, HINTS, MOVES, HELL, GLIDE, OVER, TRAPS, TK, HAZ, TRAPMAP, LEN, SIX, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, FILES, TIES, unlockName, COLORS, HOSTILE };
 });

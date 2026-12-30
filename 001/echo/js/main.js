@@ -493,7 +493,7 @@
   /* ---------- 繪製 ---------- */
   let lt = performance.now();
   function hostFrame() {
-    const w = world; for (const e of w.foes) e.hpr = Math.max(0, e.hp / e.max); for (const f of w.fields) f.tr = f.t / f.T; for (const t of w.tels) t.q = t.t / t.dur; for (const u of w.turrets) u.q = u.t / 14; for (const p of w.players) p.cds = p.skills.map((s) => s.cd / s.max); for (const l of w.links) { l.eid = l.e.id; l.q = l.t / l.T; } for (const q of w.pulls) q.q = q.t / q.T; for (const h of w.haz) h.q = h.t / h.T; for (const s of w.shots) if (s.fz) s.lf = S.clamp(s.life / s.max, 0, 1);
+    const w = world; for (const e of w.foes) e.hpr = Math.max(0, e.hp / e.max); for (const f of w.fields) f.tr = f.t / f.T; for (const t of w.tels) t.q = t.t / t.dur; for (const u of w.turrets) u.q = u.t / 14; for (const p of w.players) p.cds = p.skills.map((s) => s.cd / s.max); for (const l of w.links) { l.eid = l.k === 2 && !l.h ? l.q2 : l.e.id; l.q = l.t / l.T; } for (const q of w.pulls) q.q = q.t / q.T; for (const h of w.haz) h.q = h.t / h.T; for (const s of w.shots) if (s.fz) s.lf = S.clamp(s.life / s.max, 0, 1);
     return { job: Net.jobOf(w), cart: w.cart, players: w.players, foes: w.foes, shots: w.shots, bul: w.bul, fields: w.fields, tels: w.tels, beams: w.beams, turrets: w.turrets, links: w.links, waves: w.waves, drops: w.drops, pulls: w.pulls, haz: w.haz, traps: w.traps, hint: w.hint, st: w.t, exitT: w.exitT, wave: w.room && w.room.waves ? [w.room.wave, w.room.waves.length] : [0, 0] };
   }
   // 手機太燙或太慢時自動降級：先降畫質，降到最低還是卡就改成穩定 30 格（畫一格、歇一格）
