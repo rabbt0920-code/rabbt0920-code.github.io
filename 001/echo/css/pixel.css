@@ -1,0 +1,16 @@
+/* 像素版介面：俐方體 11 號、直角與階梯缺角、硬邊立體框，圖片放大不模糊 */
+@font-face{font-family:"Cubic";src:url(../font/cubic.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--sans:"Cubic","NS TC",sans-serif;--serif:"Cubic","NS TC",sans-serif;--num:"Cubic","NS TC",sans-serif;--panel:linear-gradient(#101c32,#101c32);--px:4px;--cut:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+/* 主選單（#s-title）維持原本的樣子，不套像素規則 */
+#s-title{--sans:"NS TC","Microsoft JhengHei","PingFang TC",sans-serif;--serif:"NDisp TC","NS TC","Microsoft JhengHei",sans-serif;--num:"Chakra Petch",var(--sans);font-family:var(--sans)}
+:where(body *:not(#s-title,#s-title *)){border-radius:0!important;image-rendering:pixelated;font-synthesis:none!important;backdrop-filter:none!important}
+.btn:not(#s-title .btn){clip-path:var(--cut)!important;border-width:4px!important;border-style:solid;box-shadow:inset 4px 4px 0 rgba(255,255,255,.12),inset -4px -4px 0 rgba(0,0,0,.35)}
+.btn:not(#s-title .btn):active{transform:translateY(4px)!important;box-shadow:inset 4px 4px 0 rgba(0,0,0,.35)}
+.btn:not(#s-title *),.link:not(#s-title *),button:not(#s-title *){transition:none!important}
+#hud *{text-shadow:2px 2px 0 #05080f}
+/* 戰鬥介面 */
+#hint,#radio,.tm,#stageinfo,.sl,#vit>div,.card,.pop,.panel{border-width:4px}
+.rd{font-size:calc(16px*var(--fs))!important;line-height:1.3!important}
+input[type=range]{-webkit-appearance:none;appearance:none;height:12px;background:#0a1424;border:4px solid #2b4d72;height:20px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;background:#38e1ff;border:4px solid #0a1424;box-shadow:0 0 0 4px #38e1ff}input[type=range]::-moz-range-thumb{width:12px;height:24px;background:#38e1ff;border:4px solid #0a1424}
+/* 角色立繪維持高畫質，放大縮小都用平滑 */
+[style*="img/ferry.webp"],[style*="img/guard.webp"],[style*="img/paper.webp"],[style*="img/seal.webp"],[style*="img/tide.webp"],[style*="img/mask.webp"],[style*="img/claw.webp"]{image-rendering:auto!important}
