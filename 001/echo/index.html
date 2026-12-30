@@ -55,7 +55,7 @@
       <div class="mi join"><u></u><svg viewBox="0 0 24 24"><path d="M13 3h7v18h-7M3 12h11M10 8l4 4-4 4"/></svg><input id="t-code" type="text" maxlength="5" placeholder="輸入房號" aria-label="房號" autocomplete="off" autocapitalize="characters" enterkeyhint="go" spellcheck="false"><button id="b-join">加入</button></div>
       <div class="two"><button class="mi" id="b-board"><u></u><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8l-1-3H9z"/></svg><span><b>排行榜</b><small>通關時間</small></span></button><button class="mi" id="b-lab"><u></u><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.500"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/></svg><span><b>練習場</b><small>打靶試搭配</small></span></button></div>
       <div class="two"><button class="mi" id="b-altar"><u></u><svg viewBox="0 0 24 24"><path d="M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500"/></svg><span><b>黑市工坊</b><small></small></span></button><button class="mi" id="b-book"><u></u><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4.500L5 21zM9 8h6M9 12h6"/></svg><span><b>解鎖紀錄</b><small></small></span></button></div>
-      <div class="mini"><button class="link" id="b-how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.400-1.200.9-1.200 1.900M12 17v.1"/></svg>怎麼玩</button><button class="link" id="b-story"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v13"/></svg>重看劇情</button><button class="link" id="b-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4M5.300 5.300l2.800 2.800M15.900 15.900l2.800 2.800M5.300 18.700l2.800-2.800M15.900 8.100l2.800-2.800"/></svg>設定</button><button class="link" id="b-full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>全螢幕</button></div>
+      <div class="mini"><button class="link" id="b-how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.500"/><path d="M9.300 9.500a2.700 2.700 0 1 1 3.900 2.400c-.8.400-1.200.9-1.200 1.900M12 17v.1"/></svg>怎麼玩</button><button class="link" id="b-story"><svg viewBox="0 0 24 24"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v13"/></svg>劇情檔案</button><button class="link" id="b-set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4M5.300 5.300l2.800 2.800M15.900 15.900l2.800 2.800M5.300 18.700l2.800-2.800M15.900 8.100l2.800-2.800"/></svg>設定</button><button class="link" id="b-full"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6"/></svg>全螢幕</button></div>
       <p id="t-msg" role="status"></p>
     </div>
     <div class="cut pcard"><i class="av" id="p-av"></i><label for="t-name">你的名字</label><input id="t-name" type="text" maxlength="8" autocomplete="off" spellcheck="false" title="點一下可以改名字"><p class="st" id="p-st"></p><button class="btn" id="b-cloud" hidden></button></div>
@@ -87,7 +87,7 @@
   </section>
 
   <section class="screen over" id="s-phase"><div id="phase"></div><p id="waitbox" hidden></p></section>
-  <div id="s-story" role="dialog" aria-label="劇情" hidden><div id="st-img"></div><div id="st-text" aria-live="polite"></div><div id="st-nav"><em></em><button class="btn sm" id="st-skip">跳過</button><button class="btn" id="st-next">下一頁</button></div></div>
+  <div id="s-story" role="dialog" aria-label="劇情" hidden><div id="st-img"></div><div id="st-who" hidden></div><div id="st-text" aria-live="polite"></div><div id="st-nav"><em></em><button class="btn sm" id="st-skip">跳過</button><button class="btn" id="st-next">下一頁</button></div></div>
   <div id="veil"><div id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
   <div id="toast" role="status"></div>
 </div>
@@ -104,6 +104,7 @@
 <script src="js/sfx-data.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/peerjs.min.js"></script>
+<script src="js/lines.js"></script>
 <script src="js/story.js"></script>
 <script src="js/keys.js"></script>
 <script src="js/lab.js"></script>
