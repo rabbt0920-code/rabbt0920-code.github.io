@@ -48,7 +48,7 @@
   };
   const $ = (s) => document.querySelector(s); let cur = null;
   function draw() {
-    const { pages, i } = cur, p = pages[i], im = $('#st-img'); im.classList.remove('on'); void im.offsetWidth; im.style.backgroundImage = `url(img/${p.who ? 'title' : p.img}.webp)`; const fg = $('#st-who'); fg.hidden = !p.who; $('#s-story').classList.toggle('file', !!p.who); if (p.who) { fg.style.backgroundImage = `url(img/${p.who}.webp)`; fg.textContent = ''; } im.classList.add('on');
+    const { pages, i } = cur, p = pages[i], im = $('#st-img'); im.classList.remove('on'); void im.offsetWidth; im.style.backgroundImage = `url(img/${p.who ? 'title-hd' : p.img}${p.img === 'title' || p.img === 'zero' ? '-hd' : ''}.webp)`; const fg = $('#st-who'); fg.hidden = !p.who; $('#s-story').classList.toggle('file', !!p.who); if (p.who) { fg.style.backgroundImage = `url(img/${p.who}.webp)`; fg.textContent = ''; } im.classList.add('on');
     $('#st-text').innerHTML = (cur.cap ? `<h3>${cur.cap}</h3>` : '') + p.t.map((x, k) => `<p style="animation:fadeUp .6s ${0.25 + k * 0.9}s both">${x}</p>`).join(''); $('#st-nav em').innerHTML = pages.map((_, k) => `<u class="${k <= i ? 'on' : ''}"></u>`).join(''); $('#st-next').textContent = i === pages.length - 1 ? cur.last : '下一頁'; $('#st-next').focus({ preventScroll: true });
   }
   function play(ids, cb, last) { const pages = [].concat(ids).flatMap((k) => PAGES[k] || []); if (!pages.length) { if (cb) cb(); return; } cur = { pages, i: 0, cb, last: last || '繼續' }; $('#s-story').hidden = false; draw(); }
