@@ -1,4 +1,4 @@
-Noto Sans TC（思源黑體）
+﻿Noto Sans TC（思源黑體）
 Copyright 2014-2023 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 Chakra Petch
 Copyright 2018 The Chakra Petch Project Authors (https://github.com/cadsondemak/Chakra-Petch)
@@ -8,3 +8,5 @@ Copyright 2018 The Chakra Petch Project Authors (https://github.com/cadsondemak/
 
 PeerJS (js/peerjs.min.js)
 Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com — MIT License
+
+戰鬥畫面與其他介面：俐方體11號 Cubic 11，授權全文見 Cubic11-OFL.txt
