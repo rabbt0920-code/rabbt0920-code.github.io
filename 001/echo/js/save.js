@@ -2,11 +2,11 @@
 (function () {
   'use strict';
   const D = window.DATA, KEY = 'echo2.save';
-  const blank = () => ({ v: 1, inc: 0, up: {}, un: [], runs: 0, best: 0, st: { bossKills: 0, maxPass: 0, react: 0, maxCred: 0, maps: 0, kill: 0, mate: 0, hack: 0, save: 0, revive: 0, ramp: 0, boss: {}, wins: 0, diffWin: {}, roleBoss: {}, roleWin: {}, rk: {}, lost: {}, file: {} } });
+  const blank = () => ({ v: 1, inc: 0, up: {}, un: [], runs: 0, best: 0, st: { bossKills: 0, maxPass: 0, react: 0, maxCred: 0, maps: 0, kill: 0, mate: 0, hack: 0, save: 0, revive: 0, ramp: 0, boss: {}, wins: 0, diffWin: {}, roleBoss: {}, roleWin: {}, rk: {}, lost: {}, file: {}, fate: {} } });
   const int = (v, m) => Math.max(0, Math.min(m || 1e9, Math.floor(+v) || 0));
   function clean(o) { // 讀進來的資料一律檢查，壞掉就用預設值
     const s = blank(); if (!o || typeof o !== 'object') o = {}; s.inc = int(o.inc, 1e6); s.runs = int(o.runs); s.best = int(o.best); for (const k in D.ALTAR) s.up[k] = int(o.up && o.up[k], D.ALTAR[k].max); const t = o.st || {}; for (const k in s.st) if (typeof s.st[k] === 'number') s.st[k] = int(t[k]);
-    for (const k in D.BOSSES) s.st.boss[k] = int(t.boss && t.boss[k]); for (const k in D.DIFF) s.st.diffWin[k] = int(t.diffWin && t.diffWin[k]); for (const k of D.RO) s.st.roleBoss[k] = int(t.roleBoss && t.roleBoss[k]); for (const k of D.RO) { s.st.roleWin[k] = int(t.roleWin && t.roleWin[k]); s.st.file[k] = int(t.file && t.file[k], D.FILES.length); for (const g in D.BOSSES) { const q = int(t.rk && t.rk[k + ':' + g]); if (q) s.st.rk[k + ':' + g] = q; } } for (const g in D.BOSSES) s.st.lost[g] = int(t.lost && t.lost[g], 1); s.un = Array.isArray(o.un) ? o.un.filter((k) => D.LOCKED.has(k)) : []; return s;
+    for (const k in D.BOSSES) s.st.boss[k] = int(t.boss && t.boss[k]); for (const k in D.DIFF) s.st.diffWin[k] = int(t.diffWin && t.diffWin[k]); for (const k of D.RO) s.st.roleBoss[k] = int(t.roleBoss && t.roleBoss[k]); for (const k of D.RO) { s.st.roleWin[k] = int(t.roleWin && t.roleWin[k]); s.st.file[k] = int(t.file && t.file[k], D.FILES.length); for (const g in D.BOSSES) { const q = int(t.rk && t.rk[k + ':' + g]); if (q) s.st.rk[k + ':' + g] = q; } } for (const k of ['cut', 'keep']) s.st.fate[k] = int(t.fate && t.fate[k]); for (const g in D.BOSSES) s.st.lost[g] = int(t.lost && t.lost[g], 1); s.un = Array.isArray(o.un) ? o.un.filter((k) => D.LOCKED.has(k)) : []; return s;
   }
   let raw = null; try { raw = JSON.parse(localStorage.getItem(KEY)); } catch { /* 無痕模式 */ }
   let d = clean(raw), fresh = [];
@@ -23,7 +23,7 @@
   let bank = null; const BK = 'echo2.bank', CNT = ['react', 'kill', 'mate', 'hack', 'save', 'revive', 'ramp'];
   const banks = () => { try { const o = JSON.parse(localStorage.getItem(BK)); return Array.isArray(o) ? o.filter((b) => b && typeof b.rid === 'string') : []; } catch { return []; } }, hold = (l) => { try { localStorage.setItem(BK, JSON.stringify(l.slice(0, 3))); } catch { /* 無痕模式 */ } };
   function recall(rid) { const b = banks().find((x) => x.rid === rid); if (!b) return null; const s = {}; for (const k of CNT) s[k] = int(b.s && b.s[k]); return { rid, s, inc: Math.max(0, +b.inc || 0), beaten: int(b.beaten, 3), maps: int(b.maps, 9), got: int(b.got, 1e6) }; }
-  const incOf = (m, p) => ((m.maps * 16 + m.beaten.length * 24 + (m.over ? 12 : 0) + (m.over === 'win' ? 60 : 0) + p.s.kill / 12) * D.DIFF[m.diff].gain);
+  const incOf = (m, p) => ((m.maps * 16 + m.beaten.length * 24 + (m.over ? 12 : 0) + (m.over === 'win' ? 60 : 0) + (m.fate === 'cut' || m.fate === 'keep' ? 80 : 0) + p.s.kill / 12) * D.DIFF[m.diff].gain);
   function begin() { bank = null; fresh = []; }
   function deposit(m, me) { // 只收和上次入帳的差額
     const p = m.players[me], rid = String(m.rid || ''); if (!bank || bank.rid !== rid) bank = recall(rid);
@@ -31,7 +31,7 @@
     const t = d.st, B = bank, s = {}; for (const k of CNT) { t[k] += Math.max(0, Math.round(p.s[k] - (B.s[k] || 0))); s[k] = Math.max(p.s[k], B.s[k] || 0); } t.maxPass = Math.max(t.maxPass, p.s.maxPass); t.maxCred = Math.max(t.maxCred, Math.floor(p.s.maxCred)); t.maps += Math.max(0, m.maps - B.maps);
     for (const g of m.beaten.slice(B.beaten)) { t.bossKills++; t.boss[g] = (t.boss[g] || 0) + 1; t.lost[g] = 0; const rk = p.role + ':' + g; t.rk[rk] = (t.rk[rk] || 0) + 1; t.roleBoss[p.role] = (t.roleBoss[p.role] || 0) + 1; }
     const inc = incOf(m, p), add = Math.max(0, Math.round(inc) - Math.round(B.inc)); d.inc += add; bank = { rid, s, inc: Math.max(inc, B.inc), beaten: Math.max(m.beaten.length, B.beaten), maps: Math.max(m.maps, B.maps), got: B.got + add, over: m.over };
-    if (m.over) { d.runs++; d.best = Math.max(d.best, m.stage + 1); if (m.over === 'win') { t.wins++; t.diffWin[m.diff] = (t.diffWin[m.diff] || 0) + 1; t.roleWin[p.role] = (t.roleWin[p.role] || 0) + 1; } else if (m.god && t.lost[m.god] != null) t.lost[m.god] = 1; }
+    if (m.over) { d.runs++; d.best = Math.max(d.best, m.stage + 1); if (m.over === 'win') { t.wins++; t.diffWin[m.diff] = (t.diffWin[m.diff] || 0) + 1; t.roleWin[p.role] = (t.roleWin[p.role] || 0) + 1; if (t.fate[m.fate] != null) t.fate[m.fate]++; if (m.fate === 'fell' && m.god) t.lost[m.god] = 1; } else if (m.god && t.lost[m.god] != null) t.lost[m.god] = 1; }
     hold([...(m.over ? [] : [bank]), ...banks().filter((b) => b.rid !== rid)]); check(); put(); return bank;
   }
   /* 存檔碼 */
