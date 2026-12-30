@@ -1,7 +1,7 @@
 /* 殘響協定 第 3 版：所有名稱、說明、數值。調平衡先改這裡。 */
 (function (root, f) { if (typeof module === 'object' && module.exports) module.exports = f(); else root.DATA = f(); })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
-  const VERSION = '1.3.0', SEASON = 1, MAXLV = 5; // SEASON：平衡大改時加 1，排行榜就換新的一季，舊榜保留
+  const VERSION = '1.6.1', SEASON = 2, MAXLV = 5; // SEASON：平衡大改時加 1，排行榜就換新的一季，舊榜保留
   const pc = (x) => Math.round(x * 100) + '%';
 
   /* ---------- 技能：shot 會飛、會穿過力場；field 替穿過的子彈蓋上晶片 ---------- */
@@ -41,7 +41,6 @@
     pierce:  { name: '穿刺', c: '#ffe08a', fx: (e) => `傷害 +${pc(0.05 * e)}，多貫穿 ${1 + Math.floor(e / 2)} 個，每個再 +12%，無視盾牌`, field: '', aw: '串燒：每貫穿一個改成 +30%' },
     grav:    { name: '重力', c: '#9aa7ff', fx: (e) => `拉攏並重壓：爆炸、連鎖、力場傷害 +${pc(TUNE.press[0] + TUNE.press[1] * e)}`, field: '拉攏並重壓裡面的敵人', aw: '重力井：被拉到的敵人會暈一下' },
     rot:     { name: '腐蝕', c: '#b5d65a', fx: (e) => `腐蝕 ${pc(TUNE.rot[0] + TUNE.rot[1] * e)}；每層受傷 +${(100 * (TUNE.rust[0] + TUNE.rust[1] * e)).toFixed(1)}%、攻擊 -2%，最多 10 層`, field: '裡面的敵人被腐蝕', aw: '崩解：每層改成攻擊 -3.5%' },
-    fortune: { name: '抽成', c: '#ffd65c', fx: (e) => `命中有 ${pc(0.02 * e)} 機率掉出信用點`,              field: '', aw: '複利：每 25 信用點，傷害 +1%' },
     // 角色專屬
     guide:   { name: '轉發', c: '#3fe0cf', own: 'ferry', fx: (e) => `每穿過一座力場，傷害再 +${pc(0.05 + 0.03 * e)}`, field: '', aw: '全速：最多能疊十座，而且越飛越快' },
     ebb:     { name: '回彈', c: '#59f0c0', own: 'ferry', fx: (e) => `飛到盡頭會掉頭再飛一次，傷害 ${pc(0.5 + 0.1 * e)}`, field: '', aw: '來回：可以掉頭兩次' },
@@ -168,7 +167,27 @@
     spring:{ name: '醫療站', desc: '回復 45% 血量，失真歸零', c: '#7ee08a' },
     vault: { name: '金庫', desc: '每人 60 信用點', c: '#ffd65c' },
     forge: { name: '改裝間', desc: '隨機一片晶片升一級', c: '#ffb14d' },
+    // 特殊房間：有自己的目標（sim.js 的 startJob）
+    rush:  { name: '限時清場', desc: '時間內清完，多選一次晶片', c: '#ff9a5c', sp: 1 },
+    cart:  { name: '護送貨車', desc: '貨車平安出去，多選一次晶片', c: '#7fd0ff', sp: 1 },
+    hunt:  { name: '懸賞目標', desc: '45 秒內擊倒，多選一次晶片', c: '#ff6c8f', sp: 1 },
+    bet:   { name: '黑市賭局', desc: '押 40，沒人倒地就拿回 100', c: '#e6c86a', sp: 1 },
+    // 救人：老周、小滿下一場主機戰會來幫忙；阿標是情報商人，當場付錢買情報，之後回報他查到的事
+    tech:  { name: '求救：老周', desc: '機房的老技師', c: '#8fe8e0', sp: 1, who: 1 },
+    doc:   { name: '求救：小滿', desc: '地下診所的醫生', c: '#9df0a8', sp: 1, who: 1 },
+    snitch:{ name: '求救：阿標', desc: '情報商人，花錢買情報', c: '#d9b0ff', sp: 1, who: 1 },
   };
+  const PAIR = { base: ['elite', 'spring', 'vault', 'forge'], sp: ['rush', 'cart', 'hunt', 'bet'], who: ['tech', 'doc', 'snitch'] };
+  const JOB = { rush: 26, hunt: 45, bet: [40, 100], snitch: 60, cart: { hp: [80, 62], spd: 62, near: 270 } }; // 秒數；押多少、拿回多少；阿標給多少；貨車血量＝第一個數＋第二個數×人數
+  // 突發狀況：整站都生效，選路線時就看得到
+  const EVENT = {
+    dark: { name: '全區停電', d: '看不遠，敵人也一樣', c: '#8fa6c8' },
+    tide: { name: '漲潮',     d: '每隔一陣子淹水，雙方都變慢', c: '#5cc8f0', P: 16, on: 5.5 },
+    riot: { name: '機器內鬨', d: '敵人多兩成，但會互相攻擊', c: '#ffb14d' },
+    raid: { name: '空投轟炸', d: '紅圈會落在身邊，敵人也會被炸', c: '#ff7a5c' },
+  };
+  // 每張地圖自己的名字和招牌敵人；min 最早第幾站會出現
+  const LAND = { alley: { name: '貨櫃屋巷', foe: ['crawler', 'drone'], min: 0 }, temple: { name: '水上黑市', foe: ['hive', 'spitter'], min: 1 }, dock: { name: '乾船塢', foe: ['torch', 'bomber'], min: 1 }, power: { name: '變電層', foe: ['frost', 'drone'], min: 1 }, tower: { name: '企業塔底層', foe: ['phase', 'gunner'], min: 3 } };
   const LOAD = { chip: 3, skill: 5 };
 
   /* ---------- 敵人 ---------- */
@@ -202,6 +221,7 @@
     yama:    { name: '終審',     hp: 430000, r: 70, dmg: 21, elite: 2 },
     dummy:   { name: '靶機',     hp: 300, r: 26, spd: 0, dmg: 0, cost: 0, dummy: 1 }, // 練習場專用，放最後
     dummyb:  { name: '主機靶',   hp: 9000, r: 52, spd: 0, dmg: 0, cost: 0, fix: 1, dummy: 1 },
+    part:    { name: '電網零件', hp: 240,  r: 24, spd: 0, dmg: 14, cost: 0, fix: 1 }, // 電網解體時追人的零件，打它本體也會痛
   };
   const FO = Object.keys(FOES);
   const BOSSES = {
@@ -223,7 +243,10 @@
   const lives = (g, diff) => (diff === 'abyss' ? BOSSES[g].tier : BOSSES[g].tier === 3 ? 2 : 1);
   // 主機戰血量掉到門檻時，固定叫來的一小隊
   const SQUAD = { debt: ['drone', 'bomber', 'drone'], tideb: ['frost', 'crawler', 'drone'], gate: ['shield', 'drone', 'miner'], mirror: ['phase', 'drone', 'sniper'], thunder: ['aegis', 'drone', 'crawler'], yama: ['torch', 'phase', 'drone'] };
-  const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷', '打破護盾，或站進力場擋', '彈幕要倒流了，注意背後', '只有綠圈裡安全', '第一次亮的是假的', '它在穩壓，傷害暫時被壓低'];
+  const HINTS = ['', '帶晶片的子彈會累積斷線', '斷線中，傷害 1.5 倍', '電塔在替它供電，先拆電塔', '拉著那條線穿過力場就能切斷', '兩台靠太近，幾乎打不動', '找出本體，假影碎掉會噴彈', '被宣判的人，快站進力場', '拆掉倒數器，不然全隊受重傷', '打破護盾，或站進力場擋', '彈幕要倒流了，注意背後', '只有綠圈裡安全', '第一次亮的是假的', '它在穩壓，傷害暫時被壓低',
+    '它盯上最遠的人了，引它撞牆', '潛進水裡時打不到它，離開水圈', '它們在繞圈包夾，趁缺口衝出去', '紫線會穿過護盾，站在盾裡也要閃', '零件會追人，打零件本體也會受傷', '鏈身會穿過護盾，宣判時打不到它',
+    '它盯上最遠的人了，引它撞牆', '它貼地衝過來了，離開紅圈', '它們在繞圈包夾，趁缺口衝出去', '它連續換位，紅線亮起就閃', '零件會追人，打零件本體也會受傷', '別碰到它拖著的鏈身']; // 14～19 崩潰的移動招，20～25 普通和過載的
+  const MOVES = { debt: '強制追繳', tideb: '潛流', gate: '雙軌飄移', mirror: '連續閃現', thunder: '解體追蹤', yama: '蛇行宣判' }, HELL = { solo: 1.25, team: 1.5 }, GLIDE = { normal: { spd: 0.72, dmg: 0.8, gap: 1.5 }, hard: { spd: 0.85, dmg: 0.9, gap: 1.2 } }; // 崩潰難度：主機的高速移動，以及主機招式的傷害倍率（一個人、兩人以上）。GLIDE：普通、過載的移動招，spd 快慢、dmg 傷害、gap 間隔拉長幾倍；沒有無敵也不穿盾
 
   /* ---------- 晶片全部滿級後，診所開放的加購 ---------- */
   const OVER = { cost: 200, max: 3, hp: { name: '加厚裝甲', per: 0.12, desc: '血量上限 +12%' }, spd: { name: '高速關節', per: 0.05, desc: '移動速度 +5%' } };
@@ -258,7 +281,7 @@
     easy:   { name: '輕鬆', down: 5, hp: 0.72, dmg: 0.7,  gain: 0.8, tip: '先熟悉力場怎麼用' },
     normal: { name: '普通', down: 3, hp: 1,    dmg: 1,    gain: 1,   tip: '要會躲，也要會借力場' },
     hard:   { name: '過載', down: 3, hp: 1.5,  dmg: 1.35, gain: 1.5, tip: '沒有流派就撐不過去', lock: 1 },
-    abyss:  { name: '崩潰', down: 3, hp: 2.3,  dmg: 1.75, gain: 2.2, tip: '主機會變身：第二台兩條命，最後一台三條命', lock: 1 },
+    abyss:  { name: '崩潰', down: 3, hp: 2.3,  dmg: 1.75, gain: 2.2, tip: '主機會變身，還會高速移動，有些招穿得過護盾', lock: 1 },
   };
 
   /* ---------- 黑市工坊：永久強化（用資料碎片購買，可以全部退回） ---------- */
@@ -283,7 +306,6 @@
     { id: 'c:pierce',  how: '關掉任何一台主機',                 need: 1,    get: (s) => s.bossKills },
     { id: 'c:grav',    how: '讓一發子彈穿過 5 座力場',         need: 5,    get: (s) => s.maxPass },
     { id: 'c:rot',     how: '累計觸發 150 次晶片反應',         need: 150,  get: (s) => s.react },
-    { id: 'c:fortune', how: '身上同時有 200 信用點',           need: 200,  get: (s) => s.maxCred },
     { id: 's:disc',    how: '走完 4 張地圖',                  need: 4,    get: (s) => s.maps },
     { id: 's:arc',     how: '累計擊倒 250 個敵人',             need: 250,  get: (s) => s.kill },
     { id: 's:lane',    how: '累計借用隊友力場 2,500 次',       need: 2500, get: (s) => s.mate },
@@ -299,7 +321,14 @@
   for (const k in RELICS) if (RELICS[k].boss) UNLOCKS.push({ id: 't:' + k, how: `關掉「${BOSSES[RELICS[k].boss].name}」`, need: 1, get: (s) => n(s.boss, RELICS[k].boss) });
   for (const r of RO) UNLOCKS.push({ id: 'c:' + ROLES[r].own[1], how: `用${ROLES[r].name}累計關掉 2 台主機`, need: 2, get: (s) => n(s.roleBoss, r) });
   const LOCKED = new Set(UNLOCKS.map((u) => u.id)); // 沒列在這裡的，一開始就能用
-  const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」`, i: () => `義體「${IMPLANTS[k].name}」` }[t](); };
+  /* ---------- 隊員檔案：每人三段，依序解鎖。how 條件、gain 碎片。文字在 lines.js ---------- */
+  const TIES = { guard: 'gate', paper: 'mirror', seal: 'thunder', tide: 'tideb', mask: 'yama', claw: 'debt' }; // 中繼手沒有特定的主機，要關三台不同的
+  const FILES = [
+    { gain: 40,  how: () => '用這個角色關掉一台主機', ok: (s, r) => n(s.roleBoss, r) >= 1 },
+    { gain: 60,  how: (r) => (TIES[r] ? `用這個角色關掉「${BOSSES[TIES[r]].name}」` : '用這個角色關掉三台不同的主機'), ok: (s, r) => (TIES[r] ? n(s.rk, r + ':' + TIES[r]) >= 1 : Object.keys(BOSSES).filter((g) => n(s.rk, r + ':' + g) > 0).length >= 3) },
+    { gain: 100, how: () => '用這個角色通關一次', ok: (s, r) => n(s.roleWin, r) >= 1 },
+  ];
+  const unlockName = (id) => { const [t, k] = id.split(':'); return { c: () => `晶片「${CHIPS[k].name}」`, s: () => `技能「${SKILLS[k].name}」`, r: () => `拆線人「${ROLES[k].name}」`, b: () => `新主機「${BOSSES[k].name}」`, d: () => `難度「${DIFF[k].name}」`, t: () => `零件「${RELICS[k].name}」`, f: () => `${ROLES[k].name}的隊員檔案`, i: () => `義體「${IMPLANTS[k].name}」` }[t](); };
 
   // 紅、橘紅、洋紅只留給敵人和危險區；自己人用青、藍、紫、黃綠，晶片用金、藍、綠、紫
   const COLORS = ['#3fe0cf', '#5b9dff', '#c48bff', '#b9e35a'], HOSTILE = '#ff4b36';
@@ -308,6 +337,11 @@
   const LEARN = 60; // 診所學技能的價錢
   // 主選單右下角的更新日誌，最新的放最前面。v 版本、d 日期、t 標題、l 內容
   const NEWS = [
+    { v: '1.6.1', d: '2026.12.30', t: '路線自己選', l: ['每站之後三選一：地圖、委託條件、突發狀況和岔路內容都先看得到', '新的岔路房間：限時清場、護送貨車、懸賞目標、黑市賭局，還有三個會求救的人', '老周和小滿會在下一場主機戰來幫忙，情報商人阿標會花錢跟你們買情報', '四種突發狀況：全區停電、漲潮、機器內鬨、空投轟炸', '路線會影響通關時間，排行榜換成第 2 季'] },
+    { v: '1.5.0', d: '2026.12.30', t: '主機認得你了', l: ['主機的開場白會看你的角色、流派，還有上次誰贏。血量剩一半和關機時也會說話', '新增隊員檔案：七位拆線人各有三段故事，達成條件就解鎖，並送資料碎片', '主機會越打越破：外殼裂開、冒煙、露出核心，看得出快贏了'] },
+    { v: '1.4.2', d: '2026.12.30', t: '主機登場畫面、主機移動招', l: ['主機登場和變身的畫面播完才開打，播放時整場暫停，不計時也不會受傷', '多人連線會等所有人看完再一起開始', '普通、過載難度的主機也會用移動招，速度比崩潰慢，沒有無敵，護盾擋得住'] },
+    { v: '1.4.1', d: '2026.12.29', t: '移除晶片「抽成」', l: ['移除會掉信用點的晶片「抽成」，它讓全隊的錢多到用不完，診所失去取捨', '進行中的存檔如果裝著這片晶片，續玩時那個插槽會空出來'] },
+    { v: '1.4.0', d: '2026.12.29', t: '崩潰難度：主機動起來', l: ['崩潰難度的六台主機各有一種高速移動：追擊、潛行、飄移、閃現、解體追蹤、蛇行', '新的紫色攻擊會穿過護盾，站在盾裡只能擋掉一半傷害；雙哨會直接撞碎稜鏡牆', '洩洪潛水、終審宣判時短暫打不到，畫面會有提示', '崩潰難度主機的傷害提高到 1.5 倍，SOLO 是 1.25 倍'] },
     { v: '1.3.0', d: '2026.12.29', t: '練習場、手把、破拆手融合', l: ['新增練習場：自由搭配技能、晶片、融合、義體，對著靶機看每秒傷害，還沒解鎖的也能試', '破拆手新增 13 種融合大招：「躍空」系列不需要力場技能，關掉第一台主機就能拿到「躍空縛網」', '支援手把，選單也能操作；設定裡可以改鍵盤、滑鼠和手把的按鍵', '新義體「自瞄義眼」：沒按開火時自動攻擊最近的敵人。累計擊倒 1,500 個敵人解鎖，黑市工坊可以買成開場自帶'] },
     { v: '1.2.0', d: '2026.12.29', t: '自動存檔、SOLO、排行榜', l: ['每過一站自動存檔，關掉網頁也能從那一站的開頭繼續', '房主離線時會等他回來，也可以由任何一位隊友接手開房，房號不變', '新增 SOLO 模式：不帶 AI，一個人打完八站', '新增通關排行榜：單人榜看 SOLO，多人榜看兩位以上真人的隊伍，四種難度分開排', '主選單重新安排'] },
     { v: '1.1.2', d: '2026.12.28', t: '力場修正、診所學技能', l: ['修正力場冷卻會一直退回，疊出幾十座力場和無限回血的問題', '同一個技能最多同時三座力場；重疊的回血只有最強的一座算全額', '診所可以花 60 點學一項技能，技能欄滿了也能換', '跳過技能前會再問一次', '修正文字設成「大」時超出畫面'] },
@@ -317,5 +351,5 @@
     { v: '1.0.0', d: '2026.12.27', t: '正式版上線', l: ['新角色「破拆手」：近戰刀客，通關一次就能解鎖', '新晶片「反刃」「獵殺」，新增六種融合大招', '修正最終主機一直被冰凍時打不死的問題'] },
     { v: '0.9.0', d: '2026.12.27', t: '主機會變身', l: ['崩潰難度的主機會變身，最後一台有三條命', '主機戰會叫來小怪', '分裂晶片：多穿一座分裂力場一定更強'] },
   ];
-  return { VERSION, SEASON, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, LOAD, FOES, FO, BOSSES, HINTS, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, unlockName, COLORS, HOSTILE };
+  return { VERSION, SEASON, STACK, LEARN, NEWS, MAXLV, SKILLS, SK, CHIPS, CH, split, REACT, ROLES, RO, BUILD, TUNE, lives, bigger, SQUAD, IMPLANTS, RELICS, FUSE, CONTRACTS, FORKS, PAIR, JOB, EVENT, LAND, LOAD, FOES, FO, BOSSES, HINTS, MOVES, HELL, GLIDE, OVER, TRAPS, TK, HAZ, TRAPMAP, ROUTE, SCALE, AI_DMG, DIFF, ALTAR, UNLOCKS, LOCKED, FILES, TIES, unlockName, COLORS, HOSTILE };
 });

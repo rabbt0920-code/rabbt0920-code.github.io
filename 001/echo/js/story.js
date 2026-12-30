@@ -22,6 +22,7 @@
   };
   // 第一次到每張地圖、第一次遇到每台主機時講一句
   const RADIO = {
+    dark: '電被切了，我這邊也看不到你們。好消息是，它們也看不遠。', tide: '水要上來了。淹水的時候大家都慢，別在那時候衝。', riot: '兩批機器搶同一塊地盤，讓它們先打。你們撿剩的就好。', raid: '上面有轟炸機在丟東西。紅圈亮了就走，順便把它們引進去。',
     alley: '這一帶的人都搬光了，只剩巡邏機。跟著地上的箭頭走，門我來開。', temple: '黑市上個月還在做生意。別掉進水裡，底下的抽水機沒關。', dock: '輸送帶是它在控制的，會把你們往敵人那邊送。反過來用也行。', power: '黃框的地板會通電，閃黃光就離開。放心，它們的機器也會被電。', tower: '門口還掛著「為您服務」。往上走，今晚最後一台在頂樓。',
     debt: '它在查你們的帳。被那條線鎖住，就往力場跑，線會斷。', tideb: '它把閘門打開了。別跟水硬拼，找缺口，或是直接衝過去。', gate: '兩台共用一面護盾，靠在一起就打不動。把它們拆散。', mirror: '畫面上有好幾個它，只有一個會痛。先穿過力場再開槍。', thunder: '它會搶你們的力場。搶走了就打回來，不要捨不得。', yama: '聽到自己被宣判就站進力場。它的判決……從來沒有算錯過。所以別讓它算完。',
     thunder2: '它把備用電源全部接上了。看到子彈停在半空，就往旁邊讓。', yama2: '它要跳過上訴，直接執行。先亮的那一邊是騙你們的。',
@@ -30,15 +31,17 @@
   };
   const $ = (s) => document.querySelector(s); let cur = null;
   function draw() {
-    const { pages, i } = cur, p = pages[i], im = $('#st-img'); im.classList.remove('on'); void im.offsetWidth; im.style.backgroundImage = `url(img/${p.img}.webp)`; im.classList.add('on');
-    $('#st-text').innerHTML = p.t.map((x, k) => `<p style="animation:fadeUp .6s ${0.25 + k * 0.9}s both">${x}</p>`).join(''); $('#st-nav em').innerHTML = pages.map((_, k) => `<u class="${k <= i ? 'on' : ''}"></u>`).join(''); $('#st-next').textContent = i === pages.length - 1 ? cur.last : '下一頁'; $('#st-next').focus({ preventScroll: true });
+    const { pages, i } = cur, p = pages[i], im = $('#st-img'); im.classList.remove('on'); void im.offsetWidth; im.style.backgroundImage = `url(img/${p.who ? 'title' : p.img}.webp)`; const fg = $('#st-who'); fg.hidden = !p.who; $('#s-story').classList.toggle('file', !!p.who); if (p.who) { fg.style.backgroundImage = `url(img/${p.who}.webp)`; fg.textContent = ''; } im.classList.add('on');
+    $('#st-text').innerHTML = (cur.cap ? `<h3>${cur.cap}</h3>` : '') + p.t.map((x, k) => `<p style="animation:fadeUp .6s ${0.25 + k * 0.9}s both">${x}</p>`).join(''); $('#st-nav em').innerHTML = pages.map((_, k) => `<u class="${k <= i ? 'on' : ''}"></u>`).join(''); $('#st-next').textContent = i === pages.length - 1 ? cur.last : '下一頁'; $('#st-next').focus({ preventScroll: true });
   }
   function play(ids, cb, last) { const pages = [].concat(ids).flatMap((k) => PAGES[k] || []); if (!pages.length) { if (cb) cb(); return; } cur = { pages, i: 0, cb, last: last || '繼續' }; $('#s-story').hidden = false; draw(); }
   function end() { if (!cur) return; const f = cur.cb; cur = null; $('#s-story').hidden = true; if (f) f(); }
   function next() { if (!cur) return; if (++cur.i >= cur.pages.length) { cur.i--; end(); } else draw(); }
   $('#st-next').onclick = (e) => { e.stopPropagation(); next(); }; $('#st-skip').onclick = (e) => { e.stopPropagation(); end(); }; $('#s-story').onclick = next;
   addEventListener('keydown', (e) => { if (!cur) return; if (e.code === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); end(); } else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) next(); } else e.stopImmediatePropagation(); }, true);
-  let tm = 0; function radio(k) { const s = RADIO[k], e = $('#radio'); if (!s) return; e.innerHTML = `${window.Icons.svg('radio')}<b>阿零</b>${s}`; e.hidden = true; void e.offsetWidth; e.hidden = false; window.Sound.play('radio', { vol: 0.5 }); clearTimeout(tm); tm = setTimeout(() => { e.hidden = true; }, 5200 + s.length * 70); }
+  let tm = 0; function radio(k) { const s = RADIO[k], e = $('#radio'); if (!s) return; e.className = ''; e.innerHTML = `${window.Icons.svg('radio')}<b>阿零</b>${s}`; e.hidden = true; void e.offsetWidth; e.hidden = false; window.Sound.play('radio', { vol: 0.5 }); clearTimeout(tm); tm = setTimeout(() => { e.hidden = true; }, 5200 + s.length * 70); }
+  function say(name, s, cls) { const e = $('#radio'); if (!s || !e.hidden) return false; e.className = cls || 'host'; e.innerHTML = `${window.Icons.svg(cls ? 'user' : 'host')}<b>${name}</b>${s}`; e.hidden = false; window.Sound.play('radio', { vol: 0.4 }); clearTimeout(tm); tm = setTimeout(() => { e.hidden = true; }, cls ? 5600 : 4200); return true; } // 主機說話；阿零正在講就讓她講完
+  function file(r, i, cb) { const f = window.Lines.FILE[r][i]; if (!f) return; cur = { pages: f.t.map((t) => ({ who: r, t })), i: 0, cb, last: '回到檔案', cap: `${window.DATA.ROLES[r].name}　${'一二三'[i]}、${f.n}` }; $('#s-story').hidden = false; draw(); }
   function hush() { clearTimeout(tm); $('#radio').hidden = true; }
-  window.Story = { play, radio, hush, get on() { return !!cur; }, PAGES, RADIO };
+  window.Story = { play, radio, say, file, hush, get on() { return !!cur; }, PAGES, RADIO };
 })();
