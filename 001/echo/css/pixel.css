@@ -14,3 +14,5 @@
 input[type=range]{-webkit-appearance:none;appearance:none;height:12px;background:#0a1424;border:4px solid #2b4d72;height:20px}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;background:#38e1ff;border:4px solid #0a1424;box-shadow:0 0 0 4px #38e1ff}input[type=range]::-moz-range-thumb{width:12px;height:24px;background:#38e1ff;border:4px solid #0a1424}
 /* 角色立繪維持高畫質，放大縮小都用平滑 */
 [style*="img/ferry.webp"],[style*="img/guard.webp"],[style*="img/paper.webp"],[style*="img/seal.webp"],[style*="img/tide.webp"],[style*="img/mask.webp"],[style*="img/claw.webp"]{image-rendering:auto!important}
+/* 劇情畫面的圖也維持高畫質 */
+#st-img{image-rendering:auto!important}
