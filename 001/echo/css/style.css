@@ -165,3 +165,7 @@ table{border-collapse:collapse;width:100%;font-size:calc(20px*var(--fs))}th{font
 #radio.ally{border-color:#7ee08a;background:rgba(8,28,18,.93);color:#eafff0}#radio.ally b,#radio.ally svg{color:#7ee08a}
 .way{text-align:left}.way p{line-height:1.4}.way p b{display:block}.way .evt{border-left:4px solid var(--c);padding-left:10px}.way .evt b,.way .frk b{color:var(--c)}.way .frk{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:.88em}.way .frk span{border-top:2px solid var(--c);padding-top:5px}.way .ctr{font-size:.92em}
 .fu.way{width:330px;min-height:330px}.fu.way .foot{padding-top:4px}.touch .fu.way{width:340px;min-height:230px;font-size:16.5px;padding:9px 13px}.touch .way p+p{margin-top:3px}.touch .way .frk{gap:6px}
+
+#radio.zero{border-color:#dff6ff}#radio.zero b,#radio.zero svg{color:#dff6ff}
+.fu.way.big{width:400px;min-height:250px;font-size:calc(20px*var(--fs))}.touch .fu.way.big{width:420px;min-height:190px;font-size:18px}
+.tr.mn{grid-template-columns:52px 108px repeat(6,1fr)}.tr.mn .btn,.tr.mn .lk{font-size:.82em;line-height:1.25;white-space:normal}
