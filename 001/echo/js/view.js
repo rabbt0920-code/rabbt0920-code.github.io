@@ -125,6 +125,33 @@
           case 'spear': P('snipe', { vol: 0.6 * v, rate: 0.8, pan: pn, gap: 0.06 }); this.arcs.push({ x: e.x, y: e.y, x2: e.x + Math.cos(e.a) * e.l, y2: e.y + Math.sin(e.a) * e.l, t: 0, beam: 1, c: '#ff4df0' }); this.kick(4); break;
           case 'pierced': this.word('穿盾', e.x, e.y - 34, 24, '#ff9df6', 0.2); break;
           case 'crush': P('boom', { vol: 0.5 * v }); this.spark(e.x, e.y, 26, '#bfeaff', 480); this.word('牆被撞碎', e.x, e.y - 24, 24, '#ffd3ca', 0.3); break;
+          case 'judge': P('gavel', { vol: 1 }); this.kick(8); this.tipOnce('law', '天平出現了', e.n > 1 ? '全員上秤，砝碼也推上去，兩邊要一樣重' : '把砝碼推上一邊，再站到另一邊', '#5cc8f0'); break;
+          case 'weightOn': P('lock', { vol: 0.9, rate: 1.2 }); this.ring(e.x, e.y, 90, '#7ee08a', 0.5, 8); this.word('砝碼上秤了', e.x, e.y - 60, 24, '#c9ffd2', 0.3); break;
+          case 'acquit': P('brk', { vol: 1 }); this.kick(14); this.flash = 0.35; this.ring(e.x, e.y, 400, '#ffcf4a', 0.8, 16); this.banner('終審停機了', '趁現在全力打', '#ffcf4a', 1.7); break;
+          case 'guilty': P('gavel', { vol: 1, rate: 0.8 }); this.word('這一邊要受罰', e.x, e.y, 34, '#ffd3ca', 0.4); break;
+          case 'duel': P('lock', { vol: 1 }); this.tipOnce('duel', '兩台一起瞄準了', e.two ? '被瞄準的兩人一起站進圈裡，等它們衝過來再閃開' : '站進圈裡，等它們衝過來再閃開', '#5cc8f0'); break;
+          case 'locked': P('warn', { vol: 1, rate: 1.3 }); this.word('快閃開', e.x, e.y - 130, 32, '#ffd3ca', 0.3); break;
+          case 'clash': P('brk', { vol: 1 }); P('boom', { vol: 1 }); this.kick(20); this.flash = 0.45; this.ring(e.x, e.y, 420, '#ffcf4a', 0.8, 18); this.spark(e.x, e.y, 50, '#ffe08a', 700, { s: 2, T: 1.4 }); this.banner('兩台撞在一起了', '趁現在全力打', '#ffcf4a', 1.7); break;
+          case 'clashMiss': this.word('沒撞上', e.x, e.y - 90, 28, '#ffd3ca', 0.4); break;
+          case 'vaults': P('lock', { vol: 1, rate: 0.7 }); this.kick(8); this.tipOnce('safe', '血量被扣押了', '趕在保險箱送走前打開它，血就會回來', '#ffcf4a'); break;
+          case 'seize': this.word('-' + e.d, e.x, e.y - 50, 26, '#ffb4a6', 0.3); this.spark(e.x, e.y, 14, '#ff8a72', 320); break;
+          case 'payback': this.word('+' + e.d, e.x, e.y - 50, 28, '#7dffc4', 0.3); this.ring(e.x, e.y, 70, '#7dffc4', 0.5, 6); break;
+          case 'unlock': case 'forfeit': { const c = e.k === 'unlock' ? '#ffcf4a' : HOT; P(e.k === 'unlock' ? 'shatter' : 'steal', { vol: 0.9 }); this.kick(8); this.ring(e.x, e.y, 150, c, 0.5, 10); for (let i = 0; i <= 8; i++) this.spark(e.x + ((e.x2 - e.x) * i) / 8, e.y + ((e.y2 - e.y) * i) / 8, 6, c, 240); this.word(e.k === 'unlock' ? '打開了' : '變成它的護盾', e.k === 'unlock' ? e.x : e.x2, (e.k === 'unlock' ? e.y : e.y2) - 90, 28, e.k === 'unlock' ? '#ffe08a' : '#ffd3ca', 0.4); break; }
+          case 'bankrupt': P('brk', { vol: 1 }); this.kick(14); this.flash = 0.3; this.ring(e.x, e.y, 380, '#ffcf4a', 0.8, 16); this.banner('清算停機了', '趁現在全力打', '#ffcf4a', 1.6); break;
+          case 'sink': this.tipOnce('dam', '它潛進水裡了', '踩開兩個水閥，把水放掉', '#5cc8f0'); break;
+          case 'lights': P('hack', { vol: 0.9, rate: 0.6 }); this.kick(6); this.tipOnce('glass', '它把燈關了', '站到鏡子旁讓它轉，照出倒影就離開', '#5cc8f0'); break;
+          case 'turn': P(e.ok ? 'sign' : 'hack', { vol: e.ok ? 0.8 : 0.35, rate: 1.4 }); if (e.ok) this.ring(e.x, e.y, 130, '#7ee08a', 0.4, 8); break;
+          case 'glare': { const c = e.ok ? '#c9ffd2' : '#ffd3ca'; this.ring(e.x, e.y, 120, c, 0.4, 10); for (let i = 0; i <= 8; i++) this.spark(e.x + ((e.x2 - e.x) * i) / 8, e.y + ((e.y2 - e.y) * i) / 8, 8, c, 240); break; }
+          case 'exposed': P('brk', { vol: 1 }); this.kick(16); this.flash = 0.4; this.ring(e.x, e.y, 400, '#c9b0ff', 0.8, 18); this.spark(e.x, e.y, 40, '#f5f1ff', 640); this.banner(e.full ? '鏡像停機了' : '鏡像停機了一下', e.full ? '趁現在全力打' : '兩面鏡子都照對，會停更久', '#c9b0ff', 1.8); break;
+          case 'lightsMiss': this.word('照錯了', e.x, e.y - 90, 28, '#ffd3ca', 0.4); break;
+          case 'volt': P('ramp', { vol: 0.8 }); this.kick(8); this.ring(e.x, e.y, 240, HOT, 0.6, 12); this.tipOnce('rod', '它在蓄雷', '把雷帶到發光的接地棒，再閃開', '#5cc8f0'); break;
+          case 'earth': P('hack', { vol: 0.9 }); this.kick(10); this.ring(e.x, e.y, 170, '#7ee08a', 0.5, 10); this.spark(e.x, e.y, 26, '#bfeaff', 520); for (let i = 1; i < 6; i++) this.spark(e.x + ((e.x2 - e.x) * i) / 6, e.y + ((e.y2 - e.y) * i) / 6, 7, '#bfeaff', 260); break;
+          case 'volted': P('brk', { vol: 1 }); this.kick(16); this.flash = 0.4; this.ring(e.x, e.y, 400, '#9fe8ff', 0.8, 18); this.spark(e.x, e.y, 40, '#dff8ff', 640); this.banner(e.full ? '電網短路了' : '電網短路了一下', e.full ? '趁現在全力打' : '兩道雷都導走，會停更久', '#9fe8ff', 1.8); break;
+          case 'voltMiss': this.word('沒有導到', e.x, e.y - 90, 28, '#ffd3ca', 0.4); break;
+          case 'valve': P(e.ok ? 'sign' : 'hack', { vol: 0.7 }); this.ring(e.x, e.y, e.ok ? 150 : 100, e.ok ? '#7ee08a' : '#5cc8f0', 0.4, 8); break;
+          case 'damout': P('brk', { vol: 1 }); P('splash', { vol: 1, rate: 0.6 }); this.kick(16); this.flash = 0.4; this.ring(e.x, e.y, 420, '#9fe0e8', 0.8, 18); this.banner('水退了', '主機擱淺，趁現在全力打', '#9fe0e8', 1.8); break;
+          case 'fill': P('splash', { vol: 0.6, rate: 1.3 }); this.banner('水要回來了', '離開池子', HOT, 1.4); break;
+          case 'flood': this.kick(14); this.banner('洩洪', '水沒放掉，找缺口躲開', HOT, 1.6); break;
           case 'dive': P('splash', { vol: 0.8 }); this.ring(e.x, e.y, 210, '#9fe0e8', 0.6, 10); this.spark(e.x, e.y, 24, '#9fe0e8', 420); break;
           case 'surface': P('splash', { vol: 1, rate: 0.8 }); this.kick(12); this.ring(e.x, e.y, 260, '#9fe0e8', 0.6, 14); this.spark(e.x, e.y, 34, '#dff8ff', 620); break;
           case 'split': P('brk', { vol: 0.7, rate: 1.3 }); this.ring(e.x, e.y, 240, HOT, 0.5, 9); this.spark(e.x, e.y, 26, '#ff9df6', 520); break;
@@ -375,7 +402,7 @@
         if (k !== 'tideb') { const R = r * 2.1; g.fillStyle = 'rgba(235,244,255,.13)'; g.strokeStyle = '#f2f6ff'; g.lineWidth = 7; g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(px + Math.cos(i * 1.047 + t * 0.6) * R, py + Math.sin(i * 1.047 + t * 0.6) * R); g.closePath(); g.fill(); g.stroke(); } this.text('打不到', px, py + r * 2.1 + 24, 24, '#f2f6ff', { w: 900 });
       }
       if (el !== 2 && e.hpr < 0.995) { const bw = Math.max(34, r * 1.9); g.fillStyle = 'rgba(5,9,18,.85)'; g.fillRect(px - bw / 2 - 2, py - r - 15, bw + 4, 8); g.fillStyle = HOT; g.fillRect(px - bw / 2, py - r - 13, bw * e.hpr, 4); }
-      if (k === 'pylon') this.text('先拆這個', px, py + r + 18, 17, '#ffd3ca'); if (k === 'candle') this.text('拆掉它', px, py + r + 22, 17, '#ffd3ca'); if (k === 'gate') { this.text(this.form > 1 ? '合體' : e.v ? '哨兵 B' : '哨兵 A', px, py + r + 24, 19, '#ffd3ca', { f: SERIF, w: 900 }); const bw = 110; g.fillStyle = 'rgba(5,9,18,.85)'; g.fillRect(px - bw / 2 - 2, py + r + 38, bw + 4, 10); g.fillStyle = HOT; g.fillRect(px - bw / 2, py + r + 40, bw * e.hpr, 6); } void f;
+      if (k === 'pylon') this.text('先拆這個', px, py + r + 18, 17, '#ffd3ca'); if (k === 'vault') this.text('打開它', px, py + r + 18, 17, '#ffd3ca'); if (k === 'candle') this.text('拆掉它', px, py + r + 22, 17, '#ffd3ca'); if (k === 'gate') { this.text(this.form > 1 ? '合體' : e.v ? '哨兵 B' : '哨兵 A', px, py + r + 24, 19, '#ffd3ca', { f: SERIF, w: 900 }); const bw = 110; g.fillStyle = 'rgba(5,9,18,.85)'; g.fillRect(px - bw / 2 - 2, py + r + 38, bw + 4, 10); g.fillStyle = HOT; g.fillRect(px - bw / 2, py + r + 40, bw * e.hpr, 6); } void f;
     }
     lens(g, r, e, t, c) { // 主機的鏡頭：所有主機共用的「眼睛」
       const off = e.stun > 0; g.fillStyle = '#0a0f1c'; g.strokeStyle = off ? '#7f93ad' : HOT; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fill(); g.stroke(); const q = g.createRadialGradient(0, 0, 1, 0, 0, r * 0.75); q.addColorStop(0, off ? '#5a6b82' : '#ffffff'); q.addColorStop(0.35, off ? '#3b485c' : c || HOT); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, r * 0.75, 0, TAU); g.fill(); if (!off) { g.strokeStyle = rgba(HOT, 0.8); g.lineWidth = 2; const y = Math.sin(t * 3) * r * 0.7; g.beginPath(); g.moveTo(-Math.sqrt(Math.max(0, r * r - y * y)), y); g.lineTo(Math.sqrt(Math.max(0, r * r - y * y)), y); g.stroke(); }

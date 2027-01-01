@@ -93,9 +93,14 @@
     const f = flow(e, e.start.x, e.start.y); if (f[Math.floor(e.exit.y / C) * cols + Math.floor(e.exit.x / C)] < 0) return null; for (const r of e.rooms) { let ok = 0, all = 0; for (let y = r.r; y < r.r + r.h; y++) for (let x = r.c; x < r.c + r.w; x++) { const i = y * cols + x; if (g[i] !== WALL && g[i] !== WATER) { all++; if (f[i] >= 0) ok++; } } if (all < 70 || ok < all * 0.93) return null; } if (e.drops.some((d) => f[Math.floor(d.y / C) * cols + Math.floor(d.x / C)] < 0)) e.drops = e.drops.filter((d) => f[Math.floor(d.y / C) * cols + Math.floor(d.x / C)] >= 0);
     return e;
   }
+  // 洩洪機房中央的蓄洪池：10×5 格，切掉四個角。放水和進水都換一份新的地形，畫面才知道要重畫
+  function pool(e, wet) { const o = Object.assign({}, e, { g: e.g.slice() }); for (let r = 7; r <= 11; r++) for (let c = 11; c <= 20; c++) if ((r > 7 && r < 11) || (c > 11 && c < 20)) o.g[r * e.cols + c] = wet ? WATER : FLOOR; return o; }
+  function shore(e, x, y) { // 最近的一格岸上
+    const c0 = Math.floor(x / C), r0 = Math.floor(y / C); let b = null, bd = 1e9; for (let r = r0 - 6; r <= r0 + 6; r++) for (let c = c0 - 6; c <= c0 + 6; c++) { if (blocked(e, c, r, false)) continue; const X = (c + 0.5) * C, Y = (r + 0.5) * C, d = Math.hypot(X - x, Y - y); if (d < bd) { bd = d; b = { x: X, y: Y }; } } return b || { x: e.start.x, y: e.start.y };
+  }
   function shutDoor(e, d, v) { for (let r = d.r; r < d.r + d.h; r++) for (let c = d.c; c < d.c + d.w; c++) e.shut[r * e.cols + c] = v ? 1 : 0; d.shut = v ? 1 : 0; }
   // 傳給隊友：格子用行程編碼壓縮
   function pack(e) { let s = ''; const g = e.g; for (let i = 0; i < g.length;) { let j = i; while (j < g.length && g[j] === g[i] && j - i < 90) j++; s += String.fromCharCode(48 + g[i], 33 + (j - i)); i = j; } return { cols: e.cols, rows: e.rows, theme: e.theme, god: e.god, dir: e.dir, rooms: e.rooms, doors: e.doors, start: e.start, exit: e.exit, traps: e.traps, z: s }; }
   function unpack(o) { const g = new Uint8Array(o.cols * o.rows); let p = 0; for (let i = 0; i < o.z.length; i += 2) { const v = o.z.charCodeAt(i) - 48, n = o.z.charCodeAt(i + 1) - 33; g.fill(v, p, p + n); p += n; } const e = base(o.cols, o.rows, g, o.theme); Object.assign(e, { god: o.god, dir: o.dir, rooms: o.rooms, doors: o.doors, start: o.start, exit: o.exit, traps: o.traps || [] }); for (const d of e.doors) shutDoor(e, d, d.shut); return e; }
-  return { C, WALL, FLOOR, WATER, BELT, BELT_V, at, solid, blocked, tileAt, solidAt, walkAt, move, belt, zap, los, flow, dir, arena, make, shutDoor, pack, unpack };
+  return { C, WALL, FLOOR, WATER, BELT, BELT_V, at, solid, blocked, tileAt, solidAt, walkAt, move, belt, zap, los, flow, dir, arena, pool, shore, make, shutDoor, pack, unpack };
 });

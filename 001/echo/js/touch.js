@@ -16,7 +16,7 @@
   /* ---------- 找目標 ---------- */
   const foes = () => { const p = me(), E = H.env(); return !p || !E ? [] : F.foes.filter((e) => e.hpr > 0).map((e) => ({ e, d: hyp(e.x - p.x, e.y - p.y), a: Math.atan2(e.y - p.y, e.x - p.x) })).filter((q) => q.d < 760).sort((a, b) => a.d - b.d); };
   const see = (q) => { const p = me(); return T.los(H.env(), p.x, p.y, q.e.x, q.e.y); };
-  function nearest(l) { let b = null, bs = 1e9; for (const q of l) { const s = q.d * (tgt && tgt.e.id === q.e.id ? 0.78 : 1) * (D.FO[q.e.ty] === 'pylon' || D.FO[q.e.ty] === 'candle' ? 0.6 : 1); if (s < bs && see(q)) { bs = s; b = q; } } return b; }
+  function nearest(l) { let b = null, bs = 1e9; for (const q of l) { const s = q.d * (tgt && tgt.e.id === q.e.id ? 0.78 : 1) * (D.FO[q.e.ty] === 'pylon' || D.FO[q.e.ty] === 'candle' || D.FO[q.e.ty] === 'vault' ? 0.6 : 1); if (s < bs && see(q)) { bs = s; b = q; } } return b; }
   function snap(l, a) { const lim = [0, 0.2, 0.36][opt.assist]; let b = null, bs = 1e9; if (!lim) return null; for (const q of l) { const da = Math.abs(S.adiff(q.a, a)); if (da > lim + Math.min(0.25, q.e.r / q.d)) continue; const s = da * 600 + q.d * 0.4; if (s < bs && see(q)) { bs = s; b = q; } } return b; }
 
   /* ---------- 目前的輸入 ---------- */
