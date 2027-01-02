@@ -253,7 +253,7 @@
       const L = (p, r, a) => { const [x, y] = S(p), R = r * kx, q = c.createRadialGradient(x, y, R * 0.35, x, y, R); q.addColorStop(0, `rgba(0,0,0,${a})`); q.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = q; c.fillRect(x - R, y - R, R * 2, R * 2); }; for (const p of f.players) if (p.st < 2) L(p, 440, 1); for (const q of f.fields) L(q, (q.r || 80) + 130, 0.8); if (f.cart) L(f.cart, 260, 0.9); for (const q of f.tels) if (q.k === 'circle') L(q, q.r + 60, 0.7); for (const e of f.foes) L(e, 90, 0.45);
       const g = this.g; g.drawImage(o, this.cam.x - VW / 2 - 14, this.cam.y - VH / 2 - 14, VW + 28, VH + 28); void Z;
     }
-    flood(g, X0, Y0, X1, Y1, ft, t) { // 漲潮：退潮時只有提示，淹起來整片變藍
+    flood(g, X0, Y0, X1, Y1, ft, t) { // 海水倒灌：退潮時只有提示，淹起來整片變藍
       const V = D.EVENT.tide, q = ft % V.P, s = V.P - V.on, a = q > s ? Math.min(1, (q - s) * 1.6, (V.P - q) * 2) : q > s - 2 ? 0.12 + 0.1 * Math.sin(t * 9) : 0; const on = q > s; if (on !== this.fl) { this.fl = on; if (on) { window.Sound.play('splash', { vol: 0.6, rate: 0.6 }); this.banner('淹水了', '雙方都變慢', V.c, 1.2); } } if (a <= 0) return;
       g.fillStyle = `rgba(40,140,190,${0.24 * a})`; g.fillRect(X0, Y0, X1 - X0, Y1 - Y0); if (this.low) return; g.strokeStyle = `rgba(190,238,255,${0.22 * a})`; g.lineWidth = 3; for (let i = 0; i < 9; i++) { const y = Y0 + ((i * 137 + t * 46) % (Y1 - Y0)); g.beginPath(); for (let x = X0; x <= X1; x += 60) g.lineTo(x, y + Math.sin(x * 0.012 + t * 2 + i * 1.7) * 13); g.stroke(); }
     }
