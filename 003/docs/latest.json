@@ -1605,12 +1605,12 @@
         {
           "time": "2026-12-30T13:55:00-05:00",
           "close": 53.18,
-          "volume": 2534
+          "volume": 2567
         },
         {
           "time": "2026-12-30T14:15:00-05:00",
           "close": 53.19,
-          "volume": 1520
+          "volume": 1487
         },
         {
           "time": "2026-12-30T14:20:00-05:00",
@@ -3656,12 +3656,12 @@
         {
           "time": "2026-12-30T14:30:00-05:00",
           "close": 7.48,
-          "volume": 3119
+          "volume": 3267
         },
         {
           "time": "2026-12-30T14:35:00-05:00",
           "close": 7.47,
-          "volume": 6164
+          "volume": 6016
         },
         {
           "time": "2026-12-30T14:40:00-05:00",
@@ -3886,12 +3886,12 @@
         {
           "time": "2026-12-31T11:15:00-05:00",
           "close": 7.51,
-          "volume": 61415
+          "volume": 61465
         },
         {
           "time": "2026-12-31T11:20:00-05:00",
           "close": 7.53,
-          "volume": 108079
+          "volume": 108029
         },
         {
           "time": "2026-12-31T11:25:00-05:00",
@@ -4184,7 +4184,7 @@
           "volume": 0
         },
         {
-          "time": "2026-12-31T18:24:07-05:00",
+          "time": "2026-12-31T18:20:00-05:00",
           "close": 7.5,
           "volume": 0
         }
@@ -4715,7 +4715,7 @@
         },
         {
           "date": "2026-09-04",
-          "open": 419.45,
+          "open": 419.44,
           "high": 427.34,
           "low": 417.0,
           "close": 426.43,
@@ -5700,29 +5700,24 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:55:00-05:00",
-          "close": 341.11,
-          "volume": 325897
-        },
-        {
           "time": "2026-12-31T10:00:00-05:00",
           "close": 340.05,
-          "volume": 101742
+          "volume": 101744
         },
         {
           "time": "2026-12-31T10:05:00-05:00",
           "close": 340.47,
-          "volume": 89492
+          "volume": 89490
         },
         {
           "time": "2026-12-31T10:10:00-05:00",
           "close": 340.6,
-          "volume": 86762
+          "volume": 86602
         },
         {
           "time": "2026-12-31T10:15:00-05:00",
           "close": 340.27,
-          "volume": 40337
+          "volume": 40497
         },
         {
           "time": "2026-12-31T10:20:00-05:00",
@@ -5807,17 +5802,17 @@
         {
           "time": "2026-12-31T11:40:00-05:00",
           "close": 338.32,
-          "volume": 61703
+          "volume": 61633
         },
         {
           "time": "2026-12-31T11:45:00-05:00",
           "close": 338.3,
-          "volume": 55865
+          "volume": 55932
         },
         {
           "time": "2026-12-31T11:50:00-05:00",
           "close": 338.15,
-          "volume": 69992
+          "volume": 69995
         },
         {
           "time": "2026-12-31T11:55:00-05:00",
@@ -5872,12 +5867,12 @@
         {
           "time": "2026-12-31T12:45:00-05:00",
           "close": 337.21,
-          "volume": 61309
+          "volume": 61322
         },
         {
           "time": "2026-12-31T12:50:00-05:00",
           "close": 337.18,
-          "volume": 44857
+          "volume": 44844
         },
         {
           "time": "2026-12-31T12:55:00-05:00",
@@ -5907,17 +5902,17 @@
         {
           "time": "2026-12-31T13:20:00-05:00",
           "close": 337.44,
-          "volume": 68994
+          "volume": 69005
         },
         {
           "time": "2026-12-31T13:25:00-05:00",
           "close": 337.39,
-          "volume": 39608
+          "volume": 39635
         },
         {
           "time": "2026-12-31T13:30:00-05:00",
           "close": 338.01,
-          "volume": 51560
+          "volume": 51522
         },
         {
           "time": "2026-12-31T13:35:00-05:00",
@@ -5947,12 +5942,12 @@
         {
           "time": "2026-12-31T14:00:00-05:00",
           "close": 337.63,
-          "volume": 32592
+          "volume": 32571
         },
         {
           "time": "2026-12-31T14:05:00-05:00",
           "close": 337.76,
-          "volume": 51811
+          "volume": 51832
         },
         {
           "time": "2026-12-31T14:10:00-05:00",
@@ -5972,12 +5967,12 @@
         {
           "time": "2026-12-31T14:25:00-05:00",
           "close": 337.13,
-          "volume": 64642
+          "volume": 64848
         },
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 337.04,
-          "volume": 64008
+          "volume": 63802
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
@@ -5997,12 +5992,12 @@
         {
           "time": "2026-12-31T14:50:00-05:00",
           "close": 338.2,
-          "volume": 98905
+          "volume": 98914
         },
         {
           "time": "2026-12-31T14:55:00-05:00",
           "close": 338.39,
-          "volume": 74361
+          "volume": 74352
         },
         {
           "time": "2026-12-31T15:00:00-05:00",
@@ -6027,17 +6022,17 @@
         {
           "time": "2026-12-31T15:20:00-05:00",
           "close": 339.25,
-          "volume": 78623
+          "volume": 78613
         },
         {
           "time": "2026-12-31T15:25:00-05:00",
           "close": 339.56,
-          "volume": 67877
+          "volume": 67913
         },
         {
           "time": "2026-12-31T15:30:00-05:00",
           "close": 339.39,
-          "volume": 78565
+          "volume": 78539
         },
         {
           "time": "2026-12-31T15:35:00-05:00",
@@ -6195,6 +6190,11 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:10:00-05:00",
+          "close": 338.9,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:15:00-05:00",
           "close": 338.85,
           "volume": 0
@@ -6206,7 +6206,7 @@
         },
         {
           "time": "2026-12-31T18:25:00-05:00",
-          "close": 338.7,
+          "close": 338.68,
           "volume": 0
         },
         {
@@ -6303,28 +6303,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-31T21:07:56Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html"
-        },
-        {
-          "title": "Montaka Exited Taiwan Semiconductor Manufacturing Company Limited (TSM) Following Strong Gain",
-          "publisher": "Insider Monkey",
-          "published": "2026-12-31T16:22:31Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/montaka-exited-taiwan-semiconductor-manufacturing-162231937.html"
-        },
-        {
-          "title": "Broadcom, Marvell Can’t Keep Up With Demand for Key AI Chips, Leaving Some Buyers Waiting Up to 2 Years",
-          "publisher": "Benzinga Prediction Markets",
-          "published": "2026-12-31T15:45:06Z",
-          "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64531345/broadcom-marvell-ai-chip-shortage?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral"
-        },
-        {
-          "title": "Lam Research Is Up 3% in 2026 and ASML 41%: Which Is the Better Buy?",
+          "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
           "publisher": "TIKR",
-          "published": "2026-12-31T14:09:52Z",
-          "url": "https://www.tikr.com/blog/lam-research-is-up-3-in-2026-and-asml-41-which-is-the-better-buy?ref=yahoofinance&tlnk=yf-261231-6r92q5qp"
+          "published": "2027-01-01T18:36:24Z",
+          "url": "https://www.tikr.com/blog/opinion-broadcom-micron-and-nvidia-should-do-very-well-next-year-per-bryn-talkington-the-markets-earnings-growth-lives-there?ref=yahoofinance&tlnk=yf-270101-64jr3rxq"
+        },
+        {
+          "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T17:05:45Z",
+          "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-rigorous-about-consistent-pricing-says-elon-musk-nvda-sank-27-in-2026-heres-what-it-means-for-a-64-year-old-with-200000-in-nvidia/"
+        },
+        {
+          "title": "Taiwan Semiconductor’s CEO Dismissed Rival Fabs With “There Are No Shortcuts”—Why I Can’t Stop Buying",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T15:45:17Z",
+          "url": "https://247wallst.com/investing/2027/01/01/taiwan-semiconductors-ceo-dismissed-rival-fabs-with-there-are-no-shortcuts-why-i-cant-stop-buying/"
+        },
+        {
+          "title": "TSMC’s Taiwan Shares Beat Its U.S. Shares 39% to 12% in 2026",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T15:38:47Z",
+          "url": "https://247wallst.com/investing/2027/01/01/tsmcs-taiwan-shares-beat-its-u-s-shares-39-to-12-in-2026/"
         }
       ],
       "name": "台灣積體電路製造（台積電）",
@@ -7811,11 +7811,6 @@
       ],
       "extended": [
         {
-          "time": "2026-12-30T14:20:00-05:00",
-          "close": 30.48,
-          "volume": 34136
-        },
-        {
           "time": "2026-12-30T14:25:00-05:00",
           "close": 30.43,
           "volume": 28526
@@ -7878,12 +7873,12 @@
         {
           "time": "2026-12-30T15:25:00-05:00",
           "close": 30.5,
-          "volume": 50832
+          "volume": 50859
         },
         {
           "time": "2026-12-30T15:30:00-05:00",
           "close": 30.58,
-          "volume": 76159
+          "volume": 76132
         },
         {
           "time": "2026-12-30T15:35:00-05:00",
@@ -7968,12 +7963,12 @@
         {
           "time": "2026-12-31T09:40:00-05:00",
           "close": 30.65,
-          "volume": 37887
+          "volume": 38116
         },
         {
           "time": "2026-12-31T09:45:00-05:00",
           "close": 30.63,
-          "volume": 65720
+          "volume": 65491
         },
         {
           "time": "2026-12-31T09:50:00-05:00",
@@ -8038,22 +8033,22 @@
         {
           "time": "2026-12-31T10:50:00-05:00",
           "close": 30.71,
-          "volume": 33528
+          "volume": 34003
         },
         {
           "time": "2026-12-31T10:55:00-05:00",
           "close": 30.67,
-          "volume": 41660
+          "volume": 41185
         },
         {
           "time": "2026-12-31T11:00:00-05:00",
           "close": 30.56,
-          "volume": 51337
+          "volume": 50516
         },
         {
           "time": "2026-12-31T11:05:00-05:00",
           "close": 30.55,
-          "volume": 54082
+          "volume": 54903
         },
         {
           "time": "2026-12-31T11:10:00-05:00",
@@ -8073,17 +8068,17 @@
         {
           "time": "2026-12-31T11:25:00-05:00",
           "close": 30.53,
-          "volume": 25772
+          "volume": 25697
         },
         {
           "time": "2026-12-31T11:30:00-05:00",
           "close": 30.54,
-          "volume": 23154
+          "volume": 23203
         },
         {
           "time": "2026-12-31T11:35:00-05:00",
           "close": 30.52,
-          "volume": 38146
+          "volume": 38172
         },
         {
           "time": "2026-12-31T11:40:00-05:00",
@@ -8093,12 +8088,12 @@
         {
           "time": "2026-12-31T11:45:00-05:00",
           "close": 30.52,
-          "volume": 23910
+          "volume": 23960
         },
         {
           "time": "2026-12-31T11:50:00-05:00",
           "close": 30.51,
-          "volume": 23421
+          "volume": 23371
         },
         {
           "time": "2026-12-31T11:55:00-05:00",
@@ -8113,12 +8108,12 @@
         {
           "time": "2026-12-31T12:05:00-05:00",
           "close": 30.49,
-          "volume": 28204
+          "volume": 28110
         },
         {
           "time": "2026-12-31T12:10:00-05:00",
           "close": 30.43,
-          "volume": 16880
+          "volume": 16974
         },
         {
           "time": "2026-12-31T12:15:00-05:00",
@@ -8133,22 +8128,22 @@
         {
           "time": "2026-12-31T12:25:00-05:00",
           "close": 30.42,
-          "volume": 17116
+          "volume": 17065
         },
         {
           "time": "2026-12-31T12:30:00-05:00",
           "close": 30.36,
-          "volume": 38088
+          "volume": 38139
         },
         {
           "time": "2026-12-31T12:35:00-05:00",
           "close": 30.3,
-          "volume": 27658
+          "volume": 27558
         },
         {
           "time": "2026-12-31T12:40:00-05:00",
           "close": 30.23,
-          "volume": 56912
+          "volume": 57012
         },
         {
           "time": "2026-12-31T12:45:00-05:00",
@@ -8158,12 +8153,12 @@
         {
           "time": "2026-12-31T12:50:00-05:00",
           "close": 30.27,
-          "volume": 36167
+          "volume": 36020
         },
         {
           "time": "2026-12-31T12:55:00-05:00",
           "close": 30.41,
-          "volume": 45994
+          "volume": 46141
         },
         {
           "time": "2026-12-31T13:00:00-05:00",
@@ -8223,12 +8218,12 @@
         {
           "time": "2026-12-31T13:55:00-05:00",
           "close": 30.25,
-          "volume": 28341
+          "volume": 28580
         },
         {
           "time": "2026-12-31T14:00:00-05:00",
           "close": 30.33,
-          "volume": 29249
+          "volume": 29010
         },
         {
           "time": "2026-12-31T14:05:00-05:00",
@@ -8283,12 +8278,12 @@
         {
           "time": "2026-12-31T14:55:00-05:00",
           "close": 30.4,
-          "volume": 23758
+          "volume": 23763
         },
         {
           "time": "2026-12-31T15:00:00-05:00",
           "close": 30.43,
-          "volume": 43101
+          "volume": 43096
         },
         {
           "time": "2026-12-31T15:05:00-05:00",
@@ -8393,6 +8388,11 @@
         {
           "time": "2026-12-31T17:45:00-05:00",
           "close": 30.6,
+          "volume": 0
+        },
+        {
+          "time": "2026-12-31T18:05:00-05:00",
+          "close": 30.56,
           "volume": 0
         },
         {
@@ -10024,12 +10024,12 @@
         {
           "time": "2026-12-30T14:55:00-05:00",
           "close": 151.73,
-          "volume": 1551
+          "volume": 1553
         },
         {
           "time": "2026-12-30T15:00:00-05:00",
           "close": 151.67,
-          "volume": 1190
+          "volume": 1188
         },
         {
           "time": "2026-12-30T15:05:00-05:00",
@@ -10064,12 +10064,12 @@
         {
           "time": "2026-12-30T15:35:00-05:00",
           "close": 152.12,
-          "volume": 4419
+          "volume": 4439
         },
         {
           "time": "2026-12-30T15:40:00-05:00",
           "close": 151.5,
-          "volume": 5163
+          "volume": 5143
         },
         {
           "time": "2026-12-30T15:45:00-05:00",
@@ -10089,7 +10089,7 @@
         {
           "time": "2026-12-30T16:00:00-05:00",
           "close": 152.81,
-          "volume": 16678
+          "volume": 15023
         },
         {
           "time": "2026-12-30T16:05:00-05:00",
@@ -10164,12 +10164,12 @@
         {
           "time": "2026-12-31T10:15:00-05:00",
           "close": 152.86,
-          "volume": 747
+          "volume": 755
         },
         {
           "time": "2026-12-31T10:20:00-05:00",
           "close": 151.77,
-          "volume": 2904
+          "volume": 2896
         },
         {
           "time": "2026-12-31T10:25:00-05:00",
@@ -10179,12 +10179,12 @@
         {
           "time": "2026-12-31T10:30:00-05:00",
           "close": 152.41,
-          "volume": 1954
+          "volume": 1956
         },
         {
           "time": "2026-12-31T10:35:00-05:00",
           "close": 152.28,
-          "volume": 1931
+          "volume": 1929
         },
         {
           "time": "2026-12-31T10:40:00-05:00",
@@ -12050,17 +12050,17 @@
         {
           "time": "2026-12-30T15:05:00-05:00",
           "close": 12.33,
-          "volume": 49519
+          "volume": 49520
         },
         {
           "time": "2026-12-30T15:10:00-05:00",
           "close": 12.33,
-          "volume": 70121
+          "volume": 71060
         },
         {
           "time": "2026-12-30T15:15:00-05:00",
           "close": 12.35,
-          "volume": 66911
+          "volume": 65971
         },
         {
           "time": "2026-12-30T15:20:00-05:00",
@@ -12100,12 +12100,12 @@
         {
           "time": "2026-12-30T15:55:00-05:00",
           "close": 12.39,
-          "volume": 936572
+          "volume": 936172
         },
         {
           "time": "2026-12-30T16:00:00-05:00",
           "close": 12.38,
-          "volume": 1031901
+          "volume": 1032301
         },
         {
           "time": "2026-12-30T16:10:00-05:00",
@@ -12215,12 +12215,12 @@
         {
           "time": "2026-12-31T09:40:00-05:00",
           "close": 12.4,
-          "volume": 84941
+          "volume": 84916
         },
         {
           "time": "2026-12-31T09:45:00-05:00",
           "close": 12.4,
-          "volume": 74393
+          "volume": 74418
         },
         {
           "time": "2026-12-31T09:50:00-05:00",
@@ -12370,12 +12370,12 @@
         {
           "time": "2026-12-31T12:15:00-05:00",
           "close": 12.32,
-          "volume": 72466
+          "volume": 72464
         },
         {
           "time": "2026-12-31T12:20:00-05:00",
           "close": 12.34,
-          "volume": 75191
+          "volume": 75193
         },
         {
           "time": "2026-12-31T12:25:00-05:00",
@@ -12590,12 +12590,12 @@
         {
           "time": "2026-12-31T15:55:00-05:00",
           "close": 12.31,
-          "volume": 961533
+          "volume": 959533
         },
         {
           "time": "2026-12-31T16:00:00-05:00",
           "close": 12.31,
-          "volume": 0
+          "volume": 1256257
         },
         {
           "time": "2026-12-31T16:05:00-05:00",
@@ -12670,27 +12670,27 @@
     },
     {
       "symbol": "AUOTY",
-      "price": 6.25,
-      "change_pct": -0.95,
-      "day_high": 6.28,
-      "day_low": 6.11,
-      "volume": 2448,
-      "rsi": 36.71,
-      "macd": -0.4614,
-      "macd_signal": -0.4763,
+      "price": 6.3,
+      "change_pct": -0.16,
+      "day_high": 6.76,
+      "day_low": 5.9,
+      "volume": 80900,
+      "rsi": 37.26,
+      "macd": -0.4575,
+      "macd_signal": -0.4755,
       "sma20": 6.86,
       "sma50": 7.98,
       "sma200": 7.83,
-      "atr14": 0.43,
-      "atr_pct": 6.84,
-      "adx14": 23.29,
-      "volume_ratio": 0.1,
+      "atr14": 0.47,
+      "atr_pct": 7.53,
+      "adx14": 23.67,
+      "volume_ratio": 2.92,
       "bb_upper": 7.87,
       "bb_lower": 5.85,
-      "support20": 6.08,
+      "support20": 5.9,
       "resistance20": 8.08,
-      "stop_reference": 5.39,
-      "relative_strength_vs_spy_pct": -17.58,
+      "stop_reference": 5.36,
+      "relative_strength_vs_spy_pct": -16.94,
       "technical_score": -2,
       "trend": "偏空",
       "action": "保守觀察：暫不急著加碼，先確認是否重新站回 SMA20／SMA50；若持有，依個人風險承受度檢查停損與部位。",
@@ -12698,7 +12698,8 @@
         "收盤價低於 SMA20",
         "收盤價低於 SMA50",
         "MACD 高於訊號線",
-        "RSI 低於 50"
+        "RSI 低於 50",
+        "成交量達 20 日均量 1.5 倍以上"
       ],
       "daily": [
         {
@@ -14131,11 +14132,11 @@
         },
         {
           "date": "2026-12-31",
-          "open": 6.28,
-          "high": 6.28,
-          "low": 6.11,
-          "close": 6.25,
-          "volume": 2448,
+          "open": 5.9,
+          "high": 6.76,
+          "low": 5.9,
+          "close": 6.3,
+          "volume": 80900,
           "sma20": 6.86,
           "sma50": 7.98,
           "bb_upper": 7.87,
@@ -14206,17 +14207,17 @@
         {
           "time": "2026-12-28T15:50:00-05:00",
           "close": 6.36,
-          "volume": 0
+          "volume": 100
         },
         {
           "time": "2026-12-29T10:05:00-05:00",
           "close": 6.3,
-          "volume": 200
+          "volume": 0
         },
         {
           "time": "2026-12-29T10:15:00-05:00",
           "close": 6.28,
-          "volume": 269
+          "volume": 124
         },
         {
           "time": "2026-12-29T10:25:00-05:00",
@@ -14271,12 +14272,12 @@
         {
           "time": "2026-12-30T10:30:00-05:00",
           "close": 6.35,
-          "volume": 898
+          "volume": 700
         },
         {
           "time": "2026-12-30T11:10:00-05:00",
           "close": 6.52,
-          "volume": 102
+          "volume": 300
         },
         {
           "time": "2026-12-30T14:10:00-05:00",
@@ -14312,6 +14313,11 @@
           "time": "2026-12-31T15:05:00-05:00",
           "close": 6.25,
           "volume": 1800
+        },
+        {
+          "time": "2026-12-31T16:00:00-05:00",
+          "close": 6.3,
+          "volume": 0
         }
       ],
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
@@ -14340,7 +14346,7 @@
       "sector": "面板與顯示技術",
       "exchange": "OTC",
       "profile": "友達光電美國 OTC 存託憑證；觀察面板報價、產能利用率及景氣循環。美國 OTC 報價流動性與資料完整度可能較低。",
-      "relative_strength_note": "近 20 個交易日相對 SPY 弱勢 17.58 個百分點",
+      "relative_strength_note": "近 20 個交易日相對 SPY 弱勢 16.94 個百分點",
       "investment_view": "風險優先"
     },
     {
@@ -15876,12 +15882,12 @@
         {
           "time": "2026-12-29T13:15:00-05:00",
           "close": 36.65,
-          "volume": 254
+          "volume": 234
         },
         {
           "time": "2026-12-29T13:20:00-05:00",
           "close": 36.74,
-          "volume": 1317
+          "volume": 1337
         },
         {
           "time": "2026-12-29T13:35:00-05:00",
@@ -16414,7 +16420,7 @@
           "volume": 0
         },
         {
-          "time": "2026-12-31T18:14:53-05:00",
+          "time": "2026-12-31T18:10:00-05:00",
           "close": 36.0,
           "volume": 0
         }
@@ -16455,8 +16461,8 @@
       "investment_view": "風險優先"
     }
   ],
-  "generated_at": "2027-01-01T11:46:46.480147+08:00",
-  "generated_at_taipei": "2027-01-01 11:46:46",
+  "generated_at": "2027-01-02T11:25:09.338021+08:00",
+  "generated_at_taipei": "2027-01-02 11:25:09",
   "market": {
     "score": 1,
     "regime": "震盪／中性",
@@ -20047,7 +20053,7 @@
           "close": 517.88,
           "volume": 3079200,
           "sma20": 524.38,
-          "sma50": 524.95,
+          "sma50": 524.96,
           "bb_upper": 538.17,
           "bb_lower": 510.6
         },
@@ -33242,7 +33248,7 @@
           "volume": 11066600,
           "sma20": 169.91,
           "sma50": 164.57,
-          "bb_upper": 175.52,
+          "bb_upper": 175.53,
           "bb_lower": 164.29
         },
         {
@@ -36613,7 +36619,7 @@
         {
           "date": "2026-10-27",
           "open": 80.66,
-          "high": 80.73,
+          "high": 80.74,
           "low": 80.48,
           "close": 80.64,
           "volume": 19544700,
@@ -36624,7 +36630,7 @@
         },
         {
           "date": "2026-10-28",
-          "open": 80.73,
+          "open": 80.74,
           "high": 80.76,
           "low": 79.75,
           "close": 80.0,
@@ -49503,7 +49509,7 @@
           "volume": 11066600,
           "sma20": 169.91,
           "sma50": 164.57,
-          "bb_upper": 175.52,
+          "bb_upper": 175.53,
           "bb_lower": 164.29
         },
         {
@@ -52874,7 +52880,7 @@
         {
           "date": "2026-10-27",
           "open": 80.66,
-          "high": 80.73,
+          "high": 80.74,
           "low": 80.48,
           "close": 80.64,
           "volume": 19544700,
@@ -52885,7 +52891,7 @@
         },
         {
           "date": "2026-10-28",
-          "open": 80.73,
+          "open": 80.74,
           "high": 80.76,
           "low": 79.75,
           "close": 80.0,
@@ -57866,14 +57872,14 @@
     },
     {
       "symbol": "DX-Y.NYB",
-      "price": 107.45,
-      "change_pct": 0.42,
+      "price": 107.44,
+      "change_pct": 0.41,
       "day_high": 107.51,
       "day_low": 106.71,
       "volume": 0,
-      "rsi": 73.3,
-      "macd": 0.8185,
-      "macd_signal": 0.7825,
+      "rsi": 73.26,
+      "macd": 0.8179,
+      "macd_signal": 0.7824,
       "sma20": 105.91,
       "sma50": 104.09,
       "sma200": 100.99,
@@ -57885,7 +57891,7 @@
       "bb_lower": 104.3,
       "support20": 104.44,
       "resistance20": 107.51,
-      "stop_reference": 106.35,
+      "stop_reference": 106.34,
       "relative_strength_vs_spy_pct": null,
       "technical_score": 3,
       "trend": "偏多",
@@ -59329,7 +59335,7 @@
           "open": 106.95,
           "high": 107.51,
           "low": 106.71,
-          "close": 107.45,
+          "close": 107.44,
           "volume": 0,
           "sma20": 105.91,
           "sma50": 104.09,
@@ -60819,24 +60825,14 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:45:00-05:00",
-          "close": 269.18,
-          "volume": 319777
-        },
-        {
-          "time": "2026-12-31T09:50:00-05:00",
-          "close": 269.49,
-          "volume": 165832
-        },
-        {
           "time": "2026-12-31T09:55:00-05:00",
           "close": 270.08,
-          "volume": 245818
+          "volume": 245805
         },
         {
           "time": "2026-12-31T10:00:00-05:00",
           "close": 269.56,
-          "volume": 253077
+          "volume": 253090
         },
         {
           "time": "2026-12-31T10:05:00-05:00",
@@ -60871,12 +60867,12 @@
         {
           "time": "2026-12-31T10:35:00-05:00",
           "close": 269.11,
-          "volume": 189983
+          "volume": 190061
         },
         {
           "time": "2026-12-31T10:40:00-05:00",
           "close": 269.29,
-          "volume": 171510
+          "volume": 171432
         },
         {
           "time": "2026-12-31T10:45:00-05:00",
@@ -60916,17 +60912,17 @@
         {
           "time": "2026-12-31T11:20:00-05:00",
           "close": 268.4,
-          "volume": 234713
+          "volume": 234738
         },
         {
           "time": "2026-12-31T11:25:00-05:00",
           "close": 268.03,
-          "volume": 220025
+          "volume": 220033
         },
         {
           "time": "2026-12-31T11:30:00-05:00",
           "close": 268.24,
-          "volume": 254471
+          "volume": 254438
         },
         {
           "time": "2026-12-31T11:35:00-05:00",
@@ -60956,12 +60952,12 @@
         {
           "time": "2026-12-31T12:00:00-05:00",
           "close": 268.29,
-          "volume": 145060
+          "volume": 145061
         },
         {
           "time": "2026-12-31T12:05:00-05:00",
           "close": 268.1,
-          "volume": 248398
+          "volume": 248397
         },
         {
           "time": "2026-12-31T12:10:00-05:00",
@@ -60996,17 +60992,17 @@
         {
           "time": "2026-12-31T12:40:00-05:00",
           "close": 267.59,
-          "volume": 216857
+          "volume": 216837
         },
         {
           "time": "2026-12-31T12:45:00-05:00",
           "close": 267.64,
-          "volume": 222987
+          "volume": 223008
         },
         {
           "time": "2026-12-31T12:50:00-05:00",
           "close": 267.62,
-          "volume": 161721
+          "volume": 161720
         },
         {
           "time": "2026-12-31T12:55:00-05:00",
@@ -61091,12 +61087,12 @@
         {
           "time": "2026-12-31T14:15:00-05:00",
           "close": 269.15,
-          "volume": 102691
+          "volume": 102650
         },
         {
           "time": "2026-12-31T14:20:00-05:00",
           "close": 269.33,
-          "volume": 105870
+          "volume": 105911
         },
         {
           "time": "2026-12-31T14:25:00-05:00",
@@ -61151,12 +61147,12 @@
         {
           "time": "2026-12-31T15:15:00-05:00",
           "close": 270.13,
-          "volume": 145272
+          "volume": 145282
         },
         {
           "time": "2026-12-31T15:20:00-05:00",
           "close": 269.94,
-          "volume": 187748
+          "volume": 187738
         },
         {
           "time": "2026-12-31T15:25:00-05:00",
@@ -61166,12 +61162,12 @@
         {
           "time": "2026-12-31T15:30:00-05:00",
           "close": 270.1,
-          "volume": 247267
+          "volume": 247259
         },
         {
           "time": "2026-12-31T15:35:00-05:00",
           "close": 269.99,
-          "volume": 191140
+          "volume": 191148
         },
         {
           "time": "2026-12-31T15:40:00-05:00",
@@ -61344,7 +61340,17 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:30:00-05:00",
+          "close": 269.83,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:35:00-05:00",
+          "close": 269.7,
+          "volume": 0
+        },
+        {
+          "time": "2026-12-31T18:40:00-05:00",
           "close": 269.7,
           "volume": 0
         },
@@ -61422,28 +61428,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Markets wrap up trading year, restaurant bankruptcies surge in 2026",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T15:05:21Z",
-          "url": "https://finance.yahoo.com/video/markets-wrap-up-trading-year-restaurant-bankruptcies-surge-in-2026-150521008.html"
+          "title": "1 Reason to Buy Amazon Stock for the New Year",
+          "publisher": "Motley Fool",
+          "published": "2027-01-01T20:50:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/1-reason-to-buy-amazon-stock-for-the-new-year/"
         },
         {
-          "title": "Amazon is outperforming its hyperscaler rivals: 3 things to watch in 2027",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T14:58:48Z",
-          "url": "https://finance.yahoo.com/video/amazon-is-outperforming-its-hyperscaler-rivals-3-things-to-watch-in-2027-145848266.html"
+          "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+          "publisher": "Motley Fool",
+          "published": "2027-01-01T19:15:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
         },
         {
-          "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T13:37:26Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
+          "title": "Here Comes 2027: Analysts Choose 3 Top Picks for the New Year",
+          "publisher": "TipRanks",
+          "published": "2027-01-01T19:00:00Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/comes-2027-analysts-choose-3-190000724.html"
         },
         {
-          "title": "Amazon.com (AMZN) Starts Delivery Robot Trials In Austin",
-          "publisher": "Simply Wall St.",
-          "published": "2027-01-01T00:10:18Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/amazon-com-amzn-starts-delivery-001018241.html"
+          "title": "How Much Risk is AI Market Concentration Posing?",
+          "publisher": "Kiplinger",
+          "published": "2027-01-01T18:00:00Z",
+          "url": "https://www.kiplinger.com/investing/tech-stocks/how-much-risk-is-ai-market-concentration-posing"
         }
       ],
       "relative_strength_bonus": 1,
@@ -62927,16 +62933,6 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T08:55:00-05:00",
-          "close": 701.85,
-          "volume": 0
-        },
-        {
-          "time": "2026-12-31T09:00:00-05:00",
-          "close": 702.0,
-          "volume": 0
-        },
-        {
           "time": "2026-12-31T09:05:00-05:00",
           "close": 701.27,
           "volume": 0
@@ -63014,12 +63010,12 @@
         {
           "time": "2026-12-31T10:20:00-05:00",
           "close": 698.29,
-          "volume": 83539
+          "volume": 83549
         },
         {
           "time": "2026-12-31T10:25:00-05:00",
           "close": 699.43,
-          "volume": 60635
+          "volume": 60625
         },
         {
           "time": "2026-12-31T10:30:00-05:00",
@@ -63074,12 +63070,12 @@
         {
           "time": "2026-12-31T11:20:00-05:00",
           "close": 696.19,
-          "volume": 67516
+          "volume": 67515
         },
         {
           "time": "2026-12-31T11:25:00-05:00",
           "close": 695.46,
-          "volume": 60467
+          "volume": 60468
         },
         {
           "time": "2026-12-31T11:30:00-05:00",
@@ -63159,12 +63155,12 @@
         {
           "time": "2026-12-31T12:45:00-05:00",
           "close": 694.3,
-          "volume": 56158
+          "volume": 56169
         },
         {
           "time": "2026-12-31T12:50:00-05:00",
           "close": 694.13,
-          "volume": 62884
+          "volume": 62873
         },
         {
           "time": "2026-12-31T12:55:00-05:00",
@@ -63174,12 +63170,12 @@
         {
           "time": "2026-12-31T13:00:00-05:00",
           "close": 694.5,
-          "volume": 40139
+          "volume": 40141
         },
         {
           "time": "2026-12-31T13:05:00-05:00",
           "close": 694.89,
-          "volume": 50882
+          "volume": 50880
         },
         {
           "time": "2026-12-31T13:10:00-05:00",
@@ -63189,12 +63185,12 @@
         {
           "time": "2026-12-31T13:15:00-05:00",
           "close": 694.59,
-          "volume": 31697
+          "volume": 31699
         },
         {
           "time": "2026-12-31T13:20:00-05:00",
           "close": 694.81,
-          "volume": 41096
+          "volume": 41094
         },
         {
           "time": "2026-12-31T13:25:00-05:00",
@@ -63344,12 +63340,12 @@
         {
           "time": "2026-12-31T15:50:00-05:00",
           "close": 700.12,
-          "volume": 385695
+          "volume": 385705
         },
         {
           "time": "2026-12-31T15:55:00-05:00",
           "close": 703.04,
-          "volume": 1349470
+          "volume": 1349460
         },
         {
           "time": "2026-12-31T16:00:00-05:00",
@@ -63472,6 +63468,16 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:25:00-05:00",
+          "close": 701.9,
+          "volume": 0
+        },
+        {
+          "time": "2026-12-31T18:35:00-05:00",
+          "close": 701.53,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:40:00-05:00",
           "close": 701.0,
           "volume": 0
@@ -63530,28 +63536,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "The 2027 AI trade: Buy intelligence, question infrastructure",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T21:28:12Z",
-          "url": "https://finance.yahoo.com/video/the-2027-ai-trade-buy-intelligence-question-infrastructure-212812917.html"
+          "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+          "publisher": "Fortune",
+          "published": "2027-01-01T22:37:00Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html"
         },
         {
-          "title": "Markets wrap up trading year, restaurant bankruptcies surge in 2026",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T15:05:21Z",
-          "url": "https://finance.yahoo.com/video/markets-wrap-up-trading-year-restaurant-bankruptcies-surge-in-2026-150521008.html"
-        },
-        {
-          "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T13:37:26Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
-        },
-        {
-          "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
+          "title": "Meta (META) Stock Looks Like A Bargain On Earnings",
           "publisher": "Simply Wall St.",
-          "published": "2026-12-31T23:13:31Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/corning-glw-undervalued-ai-data-231331540.html"
+          "published": "2027-01-01T21:07:55Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/meta-meta-stock-looks-bargain-210755065.html"
+        },
+        {
+          "title": "Opinion: “Meta Could Benefit From an AI Bust,” per Dan Niles. Here Are His Other 2027 Picks",
+          "publisher": "TIKR",
+          "published": "2027-01-01T21:05:01Z",
+          "url": "https://www.tikr.com/blog/opinion-meta-could-benefit-from-an-ai-bust-per-dan-niles-here-are-his-other-2027-picks?ref=yahoofinance&tlnk=yf-270101-3f772mxp"
+        },
+        {
+          "title": "What Could Meta Platforms (META) Discovery In California Scam Ad Lawsuit Reveal?",
+          "publisher": "Simply Wall St.",
+          "published": "2027-01-01T20:07:01Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/could-meta-platforms-meta-discovery-200701647.html"
         }
       ],
       "relative_strength_bonus": 1,
@@ -65035,11 +65041,6 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:35:00-05:00",
-          "close": 389.28,
-          "volume": 155743
-        },
-        {
           "time": "2026-12-31T09:40:00-05:00",
           "close": 389.24,
           "volume": 117157
@@ -65067,17 +65068,17 @@
         {
           "time": "2026-12-31T10:05:00-05:00",
           "close": 391.06,
-          "volume": 193969
+          "volume": 0
         },
         {
           "time": "2026-12-31T10:10:00-05:00",
           "close": 391.09,
-          "volume": 109013
+          "volume": 1822137
         },
         {
           "time": "2026-12-31T10:15:00-05:00",
           "close": 389.73,
-          "volume": 105982
+          "volume": 106116
         },
         {
           "time": "2026-12-31T10:20:00-05:00",
@@ -65107,12 +65108,12 @@
         {
           "time": "2026-12-31T10:45:00-05:00",
           "close": 387.86,
-          "volume": 78633
+          "volume": 78588
         },
         {
           "time": "2026-12-31T10:50:00-05:00",
           "close": 388.2,
-          "volume": 91258
+          "volume": 91303
         },
         {
           "time": "2026-12-31T10:55:00-05:00",
@@ -65207,12 +65208,12 @@
         {
           "time": "2026-12-31T12:25:00-05:00",
           "close": 387.11,
-          "volume": 69210
+          "volume": 69250
         },
         {
           "time": "2026-12-31T12:30:00-05:00",
           "close": 386.51,
-          "volume": 58468
+          "volume": 58428
         },
         {
           "time": "2026-12-31T12:35:00-05:00",
@@ -65257,12 +65258,12 @@
         {
           "time": "2026-12-31T13:15:00-05:00",
           "close": 386.0,
-          "volume": 109165
+          "volume": 109166
         },
         {
           "time": "2026-12-31T13:20:00-05:00",
           "close": 386.79,
-          "volume": 57691
+          "volume": 57690
         },
         {
           "time": "2026-12-31T13:25:00-05:00",
@@ -65292,12 +65293,12 @@
         {
           "time": "2026-12-31T13:50:00-05:00",
           "close": 386.68,
-          "volume": 65972
+          "volume": 65962
         },
         {
           "time": "2026-12-31T13:55:00-05:00",
           "close": 386.21,
-          "volume": 77916
+          "volume": 77926
         },
         {
           "time": "2026-12-31T14:00:00-05:00",
@@ -65332,12 +65333,12 @@
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 386.99,
-          "volume": 66923
+          "volume": 66912
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
           "close": 386.73,
-          "volume": 64295
+          "volume": 64306
         },
         {
           "time": "2026-12-31T14:40:00-05:00",
@@ -65367,12 +65368,12 @@
         {
           "time": "2026-12-31T15:05:00-05:00",
           "close": 387.87,
-          "volume": 109005
+          "volume": 109015
         },
         {
           "time": "2026-12-31T15:10:00-05:00",
           "close": 388.19,
-          "volume": 85085
+          "volume": 85075
         },
         {
           "time": "2026-12-31T15:15:00-05:00",
@@ -65561,7 +65562,7 @@
         },
         {
           "time": "2026-12-31T18:25:00-05:00",
-          "close": 387.7,
+          "close": 387.69,
           "volume": 0
         },
         {
@@ -65570,8 +65571,13 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:35:00-05:00",
+          "close": 387.61,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:40:00-05:00",
-          "close": 387.37,
+          "close": 387.31,
           "volume": 0
         },
         {
@@ -65638,28 +65644,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
-          "publisher": "Benzinga",
-          "published": "2027-01-01T02:30:05Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html"
-        },
-        {
-          "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
+          "title": "Opinion: Broadcom, Micron and Nvidia “Should Do Very Well Next Year,” per Bryn Talkington. The Market’s Earnings Growth Lives There",
           "publisher": "TIKR",
-          "published": "2026-12-31T21:20:25Z",
-          "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw"
+          "published": "2027-01-01T18:36:24Z",
+          "url": "https://www.tikr.com/blog/opinion-broadcom-micron-and-nvidia-should-do-very-well-next-year-per-bryn-talkington-the-markets-earnings-growth-lives-there?ref=yahoofinance&tlnk=yf-270101-64jr3rxq"
         },
         {
-          "title": "Why Credo Technology Group Holding (CRDO) Is Getting Attention Today",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-31T21:08:35Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/why-credo-technology-group-holding-210835166.html"
+          "title": "Oracle and Broadcom line up $15.7 billion bet on OpenAI",
+          "publisher": "TheStreet",
+          "published": "2027-01-01T18:32:37Z",
+          "url": "https://www.thestreet.com/technology/oracle-and-broadcom-line-up-15-7-billion-bet-on-openai"
         },
         {
-          "title": "Broadcom (AVGO) Customers Face Up To Two Year Waits For AI Chips",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-31T21:07:56Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-avgo-customers-face-two-210756010.html"
+          "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
+          "publisher": "TIKR",
+          "published": "2027-01-01T17:07:15Z",
+          "url": "https://www.tikr.com/blog/ai-compute-is-really-a-race-of-two-nvidia-and-broadcom-per-gil-luria-so-where-does-that-leave-amd?ref=yahoofinance&tlnk=yf-270101-jqqv52pr"
+        },
+        {
+          "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T17:05:45Z",
+          "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-rigorous-about-consistent-pricing-says-elon-musk-nvda-sank-27-in-2026-heres-what-it-means-for-a-64-year-old-with-200000-in-nvidia/"
         }
       ],
       "relative_strength_bonus": 1,
@@ -67143,14 +67149,9 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:55:00-05:00",
-          "close": 61.71,
-          "volume": 240040
-        },
-        {
           "time": "2026-12-31T10:00:00-05:00",
           "close": 61.76,
-          "volume": 274958
+          "volume": 274933
         },
         {
           "time": "2026-12-31T10:05:00-05:00",
@@ -67195,12 +67196,12 @@
         {
           "time": "2026-12-31T10:45:00-05:00",
           "close": 61.8,
-          "volume": 331549
+          "volume": 331548
         },
         {
           "time": "2026-12-31T10:50:00-05:00",
           "close": 61.86,
-          "volume": 372590
+          "volume": 372591
         },
         {
           "time": "2026-12-31T10:55:00-05:00",
@@ -67230,12 +67231,12 @@
         {
           "time": "2026-12-31T11:20:00-05:00",
           "close": 61.75,
-          "volume": 249809
+          "volume": 249824
         },
         {
           "time": "2026-12-31T11:25:00-05:00",
           "close": 61.69,
-          "volume": 226634
+          "volume": 226619
         },
         {
           "time": "2026-12-31T11:30:00-05:00",
@@ -67275,12 +67276,12 @@
         {
           "time": "2026-12-31T12:05:00-05:00",
           "close": 61.83,
-          "volume": 177452
+          "volume": 177451
         },
         {
           "time": "2026-12-31T12:10:00-05:00",
           "close": 61.83,
-          "volume": 163921
+          "volume": 163922
         },
         {
           "time": "2026-12-31T12:15:00-05:00",
@@ -67325,12 +67326,12 @@
         {
           "time": "2026-12-31T12:55:00-05:00",
           "close": 61.71,
-          "volume": 1795826
+          "volume": 1795909
         },
         {
           "time": "2026-12-31T13:00:00-05:00",
           "close": 61.74,
-          "volume": 163370
+          "volume": 163287
         },
         {
           "time": "2026-12-31T13:05:00-05:00",
@@ -67360,12 +67361,12 @@
         {
           "time": "2026-12-31T13:30:00-05:00",
           "close": 61.81,
-          "volume": 243462
+          "volume": 243474
         },
         {
           "time": "2026-12-31T13:35:00-05:00",
           "close": 61.81,
-          "volume": 198429
+          "volume": 198417
         },
         {
           "time": "2026-12-31T13:40:00-05:00",
@@ -67405,22 +67406,22 @@
         {
           "time": "2026-12-31T14:15:00-05:00",
           "close": 61.92,
-          "volume": 149563
+          "volume": 149561
         },
         {
           "time": "2026-12-31T14:20:00-05:00",
           "close": 62.04,
-          "volume": 369456
+          "volume": 369458
         },
         {
           "time": "2026-12-31T14:25:00-05:00",
           "close": 62.01,
-          "volume": 227458
+          "volume": 227459
         },
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 61.97,
-          "volume": 148949
+          "volume": 148948
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
@@ -67435,17 +67436,17 @@
         {
           "time": "2026-12-31T14:45:00-05:00",
           "close": 62.01,
-          "volume": 138580
+          "volume": 138579
         },
         {
           "time": "2026-12-31T14:50:00-05:00",
           "close": 62.06,
-          "volume": 187294
+          "volume": 187297
         },
         {
           "time": "2026-12-31T14:55:00-05:00",
           "close": 62.09,
-          "volume": 158023
+          "volume": 158021
         },
         {
           "time": "2026-12-31T15:00:00-05:00",
@@ -67668,6 +67669,11 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:40:00-05:00",
+          "close": 62.07,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:45:00-05:00",
           "close": 62.02,
           "volume": 0
@@ -67746,6 +67752,18 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
+          "title": "GTN or NFLX: Which Is the Better Value Stock Right Now?",
+          "publisher": "Zacks",
+          "published": "2027-01-01T15:40:02Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/gtn-nflx-better-value-stock-154002669.html"
+        },
+        {
+          "title": "Jim Cramer Warns That Passive Investing Can Punish Great Companies for Problems They Don’t Have",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T11:17:33Z",
+          "url": "https://247wallst.com/investing/2027/01/01/jim-cramer-warns-that-passive-investing-can-punish-great-companies-for-problems-they-dont-have/"
+        },
+        {
           "title": "Own Netflix Stock? Watch Its Slowing Sales Growth",
           "publisher": "Trefis",
           "published": "2026-12-31T20:15:06Z",
@@ -67756,18 +67774,6 @@
           "publisher": "Trefis",
           "published": "2026-12-31T19:10:02Z",
           "url": "https://www.trefis.com/stock/nflx/articles/640788/netflix-stock-at-half-off-was-never-the-bottom/2026-12-31"
-        },
-        {
-          "title": "Michael Burry Is Worried About Growth at Netflix, But Its Fundamentals Remain Solid",
-          "publisher": "Barchart",
-          "published": "2026-12-31T14:00:04Z",
-          "url": "https://www.barchart.com/story/news/9493638/michael-burry-is-worried-about-growth-at-netflix-but-its-fundamentals-remain-solid"
-        },
-        {
-          "title": "Netflix Smashes 37-Year NFL Record, but Michael Burry Sees Trouble",
-          "publisher": "GuruFocus.com",
-          "published": "2026-12-31T13:28:27Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/netflix-smashes-37-nfl-record-132827035.html"
         }
       ],
       "relative_strength_bonus": 1,
@@ -69288,12 +69294,12 @@
         {
           "time": "2026-12-31T10:35:00-05:00",
           "close": 385.53,
-          "volume": 169840
+          "volume": 169839
         },
         {
           "time": "2026-12-31T10:40:00-05:00",
           "close": 386.34,
-          "volume": 271078
+          "volume": 271079
         },
         {
           "time": "2026-12-31T10:45:00-05:00",
@@ -69348,12 +69354,12 @@
         {
           "time": "2026-12-31T11:35:00-05:00",
           "close": 385.85,
-          "volume": 494883
+          "volume": 494913
         },
         {
           "time": "2026-12-31T11:40:00-05:00",
           "close": 388.19,
-          "volume": 798490
+          "volume": 798460
         },
         {
           "time": "2026-12-31T11:45:00-05:00",
@@ -69483,17 +69489,17 @@
         {
           "time": "2026-12-31T13:50:00-05:00",
           "close": 386.33,
-          "volume": 111014
+          "volume": 110938
         },
         {
           "time": "2026-12-31T13:55:00-05:00",
           "close": 386.61,
-          "volume": 209753
+          "volume": 209825
         },
         {
           "time": "2026-12-31T14:00:00-05:00",
           "close": 387.51,
-          "volume": 222412
+          "volume": 222416
         },
         {
           "time": "2026-12-31T14:05:00-05:00",
@@ -69503,12 +69509,12 @@
         {
           "time": "2026-12-31T14:10:00-05:00",
           "close": 387.34,
-          "volume": 148706
+          "volume": 148787
         },
         {
           "time": "2026-12-31T14:15:00-05:00",
           "close": 387.55,
-          "volume": 191529
+          "volume": 191448
         },
         {
           "time": "2026-12-31T14:20:00-05:00",
@@ -69757,7 +69763,7 @@
         },
         {
           "time": "2026-12-31T18:25:00-05:00",
-          "close": 390.49,
+          "close": 390.42,
           "volume": 0
         },
         {
@@ -69854,28 +69860,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Tesla stock suffers second-worst annual decline of all time",
+          "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
           "publisher": "Yahoo Finance",
-          "published": "2026-12-30T15:32:34Z",
-          "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html"
+          "published": "2027-01-01T13:00:00Z",
+          "url": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html"
         },
         {
-          "title": "Tesla debuts Optimus V3 in action",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T19:05:18Z",
-          "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html"
-        },
-        {
-          "title": "Watch Telsa’s Optimus Gen 3 robots face off in a soccer match",
+          "title": "8 bold AI predictions for 2027",
           "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T17:58:13Z",
-          "url": "https://finance.yahoo.com/video/watch-telsas-optimus-gen-3-robots-face-off-in-a-soccer-match-175813517.html"
+          "published": "2027-01-01T12:00:00Z",
+          "url": "https://finance.yahoo.com/video/8-bold-ai-predictions-2027-120000017.html"
         },
         {
-          "title": "Oil prices climb, copper prices surge, and more rate hikes could be in the Fed's future",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T14:41:03Z",
-          "url": "https://finance.yahoo.com/video/oil-prices-climb-copper-prices-surge-and-more-rate-hikes-could-be-in-the-feds-future-144103788.html"
+          "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+          "publisher": "Motley Fool",
+          "published": "2027-01-01T19:15:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
+        },
+        {
+          "title": "Tesla Stock Had Its Worst Year Since 2022, Despite Growing Sales. Why?",
+          "publisher": "BeInCrypto",
+          "published": "2027-01-01T19:08:51Z",
+          "url": "https://beincrypto.com/why-tesla-stock-fell-despite-big-sales/?utm_source=yahoo&utm_medium=syndication"
         }
       ],
       "relative_strength_bonus": -1,
@@ -71471,12 +71477,12 @@
         {
           "time": "2026-12-31T11:45:00-05:00",
           "close": 110.36,
-          "volume": 168137
+          "volume": 168129
         },
         {
           "time": "2026-12-31T11:50:00-05:00",
           "close": 110.27,
-          "volume": 135616
+          "volume": 135624
         },
         {
           "time": "2026-12-31T11:55:00-05:00",
@@ -71541,12 +71547,12 @@
         {
           "time": "2026-12-31T12:55:00-05:00",
           "close": 109.94,
-          "volume": 214507
+          "volume": 214587
         },
         {
           "time": "2026-12-31T13:00:00-05:00",
           "close": 109.74,
-          "volume": 114302
+          "volume": 114222
         },
         {
           "time": "2026-12-31T13:05:00-05:00",
@@ -71676,22 +71682,22 @@
         {
           "time": "2026-12-31T15:10:00-05:00",
           "close": 110.56,
-          "volume": 224408
+          "volume": 224438
         },
         {
           "time": "2026-12-31T15:15:00-05:00",
           "close": 110.69,
-          "volume": 221585
+          "volume": 221555
         },
         {
           "time": "2026-12-31T15:20:00-05:00",
           "close": 110.89,
-          "volume": 210627
+          "volume": 210659
         },
         {
           "time": "2026-12-31T15:25:00-05:00",
           "close": 111.0,
-          "volume": 279276
+          "volume": 279244
         },
         {
           "time": "2026-12-31T15:30:00-05:00",
@@ -71865,7 +71871,7 @@
         },
         {
           "time": "2026-12-31T18:20:00-05:00",
-          "close": 110.59,
+          "close": 110.56,
           "volume": 0
         },
         {
@@ -71962,28 +71968,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T13:37:26Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
-        },
-        {
-          "title": "Broadcom Reportedly Agrees to Lend Oracle Up to $15.7 Billion for OpenAI’s Chips as Nvidia Pushes Back. That’s More OpenAI Risk for Broadcom",
-          "publisher": "TIKR",
-          "published": "2026-12-31T21:20:25Z",
-          "url": "https://www.tikr.com/blog/broadcom-reportedly-agrees-to-lend-oracle-up-to-15-7-billion-for-openais-chips-as-nvidia-pushes-back-thats-more-openai-risk-for-broadcom?ref=yahoofinance&tlnk=yf-261231-7gmvh9jw"
-        },
-        {
-          "title": "Big Tech’s $1.2 Trillion Spending Bill for 2027 Beats the Rest of the S&P 500 Put Together",
+          "title": "PFF Charges 0.45% and Yields About 6.4%. Global X’s Preferred Stock ETF Charges 0.23% and Yields About 7.3%",
           "publisher": "24/7 Wall St.",
-          "published": "2026-12-31T19:02:05Z",
-          "url": "https://247wallst.com/investing/2026/12/31/big-techs-1-2-trillion-spending-bill-for-2027-beats-the-rest-of-the-sp-500-put-together/"
+          "published": "2027-01-01T22:33:29Z",
+          "url": "https://247wallst.com/investing/etf/2027/01/01/pff-charges-0-45-and-yields-about-6-4-global-xs-preferred-stock-etf-charges-0-23-and-yields-about-7-3/"
         },
         {
-          "title": "In 2028, Anthropic “Will Be Broadcom’s Largest Customer,” per Gil Luria. Broadcom’s Growth Now Rides on Two AI Labs",
+          "title": "Oracle vs. Alphabet: Which Is the Better AI Cloud Stock to Own for the Next 3 Years?",
+          "publisher": "Motley Fool",
+          "published": "2027-01-01T19:20:03Z",
+          "url": "https://www.fool.com/investing/2027/01/01/oracle-vs-alphabet-which-is-the-better-ai-cloud-stock-to-own-for-the-next-3-years/"
+        },
+        {
+          "title": "Oracle and Broadcom line up $15.7 billion bet on OpenAI",
+          "publisher": "TheStreet",
+          "published": "2027-01-01T18:32:37Z",
+          "url": "https://www.thestreet.com/technology/oracle-and-broadcom-line-up-15-7-billion-bet-on-openai"
+        },
+        {
+          "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
           "publisher": "TIKR",
-          "published": "2026-12-31T18:26:59Z",
-          "url": "https://www.tikr.com/blog/in-2028-anthropic-will-be-broadcoms-largest-customer-per-gil-luria-broadcoms-growth-now-rides-on-two-ai-labs?ref=yahoofinance&tlnk=yf-261231-75hrr8wq"
+          "published": "2027-01-01T17:07:15Z",
+          "url": "https://www.tikr.com/blog/ai-compute-is-really-a-race-of-two-nvidia-and-broadcom-per-gil-luria-so-where-does-that-leave-amd?ref=yahoofinance&tlnk=yf-270101-jqqv52pr"
         }
       ],
       "relative_strength_bonus": 1,
@@ -73467,16 +73473,6 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:40:00-05:00",
-          "close": 467.1,
-          "volume": 274801
-        },
-        {
-          "time": "2026-12-31T09:45:00-05:00",
-          "close": 464.11,
-          "volume": 316385
-        },
-        {
           "time": "2026-12-31T09:50:00-05:00",
           "close": 465.94,
           "volume": 249073
@@ -73539,12 +73535,12 @@
         {
           "time": "2026-12-31T10:50:00-05:00",
           "close": 463.99,
-          "volume": 104468
+          "volume": 104443
         },
         {
           "time": "2026-12-31T10:55:00-05:00",
           "close": 463.6,
-          "volume": 113461
+          "volume": 113486
         },
         {
           "time": "2026-12-31T11:00:00-05:00",
@@ -73594,12 +73590,12 @@
         {
           "time": "2026-12-31T11:45:00-05:00",
           "close": 462.02,
-          "volume": 93864
+          "volume": 93869
         },
         {
           "time": "2026-12-31T11:50:00-05:00",
           "close": 462.02,
-          "volume": 83715
+          "volume": 83710
         },
         {
           "time": "2026-12-31T11:55:00-05:00",
@@ -73634,12 +73630,12 @@
         {
           "time": "2026-12-31T12:25:00-05:00",
           "close": 462.16,
-          "volume": 57057
+          "volume": 57056
         },
         {
           "time": "2026-12-31T12:30:00-05:00",
           "close": 460.71,
-          "volume": 96293
+          "volume": 96294
         },
         {
           "time": "2026-12-31T12:35:00-05:00",
@@ -73679,12 +73675,12 @@
         {
           "time": "2026-12-31T13:10:00-05:00",
           "close": 460.87,
-          "volume": 76385
+          "volume": 76410
         },
         {
           "time": "2026-12-31T13:15:00-05:00",
           "close": 460.64,
-          "volume": 98076
+          "volume": 98051
         },
         {
           "time": "2026-12-31T13:20:00-05:00",
@@ -73754,12 +73750,12 @@
         {
           "time": "2026-12-31T14:25:00-05:00",
           "close": 462.61,
-          "volume": 91397
+          "volume": 91292
         },
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 462.35,
-          "volume": 72553
+          "volume": 72658
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
@@ -73804,12 +73800,12 @@
         {
           "time": "2026-12-31T15:15:00-05:00",
           "close": 466.04,
-          "volume": 297001
+          "volume": 297037
         },
         {
           "time": "2026-12-31T15:20:00-05:00",
           "close": 465.39,
-          "volume": 153672
+          "volume": 153636
         },
         {
           "time": "2026-12-31T15:25:00-05:00",
@@ -73824,12 +73820,12 @@
         {
           "time": "2026-12-31T15:35:00-05:00",
           "close": 463.9,
-          "volume": 148845
+          "volume": 148861
         },
         {
           "time": "2026-12-31T15:40:00-05:00",
           "close": 463.08,
-          "volume": 178216
+          "volume": 178200
         },
         {
           "time": "2026-12-31T15:45:00-05:00",
@@ -73982,13 +73978,23 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:20:00-05:00",
+          "close": 465.96,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:30:00-05:00",
           "close": 465.9,
           "volume": 0
         },
         {
           "time": "2026-12-31T18:35:00-05:00",
-          "close": 465.92,
+          "close": 465.58,
+          "volume": 0
+        },
+        {
+          "time": "2026-12-31T18:40:00-05:00",
+          "close": 465.65,
           "volume": 0
         },
         {
@@ -74070,28 +74076,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Intel Stock Is Up About 50% in 2026, and AMD's Has More Than Doubled. My Choice Between Them for 2027 Comes Down to Price.",
-          "publisher": "Motley Fool",
-          "published": "2027-01-01T00:56:02Z",
-          "url": "https://www.fool.com/investing/2026/12/31/intel-stock-is-up-about-50-in-2026-and-amd-s-has-more-than-doubled-my-choice-between-them-for-2027-comes-down-to-price/"
+          "title": "AMD Was an $11 Stock 10 Years Ago. Here’s What a $1,000 Investment Became",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T23:07:49Z",
+          "url": "https://247wallst.com/investing/2027/01/01/amd-was-an-11-stock-10-years-ago-heres-what-a-1000-investment-became/"
         },
         {
-          "title": "Stock Market Today, Dec. 31: Nvidia Ends 2026 Down Amid AI Chip Probe Fallout",
-          "publisher": "Motley Fool",
-          "published": "2026-12-31T22:39:21Z",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-nvidia-ends-2026-down-amid-ai-chip-probe-fallout/"
+          "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
+          "publisher": "Benzinga",
+          "published": "2027-01-01T19:00:08Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html"
         },
         {
-          "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
+          "title": "AI Compute Is “Really a Race of Two,” Nvidia and Broadcom, per Gil Luria. So Where Does That Leave AMD?",
           "publisher": "TIKR",
-          "published": "2026-12-31T21:20:27Z",
-          "url": "https://www.tikr.com/blog/bad-timing-for-meta-its-ai-chief-says-ai-will-beat-humans-at-building-businesses-before-zuckerberg-testifies?ref=yahoofinance&tlnk=yf-261231-m9cxr2m4"
+          "published": "2027-01-01T17:07:15Z",
+          "url": "https://www.tikr.com/blog/ai-compute-is-really-a-race-of-two-nvidia-and-broadcom-per-gil-luria-so-where-does-that-leave-amd?ref=yahoofinance&tlnk=yf-270101-jqqv52pr"
         },
         {
-          "title": "Is Advanced Micro Devices (AMD) Undervalued After AI Demand Surged?",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-31T21:07:47Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/advanced-micro-devices-amd-undervalued-210747090.html"
+          "title": "‘NVIDIA Is Rigorous About Consistent Pricing,’ Says Elon Musk. NVDA Sank 27% in 2026. Here’s What It Means for a 64-Year-Old With $200,000 in NVIDIA",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T17:05:45Z",
+          "url": "https://247wallst.com/investing/2027/01/01/nvidia-is-rigorous-about-consistent-pricing-says-elon-musk-nvda-sank-27-in-2026-heres-what-it-means-for-a-64-year-old-with-200000-in-nvidia/"
         }
       ],
       "relative_strength_bonus": 1,
@@ -75587,12 +75593,12 @@
         {
           "time": "2026-12-31T10:10:00-05:00",
           "close": 136.18,
-          "volume": 1207250
+          "volume": 1207252
         },
         {
           "time": "2026-12-31T10:15:00-05:00",
           "close": 136.01,
-          "volume": 1305706
+          "volume": 1305704
         },
         {
           "time": "2026-12-31T10:20:00-05:00",
@@ -75642,12 +75648,12 @@
         {
           "time": "2026-12-31T11:05:00-05:00",
           "close": 135.01,
-          "volume": 1107986
+          "volume": 1108279
         },
         {
           "time": "2026-12-31T11:10:00-05:00",
           "close": 134.99,
-          "volume": 1038100
+          "volume": 1037807
         },
         {
           "time": "2026-12-31T11:15:00-05:00",
@@ -75657,12 +75663,12 @@
         {
           "time": "2026-12-31T11:20:00-05:00",
           "close": 135.11,
-          "volume": 1176977
+          "volume": 1177126
         },
         {
           "time": "2026-12-31T11:25:00-05:00",
           "close": 134.8,
-          "volume": 1267598
+          "volume": 1267449
         },
         {
           "time": "2026-12-31T11:30:00-05:00",
@@ -75682,27 +75688,27 @@
         {
           "time": "2026-12-31T11:45:00-05:00",
           "close": 135.02,
-          "volume": 1025766
+          "volume": 1027107
         },
         {
           "time": "2026-12-31T11:50:00-05:00",
           "close": 134.88,
-          "volume": 1115844
+          "volume": 1114503
         },
         {
           "time": "2026-12-31T11:55:00-05:00",
           "close": 134.84,
-          "volume": 1466690
+          "volume": 1466691
         },
         {
           "time": "2026-12-31T12:00:00-05:00",
           "close": 134.85,
-          "volume": 887634
+          "volume": 887372
         },
         {
           "time": "2026-12-31T12:05:00-05:00",
           "close": 134.81,
-          "volume": 876058
+          "volume": 876319
         },
         {
           "time": "2026-12-31T12:10:00-05:00",
@@ -75716,13 +75722,13 @@
         },
         {
           "time": "2026-12-31T12:20:00-05:00",
-          "close": 134.68,
-          "volume": 1254002
+          "close": 134.69,
+          "volume": 1254767
         },
         {
           "time": "2026-12-31T12:25:00-05:00",
           "close": 134.58,
-          "volume": 814823
+          "volume": 814058
         },
         {
           "time": "2026-12-31T12:30:00-05:00",
@@ -75842,12 +75848,12 @@
         {
           "time": "2026-12-31T14:25:00-05:00",
           "close": 134.13,
-          "volume": 762289
+          "volume": 762290
         },
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 134.04,
-          "volume": 987696
+          "volume": 987695
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
@@ -75897,17 +75903,17 @@
         {
           "time": "2026-12-31T15:20:00-05:00",
           "close": 134.99,
-          "volume": 1446429
+          "volume": 1446481
         },
         {
           "time": "2026-12-31T15:25:00-05:00",
           "close": 135.02,
-          "volume": 1181437
+          "volume": 1181395
         },
         {
           "time": "2026-12-31T15:30:00-05:00",
           "close": 134.72,
-          "volume": 1337110
+          "volume": 1337100
         },
         {
           "time": "2026-12-31T15:35:00-05:00",
@@ -75931,8 +75937,8 @@
         },
         {
           "time": "2026-12-31T15:55:00-05:00",
-          "close": 134.78,
-          "volume": 9145053
+          "close": 134.84,
+          "volume": 9143748
         },
         {
           "time": "2026-12-31T16:00:00-05:00",
@@ -76178,28 +76184,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Growth stocks got punched in the mouth in 2026. Don't count them out.",
+          "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
           "publisher": "Yahoo Finance",
-          "published": "2026-12-31T13:19:02Z",
-          "url": "https://finance.yahoo.com/markets/article/growth-stocks-got-punched-in-the-mouth-in-2026-dont-count-them-out-131902149.html"
+          "published": "2027-01-01T13:00:00Z",
+          "url": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html"
         },
         {
-          "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
-          "publisher": "Benzinga",
-          "published": "2027-01-01T02:30:05Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html"
+          "title": "Cathie Wood dumped Nvidia stock for $1 billion tech bet in 2026",
+          "publisher": "TheStreet",
+          "published": "2027-01-02T02:17:00Z",
+          "url": "https://www.thestreet.com/investing/stocks/cathie-wood-dumped-nvidia-stock-1-billion-tech-bet-2026"
         },
         {
-          "title": "Quanta Services' $63.7 Billion Backlog, Explained",
+          "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
           "publisher": "Motley Fool",
-          "published": "2027-01-01T01:57:01Z",
-          "url": "https://www.fool.com/investing/2026/12/31/quanta-services-637-billion-backlog-explained/"
+          "published": "2027-01-02T01:41:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/microsoft-costco-and-micron-have-gone-decades-without-a-stock-split-here-s-the-one-i-think-goes-first/"
         },
         {
-          "title": "Should You Sell the Semiconductor ETF After One of Its Worst Quarters Ever?",
+          "title": "Inflation Is Running Hot. 3 Ways Retirees Can Protect Their Income in 2027.",
           "publisher": "Motley Fool",
-          "published": "2027-01-01T01:57:01Z",
-          "url": "https://www.fool.com/investing/2026/12/31/should-you-sell-the-semiconductor-etf-after-one-of-its-worst-quarters-ever/"
+          "published": "2027-01-02T00:28:02Z",
+          "url": "https://www.fool.com/retirement/2027/01/01/inflation-is-running-hot-3-ways-retirees-can-protect-their-income-in-2027/"
         }
       ],
       "relative_strength_bonus": -1,
@@ -76406,7 +76412,7 @@
           "sma20": 395.36,
           "sma50": 397.87,
           "bb_upper": 438.83,
-          "bb_lower": 351.89
+          "bb_lower": 351.88
         },
         {
           "date": "2026-08-03",
@@ -77845,22 +77851,22 @@
         {
           "time": "2026-12-31T12:05:00-05:00",
           "close": 454.79,
-          "volume": 62676
+          "volume": 62608
         },
         {
           "time": "2026-12-31T12:10:00-05:00",
           "close": 454.31,
-          "volume": 56602
+          "volume": 56670
         },
         {
           "time": "2026-12-31T12:15:00-05:00",
           "close": 453.89,
-          "volume": 98032
+          "volume": 98036
         },
         {
           "time": "2026-12-31T12:20:00-05:00",
           "close": 454.57,
-          "volume": 86540
+          "volume": 86536
         },
         {
           "time": "2026-12-31T12:25:00-05:00",
@@ -77915,12 +77921,12 @@
         {
           "time": "2026-12-31T13:15:00-05:00",
           "close": 453.68,
-          "volume": 70056
+          "volume": 70573
         },
         {
           "time": "2026-12-31T13:20:00-05:00",
           "close": 454.3,
-          "volume": 88588
+          "volume": 88071
         },
         {
           "time": "2026-12-31T13:25:00-05:00",
@@ -77985,12 +77991,12 @@
         {
           "time": "2026-12-31T14:25:00-05:00",
           "close": 455.01,
-          "volume": 61994
+          "volume": 62004
         },
         {
           "time": "2026-12-31T14:30:00-05:00",
           "close": 454.98,
-          "volume": 67186
+          "volume": 67176
         },
         {
           "time": "2026-12-31T14:35:00-05:00",
@@ -78000,12 +78006,12 @@
         {
           "time": "2026-12-31T14:40:00-05:00",
           "close": 455.09,
-          "volume": 88116
+          "volume": 88106
         },
         {
           "time": "2026-12-31T14:45:00-05:00",
           "close": 455.32,
-          "volume": 63450
+          "volume": 63460
         },
         {
           "time": "2026-12-31T14:50:00-05:00",
@@ -78209,7 +78215,7 @@
         },
         {
           "time": "2026-12-31T18:40:00-05:00",
-          "close": 456.5,
+          "close": 456.45,
           "volume": 0
         },
         {
@@ -78286,28 +78292,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "Amazon stock crushes Microsoft, Alphabet, Meta, and Oracle in 2026 as AWS fuels its AI comeback",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T13:37:26Z",
-          "url": "https://finance.yahoo.com/markets/stocks/article/amazon-stock-crushes-microsoft-alphabet-meta-and-oracle-in-2026-as-aws-fuels-its-ai-comeback-133726387.html"
+          "title": "Microsoft, Costco, and Micron Have Gone Decades Without a Stock Split. Here's the One I Think Goes First.",
+          "publisher": "Motley Fool",
+          "published": "2027-01-02T01:41:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/microsoft-costco-and-micron-have-gone-decades-without-a-stock-split-here-s-the-one-i-think-goes-first/"
         },
         {
-          "title": "Microsoft (MSFT) Declines More Than Market: Some Information for Investors",
-          "publisher": "Zacks",
-          "published": "2026-12-31T21:45:03Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-msft-declines-more-market-214503765.html"
+          "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+          "publisher": "Fortune",
+          "published": "2027-01-01T22:37:00Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html"
         },
         {
-          "title": "Opinion: “The Next Bailout” Will Be for Altman, Huang and Nadella, per Scott Galloway. Nvidia and Microsoft Holders Should Worry",
-          "publisher": "TIKR",
-          "published": "2026-12-31T21:07:14Z",
-          "url": "https://www.tikr.com/blog/opinion-the-next-bailout-will-be-for-altman-huang-and-nadella-per-scott-galloway-nvidia-and-microsoft-holders-should-worry?ref=yahoofinance&tlnk=yf-261231-pg2xf73c"
+          "title": "Steve Ballmer Was 24 in 1980 When He Told His Parents He Was Leaving Stanford for a Software Company. His Father Asked What Software Was. His Microsoft Stake Is Now Worth About $150 Billion",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T22:23:00Z",
+          "url": "https://247wallst.com/investing/2027/01/01/steve-ballmer-was-24-in-1980-when-he-told-his-parents-he-was-leaving-stanford-for-a-software-company-his-father-asked-what-software-was-his-microsoft-stake-is-now-worth-about-150-billion/"
         },
         {
-          "title": "IonQ’s Index Inclusion Is Not Why I’m Bullish on the Stock",
-          "publisher": "TipRanks",
-          "published": "2026-12-31T20:07:18Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/ionq-index-inclusion-not-why-200718128.html"
+          "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+          "publisher": "Motley Fool",
+          "published": "2027-01-01T19:15:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
         }
       ],
       "relative_strength_bonus": -1,
@@ -79848,12 +79854,12 @@
         {
           "time": "2026-12-31T10:50:00-05:00",
           "close": 279.66,
-          "volume": 162242
+          "volume": 162270
         },
         {
           "time": "2026-12-31T10:55:00-05:00",
           "close": 279.91,
-          "volume": 218545
+          "volume": 218517
         },
         {
           "time": "2026-12-31T11:00:00-05:00",
@@ -79958,12 +79964,12 @@
         {
           "time": "2026-12-31T12:40:00-05:00",
           "close": 278.17,
-          "volume": 167673
+          "volume": 167674
         },
         {
           "time": "2026-12-31T12:45:00-05:00",
           "close": 278.4,
-          "volume": 180014
+          "volume": 180013
         },
         {
           "time": "2026-12-31T12:50:00-05:00",
@@ -80043,12 +80049,12 @@
         {
           "time": "2026-12-31T14:05:00-05:00",
           "close": 279.54,
-          "volume": 113636
+          "volume": 113637
         },
         {
           "time": "2026-12-31T14:10:00-05:00",
           "close": 279.33,
-          "volume": 81788
+          "volume": 81787
         },
         {
           "time": "2026-12-31T14:15:00-05:00",
@@ -80307,7 +80313,7 @@
         },
         {
           "time": "2026-12-31T18:35:00-05:00",
-          "close": 280.54,
+          "close": 280.66,
           "volume": 0
         },
         {
@@ -80394,28 +80400,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "A hacker stole Gemini AI code from Google. What comes next?",
-          "publisher": "Yahoo Finance Video",
-          "published": "2026-12-31T12:00:00Z",
-          "url": "https://finance.yahoo.com/video/hacker-stole-gemini-ai-code-120000931.html"
+          "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+          "publisher": "Fortune",
+          "published": "2027-01-01T22:37:00Z",
+          "url": "https://finance.yahoo.com/technology/ai/articles/hochul-gives-openai-google-musk-223700172.html"
         },
         {
-          "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
-          "publisher": "Benzinga",
-          "published": "2027-01-01T02:30:05Z",
-          "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html"
+          "title": "PFF Charges 0.45% and Yields About 6.4%. Global X’s Preferred Stock ETF Charges 0.23% and Yields About 7.3%",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T22:33:29Z",
+          "url": "https://247wallst.com/investing/etf/2027/01/01/pff-charges-0-45-and-yields-about-6-4-global-xs-preferred-stock-etf-charges-0-23-and-yields-about-7-3/"
         },
         {
-          "title": "Musk on Google’s Gemini: “We Probably Need the 3.6T to Match Neon 2.” That’s a Win for Alphabet",
-          "publisher": "TIKR",
-          "published": "2027-01-01T00:20:24Z",
-          "url": "https://www.tikr.com/blog/musk-on-googles-gemini-we-probably-need-the-3-6t-to-match-neon-2-thats-a-win-for-alphabet?ref=yahoofinance&tlnk=yf-261231-chm4p4m8"
+          "title": "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T20:32:13Z",
+          "url": "https://247wallst.com/investing/2027/01/01/the-dow-kicked-out-exxon-in-2020-and-verizon-in-2026-both-beat-their-replacements/"
         },
         {
-          "title": "SpaceX Is Reportedly Nvidia's Biggest Customer. Is That Good News or Bad News for SpaceX Stock?",
-          "publisher": "Motley Fool",
-          "published": "2027-01-01T00:05:01Z",
-          "url": "https://www.fool.com/investing/2026/12/31/spacex-is-reportedly-nvidias-biggest-customer-is-that-good-news-or-bad-news-for-spacex-stock/"
+          "title": "Gemini Predicts Where Solana Could Be by the End of January",
+          "publisher": "24/7 Wall St.",
+          "published": "2027-01-01T19:46:16Z",
+          "url": "https://247wallst.com/investing/cryptocurrency/2027/01/01/gemini-predicts-where-solana-could-be-by-the-end-of-january/"
         }
       ],
       "relative_strength_bonus": 0,
@@ -81899,16 +81905,6 @@
       ],
       "extended": [
         {
-          "time": "2026-12-31T09:40:00-05:00",
-          "close": 337.33,
-          "volume": 288641
-        },
-        {
-          "time": "2026-12-31T09:45:00-05:00",
-          "close": 337.66,
-          "volume": 309352
-        },
-        {
           "time": "2026-12-31T09:50:00-05:00",
           "close": 338.55,
           "volume": 219441
@@ -81926,17 +81922,17 @@
         {
           "time": "2026-12-31T10:05:00-05:00",
           "close": 338.95,
-          "volume": 208052
+          "volume": 208051
         },
         {
           "time": "2026-12-31T10:10:00-05:00",
           "close": 338.72,
-          "volume": 297393
+          "volume": 297274
         },
         {
           "time": "2026-12-31T10:15:00-05:00",
           "close": 338.63,
-          "volume": 187579
+          "volume": 187699
         },
         {
           "time": "2026-12-31T10:20:00-05:00",
@@ -81981,12 +81977,12 @@
         {
           "time": "2026-12-31T11:00:00-05:00",
           "close": 337.02,
-          "volume": 165007
+          "volume": 0
         },
         {
           "time": "2026-12-31T11:05:00-05:00",
           "close": 336.71,
-          "volume": 186299
+          "volume": 4919730
         },
         {
           "time": "2026-12-31T11:10:00-05:00",
@@ -82051,12 +82047,12 @@
         {
           "time": "2026-12-31T12:10:00-05:00",
           "close": 336.15,
-          "volume": 145036
+          "volume": 144916
         },
         {
           "time": "2026-12-31T12:15:00-05:00",
           "close": 336.1,
-          "volume": 105815
+          "volume": 105935
         },
         {
           "time": "2026-12-31T12:20:00-05:00",
@@ -82086,12 +82082,12 @@
         {
           "time": "2026-12-31T12:45:00-05:00",
           "close": 335.34,
-          "volume": 191311
+          "volume": 191591
         },
         {
           "time": "2026-12-31T12:50:00-05:00",
           "close": 335.24,
-          "volume": 157235
+          "volume": 156955
         },
         {
           "time": "2026-12-31T12:55:00-05:00",
@@ -82146,12 +82142,12 @@
         {
           "time": "2026-12-31T13:45:00-05:00",
           "close": 336.24,
-          "volume": 0
+          "volume": 119832
         },
         {
           "time": "2026-12-31T13:50:00-05:00",
           "close": 336.38,
-          "volume": 10173738
+          "volume": 79236
         },
         {
           "time": "2026-12-31T13:55:00-05:00",
@@ -82171,12 +82167,12 @@
         {
           "time": "2026-12-31T14:10:00-05:00",
           "close": 336.6,
-          "volume": 186407
+          "volume": 186367
         },
         {
           "time": "2026-12-31T14:15:00-05:00",
           "close": 336.67,
-          "volume": 101460
+          "volume": 101500
         },
         {
           "time": "2026-12-31T14:20:00-05:00",
@@ -82429,6 +82425,16 @@
           "volume": 0
         },
         {
+          "time": "2026-12-31T18:30:00-05:00",
+          "close": 336.9,
+          "volume": 0
+        },
+        {
+          "time": "2026-12-31T18:35:00-05:00",
+          "close": 336.9,
+          "volume": 0
+        },
+        {
           "time": "2026-12-31T18:40:00-05:00",
           "close": 336.9,
           "volume": 0
@@ -82502,28 +82508,28 @@
       "extended_note": "已取得部分延伸交易時段資料；可用性依 Yahoo Finance 回傳為準",
       "news": [
         {
-          "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T15:55:36Z",
-          "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html"
+          "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
+          "publisher": "TIKR",
+          "published": "2027-01-02T00:19:24Z",
+          "url": "https://www.tikr.com/blog/corning-will-triple-production-at-harrodsburg-and-grow-its-workforce-50-says-its-ceo?ref=yahoofinance&tlnk=yf-270101-98m939jh"
         },
         {
-          "title": "What Apple needs to do — and not just say — about AI in 2027",
-          "publisher": "Yahoo Finance",
-          "published": "2026-12-31T14:00:00Z",
-          "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html"
-        },
-        {
-          "title": "Apple (AAPL) Is Carrying A Record $14.5 Billion Of Inventory",
+          "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
           "publisher": "Simply Wall St.",
-          "published": "2027-01-01T00:11:11Z",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-carrying-record-14-001111132.html"
+          "published": "2027-01-01T21:06:45Z",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html"
         },
         {
-          "title": "MercadoLibre vs. Shopify: Which Stock Is a Better Buy for 2027?",
+          "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
           "publisher": "Motley Fool",
-          "published": "2026-12-31T22:36:02Z",
-          "url": "https://www.fool.com/coverage/better-buy/2026/12/31/mercadolibre-vs-shopify-which-stock-is-a-better-buy-for-2027/"
+          "published": "2027-01-01T19:15:01Z",
+          "url": "https://www.fool.com/investing/2027/01/01/the-worst-performing-magnificent-seven-stock-of-2026-could-be-the-list-s-best-in-2027/"
+        },
+        {
+          "title": "How Much Risk is AI Market Concentration Posing?",
+          "publisher": "Kiplinger",
+          "published": "2027-01-01T18:00:00Z",
+          "url": "https://www.kiplinger.com/investing/tech-stocks/how-much-risk-is-ai-market-concentration-posing"
         }
       ],
       "relative_strength_bonus": -1,
